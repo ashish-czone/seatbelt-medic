@@ -1,0 +1,29 @@
+name: alert_app
+description: A new Flutter application.
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.1.0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^0.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/location_icon.png
+    - assets/splash_screen.png
+    - assets/badge_icon.png
+    - assets/onboarding_bg.png
+    - assets/onboarding1.png
