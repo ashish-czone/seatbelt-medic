@@ -38,9 +38,11 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                       padding: EdgeInsets.symmetric(horizontal: 30.0),
                       margin: EdgeInsets.only(bottom: 50.0),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
                             "Please read our Terms and Conditions before use.",
+                            textAlign: TextAlign.left,
                             style: TextStyle(fontSize: 18.0, color: Colors.white),
                           ),
                           Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),

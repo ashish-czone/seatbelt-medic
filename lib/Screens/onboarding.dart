@@ -16,72 +16,129 @@ class _OnboardingState extends State<Onboarding > {
     return Scaffold(
       body: SafeArea(
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
-              PageView(
-                scrollDirection: Axis.horizontal,
-                children: <Widget>[
-                  Container(
-                    child: Column(
-                      children: <Widget>[
-                        Container(
-                            height: MediaQuery.of(context).size.height*0.6,
-                            margin: EdgeInsets.only(bottom: 15.0),
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                image: ExactAssetImage('assets/onboarding_bg.png'),
-                                fit: BoxFit.contain,
+              Expanded(
+                child: PageView(
+                  children: <Widget>[
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                              height: MediaQuery.of(context).size.height*0.6,
+                              margin: EdgeInsets.only(bottom: 15.0),
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: ExactAssetImage('assets/onboarding_bg.png'),
+                                  fit: BoxFit.contain,
+                                ),
                               ),
-                            ),
-                            child: Image.asset("assets/onboarding1.png", fit: BoxFit.contain,)
-                        ),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 20.0),
-                          margin: EdgeInsets.only(bottom: 120.0),
-                          child: Text(
-                            "Create your online profile",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 20.0, color: Color(0x70373a3c)),
+                              child: Image.asset("assets/onboarding1.png", fit: BoxFit.contain,)
                           ),
-                        ),
-                      ],
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 20.0),
+                            margin: EdgeInsets.only(bottom: 60.0),
+                            child: Text(
+                              "Create your online profile",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 20.0, color: Color(0x70373a3c)),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    child: Column(
-                      children: <Widget>[
-                        Container(
-                            height: MediaQuery.of(context).size.height*0.6,
-                            margin: EdgeInsets.only(bottom: 15.0),
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                image: ExactAssetImage('assets/onboarding_bg.png'),
-                                fit: BoxFit.contain,
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                              height: MediaQuery.of(context).size.height*0.6,
+                              margin: EdgeInsets.only(bottom: 15.0),
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: ExactAssetImage('assets/onboarding_bg.png'),
+                                  fit: BoxFit.contain,
+                                ),
                               ),
-                            ),
-                            child: Image.asset("assets/onboarding1.png", fit: BoxFit.contain,)
-                        ),
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 20.0),
-                          margin: EdgeInsets.only(bottom: 120.0),
-                          child: Text(
-                            "Add your emergency contacts and invite them to use the app.",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 20.0, color: Color(0x70373a3c)),
+                              child: Image.asset("assets/onboarding2.png", fit: BoxFit.contain,)
                           ),
-                        ),
-                      ],
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 20.0),
+                            margin: EdgeInsets.only(bottom: 60.0),
+                            child: Text(
+                              "Add your emergency contacts and invite them to use the app.",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 20.0, color: Color(0x70373a3c)),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                              height: MediaQuery.of(context).size.height*0.6,
+                              margin: EdgeInsets.only(bottom: 15.0),
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: ExactAssetImage('assets/onboarding_bg.png'),
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                              child: Image.asset("assets/onboarding3.png", fit: BoxFit.contain,)
+                          ),
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 20.0),
+                            margin: EdgeInsets.only(bottom: 60.0),
+                            child: Text(
+                              "Set your alert preferences",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 20.0, color: Color(0x70373a3c)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                              height: MediaQuery.of(context).size.height*0.6,
+                              margin: EdgeInsets.only(bottom: 15.0),
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: ExactAssetImage('assets/onboarding_bg.png'),
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
+                              child: Image.asset("assets/onboarding4.png", fit: BoxFit.contain,)
+                          ),
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 20.0),
+                            margin: EdgeInsets.only(bottom: 60.0),
+                            child: Text(
+                              "Export and print your infomation and fill in you Medi-Wallet card found in your packing",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 20.0, color: Color(0x70373a3c)),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
               RawMaterialButton(
                 onPressed: () {
                   Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditions()));
                 },
                 child: Container(
+                  margin: EdgeInsets.only(bottom: 40.0),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4.0),
                       color: Colors.white,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:alert_app/Screens/signin.dart';
+import 'package:alert_app/Screens/createprofile.dart';
 
 void main() => runApp(MyApp());
 
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      home: SignIn(),
+      home: Createprofile(),
     );
   }
 }
