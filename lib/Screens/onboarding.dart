@@ -35,7 +35,7 @@ class _OnboardingState extends State<Onboarding > {
                                 fit: BoxFit.contain,
                               ),
                             ),
-                            child: Image.asset("assets/onboarding1.png", fit: BoxFit.contain,)
+                            child: Image.asset("assets/onboarding1.png", fit: BoxFit.cover,)
                         ),
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: 20.0),
