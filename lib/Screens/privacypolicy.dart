@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
+
+import 'enterotp.dart';
+
+class PrivacyPolicy extends StatefulWidget {
+  @override
+  _PrivacyPolicyState createState() => _PrivacyPolicyState();
+}
+
+class _PrivacyPolicyState extends State<PrivacyPolicy > {
+
+  bool _value1 = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Container(
+            child: Column(
+              children: <Widget>[
+                Container(
+                  height: 100.0,
+                  color: Colors.red,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: <Widget>[
+                      Container(
+                          width: 75.0,
+                          color: Color(0xff55B2BF),
+                          child: Center(
+                            child: Image.asset("assets/back_icon.png"),
+                          )
+                      ),
+                      Expanded(
+                          child: Container(
+                            padding: EdgeInsets.all(10.0),
+                            child: Text("PRIVACY POLICY", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                          )
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.all(20.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text("Our Privacy Policy", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000)),),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
+                      Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
+                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
+                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
+                          "reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
+                          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt"
+                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
+                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
+                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
+                          "reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
+                          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt"
+                          " mollit anim id est laborum.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+                      Container(
+                        child: Row(
+                          children: <Widget>[
+                            Text("Agreed", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000)),),
+                            Checkbox(
+                                activeColor: Color(0xffd30000),
+                                value: _value1,
+                                onChanged: (bool value) {setState(() => _value1 = value);}
+                                )
+                          ],
+                        ),
+                      ),
+                      Text("12-07-2019", style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        items: <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            icon: Icon(Icons.add_alert, color: Colors.black,),
+            title: Text('ALERTS', style: TextStyle(color: Colors.black),),
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person, color: Colors.black,),
+            title: Text('PROFILE', style: TextStyle(color: Colors.black),),
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings, color: Colors.black,),
+            title: Text('SETTINGS', style: TextStyle(color: Colors.black),),
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.group, color: Colors.black,),
+            title: Text('CONTACTS', style: TextStyle(color: Colors.black),),
+          ),
+        ],
+        selectedItemColor: Colors.black,
+      ),
+    );
+  }
+}
+

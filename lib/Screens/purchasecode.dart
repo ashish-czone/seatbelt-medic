@@ -166,13 +166,15 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                       Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
                     },
                     child: Container(
+                      width: 150.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Color(0xffEB3939),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 57.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0,),
                       child: Text(
                         "Submit",
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white, fontSize: 20.0),
                       ),
                     ),
@@ -183,13 +185,15 @@ class _PurchaseCodeState extends State<PurchaseCode> {
 
                     },
                     child: Container(
+                      width: 150.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Color(0xffEB3939),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0,),
                       child: Text(
                         "Where to Buy",
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white, fontSize: 20.0),
                       ),
                     ),

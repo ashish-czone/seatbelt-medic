@@ -92,13 +92,15 @@ class _SignInEmailState extends State<SignInEmail> {
                   RawMaterialButton(
                     onPressed: () {},
                     child: Container(
+                      width: 150.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Colors.white,
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0),
                       child: Text(
                         "Submit",
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                       ),
                     ),
@@ -109,13 +111,15 @@ class _SignInEmailState extends State<SignInEmail> {
                       Navigator.pop(context);
                     },
                     child: Container(
+                      width: 150.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Colors.white,
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 38.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0,),
                       child: Text(
                         "Back",
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                       ),
                     ),

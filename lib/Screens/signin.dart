@@ -80,12 +80,13 @@ class _SignInState extends State<SignIn> {
                 children: <Widget>[
                   RawMaterialButton(
                     child: Container(
+                      width: 250.0,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(4.0),
                           color: Color(0xff3b5998),
                         ),
                         padding: EdgeInsets.symmetric(
-                            vertical: 15.0, horizontal: 55.0),
+                            vertical: 15.0,),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -108,12 +109,13 @@ class _SignInState extends State<SignIn> {
                   Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                   RawMaterialButton(
                     child: Container(
+                        width: 250.0,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(4.0),
                           color: Color(0xff1DADEB),
                         ),
                         padding: EdgeInsets.symmetric(
-                            vertical: 15.0, horizontal: 61.0),
+                            vertical: 15.0,),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.center,

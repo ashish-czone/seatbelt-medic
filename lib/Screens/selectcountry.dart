@@ -39,13 +39,15 @@ class _SelectCountryState extends State<SelectCountry > {
                       Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
                     },
                     child: Container(
+                      width: 150.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Colors.white,
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0,),
                       child: Text(
                         "North America",
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                       ),
                     ),
@@ -56,13 +58,15 @@ class _SelectCountryState extends State<SelectCountry > {
                       Navigator.pop(context);
                     },
                     child: Container(
+                      width: 150.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Colors.white,
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 40.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0,),
                       child: Text(
                         "South Africa",
+                        textAlign: TextAlign.center,
                         style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                       ),
                     ),

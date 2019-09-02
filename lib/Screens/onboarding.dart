@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 
-import 'splashscreen.dart';
-import 'enterotp.dart';
-import 'termsandconditions.dart';
+import 'createprofile.dart';
 
 class Onboarding extends StatefulWidget {
   @override
@@ -135,7 +133,7 @@ class _OnboardingState extends State<Onboarding > {
               ),
               RawMaterialButton(
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditions()));
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => Createprofile()));
                 },
                 child: Container(
                   margin: EdgeInsets.only(bottom: 40.0),
