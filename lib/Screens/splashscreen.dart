@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 
-import 'enterotp.dart';
+import 'importantnotice.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -9,10 +8,28 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen > {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    startTimer();
+  }
+
+  void startTimer() async{
+    await Future.delayed(Duration(seconds: 2));
+    Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Image.asset("assets/splash_screen.png", fit: BoxFit.contain,),
+      body: SafeArea(
+        child: Container(
+          width: double.infinity,
+          child: Image.asset("assets/splash_screen.png",fit: BoxFit.cover,),
+        ),
+      ),
     );
   }
 }

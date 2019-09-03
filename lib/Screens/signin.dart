@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'signinemail.dart';
 import 'purchasecode.dart';
 
@@ -79,6 +80,7 @@ class _SignInState extends State<SignIn> {
               child: Column(
                 children: <Widget>[
                   RawMaterialButton(
+                    onPressed: (){},
                     child: Container(
                       width: 250.0,
                         decoration: BoxDecoration(
@@ -91,10 +93,7 @@ class _SignInState extends State<SignIn> {
                           mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
-                            Icon(
-                              Icons.tag_faces,
-                              color: Colors.white,
-                            ),
+                            Icon(FontAwesomeIcons.facebookF, color: Colors.white, size: 16.0,),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 5.0),
                             ),
@@ -108,6 +107,7 @@ class _SignInState extends State<SignIn> {
                   ),
                   Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                   RawMaterialButton(
+                    onPressed: (){},
                     child: Container(
                         width: 250.0,
                         decoration: BoxDecoration(
@@ -120,10 +120,7 @@ class _SignInState extends State<SignIn> {
                           mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
-                            Icon(
-                              Icons.tag_faces,
-                              color: Colors.white,
-                            ),
+                            Icon(FontAwesomeIcons.twitter, color: Colors.white, size: 16.0,),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 5.0),
                             ),
@@ -145,11 +142,13 @@ class _SignInState extends State<SignIn> {
                   children: <TextSpan>[
                     TextSpan(
                         text: 'Already have an account?',
-                        style: TextStyle(color: Colors.white)),
+                        style: TextStyle(color: Colors.white, fontFamily: "Helvetica")),
                     TextSpan(
                       text: ' Sign In.',
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.white
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                          fontFamily: "Helvetica"
                       ),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () => Navigator.push(context, MaterialPageRoute(builder: (context) => SignInEmail()))

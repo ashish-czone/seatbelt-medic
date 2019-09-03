@@ -1,8 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
-
-import 'splashscreen.dart';
-import 'enterotp.dart';
 import 'termsandconditions.dart';
 
 class ImportantNotice extends StatefulWidget {

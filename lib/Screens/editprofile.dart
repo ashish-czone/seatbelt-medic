@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:share/share.dart';
 
-import 'enterotp.dart';
-import 'sendingalert.dart';
 
 class Editprofile extends StatefulWidget {
   @override
@@ -15,6 +14,7 @@ class _EditprofileState extends State<Editprofile>  {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: SafeArea(
           child: SingleChildScrollView(
             child: Container(
@@ -276,12 +276,20 @@ class _EditprofileState extends State<Editprofile>  {
                                           ),
                                           shape: BoxShape.circle),
                                       child: Center(
-                                        child: Text(
-                                          "Add Image",
-                                          style: TextStyle(
-                                              color: Colors.white, fontSize: 18.0),
-                                        ),
-                                      )),
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: <Widget>[
+                                              Icon(Icons.add, color: Colors.white, size: 30.0),
+                                              Padding(padding: EdgeInsets.symmetric(vertical: 4.0)),
+                                              Text(
+                                                "Add Image",
+                                                style: TextStyle(
+                                                    color: Colors.white, fontSize: 18.0),
+                                              ),
+                                            ],
+                                          )
+                                      ),
+                                  ),
                                 ),
                               ),
                               Container(
@@ -1368,63 +1376,60 @@ class _EditprofileState extends State<Editprofile>  {
                                 ),
                               ),
                               Container(
-                                child: Text(
-                                  "*Information saved succesfully",
-                                  style: TextStyle(
-                                      fontSize: 14.0, color: Color(0xff6bbb17)),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          margin: EdgeInsets.only(bottom: 15.0),
-                          child: Row(
-                            children: <Widget>[
-                              Container(
-                                child: RawMaterialButton(
-                                  onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => SendingAlert()));
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(4.0),
-                                      color: Colors.white,
-                                      border: Border.all(color: Color(0xb3000000))
+                                margin: EdgeInsets.only(bottom: 10.0),
+                                padding: EdgeInsets.symmetric(horizontal: 25.0),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: <Widget>[
+                                    Container(
+                                      child: RawMaterialButton(
+                                        onPressed: () {
+                                          Share.share('Share');
+                                        },
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(4.0),
+                                              color: Colors.white,
+                                              border: Border.all(color: Color(0xb3000000))
+                                          ),
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 15.0, horizontal: 20.0),
+                                          child: Row(
+                                            children: <Widget>[
+                                              Icon(FontAwesomeIcons.shareAlt, size: 14.0,),
+                                              Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                                              Text(
+                                                "Share",
+                                                textAlign: TextAlign.center,
+                                                style:
+                                                TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                              ),
+                                            ],
+                                          )
+                                        ),
+                                      ),
                                     ),
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 15.0, horizontal: 30.0),
-                                    child: Text(
-                                      "Share",
-                                      textAlign: TextAlign.center,
-                                      style:
-                                      TextStyle(color: Color(0xb3000000), fontSize: 20.0),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                child: RawMaterialButton(
-                                  onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => SendingAlert()));
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(4.0),
-                                        color: Colors.white,
-                                        border: Border.all(color: Color(0xb3000000))
-                                    ),
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 15.0, horizontal: 30.0),
-                                    child: Text(
-                                      "Export PDF",
-                                      textAlign: TextAlign.center,
-                                      style:
-                                      TextStyle(color: Color(0xb3000000), fontSize: 20.0),
-                                    ),
-                                  ),
+                                    Container(
+                                      child: RawMaterialButton(
+                                        onPressed: () { },
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              borderRadius: BorderRadius.circular(4.0),
+                                              color: Colors.white,
+                                              border: Border.all(color: Color(0xb3000000))
+                                          ),
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 15.0, horizontal: 20.0),
+                                          child: Text(
+                                            "Export PDF",
+                                            textAlign: TextAlign.center,
+                                            style:
+                                            TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
                                 ),
                               ),
                             ],

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 
 import 'alertcancelled.dart';
-import 'editprofile.dart';
 
 class AlertSent extends StatefulWidget {
   @override
@@ -131,7 +129,7 @@ class _AlertSentState extends State<AlertSent > {
                           Navigator.push(context, MaterialPageRoute(builder: (context) => AlertCancelled()));
                         },
                         child: Container(
-                          width: 120.0,
+                          width: 140.0,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(4.0),
                             color: Colors.white,
@@ -150,10 +148,10 @@ class _AlertSentState extends State<AlertSent > {
                       margin: EdgeInsets.only(top: 20.0),
                       child: RawMaterialButton(
                         onPressed: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => Editprofile()));
+
                         },
                         child: Container(
-                          width: 120.0,
+                          width: 140.0,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(4.0),
                             color: Colors.white,

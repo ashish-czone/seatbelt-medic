@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
-
+import 'dart:async';
 import 'alertsent.dart';
+import 'alertcancelled.dart';
 
 class SendingAlert extends StatefulWidget {
   @override
@@ -9,6 +9,36 @@ class SendingAlert extends StatefulWidget {
 }
 
 class _SendingAlertState extends State<SendingAlert> {
+
+  int counter = 5;
+
+  Timer timer;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    timer = Timer.periodic(Duration(seconds: 1), (timer){
+      if(counter <= 1){
+        timer.cancel();
+        Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent()));
+      }else{
+        setState(() {
+          counter--;
+        });
+      }
+
+
+    });
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    timer.cancel();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +58,7 @@ class _SendingAlertState extends State<SendingAlert> {
                   ),
                 ),
                 child: Center(
-                  child: Text("5", style: TextStyle(fontSize: 100.0, color: Colors.white),),
+                  child: Text(counter.toString(), style: TextStyle(fontSize: 100.0, color: Colors.white),),
                 ),
               ),
               Container(
@@ -62,7 +92,8 @@ class _SendingAlertState extends State<SendingAlert> {
               Container(
                 child: RawMaterialButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent()));
+                    timer.cancel();
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => AlertCancelled()));
                   },
                   child: Container(
                     decoration: BoxDecoration(

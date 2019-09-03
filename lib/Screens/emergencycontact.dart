@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/cupertino.dart';
-
-import 'privacypolicy.dart';
-import 'termsnconditions.dart';
 import 'invitecontact.dart';
+import 'viewcontact.dart';
 
 class EmergencyContact extends StatefulWidget {
   @override
@@ -13,7 +10,6 @@ class EmergencyContact extends StatefulWidget {
 
 class _EmergencyContactState extends State<EmergencyContact > {
 
-  bool _lights = true;
   String dropdownValue = '5 Seconds';
 
   @override
@@ -96,7 +92,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                             Container(
                               child: RawMaterialButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy()));
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact()));
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
@@ -159,7 +155,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                             Container(
                               child: RawMaterialButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy()));
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact()));
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
@@ -268,7 +264,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                             Container(
                               child: RawMaterialButton(
                                 onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy()));
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
@@ -418,28 +413,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        items: <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_alert, color: Colors.black,),
-            title: Text('ALERTS', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person, color: Colors.black,),
-            title: Text('PROFILE', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings, color: Colors.black,),
-            title: Text('SETTINGS', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.group, color: Colors.black,),
-            title: Text('CONTACTS', style: TextStyle(color: Colors.black),),
-          ),
-        ],
-        selectedItemColor: Colors.black,
       ),
     );
   }

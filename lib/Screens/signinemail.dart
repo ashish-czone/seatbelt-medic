@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 
 import 'enteremail.dart';
+import 'purchasecode.dart';
 
 class SignInEmail extends StatefulWidget {
   @override
@@ -25,7 +26,7 @@ class _SignInEmailState extends State<SignInEmail> {
                     margin: EdgeInsets.only(bottom: 25.0),
                     child: Text(
                       "Sign In",
-                      style: TextStyle(fontSize: 40.0, color: Colors.white),
+                      style: TextStyle(fontSize: 40.0, color: Colors.white,),
                     ),
                   ),
                   Container(
@@ -54,6 +55,7 @@ class _SignInEmailState extends State<SignInEmail> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      obscureText: true,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
                         hintText: 'Enter Password',
@@ -74,11 +76,11 @@ class _SignInEmailState extends State<SignInEmail> {
                   children: <TextSpan>[
                     TextSpan(
                         text: 'Forgot our password?',
-                        style: TextStyle(color: Colors.white)),
+                        style: TextStyle(color: Colors.white, fontFamily: 'Helvetica')),
                     TextSpan(
                       text: ' Reset.',
                       style: TextStyle(
-                          fontWeight: FontWeight.bold, color: Colors.white),
+                          fontWeight: FontWeight.bold, color: Colors.white, fontFamily: 'Helvetica'),
                       recognizer: TapGestureRecognizer()
                         ..onTap = () => Navigator.push(context, MaterialPageRoute(builder: (context) => EnterEmail()))
                         ),
@@ -90,7 +92,9 @@ class _SignInEmailState extends State<SignInEmail> {
               child: Column(
                 children: <Widget>[
                   RawMaterialButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+                    },
                     child: Container(
                       width: 150.0,
                       decoration: BoxDecoration(

@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
-
-import 'importantnotice.dart';
-import 'enterotp.dart';
+import 'splashscreen.dart';
 
 class SelectCountry extends StatefulWidget {
   @override
@@ -36,7 +33,7 @@ class _SelectCountryState extends State<SelectCountry > {
                 children: <Widget>[
                   RawMaterialButton(
                     onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen()));
                     },
                     child: Container(
                       width: 150.0,

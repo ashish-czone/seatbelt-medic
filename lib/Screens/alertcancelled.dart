@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 
-import 'alerts.dart';
+import 'startpage.dart';
 
 class AlertCancelled extends StatefulWidget {
   @override
@@ -50,7 +49,7 @@ class _AlertCancelledState extends State<AlertCancelled > {
               Container(
                 child: RawMaterialButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => Alerts()));
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
                   },
                   child: Container(
                     width: 120.0,

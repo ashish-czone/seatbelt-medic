@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 
-import 'enteremail.dart';
+import 'signinemail.dart';
 
 class ResetPassword extends StatefulWidget {
   @override
@@ -65,7 +64,9 @@ class _ResetPasswordState extends State<ResetPassword> {
                     ),
                   ),
                   RawMaterialButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => SignInEmail()));
+                    },
                     child: Container(
                       width: double.infinity,
                       decoration: BoxDecoration(

@@ -1,10 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/cupertino.dart';
-
-import 'privacypolicy.dart';
-import 'termsnconditions.dart';
-import 'aboutseatbeltmedic.dart';
 
 class InviteContact extends StatefulWidget {
   @override
@@ -29,12 +24,17 @@ class _InviteContactState extends State<InviteContact > {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
-                      Container(
-                          width: 75.0,
-                          color: Color(0xff55B2BF),
-                          child: Center(
-                            child: Image.asset("assets/back_icon.png"),
-                          )
+                      GestureDetector(
+                        onTap: (){
+                          Navigator.pop(context);
+                        },
+                        child: Container(
+                            width: 75.0,
+                            color: Color(0xff55B2BF),
+                            child: Center(
+                              child: Image.asset("assets/back_icon.png"),
+                            )
+                        ),
                       ),
                       Expanded(
                           child: Container(
@@ -311,28 +311,6 @@ class _InviteContactState extends State<InviteContact > {
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        items: <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_alert, color: Colors.black,),
-            title: Text('ALERTS', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person, color: Colors.black,),
-            title: Text('PROFILE', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings, color: Colors.black,),
-            title: Text('SETTINGS', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.group, color: Colors.black,),
-            title: Text('CONTACTS', style: TextStyle(color: Colors.black),),
-          ),
-        ],
-        selectedItemColor: Colors.black,
       ),
     );
   }

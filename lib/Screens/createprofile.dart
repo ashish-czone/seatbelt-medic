@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
-
-import 'enterotp.dart';
 import 'sendingalert.dart';
 
 class Createprofile extends StatefulWidget {
@@ -286,7 +283,8 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                           ],
                                         )
-                                      )),
+                                      ),
+                                  ),
                                 ),
                               ),
                               Container(
