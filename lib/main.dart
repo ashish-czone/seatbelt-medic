@@ -1,10 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:alert_app/Screens/signin.dart';
 import 'config.dart';
+import 'Screens/purchasecode.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 void main() => runApp(MyApp());
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+
+
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+
+  CustomerAccessToken token;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+  }
+
+  void checkToken() async{
+    CustomerAccessToken accessToken = await authBloc.getToken();
+    setState(() {
+      token = accessToken;
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +42,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
           fontFamily: 'Helvetica'
       ),
-      home: SignIn(),
+      home: token == null? SignIn(): PurchaseCode(),
     );
   }
 }

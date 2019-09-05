@@ -1,0 +1,34 @@
+import 'package:http/http.dart' as http;
+import 'package:alert_app/models/User.dart';
+import 'dart:io';
+import 'dart:convert';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'ApiProvider.dart';
+import 'package:alert_app/models/User.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+
+class UserProvider {
+
+  static Future<Map> updateProfile(User user) async {
+    Map response = await ApiProvider.post("signup", user.toJson());
+    return response;
+  }
+
+  static Future<Map<String, dynamic>> register(User user) async {
+    final response = await ApiProvider.post("signup", user.toJson());
+    if (response["user"] != null) {
+      user = User.fromJson(response["user"]);
+      authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
+
+    }
+  }
+
+  static Future<Map<String, dynamic>> login(User user) async {
+    final response = await ApiProvider.post("login", user.toJson());
+    if (response["user"] != null) {
+      user = User.fromJson(response["user"]);
+      authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
+    }
+    return response;
+  }
+}

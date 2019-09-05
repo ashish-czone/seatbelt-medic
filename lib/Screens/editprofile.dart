@@ -11,6 +11,11 @@ class Editprofile extends StatefulWidget {
 }
 
 class _EditprofileState extends State<Editprofile>  {
+
+  String gender = 'Select Option';
+  String height = 'Select Option';
+  String weight = 'Select Option';
+  String bloodGroup = 'Select Option';
   String dropdownValue = 'Male';
 
   @override
@@ -508,23 +513,24 @@ class _EditprofileState extends State<Editprofile>  {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
-                                              isExpanded: false,
-                                              value: dropdownValue,
-                                              onChanged: (String newValue) {
-                                                setState(() {
-                                                  dropdownValue = newValue;
-                                                });
-                                              },
-                                              items: <String>['Male', 'Female']
-                                                  .map<DropdownMenuItem<String>>(
-                                                      (String value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
-                                                );
-                                              }).toList(),
-                                            )),
+                                                  hint: Text('DropdownButton Hint'),
+                                                  isExpanded: false,
+                                                  value: gender,
+                                                  onChanged: (String newValue) {
+                                                    setState(() {
+                                                      gender = newValue;
+                                                    });
+                                                  },
+                                                  items: <String>['Select Option', 'Male', 'Female']
+                                                      .map<DropdownMenuItem<String>>(
+                                                          (String value) {
+                                                    return DropdownMenuItem<String>(
+                                                      value: value,
+                                                      child: Text(value),
+                                                    );
+                                                  }).toList(),
+                                                ),
+                                            ),
                                           ),
                                         ],
                                       ),
@@ -565,13 +571,13 @@ class _EditprofileState extends State<Editprofile>  {
                                                 child: DropdownButton<String>(
                                               hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
-                                              value: dropdownValue,
+                                              value: height,
                                               onChanged: (String newValue) {
                                                 setState(() {
-                                                  dropdownValue = newValue;
+                                                  height = newValue;
                                                 });
                                               },
-                                              items: <String>['Male', 'Female']
+                                              items: <String>['Select Option','160cm', '170cm', '180cm']
                                                   .map<DropdownMenuItem<String>>(
                                                       (String value) {
                                                 return DropdownMenuItem<String>(
@@ -620,13 +626,13 @@ class _EditprofileState extends State<Editprofile>  {
                                                 child: DropdownButton<String>(
                                               hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
-                                              value: dropdownValue,
+                                              value: weight,
                                               onChanged: (String newValue) {
                                                 setState(() {
-                                                  dropdownValue = newValue;
+                                                  weight = newValue;
                                                 });
                                               },
-                                              items: <String>['Male', 'Female']
+                                              items: <String>['Select Option', '70kg', '80kg', '90kg']
                                                   .map<DropdownMenuItem<String>>(
                                                       (String value) {
                                                 return DropdownMenuItem<String>(
@@ -675,13 +681,13 @@ class _EditprofileState extends State<Editprofile>  {
                                                 child: DropdownButton<String>(
                                               hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
-                                              value: dropdownValue,
+                                              value: bloodGroup,
                                               onChanged: (String newValue) {
                                                 setState(() {
-                                                  dropdownValue = newValue;
+                                                  bloodGroup = newValue;
                                                 });
                                               },
-                                              items: <String>['Male', 'Female']
+                                              items: <String>['Select Option', 'O+', 'A+', 'B+']
                                                   .map<DropdownMenuItem<String>>(
                                                       (String value) {
                                                 return DropdownMenuItem<String>(

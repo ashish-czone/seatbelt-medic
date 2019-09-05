@@ -13,7 +13,10 @@ class Settings extends StatefulWidget {
 
 class _SettingsState extends State<Settings > {
 
-  bool _lights = true;
+  bool receivingAlerts = true;
+  bool sendingAlerts = true;
+  bool impactDetection = true;
+  bool vibration = true;
   String dropdownValue = '5 Seconds';
 
   @override
@@ -87,9 +90,9 @@ class _SettingsState extends State<Settings > {
                             Container(
                               child: CupertinoSwitch(
                                 activeColor: Color(0xffD80000),
-                                value: _lights,
+                                value: receivingAlerts,
                                 onChanged: (bool value) {
-                                  setState(() { _lights = value; });
+                                  setState(() { receivingAlerts = value; });
                                 },
                               ),
                             ),
@@ -119,9 +122,9 @@ class _SettingsState extends State<Settings > {
                             Container(
                               child: CupertinoSwitch(
                                 activeColor: Color(0xffD80000),
-                                value: _lights,
+                                value: sendingAlerts,
                                 onChanged: (bool value) {
-                                  setState(() { _lights = value; });
+                                  setState(() { sendingAlerts = value; });
                                 },
                               ),
                             ),
@@ -168,9 +171,9 @@ class _SettingsState extends State<Settings > {
                             Container(
                               child: CupertinoSwitch(
                                 activeColor: Color(0xffD80000),
-                                value: _lights,
+                                value: impactDetection,
                                 onChanged: (bool value) {
-                                  setState(() { _lights = value; });
+                                  setState(() { impactDetection = value; });
                                 },
                               ),
                             ),
@@ -216,7 +219,7 @@ class _SettingsState extends State<Settings > {
                                         dropdownValue = newValue;
                                       });
                                     },
-                                    items: <String>['5 Seconds', '10 Seconds']
+                                    items: <String>['5 Seconds', '10 Seconds', '15 Seconds', '20 Seconds']
                                         .map<DropdownMenuItem<String>>(
                                             (String value) {
                                           return DropdownMenuItem<String>(
@@ -262,9 +265,9 @@ class _SettingsState extends State<Settings > {
                             Container(
                               child: CupertinoSwitch(
                                 activeColor: Color(0xffD80000),
-                                value: _lights,
+                                value: vibration,
                                 onChanged: (bool value) {
-                                  setState(() { _lights = value; });
+                                  setState(() { vibration = value; });
                                 },
                               ),
                             ),
