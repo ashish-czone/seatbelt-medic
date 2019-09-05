@@ -74,7 +74,13 @@ class _ViewContactState extends State<ViewContact > {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text("Vital Medical Information", style: TextStyle(fontSize: 18.0, color: Color(0xffD82B2B), fontWeight: FontWeight.bold),),
+                      Text("Vital Medical Information",
+                        style: TextStyle(
+                            fontSize: 18.0,
+                            color: Color(0xffD82B2B),
+                            fontWeight: FontWeight.bold
+                        ),
+                      ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
                       Container(
                         child: Row(

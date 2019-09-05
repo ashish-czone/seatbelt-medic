@@ -67,7 +67,11 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       Container(
                         child: Row(
                           children: <Widget>[
-                            Text("Agreed", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                            Text("Agreed",
+                              style: TextStyle(
+                                  fontSize: 20.0,
+                                  color: Color(0xffd30000),
+                                  fontWeight: FontWeight.bold),),
                             Checkbox(
                                 activeColor: Color(0xffd30000),
                                 value: _value1,

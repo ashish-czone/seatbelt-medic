@@ -76,7 +76,7 @@ class _AlertSentState extends State<AlertSent > {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                Text("Sally Wierdo", style: TextStyle(fontSize: 17.0, color: Colors.white),),
+                                Text("Sally Wierdo", style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                 Text("083-451-6574", style: TextStyle(fontSize: 14.0, color: Colors.white),),
                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
@@ -110,7 +110,7 @@ class _AlertSentState extends State<AlertSent > {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: <Widget>[
-                                Text("Mom", style: TextStyle(fontSize: 17.0, color: Colors.white),),
+                                Text("Mom", style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                 Text("083-451-6574", style: TextStyle(fontSize: 14.0, color: Colors.white),),
                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
