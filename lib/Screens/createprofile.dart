@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'sendingalert.dart';
+import 'startpage.dart';
 
 class Createprofile extends StatefulWidget {
   @override
@@ -35,7 +35,7 @@ class _CreateprofileState extends State<Createprofile> {
                     ),
                     child: Text(
                       "CREATE PROFILE",
-                      style: TextStyle(color: Colors.white, fontSize: 22.0),
+                      style: TextStyle(color: Colors.white, fontSize: 22.0, fontWeight: FontWeight.bold),
                     ),
                   ),
                   Container(
@@ -61,7 +61,7 @@ class _CreateprofileState extends State<Createprofile> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Container(
-                                padding: EdgeInsets.all(25.0),
+                                padding: EdgeInsets.only(top: 25.0, left: 25.0, right: 25.0),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
@@ -380,7 +380,7 @@ class _CreateprofileState extends State<Createprofile> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Container(
-                                padding: EdgeInsets.all(25.0),
+                                padding: EdgeInsets.only(top: 25.0, left: 25.0, right: 25.0),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
@@ -1352,7 +1352,9 @@ class _CreateprofileState extends State<Createprofile> {
                                 margin: EdgeInsets.only(bottom: 10.0),
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
+                                  },
                                   child: Container(
                                     width: double.infinity,
                                     decoration: BoxDecoration(
@@ -1396,7 +1398,7 @@ class _CreateprofileState extends State<Createprofile> {
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
                                   onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => SendingAlert()));
+                                    Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
                                   },
                                   child: Container(
                                     width: double.infinity,

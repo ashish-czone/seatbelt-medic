@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:share/share.dart';
+import 'home.dart';
 
 
 class Editprofile extends StatefulWidget {
@@ -27,17 +29,23 @@ class _EditprofileState extends State<Editprofile>  {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: <Widget>[
-                        Container(
-                            width: 75.0,
-                            color: Color(0xff55B2BF),
-                            child: Center(
-                              child: Image.asset("assets/back_icon.png"),
-                            )
+                        GestureDetector(
+                          onTap: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                          },
+                          child: Container(
+                              width: 75.0,
+                              color: Color(0xff55B2BF),
+                              child: Center(
+                                child: SvgPicture.asset("assets/back_icon.svg"),
+                              )
+                          ),
                         ),
                         Expanded(
                             child: Container(
                               padding: EdgeInsets.all(10.0),
-                              child: Text("PROFILE", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                              child: Text("PROFILE",
+                                style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                             )
                         ),
                       ],
@@ -55,6 +63,7 @@ class _EditprofileState extends State<Editprofile>  {
                             style: TextStyle(
                               fontSize: 24.0,
                               color: Color(0xb3373a3c),
+                              fontWeight: FontWeight.bold
                             ),
                           ),
                         ),
@@ -66,7 +75,7 @@ class _EditprofileState extends State<Editprofile>  {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Container(
-                                padding: EdgeInsets.all(25.0),
+                                padding: EdgeInsets.only(top: 25.0, left: 25.0, right: 25.0),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
@@ -248,6 +257,7 @@ class _EditprofileState extends State<Editprofile>  {
                             style: TextStyle(
                               fontSize: 24.0,
                               color: Color(0xb3373a3c),
+                                fontWeight: FontWeight.bold
                             ),
                           ),
                         ),
@@ -374,6 +384,7 @@ class _EditprofileState extends State<Editprofile>  {
                             style: TextStyle(
                               fontSize: 24.0,
                               color: Color(0xb3373a3c),
+                                fontWeight: FontWeight.bold
                             ),
                           ),
                         ),
@@ -385,7 +396,7 @@ class _EditprofileState extends State<Editprofile>  {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Container(
-                                padding: EdgeInsets.all(25.0),
+                                padding: EdgeInsets.only(top: 25.0, left: 25.0, right: 25.0),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
@@ -804,6 +815,7 @@ class _EditprofileState extends State<Editprofile>  {
                             style: TextStyle(
                               fontSize: 24.0,
                               color: Color(0xb3373a3c),
+                                fontWeight: FontWeight.bold
                             ),
                           ),
                         ),
@@ -1354,7 +1366,7 @@ class _EditprofileState extends State<Editprofile>  {
                           child: Column(
                             children: <Widget>[
                               Container(
-                                margin: EdgeInsets.only(bottom: 10.0),
+                                margin: EdgeInsets.only(bottom: 30.0),
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
                                   onPressed: () {},
@@ -1376,7 +1388,6 @@ class _EditprofileState extends State<Editprofile>  {
                                 ),
                               ),
                               Container(
-                                margin: EdgeInsets.only(bottom: 10.0),
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

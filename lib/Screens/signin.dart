@@ -26,7 +26,7 @@ class _SignInState extends State<SignIn> {
                     margin: EdgeInsets.only(bottom: 25.0),
                     child: Text(
                       "Sign Up",
-                      style: TextStyle(fontSize: 40.0, color: Colors.white),
+                      style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                   ),
                   Container(
@@ -37,6 +37,7 @@ class _SignInState extends State<SignIn> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
                         hintText: 'Enter Email Address',
@@ -55,7 +56,8 @@ class _SignInState extends State<SignIn> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
-                      decoration: InputDecoration(
+                        obscureText: true,
+                        decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
                         hintText: 'Enter Password',
                         hintStyle: TextStyle(
@@ -72,7 +74,7 @@ class _SignInState extends State<SignIn> {
               margin: EdgeInsets.only(bottom: 25.0),
               child: Text(
                 "OR",
-                style: TextStyle(fontSize: 30.0, color: Colors.white),
+                style: TextStyle(fontSize: 30.0, color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
             Container(
@@ -157,21 +159,23 @@ class _SignInState extends State<SignIn> {
                 ),
               ),
             ),
-            RawMaterialButton(
-              onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4.0),
-                  color: Colors.white,
+            Container(
+              child: RawMaterialButton(
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4.0),
+                    color: Colors.white,
+                  ),
+                  padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                  child: Text(
+                    "Submit",
+                    style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                  ),
                 ),
-                padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
-                child: Text(
-                  "Submit",
-                  style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
-                ),
-              ),
+              )
             )
           ],
         ),

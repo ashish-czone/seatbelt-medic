@@ -26,7 +26,7 @@ class _SignInEmailState extends State<SignInEmail> {
                     margin: EdgeInsets.only(bottom: 25.0),
                     child: Text(
                       "Sign In",
-                      style: TextStyle(fontSize: 40.0, color: Colors.white,),
+                      style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                   ),
                   Container(
@@ -37,6 +37,7 @@ class _SignInEmailState extends State<SignInEmail> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
                         hintText: 'Enter Email Address',

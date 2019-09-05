@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'home.dart';
+
+import 'package:flutter_svg/flutter_svg.dart';
 
 class Alerts extends StatefulWidget {
   @override
@@ -20,17 +23,22 @@ class _AlertsState extends State<Alerts > {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
-                      Container(
-                          width: 75.0,
-                          color: Color(0xff55B2BF),
-                          child: Center(
-                            child: Image.asset("assets/back_icon.png"),
-                          )
+                      GestureDetector(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                        },
+                        child: Container(
+                            width: 75.0,
+                            color: Color(0xff55B2BF),
+                            child: Center(
+                              child: SvgPicture.asset("assets/back_icon.svg"),
+                            )
+                        ),
                       ),
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("ALERTS", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                            child: Text("ALERTS", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -43,7 +51,7 @@ class _AlertsState extends State<Alerts > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Active Alerts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Active Alerts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -62,7 +70,7 @@ class _AlertsState extends State<Alerts > {
                                   shape: BoxShape.circle,
                                   color: Color(0xffF14545)
                               ),
-                              child: Image.asset("assets/alert.png", fit: BoxFit.cover,),
+                              child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
                             ),
                             Expanded(
                                 child: Container(
@@ -94,7 +102,8 @@ class _AlertsState extends State<Alerts > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Your Alert History", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Your Alert History",
+                          style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -113,7 +122,7 @@ class _AlertsState extends State<Alerts > {
                                   shape: BoxShape.circle,
                                   color: Colors.black
                               ),
-                              child: Image.asset("assets/alert.png", fit: BoxFit.cover,),
+                              child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
                             ),
                             Expanded(
                                 child: Container(
@@ -144,7 +153,8 @@ class _AlertsState extends State<Alerts > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Notifications", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Notifications",
+                          style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -166,7 +176,7 @@ class _AlertsState extends State<Alerts > {
                                             shape: BoxShape.circle,
                                             color: Colors.black
                                         ),
-                                        child: Image.asset("assets/exclamation_icon.png", fit: BoxFit.contain,),
+                                        child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
                                       ),
                                       Expanded(
                                         child: Container(
@@ -192,7 +202,7 @@ class _AlertsState extends State<Alerts > {
                                             shape: BoxShape.circle,
                                             color: Colors.black
                                         ),
-                                        child: Image.asset("assets/exclamation_icon.png", fit: BoxFit.contain,),
+                                        child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
                                       ),
                                       Expanded(
                                         child: Container(

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_svg/flutter_svg.dart';
 import 'alerts.dart';
 import 'editprofile.dart';
 import 'settings.dart';
 import 'emergencycontact.dart';
+import 'sendingalert.dart';
+import 'package:alert_app/config.dart';
 
 class Home extends StatefulWidget {
   @override
@@ -12,79 +14,135 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
 
-
   int selectedIndex = 0;
 
   final screens =[Alerts(), Editprofile(), Settings(), EmergencyContact()];
-
-  final _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Container(
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Center(
-                  child: Container(
-                    width: 200.0,
-                    height: 200.0,
-                    padding: EdgeInsets.all(40.0),
-                    decoration: BoxDecoration(
-                      color: Color(0xffd80000),
-                      shape: BoxShape.circle,
+          child: Column(
+            children: <Widget>[
+              Stack(
+                overflow: Overflow.visible,
+                children: <Widget>[
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          border: Border(bottom: BorderSide(color: Colors.black, width:
+                          3.0))
+                      ),
                     ),
-                    child: Image.asset("assets/alert.png", fit: BoxFit.contain,),
+                  ),
+                  Container(
+                    width: double.infinity,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Container(
+                          padding: EdgeInsets.all(20.0),
+                          decoration: BoxDecoration(
+                              border: Border(
+                                bottom: BorderSide(color: Color(0xffD82B2B), width: 3.0),
+                                left: BorderSide(color: Color(0xffD82B2B), width: 0.5),
+                                right: BorderSide(color: Color(0xffD82B2B), width: 0.5),
+                              )
+                          ),
+                          child: Text("Prevention",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Color(0xffd82b2b),
+                              fontSize: 30.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        )
+                      ],
+
+                    ),
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      GestureDetector(
+                        onLongPress: (){
+                          Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
+                        },
+                        child: Center(
+                          child: Stack(
+                            children: <Widget>[
+                              Container(
+                                width: 250.0,
+                                height: 250.0,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    stops: [0.1, 0.9],
+                                    colors: [
+                                      Color(0xffeb3939),
+                                      Color(0xffab0909)
+                                    ],
+                                  ),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: null,
+                              ),
+                              Positioned(
+                                top: 15.0,
+                                left: 15.0,
+                                child: Container(
+                                  width: 220.0,
+                                  height: 220.0,
+                                  padding: EdgeInsets.all(50.0),
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      stops: [0.05,0.21, 0.56],
+                                      colors: [
+                                        Color(0xffffc1c1),
+                                        Color(0xffeb3939),
+                                        Color(0xff6d0b0b)
+                                      ],
+                                    ),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.contain,),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10.0),
+                      ),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Text(
+                          "PRESS AND HOLD BUTTON TO ACTIVATE EMERGENCY ALERT",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 20.0, color: Color(0xb3373a3c)),
+                        ),
+                      )
+                    ],
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 5.0),
-                ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Text(
-                    "PRESS AND HOLD BUTTON TO ACTIVATE EMERGENCY ALERT",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 20.0, color: Color(0xb3373a3c)),
-                  ),
-                )
-              ],
-            ),
+              ),
+            ],
           ),
         )
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-
-        type: BottomNavigationBarType.fixed,
-        items: <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_alert, color: Colors.black,),
-            title: Text('ALERTS', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person, color: Colors.black,),
-            title: Text('PROFILE', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings, color: Colors.black,),
-            title: Text('SETTINGS', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.group, color: Colors.black,),
-            title: Text('CONTACTS', style: TextStyle(color: Colors.black),),
-          ),
-        ],
-        selectedItemColor: Colors.red,
-
-        onTap: (int index){
-          this.setState((){
-            this.selectedIndex = index;
-          });
-          _navigatorKey.currentState.maybePop();
-        },
       ),
     );
   }

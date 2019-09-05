@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class InviteContact extends StatefulWidget {
   @override
@@ -32,14 +33,14 @@ class _InviteContactState extends State<InviteContact > {
                             width: 75.0,
                             color: Color(0xff55B2BF),
                             child: Center(
-                              child: Image.asset("assets/back_icon.png"),
+                              child: SvgPicture.asset("assets/back_icon.svg"),
                             )
                         ),
                       ),
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("INVITE CONTACT", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                            child: Text("INVITE CONTACT", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -57,6 +58,7 @@ class _InviteContactState extends State<InviteContact > {
                           style: TextStyle(
                             fontSize: 20.0,
                             color: Color(0xffD30000),
+                            fontWeight: FontWeight.bold
                           ),
                         ),
                       ),

@@ -4,6 +4,7 @@ import 'alerts.dart';
 import 'editprofile.dart';
 import 'settings.dart';
 import 'emergencycontact.dart';
+import 'home.dart';
 
 class StartPage extends StatefulWidget {
   @override
@@ -14,7 +15,7 @@ class _StartPageState extends State<StartPage > {
 
   int selectedIndex = 0;
 
-  final screens =[Alerts(), Editprofile(), Settings(), EmergencyContact()];
+  final screens =[Home(), Alerts(), Editprofile(), Settings(), EmergencyContact()];
 
   final _navigatorKey = GlobalKey<NavigatorState>();
 
@@ -52,7 +53,7 @@ class _StartPageState extends State<StartPage > {
 
         onTap: (int index){
           this.setState((){
-            this.selectedIndex = index;
+            this.selectedIndex = index + 1;
           });
           _navigatorKey.currentState.maybePop();
         },

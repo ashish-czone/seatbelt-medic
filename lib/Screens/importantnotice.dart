@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'termsandconditions.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ImportantNotice extends StatefulWidget {
   @override
@@ -17,7 +18,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
           children: <Widget>[
             Container(
               margin: EdgeInsets.only(bottom: 15.0),
-              child: Image.asset("assets/badge_icon.png", fit: BoxFit.cover,)
+              child: SvgPicture.asset("assets/badge_icon.svg", fit: BoxFit.cover,)
             ),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 50.0),
@@ -25,7 +26,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
               child: Text(
                 "IMPORTANT NOTICE",
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 40.0, color: Colors.white),
+                style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
             Container(

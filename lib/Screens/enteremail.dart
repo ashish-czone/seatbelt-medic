@@ -25,7 +25,7 @@ class _EnterEmailState extends State<EnterEmail> {
                     child: Text(
                       "Enter Email Address",
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 40.0, color: Colors.white),
+                      style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                   ),
                   Container(
@@ -36,6 +36,7 @@ class _EnterEmailState extends State<EnterEmail> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
                         hintText: 'Email Address',

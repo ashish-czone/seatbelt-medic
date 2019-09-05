@@ -19,13 +19,34 @@ class _ResetPasswordState extends State<ResetPassword> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 50.0),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Container(
+                    width:double.infinity,
                     margin: EdgeInsets.only(bottom: 25.0),
                     child: Text(
                       "Reset Password",
-                      style: TextStyle(fontSize: 40.0, color: Colors.white),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                     ),
+                  ),
+                  Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.0),
+                      margin: EdgeInsets.only(bottom: 45.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          Text(
+                            "Check your email!",
+                            style: TextStyle(fontSize: 18.0, color: Colors.white),
+                          ),
+                          Text(
+                            "We have sent you a one time pin to reset your password.",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 18.0, color: Colors.white,),
+                          ),
+                        ],
+                      )
                   ),
                   Container(
                     margin: EdgeInsets.only(bottom: 20.0),
@@ -35,6 +56,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      obscureText: true,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
                         hintText: 'Enter New Password',
@@ -46,13 +68,14 @@ class _ResetPasswordState extends State<ResetPassword> {
                     ),
                   ),
                   Container(
-                    margin: EdgeInsets.only(bottom: 40.0),
+                    margin: EdgeInsets.only(bottom: 10.0),
                     padding: EdgeInsets.all(5.0),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4.0),
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      obscureText: true,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
                         hintText: 'Confirm New Password',
@@ -63,24 +86,31 @@ class _ResetPasswordState extends State<ResetPassword> {
                       ),
                     ),
                   ),
-                  RawMaterialButton(
-                    onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => SignInEmail()));
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4.0),
-                        color: Colors.white,
-                      ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0),
-                      child: Text(
-                        "Submit",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                  Container(
+                    margin: EdgeInsets.only(bottom: 40.0),
+                    child: Text("*Passwords do not match",
+                    style: TextStyle(color: Colors.white, fontSize: 14.0),),
+                  ),
+                  Container(
+                    child: RawMaterialButton(
+                      onPressed: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => SignInEmail()));
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4.0),
+                          color: Colors.white,
+                        ),
+                        padding: EdgeInsets.symmetric(vertical: 15.0),
+                        child: Text(
+                          "Submit",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                        ),
                       ),
                     ),
-                  ),
+                  )
                 ],
               ),
             ),

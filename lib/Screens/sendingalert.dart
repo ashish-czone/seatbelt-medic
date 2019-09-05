@@ -62,13 +62,13 @@ class _SendingAlertState extends State<SendingAlert> {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 70.0),
-                margin: EdgeInsets.only(bottom: 80.0),
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                margin: EdgeInsets.only(bottom: 40.0),
                 child: Column(
                   children: <Widget>[
                     Text(
                       "Are you Safe?",
-                      style: TextStyle(fontSize: 40.0, color: Colors.white),
+                      style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 12.0),
@@ -100,8 +100,7 @@ class _SendingAlertState extends State<SendingAlert> {
                       borderRadius: BorderRadius.circular(4.0),
                       color: Colors.white,
                     ),
-                    padding:
-                    EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                    padding:EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
                     child: Text(
                       "Cancel",
                       style:

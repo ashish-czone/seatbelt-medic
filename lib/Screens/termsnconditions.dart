@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class TermsNConditions extends StatefulWidget {
   @override
@@ -31,14 +32,14 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                             width: 75.0,
                             color: Color(0xff55B2BF),
                             child: Center(
-                              child: Image.asset("assets/back_icon.png"),
+                              child: SvgPicture.asset("assets/back_icon.svg"),
                             )
                         ),
                       ),
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("TERMS AND CONDITIONS", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                            child: Text("TERMS AND CONDITIONS", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -49,7 +50,7 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text("Our Terms & Conditions of Use", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000)),),
+                      Text("Our Terms & Conditions of Use", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
                       Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
                           " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
@@ -73,7 +74,7 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Container(
                         child: Row(
                           children: <Widget>[
-                            Text("Agreed", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000)),),
+                            Text("Agreed", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
                             Checkbox(
                                 activeColor: Color(0xffd30000),
                                 value: _value1,

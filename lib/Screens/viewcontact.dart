@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ViewContact extends StatefulWidget {
   @override
@@ -33,14 +34,14 @@ class _ViewContactState extends State<ViewContact > {
                             width: 75.0,
                             color: Color(0xff55B2BF),
                             child: Center(
-                              child: Image.asset("assets/back_icon.png"),
+                              child: SvgPicture.asset("assets/back_icon.svg"),
                             )
                         ),
                       ),
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("VIEW CONTACT", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                            child: Text("VIEW CONTACT", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -63,7 +64,7 @@ class _ViewContactState extends State<ViewContact > {
                           child: null
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                      Text("Sally Wierdo", style: TextStyle(fontSize: 30.0, color: Color(0xb3000000)),)
+                      Text("Sally Wierdo", style: TextStyle(fontSize: 30.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),)
                     ],
                   ),
                 ),
@@ -73,13 +74,13 @@ class _ViewContactState extends State<ViewContact > {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text("Vital Medical Information", style: TextStyle(fontSize: 18.0, color: Color(0xffD82B2B)),),
+                      Text("Vital Medical Information", style: TextStyle(fontSize: 18.0, color: Color(0xffD82B2B), fontWeight: FontWeight.bold),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
                       Container(
                         child: Row(
                           children: <Widget>[
                             Text("Name:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Alice", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("Alice", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -88,7 +89,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Surname:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Johnston", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("Johnston", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -97,7 +98,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Age:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("32", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("32", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -106,7 +107,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Gender:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Female", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("Female", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -115,7 +116,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Height:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("5/10,156cm", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("5/10,156cm", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -124,7 +125,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Weight:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("110lbs/65kg", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("110lbs/65kg", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -133,7 +134,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("ID No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("76876876876", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("76876876876", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -142,7 +143,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medical Aid:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Discovery", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("Discovery", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -151,7 +152,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Med Aid No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("65656548568", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("65656548568", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -160,7 +161,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Allergies:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Nuts", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("Nuts", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -169,7 +170,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medical Condition:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Epilepsy", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("Epilepsy", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -178,7 +179,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("None", style: TextStyle(fontSize: 16.0, color: Colors.black),)
+                            Text("None", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),

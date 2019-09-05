@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'splashscreen.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class SelectCountry extends StatefulWidget {
   @override
@@ -17,7 +18,7 @@ class _SelectCountryState extends State<SelectCountry > {
           children: <Widget>[
             Container(
               margin: EdgeInsets.only(bottom: 15.0),
-              child: Image.asset("assets/location_icon.png", fit: BoxFit.cover,)
+              child: SvgPicture.asset("assets/location_icon.svg", fit: BoxFit.cover,)
             ),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 50.0),
@@ -25,7 +26,7 @@ class _SelectCountryState extends State<SelectCountry > {
               child: Text(
                 "Select your Country",
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 40.0, color: Colors.white),
+                style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
             Container(
@@ -52,7 +53,7 @@ class _SelectCountryState extends State<SelectCountry > {
                   Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                   RawMaterialButton(
                     onPressed: () {
-                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen()));
                     },
                     child: Container(
                       width: 150.0,

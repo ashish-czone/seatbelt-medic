@@ -13,6 +13,7 @@ dependencies:
   cupertino_icons: ^0.1.2
   font_awesome_flutter: ^8.5.0
   share: ^0.6.2+1
+  flutter_svg: ^0.14.1
 
 dev_dependencies:
   flutter_test:
@@ -30,18 +31,22 @@ flutter:
         - asset: assets/fonts/helvetica/HelveticaNeue-Bold.ttf
 
   assets:
-    - assets/location_icon.png
-    - assets/splash_screen.png
-    - assets/badge_icon.png
+    - assets/location_icon.svg
+    - assets/briefcase.png
+    - assets/splash_image.png
+    - assets/badge_icon.svg
     - assets/onboarding_bg.png
-    - assets/onboarding1.png
-    - assets/onboarding2.png
-    - assets/onboarding3.png
-    - assets/onboarding4.png
+    - assets/onboarding1.svg
+    - assets/onboarding2.svg
+    - assets/onboarding3.svg
+    - assets/onboarding4.svg
     - assets/loader.png
     - assets/sally.png
     - assets/mom.png
-    - assets/alert.png
-    - assets/back_icon.png
-    - assets/exclamation_icon.png
-    - assets/sad_smiley.png
+    - assets/alert.svg
+    - assets/back_icon.svg
+    - assets/exclamation_icon.svg
+    - assets/sad_smiley.svg
+    - assets/location_pin.svg
+    - assets/map.png
+    - assets/share.png

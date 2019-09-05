@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_svg/flutter_svg.dart';
 import 'onboarding.dart';
 
 class TermsAndConditions extends StatefulWidget {
@@ -22,7 +22,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                   children: <Widget>[
                     Container(
                         margin: EdgeInsets.only(top: 50.0, bottom: 15.0,),
-                        child: Image.asset("assets/badge_icon.png", fit: BoxFit.cover,)
+                        child: SvgPicture.asset("assets/badge_icon.svg", fit: BoxFit.cover,)
                     ),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 50.0),
@@ -30,7 +30,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                       child: Text(
                         "TERMS AND CONDITIONS",
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 40.0, color: Colors.white),
+                        style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                       ),
                     ),
                     Container(

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-
+import 'package:flutter_svg/flutter_svg.dart';
 import 'privacypolicy.dart';
 import 'termsnconditions.dart';
 import 'aboutseatbeltmedic.dart';
-import 'startpage.dart';
+import 'home.dart';
 
 class Settings extends StatefulWidget {
   @override
@@ -32,20 +32,21 @@ class _SettingsState extends State<Settings > {
                     children: <Widget>[
                       GestureDetector(
                         onTap: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
                         },
                         child: Container(
                             width: 75.0,
                             color: Color(0xff55B2BF),
                             child: Center(
-                              child: Image.asset("assets/back_icon.png"),
+                              child: SvgPicture.asset("assets/back_icon.svg"),
                             )
                         ),
                       ),
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("SETTINGS", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                            child: Text("SETTINGS",
+                              style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -57,7 +58,7 @@ class _SettingsState extends State<Settings > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Push Notifications", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Push Notifications", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -137,7 +138,7 @@ class _SettingsState extends State<Settings > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Alerts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Alerts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),

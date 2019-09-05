@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'invitecontact.dart';
 import 'viewcontact.dart';
+import 'home.dart';
 
 class EmergencyContact extends StatefulWidget {
   @override
@@ -26,17 +28,22 @@ class _EmergencyContactState extends State<EmergencyContact > {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
-                      Container(
-                          width: 75.0,
-                          color: Color(0xff55B2BF),
-                          child: Center(
-                            child: Image.asset("assets/back_icon.png"),
-                          )
+                      GestureDetector(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                        },
+                        child: Container(
+                            width: 75.0,
+                            color: Color(0xff55B2BF),
+                            child: Center(
+                              child: SvgPicture.asset("assets/back_icon.svg"),
+                            )
+                        ),
                       ),
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("EMERGENCY CONTACTS", style: TextStyle(fontSize: 22.0, color: Colors.white),),
+                            child: Text("EMERGENCY CONTACTS", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -48,7 +55,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Current", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Current", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -220,7 +227,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Pending", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Pending", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -293,7 +300,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("Invites", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("Invites", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -363,7 +370,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("You have no emergency contacts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0),),
+                        child: Text("You have no emergency contacts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
                       Divider(
                         color: Color(0xffdadada),
@@ -372,7 +379,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                       Container(
                         padding: EdgeInsets.symmetric(vertical: 20.0),
                         child: Center(
-                          child: Image.asset("assets/sad_smiley.png", fit: BoxFit.cover,),
+                          child: SvgPicture.asset("assets/sad_smiley.svg", fit: BoxFit.cover,),
                         ),
                       ),
                       Container(

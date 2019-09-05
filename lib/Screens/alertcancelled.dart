@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_svg/flutter_svg.dart';
 import 'startpage.dart';
 
 class AlertCancelled extends StatefulWidget {
@@ -18,13 +18,15 @@ class _AlertCancelledState extends State<AlertCancelled > {
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               Container(
+                width: 150.0,
+                height: 150.0,
                 margin: EdgeInsets.only(bottom: 20.0),
                 padding: EdgeInsets.all(25.0),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.white, width: 5.0)
                 ),
-                child: Image.asset("assets/alert.png", fit: BoxFit.cover,)
+                child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,)
               ),
               Container(
                 margin: EdgeInsets.only(bottom: 60.0),
@@ -33,7 +35,7 @@ class _AlertCancelledState extends State<AlertCancelled > {
                     Text(
                       "Alert Cancelled!",
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 40.0, color: Colors.white),
+                      style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 5.0),
