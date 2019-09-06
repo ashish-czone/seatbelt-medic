@@ -5,6 +5,7 @@ import 'signinemail.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'purchasecode.dart';
 
 enum RequestState{
   WAITING,
@@ -26,6 +27,20 @@ class _SignInState extends State<SignIn> {
 
   TextEditingController _emailAddressController = TextEditingController();
   TextEditingController _passwordController = TextEditingController();
+
+  String validateEmail(String value) {
+    if(value == ""){
+      return 'Please enter Email Address';
+    }
+    Pattern pattern =
+        r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+    RegExp regex = RegExp(pattern);
+    if (!regex.hasMatch(value))
+      return 'Enter valid Email Address';
+    else
+      return null;
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -50,16 +65,18 @@ class _SignInState extends State<SignIn> {
                     ),
                     Container(
                       margin: EdgeInsets.only(bottom: 20.0),
-                      padding: EdgeInsets.all(5.0),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
-                        color: Colors.white,
                       ),
                       child: TextFormField(
+                        validator: validateEmail,
                         controller: _emailAddressController,
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
-                          contentPadding: EdgeInsets.all(10.0),
+                          errorStyle: TextStyle(color: Colors.white),
+                          filled: true,
+                          fillColor: Colors.white,
+                          contentPadding: EdgeInsets.all(15.0),
                           hintText: 'Enter Email Address',
                           hintStyle: TextStyle(
                             color: Color(0xff9d9d9d),
@@ -70,16 +87,23 @@ class _SignInState extends State<SignIn> {
                     ),
                     Container(
                       margin: EdgeInsets.only(bottom: 25.0),
-                      padding: EdgeInsets.all(5.0),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
-                        color: Colors.white,
                       ),
                       child: TextFormField(
+                        validator: (value){
+                          if(value == ""){
+                            return "Please enter Password";
+                          }
+                          return null;
+                        },
                         controller: _passwordController,
                         obscureText: true,
                         decoration: InputDecoration(
-                          contentPadding: EdgeInsets.all(10.0),
+                          errorStyle: TextStyle(color: Colors.white),
+                          filled: true,
+                          fillColor: Colors.white,
+                          contentPadding: EdgeInsets.all(15.0),
                           hintText: 'Enter Password',
                           hintStyle: TextStyle(
                             color: Color(0xff9d9d9d),
@@ -182,7 +206,7 @@ class _SignInState extends State<SignIn> {
               ),
               Container(
                   child: RawMaterialButton(
-                    onPressed: () async {
+                    onPressed: _requestState == RequestState.WAITING? null : () async {
                       if(_formKey.currentState.validate()){
                         user.email = _emailAddressController.text;
                         user.password = _passwordController.text;
@@ -191,34 +215,41 @@ class _SignInState extends State<SignIn> {
                         });
                         Map response = await UserProvider.register(user);
 
-                        if(response["error"] == null){
-                          //success
-                          Fluttertoast.showToast(
-                              msg: response["error"],
-                              toastLength: Toast.LENGTH_SHORT,
-                              gravity: ToastGravity.CENTER,
-                              timeInSecForIos: 1,
-                              backgroundColor: Colors.red,
-                              textColor: Colors.white,
-                              fontSize: 16.0
-                          );
-                          this.setState((){
-                            _requestState = RequestState.SUCCESS;
-                          });
+                        if(response != null){
+                          if(response["error"] == null){
+                            //success
+                            Fluttertoast.showToast(
+                                msg: "Successfully registered",
+                                toastLength: Toast.LENGTH_SHORT,
+                                gravity: ToastGravity.CENTER,
+                                timeInSecForIos: 1,
+                                backgroundColor: Colors.green,
+                                textColor: Colors.white,
+                                fontSize: 16.0
+                            );
+                            this.setState((){
+                              _requestState = RequestState.SUCCESS;
+                            });
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+                          }else{
+                            Fluttertoast.showToast(
+                                msg: response["error"],
+                                toastLength: Toast.LENGTH_SHORT,
+                                gravity: ToastGravity.CENTER,
+                                timeInSecForIos: 1,
+                                backgroundColor: Colors.red,
+                                textColor: Colors.white,
+                                fontSize: 16.0
+                            );
+                            this.setState((){
+                              _requestState = RequestState.ERROR;
+                            });
+
+                          }
                         }else{
-                          Fluttertoast.showToast(
-                              msg: "Success",
-                              toastLength: Toast.LENGTH_SHORT,
-                              gravity: ToastGravity.CENTER,
-                              timeInSecForIos: 1,
-                              backgroundColor: Colors.red,
-                              textColor: Colors.white,
-                              fontSize: 16.0
-                          );
                           this.setState((){
                             _requestState = RequestState.ERROR;
                           });
-
                         }
                       }
                     },
@@ -236,7 +267,18 @@ class _SignInState extends State<SignIn> {
                             "Submit",
                             style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                           ),
-                          _requestState == RequestState.WAITING ? CircularProgressIndicator(): Container()
+                          Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                          _requestState == RequestState.WAITING ?
+                          Container(
+                            width: 15.0,
+                            height: 15.0,
+                            child: CircularProgressIndicator(
+                              backgroundColor: Colors.red,
+                              strokeWidth: 2.0,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          ) :
+                          Container()
                         ],
                       ),
                     ),

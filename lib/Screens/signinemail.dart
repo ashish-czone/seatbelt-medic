@@ -127,7 +127,7 @@ class _SignInEmailState extends State<SignInEmail> {
                           if(response["error"] == null){
                             //success
                             Fluttertoast.showToast(
-                                msg: response["error"],
+                                msg: 'Successfully logged in',
                                 toastLength: Toast.LENGTH_SHORT,
                                 gravity: ToastGravity.CENTER,
                                 timeInSecForIos: 1,
@@ -138,9 +138,10 @@ class _SignInEmailState extends State<SignInEmail> {
                             this.setState((){
                               _requestState = RequestState.SUCCESS;
                             });
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
                           }else{
                             Fluttertoast.showToast(
-                                msg: "Success",
+                                msg: response["error"],
                                 toastLength: Toast.LENGTH_SHORT,
                                 gravity: ToastGravity.CENTER,
                                 timeInSecForIos: 1,
@@ -151,7 +152,6 @@ class _SignInEmailState extends State<SignInEmail> {
                             this.setState((){
                               _requestState = RequestState.ERROR;
                             });
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
                           }
                         }
                       },

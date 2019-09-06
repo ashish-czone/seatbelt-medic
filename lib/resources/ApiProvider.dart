@@ -5,6 +5,8 @@ import 'package:alert_app/config.dart';
 import 'dart:convert';
 import 'package:alert_app/models/Event.dart';
 import 'package:alert_app/models/Participant.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:flutter/material.dart';
 
 class DataList<T> {
   final bool success;
@@ -52,6 +54,20 @@ class ApiProvider{
       }
     }
     on Exception catch(e){
+      if( e is SocketException){
+          Fluttertoast.showToast(
+              msg: e.osError.toString(),
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.CENTER,
+              timeInSecForIos: 1,
+              backgroundColor: Colors.white,
+              textColor: Colors.red,
+              fontSize: 16.0
+          );
+        }
+
+
+
       print(e);
     }
   }

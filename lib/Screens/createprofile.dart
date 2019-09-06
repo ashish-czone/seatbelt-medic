@@ -1458,7 +1458,7 @@ class _CreateprofileState extends State<Createprofile> {
                                   margin: EdgeInsets.only(bottom: 10.0),
                                   padding: EdgeInsets.symmetric(horizontal: 25.0),
                                   child: RawMaterialButton(
-                                    onPressed: () async {
+                                    onPressed: _requestState == RequestState.WAITING? null: () async {
                                       if(_formKey.currentState.validate()){
                                         user.firstName = _firstNameController.text;
                                         user.surName = _surNameController.text;
@@ -1481,34 +1481,41 @@ class _CreateprofileState extends State<Createprofile> {
                                         });
                                         Map response = await UserProvider.updateProfile(user);
 
-                                        if(response["error"] == null){
-                                          //success
-                                          Fluttertoast.showToast(
-                                              msg: response["error"],
-                                              toastLength: Toast.LENGTH_SHORT,
-                                              gravity: ToastGravity.CENTER,
-                                              timeInSecForIos: 1,
-                                              backgroundColor: Colors.red,
-                                              textColor: Colors.white,
-                                              fontSize: 16.0
-                                          );
-                                          this.setState((){
-                                            _requestState = RequestState.SUCCESS;
-                                          });
+                                        if(response != null){
+                                          if(response["error"] == null){
+                                            //success
+                                            Fluttertoast.showToast(
+                                                msg: "Successfully saved",
+                                                toastLength: Toast.LENGTH_SHORT,
+                                                gravity: ToastGravity.CENTER,
+                                                timeInSecForIos: 1,
+                                                backgroundColor: Colors.green,
+                                                textColor: Colors.white,
+                                                fontSize: 16.0
+                                            );
+                                            this.setState((){
+                                              _requestState = RequestState.SUCCESS;
+                                            });
+                                          }else{
+                                            Fluttertoast.showToast(
+                                                msg: response["error"],
+                                                toastLength: Toast.LENGTH_SHORT,
+                                                gravity: ToastGravity.CENTER,
+                                                timeInSecForIos: 1,
+                                                backgroundColor: Colors.red,
+                                                textColor: Colors.white,
+                                                fontSize: 16.0
+                                            );
+                                            this.setState((){
+                                              _requestState = RequestState.ERROR;
+                                            });
+                                          }
                                         }else{
-                                          Fluttertoast.showToast(
-                                              msg: "Success",
-                                              toastLength: Toast.LENGTH_SHORT,
-                                              gravity: ToastGravity.CENTER,
-                                              timeInSecForIos: 1,
-                                              backgroundColor: Colors.red,
-                                              textColor: Colors.white,
-                                              fontSize: 16.0
-                                          );
                                           this.setState((){
                                             _requestState = RequestState.ERROR;
                                           });
                                         }
+
                                       }
                                     },
                                     child: Container(

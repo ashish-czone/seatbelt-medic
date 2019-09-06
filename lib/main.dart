@@ -21,6 +21,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    checkToken();
 
   }
 
@@ -42,7 +43,7 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.blue,
           fontFamily: 'Helvetica'
       ),
-      home: token == null? SignIn(): PurchaseCode(),
+      home: token == null ? SignIn() : PurchaseCode(),
     );
   }
 }

@@ -16,7 +16,7 @@ class UserProvider {
 
   static Future<Map<String, dynamic>> register(User user) async {
     final response = await ApiProvider.post("signup", user.toJson());
-    if (response["user"] != null) {
+    if (response != null && response["user"] != null) {
       user = User.fromJson(response["user"]);
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
 
@@ -25,7 +25,7 @@ class UserProvider {
 
   static Future<Map<String, dynamic>> login(User user) async {
     final response = await ApiProvider.post("login", user.toJson());
-    if (response["user"] != null) {
+    if (response != null && response["user"] != null) {
       user = User.fromJson(response["user"]);
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
     }
