@@ -10,7 +10,7 @@ import 'package:alert_app/bloc/AuthBloc.dart';
 class UserProvider {
 
   static Future<Map> updateProfile(User user) async {
-    Map response = await ApiProvider.post("signup", user.toJson());
+    Map response = await ApiProvider.post("updateprofile", user.toJson());
     return response;
   }
 

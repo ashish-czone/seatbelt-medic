@@ -18,4 +18,5 @@ class ContactProvider {
     }
     return response;
   }
+
 }

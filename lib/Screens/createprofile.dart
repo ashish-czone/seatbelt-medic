@@ -1,15 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'startpage.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
+
 
 enum RequestState{
   WAITING,
   SUCCESS,
   ERROR
+}
+
+class BasicDateField extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final format = DateFormat("yyyy-MM-dd");
+    return Column(children: <Widget>[
+      DateTimeField(
+        format: format,
+        onShowPicker: (context, currentValue) {
+          return showDatePicker(
+              context: context,
+              firstDate: DateTime(1900),
+              initialDate: currentValue ?? DateTime.now(),
+              lastDate: DateTime(2100));
+        },
+      ),
+    ]);
+  }
 }
 
 class Createprofile extends StatefulWidget {
@@ -18,6 +40,10 @@ class Createprofile extends StatefulWidget {
 }
 
 class _CreateprofileState extends State<Createprofile> {
+
+  final format = DateFormat("yyyy-MM-dd");
+
+  DateTime value = DateTime.now();
 
   File _image;
 
@@ -227,9 +253,9 @@ class _CreateprofileState extends State<Createprofile> {
                                               decoration: BoxDecoration(
                                                 borderRadius:
                                                     BorderRadius.circular(4.0),
-                                                color: Color(0xfff6f6f6),
                                               ),
                                               child: TextFormField(
+                                                keyboardType: TextInputType.emailAddress,
                                                 validator: (value){
                                                   if(value == ""){
                                                     return "Please enter Email Address";
@@ -274,6 +300,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     BorderRadius.circular(4.0),
                                               ),
                                               child: TextFormField(
+                                                keyboardType: TextInputType.phone,
                                                 validator: (value){
                                                   if(value == ""){
                                                     return "Please enter Mobile Number";
@@ -496,22 +523,34 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             Container(
                                               margin: EdgeInsets.only(bottom: 10.0),
-                                              padding: EdgeInsets.all(5.0),
                                               decoration: BoxDecoration(
                                                 borderRadius:
                                                     BorderRadius.circular(4.0),
-                                                color: Color(0xfff6f6f6),
                                               ),
-                                              child: TextFormField(
+                                              child: DateTimeField(
+                                                validator: (date) => date == null ? 'Please enter Date of Birth' : null,
                                                 decoration: InputDecoration(
-                                                  contentPadding:
-                                                      EdgeInsets.all(10.0),
+                                                  filled: true,
+                                                  fillColor: Color(0xfff6f6f6),
+                                                  contentPadding: EdgeInsets.all(15.0),
                                                   hintText: 'Enter Date of Birth',
                                                   hintStyle: TextStyle(
                                                     color: Color(0xff999999),
                                                   ),
                                                   border: InputBorder.none,
                                                 ),
+                                                format: format,
+                                                onShowPicker: (context, currentValue) async {
+                                                  final genderAndBirthDob = await showDatePicker(
+                                                      context: context,
+                                                      firstDate: DateTime(1900),
+                                                      initialDate: currentValue ?? DateTime.now(),
+                                                      lastDate: DateTime(2100));
+                                                  this.setState((){
+                                                    value = genderAndBirthDob;
+                                                  });
+                                                  return genderAndBirthDob;
+                                                },
                                               ),
                                             ),
                                           ],
@@ -538,6 +577,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     BorderRadius.circular(4.0),
                                               ),
                                               child: TextFormField(
+                                                keyboardType: TextInputType.number,
                                                 validator: (value){
                                                   if(value == ""){
                                                     return "Please enter Identity Number";
@@ -1468,6 +1508,7 @@ class _CreateprofileState extends State<Createprofile> {
                                         user.gender = gender;
                                         user.height = height;
                                         user.weight = weight;
+                                        user.dob = value;
                                         user.bloodType = bloodType;
                                         user.isOrganDonor = isOrganDonor;
                                         user.religion = _religionController.text;
@@ -1536,7 +1577,18 @@ class _CreateprofileState extends State<Createprofile> {
                                             style: TextStyle(
                                                 color: Colors.white, fontSize: 20.0),
                                           ),
-                                          _requestState == RequestState.WAITING ? CircularProgressIndicator(): Container()
+                                          Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                                          _requestState == RequestState.WAITING ?
+                                          Container(
+                                            width: 15.0,
+                                            height: 15.0,
+                                            child: CircularProgressIndicator(
+                                              backgroundColor: Colors.red,
+                                              strokeWidth: 2.0,
+                                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                            ),
+                                          )
+                                              : Container()
                                         ],
                                       ),
                                     ),
