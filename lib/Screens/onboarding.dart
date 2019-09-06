@@ -36,7 +36,7 @@ class _OnboardingState extends State<Onboarding > {
                                       fit: BoxFit.contain,
                                     ),
                                   ),
-                                  child: SvgPicture.asset("assets/onboarding1.svg", fit: BoxFit.contain,)
+                                  child: Image.asset("assets/onboarding1.png", fit: BoxFit.contain,)
                               ),
                               Container(
                                 child: Text(
@@ -62,7 +62,7 @@ class _OnboardingState extends State<Onboarding > {
                                   fit: BoxFit.contain,
                                 ),
                               ),
-                              child: SvgPicture.asset("assets/onboarding2.svg", fit: BoxFit.contain,)
+                              child: Image.asset("assets/onboarding2.png", fit: BoxFit.contain,)
                           ),
                           Container(
                             child: Text(
@@ -88,7 +88,7 @@ class _OnboardingState extends State<Onboarding > {
                                   fit: BoxFit.contain,
                                 ),
                               ),
-                              child: SvgPicture.asset("assets/onboarding3.svg", fit: BoxFit.contain,)
+                              child: Image.asset("assets/onboarding3.png", fit: BoxFit.contain,)
                           ),
                           Container(
                             child: Text(
@@ -114,7 +114,7 @@ class _OnboardingState extends State<Onboarding > {
                                   fit: BoxFit.contain,
                                 ),
                               ),
-                              child: SvgPicture.asset("assets/onboarding4.svg", fit: BoxFit.contain,)
+                              child: Image.asset("assets/onboarding4.png", fit: BoxFit.contain,)
                           ),
                           Container(
                             child: Text(

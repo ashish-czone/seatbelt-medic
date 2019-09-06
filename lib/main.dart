@@ -3,6 +3,7 @@ import 'package:alert_app/Screens/signin.dart';
 import 'config.dart';
 import 'Screens/purchasecode.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
+import 'Screens/splashscreen.dart';
 
 void main() => runApp(MyApp());
 
@@ -43,7 +44,7 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.blue,
           fontFamily: 'Helvetica'
       ),
-      home: token == null ? SignIn() : PurchaseCode(),
+      home: token == null ? SplashScreen() : SplashScreen(),
     );
   }
 }

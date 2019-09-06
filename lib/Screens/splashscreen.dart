@@ -74,7 +74,7 @@ class _SplashScreenState extends State<SplashScreen > {
                 ),
                 Container(
                   width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: 20.0),
+                  padding: EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
                     border: Border(bottom: BorderSide(color: Color(0xff55B2BF), width: 10.0))
                   ),
