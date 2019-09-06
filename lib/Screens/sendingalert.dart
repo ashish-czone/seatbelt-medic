@@ -48,18 +48,23 @@ class _SendingAlertState extends State<SendingAlert> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Container(
-                margin: EdgeInsets.only(bottom: 80.0),
-                padding: EdgeInsets.all(40.0),
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: ExactAssetImage('assets/loader.png'),
-                    fit: BoxFit.contain,
+              Stack(
+                children: <Widget>[
+                  Positioned(
+                    top: 0,
+                    left: 140,
+                    child: Container(
+                      child: Image.asset("assets/loader.png", fit: BoxFit.contain,)
+                    ),
                   ),
-                ),
-                child: Center(
-                  child: Text(counter.toString(), style: TextStyle(fontSize: 100.0, color: Colors.white),),
-                ),
+                  Container(
+                    margin: EdgeInsets.only(bottom: 60.0),
+                    padding: EdgeInsets.all(40.0),
+                    child: Center(
+                      child: Text(counter.toString(), style: TextStyle(fontSize: 100.0, color: Colors.white),),
+                    ),
+                  ),
+                ],
               ),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 20.0),
