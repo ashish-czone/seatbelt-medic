@@ -21,6 +21,7 @@ class UserProvider {
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
 
     }
+    return response;
   }
 
   static Future<Map<String, dynamic>> login(User user) async {
@@ -31,4 +32,22 @@ class UserProvider {
     }
     return response;
   }
+
+  static Future<Map> sendResetPasswordOTP(String email) async {
+    Map response = await ApiProvider.post("forgot", {
+      "email": email
+    });
+    return response;
+  }
+
+  static Future<Map> validatePasswordOTP(String otp) async {
+    Map response = await ApiProvider.post("validateToken", {
+      "otp": otp
+    });
+    return response;
+  }
+
+
+
+
 }

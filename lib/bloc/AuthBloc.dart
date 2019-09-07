@@ -68,6 +68,11 @@ class AuthBloc{
     return response;
   }
 
+  Future<void> logout() async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove("auth.token");
+  }
+
   Future<Map<String, dynamic>> register(User user) async{
 
     final response = await ApiProvider.post("signup", user.toJson());

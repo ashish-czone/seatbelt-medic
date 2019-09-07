@@ -39,8 +39,9 @@ class ApiProvider{
 
   static Future<Map> post(String url, Map body) async{
     try{
+      CustomerAccessToken token = await authBloc.getToken();
       var response = await http.post("${Config.apiUrl}${url}", headers: {
-        HttpHeaders.authorizationHeader: "Bearer ${authBloc.getToken()}",
+        HttpHeaders.authorizationHeader: "Bearer ${token.accessToken}",
         HttpHeaders.contentTypeHeader: "application/json",
         HttpHeaders.acceptHeader: "application/json"
       },

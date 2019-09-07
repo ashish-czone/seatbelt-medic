@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'dart:io';
 
 /// This allows the `User` class to access private members in
 /// the generated file. The value for this is *.g.dart, where
@@ -35,7 +36,7 @@ class User {
   List<String> medicalCondition = List();
   List<String> medication = List();
   String additionalInfo;
-
+  String avatar;
 
   User({
   this.id,

@@ -7,7 +7,7 @@ import 'dart:io';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
-
+import 'dart:convert';
 
 enum RequestState{
   WAITING,
@@ -42,8 +42,7 @@ class Createprofile extends StatefulWidget {
 class _CreateprofileState extends State<Createprofile> {
 
   final format = DateFormat("yyyy-MM-dd");
-
-  DateTime value = DateTime.now();
+  DateTime profileDob = DateTime.now();
 
   File _image;
 
@@ -547,7 +546,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                       initialDate: currentValue ?? DateTime.now(),
                                                       lastDate: DateTime(2100));
                                                   this.setState((){
-                                                    value = genderAndBirthDob;
+                                                    profileDob = genderAndBirthDob;
                                                   });
                                                   return genderAndBirthDob;
                                                 },
@@ -1500,6 +1499,7 @@ class _CreateprofileState extends State<Createprofile> {
                                   child: RawMaterialButton(
                                     onPressed: _requestState == RequestState.WAITING? null: () async {
                                       if(_formKey.currentState.validate()){
+
                                         user.firstName = _firstNameController.text;
                                         user.surName = _surNameController.text;
                                         user.email = _emailController.text;
@@ -1508,7 +1508,7 @@ class _CreateprofileState extends State<Createprofile> {
                                         user.gender = gender;
                                         user.height = height;
                                         user.weight = weight;
-                                        user.dob = value;
+                                        user.dob = profileDob;
                                         user.bloodType = bloodType;
                                         user.isOrganDonor = isOrganDonor;
                                         user.religion = _religionController.text;
@@ -1517,6 +1517,7 @@ class _CreateprofileState extends State<Createprofile> {
                                         user.medicalAidNumber = _medicalAidNumberController.text;
                                         //allergies an 2 other arrays
                                         user.additionalInfo = _additionalInfoController.text;
+                                        user.avatar = base64Encode(_image.readAsBytesSync());
                                         this.setState((){
                                           _requestState = RequestState.WAITING;
                                         });

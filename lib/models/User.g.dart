@@ -31,7 +31,8 @@ User _$UserFromJson(Map<String, dynamic> json) {
           (json['medicalCondition'] as List)?.map((e) => e as String)?.toList(),
       medication:
           (json['medication'] as List)?.map((e) => e as String)?.toList(),
-      additionalInfo: json['additionalInfo'] as String);
+      additionalInfo: json['additionalInfo'] as String)
+    ..avatar = json['avatar'] as String;
 }
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -56,5 +57,6 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'allergies': instance.allergies,
       'medicalCondition': instance.medicalCondition,
       'medication': instance.medication,
-      'additionalInfo': instance.additionalInfo
+      'additionalInfo': instance.additionalInfo,
+      'avatar': instance.avatar
     };

@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
+import '../resources/UserProvider.dart';
 import 'enterotp.dart';
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
 
 class EnterEmail extends StatefulWidget {
   @override
@@ -8,65 +16,104 @@ class EnterEmail extends StatefulWidget {
 }
 
 class _EnterEmailState extends State<EnterEmail> {
+
+  TextEditingController _textEditingController = TextEditingController();
+  RequestState _requestState;
+  GlobalKey<FormState> _formKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffD82B2B),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 50.0),
-              child: Column(
-                children: <Widget>[
-                  Container(
-                    margin: EdgeInsets.only(bottom: 25.0),
-                    child: Text(
-                      "Enter Email Address",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(bottom: 80.0),
-                    padding: EdgeInsets.all(5.0),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4.0),
-                      color: Colors.white,
-                    ),
-                    child: TextFormField(
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.all(10.0),
-                        hintText: 'Email Address',
-                        hintStyle: TextStyle(
-                          color: Color(0xff9d9d9d),
-                        ),
-                        border: InputBorder.none,
+      body:
+      Form(
+        key: _formKey,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 50.0),
+                child: Column(
+                  children: <Widget>[
+                    Container(
+                      margin: EdgeInsets.only(bottom: 25.0),
+                      child: Text(
+                        "Enter Email Address",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                       ),
                     ),
+                    Container(
+                      margin: EdgeInsets.only(bottom: 80.0),
+                      padding: EdgeInsets.all(5.0),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4.0),
+                        color: Colors.white,
+                      ),
+                      child: TextFormField(
+                        validator: (value){
+                          if(value == ""){
+                            return "Email cannot be empty";
+                          }
+                          return null;
+                        },
+                        controller: _textEditingController,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          contentPadding: EdgeInsets.all(10.0),
+                          hintText: 'Email Address',
+                          hintStyle: TextStyle(
+                            color: Color(0xff9d9d9d),
+                          ),
+                          border: InputBorder.none,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              RawMaterialButton(
+                onPressed: () async{
+                  if(_formKey.currentState.validate()){
+                    this.setState((){
+                      _requestState = RequestState.WAITING;
+                    });
+                    var response = await UserProvider.sendResetPasswordOTP(_textEditingController.text);
+                    if(response["error"] == null){
+                      this.setState((){
+                        _requestState = RequestState.SUCCESS;
+                      });
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => EnterOTP()));
+                    }else{
+                      this.setState((){
+                        _requestState = RequestState.ERROR;
+                      });
+                      Fluttertoast.showToast(msg: response["error"]);
+                    }
+                  }
+
+
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4.0),
+                    color: Colors.white,
                   ),
-                ],
-              ),
-            ),
-            RawMaterialButton(
-              onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => EnterOTP()));
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4.0),
-                  color: Colors.white,
-                ),
-                padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
-                child: Text(
-                  "Send",
-                  style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                  padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                  child: Row(
+                    children: <Widget>[
+                      Text(
+                        "Send",
+                        style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                      ),
+                      _requestState == RequestState.WAITING? CircularProgressIndicator():Container()
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

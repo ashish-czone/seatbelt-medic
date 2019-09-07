@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../resources/UserProvider.dart';
 import 'resetpassword.dart';
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
+
 
 class EnterOTP extends StatefulWidget {
   @override
@@ -9,12 +17,23 @@ class EnterOTP extends StatefulWidget {
 
 class _EnterOTPState extends State<EnterOTP> {
 
+
+
+
   FocusNode focusNode1;
   FocusNode focusNode2;
   FocusNode focusNode3;
   FocusNode focusNode4;
   FocusNode focusNode5;
   FocusNode focusNode6;
+
+  TextEditingController _textEditingController1 = TextEditingController();
+  TextEditingController _textEditingController2 = TextEditingController();
+  TextEditingController _textEditingController3 = TextEditingController();
+  TextEditingController _textEditingController4 = TextEditingController();
+  TextEditingController _textEditingController5 = TextEditingController();
+  TextEditingController _textEditingController6 = TextEditingController();
+  RequestState _requestState;
 
   @override
   void initState() {
@@ -99,6 +118,7 @@ class _EnterOTPState extends State<EnterOTP> {
                                   color: Colors.white
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController1,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -123,6 +143,7 @@ class _EnterOTPState extends State<EnterOTP> {
                                   color: Colors.white
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController2,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -146,6 +167,7 @@ class _EnterOTPState extends State<EnterOTP> {
                                   color: Colors.white
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController3,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -177,6 +199,7 @@ class _EnterOTPState extends State<EnterOTP> {
                                   color: Colors.white
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController4,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -201,6 +224,7 @@ class _EnterOTPState extends State<EnterOTP> {
                                   color: Colors.white
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController5,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -225,6 +249,7 @@ class _EnterOTPState extends State<EnterOTP> {
                                   color: Colors.white
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController6,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -249,7 +274,12 @@ class _EnterOTPState extends State<EnterOTP> {
             Container(
               padding: EdgeInsets.symmetric(horizontal: 30.0),
               child: RawMaterialButton(
-                onPressed: () {
+                onPressed: ()async {
+
+                  String otp = _textEditingController1.text+_textEditingController2.text
+                               +_textEditingController3.text+_textEditingController4.text
+                               + _textEditingController5.text+_textEditingController6.text;
+                  UserProvider.validatePasswordOTP(otp);
                   Navigator.push(context, MaterialPageRoute(builder: (context) => ResetPassword()));
                 },
                 child: Container(
