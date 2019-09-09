@@ -40,11 +40,14 @@ class ApiProvider{
   static Future<Map> post(String url, Map body) async{
     try{
       CustomerAccessToken token = await authBloc.getToken();
-      var response = await http.post("${Config.apiUrl}${url}", headers: {
-        HttpHeaders.authorizationHeader: "Bearer ${token.accessToken}",
+      Map<String, String> headers = {
         HttpHeaders.contentTypeHeader: "application/json",
         HttpHeaders.acceptHeader: "application/json"
-      },
+      };
+      if(token != null){
+        headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
+      }
+      var response = await http.post("${Config.apiUrl}${url}", headers: headers,
         body: jsonEncode(body)
       );
       if(response.statusCode == 200){
@@ -77,10 +80,12 @@ class ApiProvider{
     try{
       CustomerAccessToken token = await authBloc.getToken();
       Map<String, String> headers = {
-        HttpHeaders.authorizationHeader: "Bearer ${token.accessToken}",
         HttpHeaders.contentTypeHeader: "application/json",
         HttpHeaders.acceptHeader: "application/json"
       };
+      if(token != null){
+        headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
+      }
       var response = await http.get("${Config.apiUrl}${url}", headers: headers);
       if(response.statusCode == 200){
         Map<String, dynamic> jsonData = json.decode(response.body);
