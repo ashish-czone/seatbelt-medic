@@ -8,16 +8,24 @@ class SendingAlert extends StatefulWidget {
   _SendingAlertState createState() => _SendingAlertState();
 }
 
-class _SendingAlertState extends State<SendingAlert> {
+class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMixin{
 
   int counter = 5;
 
   Timer timer;
 
+  AnimationController _controller;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 5000),
+      vsync: this,
+    );
+
+    _controller.forward();
     timer = Timer.periodic(Duration(seconds: 1), (timer){
       if(counter <= 1){
         timer.cancel();
@@ -36,6 +44,7 @@ class _SendingAlertState extends State<SendingAlert> {
   void dispose() {
     // TODO: implement dispose
     super.dispose();
+    _controller.dispose();
     timer.cancel();
   }
 
@@ -50,13 +59,21 @@ class _SendingAlertState extends State<SendingAlert> {
             children: <Widget>[
               Stack(
                 children: <Widget>[
-                  Positioned(
-                    top: 0,
-                    left: 140,
-                    child: Container(
-                      child: Image.asset("assets/loader.png", fit: BoxFit.contain,)
+                  
+                   Positioned(
+                      top: 0,
+                      left: 140,
+                      child: RotationTransition(
+                        turns: Tween(begin: 0.0, end: 1.0).animate(_controller),
+                        child: SizedBox(
+                          width: 300,
+                          height: 300,
+                          child: Image.asset("assets/loader.png", fit: BoxFit.contain,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+
                   Container(
                     margin: EdgeInsets.only(bottom: 60.0),
                     padding: EdgeInsets.all(40.0),
