@@ -6,6 +6,9 @@ import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'purchasecode.dart';
+import 'package:flutter_facebook_login/flutter_facebook_login.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
 enum RequestState{
   WAITING,
@@ -27,6 +30,39 @@ class _SignInState extends State<SignIn> {
 
   TextEditingController _emailAddressController = TextEditingController();
   TextEditingController _passwordController = TextEditingController();
+
+  void fbLogin() async{
+    final facebookLogin = FacebookLogin();
+    final result = await facebookLogin.logInWithReadPermissions(['email']);
+
+    switch (result.status) {
+      case FacebookLoginStatus.loggedIn:
+        final token = result.accessToken.token;
+        final graphResponse = await http.get(
+            'https://graph.facebook.com/v2.12/me?fields=first_name,last_name,email&access_token=${token}');
+        final profile = jsonDecode(graphResponse.body);
+
+        user.firstName = profile["first_name"];
+        user.surName = profile["last_name"];
+        user.email = profile["email"];
+        user.fbAccount = SocialAccount(id: profile["id"], token: token, expiry: result.accessToken.expires);
+        var response = await UserProvider.register(user);
+        if(response["error"] == null){
+          Fluttertoast.showToast(msg: "You have signed up via Facebook");
+          Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+        }else{
+          Fluttertoast.showToast(msg: response["error"]);
+        }
+
+        break;
+      case FacebookLoginStatus.cancelledByUser:
+        Fluttertoast.showToast(msg: "You have cancelled Facebook signup");
+        break;
+      case FacebookLoginStatus.error:
+        Fluttertoast.showToast(msg: result.errorMessage);
+        break;
+    }
+  }
 
   String validateEmail(String value) {
     if(value == ""){
@@ -127,7 +163,9 @@ class _SignInState extends State<SignIn> {
                 child: Column(
                   children: <Widget>[
                     RawMaterialButton(
-                      onPressed: (){},
+                      onPressed: (){
+                        this.fbLogin();
+                      },
                       child: Container(
                           width: 250.0,
                           decoration: BoxDecoration(

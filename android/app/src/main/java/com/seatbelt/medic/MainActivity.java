@@ -1,4 +1,4 @@
-package alertapp.czone.com.alert_app;
+package com.seatbelt.medic;
 
 import android.os.Bundle;
 import io.flutter.app.FlutterActivity;

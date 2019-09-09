@@ -11,7 +11,14 @@ part 'User.g.dart';
 /// JSON serialization logic to be generated.
 @JsonSerializable(explicitToJson: true)
 
+class SocialAccount{
 
+  String id;
+  String token;
+  DateTime expiry;
+
+  SocialAccount({this.id, this.token, this.expiry});
+}
 
 class User {
   String id;
@@ -37,6 +44,7 @@ class User {
   List<String> medication = List();
   String additionalInfo;
   String avatar;
+  SocialAccount fbAccount;
 
   User({
   this.id,
@@ -60,7 +68,9 @@ class User {
   this.allergies,
   this.medicalCondition,
   this.medication,
-  this.additionalInfo,});
+  this.additionalInfo,
+  this.fbAccount
+  });
 
   /// A necessary factory constructor for creating a new User instance
   /// from a map. Pass the map to the generated `_$UserFromJson()` constructor.
