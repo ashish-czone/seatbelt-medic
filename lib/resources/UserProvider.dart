@@ -46,9 +46,14 @@ class UserProvider {
   }
 
   static Future<Map> postAccountPassword(String password, String text) async {
-    Map response = await ApiProvider.post("/account/password", {
+    Map response = await ApiProvider.post("account/password", {
       "password": password
     });
+    return response;
+  }
+
+  static Future<Map> validatePurchaseCode(String code) async {
+    Map response = await ApiProvider.get("validateCode/$code");
     return response;
   }
 
