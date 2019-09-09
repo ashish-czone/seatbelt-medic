@@ -1,18 +1,48 @@
 import 'package:flutter/material.dart';
 
 import 'signinemail.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+import '../resources/UserProvider.dart';
+import 'signinemail.dart';
+
+
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
+
+
 
 class ResetPassword extends StatefulWidget {
   @override
   _ResetPasswordState createState() => _ResetPasswordState();
 }
 
+
+
+
+
 class _ResetPasswordState extends State<ResetPassword> {
+
+
+  TextEditingController _textEditingController1 = TextEditingController();
+  TextEditingController _textEditingController2 =TextEditingController();
+  RequestState _requestState;
+  GlobalKey<FormState> _formKey = GlobalKey();
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffD82B2B),
-      body: Center(
+      body:
+      Form(
+      key: _formKey,
+
+      child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -56,6 +86,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      controller: _textEditingController1,
                       obscureText: true,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
@@ -75,6 +106,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
+                      controller: _textEditingController2,
                       obscureText: true,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
@@ -93,8 +125,33 @@ class _ResetPasswordState extends State<ResetPassword> {
                   ),
                   Container(
                     child: RawMaterialButton(
-                      onPressed: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => SignInEmail()));
+                      onPressed: ()async {
+                         if(_formKey.currentState.validate()) {
+                           this.setState(() {
+                             _requestState = RequestState.WAITING;
+                           });
+
+                           var response = await UserProvider
+                               .postAccountPassword(
+
+                               _textEditingController1.text,
+                               _textEditingController2.text
+                           );
+                           if (response["error"] == null) {
+                             this.setState(() {
+                               _requestState = RequestState.SUCCESS;
+                             });
+                             Navigator.push(context, MaterialPageRoute(
+                                 builder: (context) => SignInEmail()));
+                           }
+                           else {
+                             this.setState(() {
+                               _requestState = RequestState.ERROR;
+                             });
+
+                             Fluttertoast.showToast(msg: response["error"]);
+                           }
+                         }
                       },
                       child: Container(
                         width: double.infinity,
@@ -103,10 +160,14 @@ class _ResetPasswordState extends State<ResetPassword> {
                           color: Colors.white,
                         ),
                         padding: EdgeInsets.symmetric(vertical: 15.0),
-                        child: Text(
-                          "Submit",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                        child: Row(
+                          children: <Widget>[
+                            Text(
+                              "Send",
+                              style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                            ),
+                            _requestState == RequestState.WAITING? CircularProgressIndicator():Container()
+                          ],
                         ),
                       ),
                     ),
@@ -116,6 +177,7 @@ class _ResetPasswordState extends State<ResetPassword> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

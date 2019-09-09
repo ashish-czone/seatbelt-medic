@@ -169,8 +169,7 @@ export const postUpdatePassword = (req: Request, res: Response, next: NextFuncti
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
-        req.flash("errors", errors.array());
-        return res.redirect("/account");
+        res.json({"error": errors});
     }
 
     User.findById(req.user.id, (err, user: UserDocument) => {

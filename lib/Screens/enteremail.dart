@@ -92,9 +92,8 @@ class _EnterEmailState extends State<EnterEmail> {
                       Fluttertoast.showToast(msg: response["error"]);
                     }
                   }
-
-
                 },
+
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4.0),
