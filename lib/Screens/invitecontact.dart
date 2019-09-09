@@ -37,6 +37,19 @@ class _InviteContactState extends State<InviteContact > {
   TextEditingController _emailController = TextEditingController();
   TextEditingController _mobileNumberController = TextEditingController();
 
+  String validateEmail(String value) {
+    if(value == ""){
+      return 'Please enter Email Address';
+    }
+    Pattern pattern =
+        r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+    RegExp regex = RegExp(pattern);
+    if (!regex.hasMatch(value))
+      return 'Enter valid Email Address';
+    else
+      return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,6 +88,7 @@ class _InviteContactState extends State<InviteContact > {
                     ),
                   ),
                   Container(
+                    margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -199,12 +213,7 @@ class _InviteContactState extends State<InviteContact > {
                                             ),
                                             child: TextFormField(
                                               keyboardType: TextInputType.emailAddress,
-                                              validator: (value){
-                                                if(value == ""){
-                                                  return "Please enter Email Address";
-                                                }
-                                                return null;
-                                              },
+                                              validator: validateEmail,
                                               controller: _emailController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -320,54 +329,54 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       padding: EdgeInsets.only(top: 20.0),
                                       child: RawMaterialButton(
-                                          onPressed: _requestState == RequestState.WAITING? null: () async {
-                                            if(_formKey.currentState.validate()){
-                                              user.firstName = _firstNameController.text;
-                                              user.surName = _surNameController.text;
-                                              user.email = _emailController.text;
-                                              user.mobileNumber = _mobileNumberController.text;
-                                              this.setState((){
-                                                _requestState = RequestState.WAITING;
-                                              });
-                                              Map response = await ContactProvider.invite(user);
+                                        onPressed: _requestState == RequestState.WAITING? null: () async {
+                                          if(_formKey.currentState.validate()){
+                                            user.firstName = _firstNameController.text;
+                                            user.surName = _surNameController.text;
+                                            user.email = _emailController.text;
+                                            user.mobileNumber = _mobileNumberController.text;
+                                            this.setState((){
+                                              _requestState = RequestState.WAITING;
+                                            });
+                                            Map response = await ContactProvider.invite(user);
 
-                                              if(response != null){
-                                                if(response["error"] == null){
-                                                  //success
-                                                  Fluttertoast.showToast(
-                                                      msg: "Successfully saved",
-                                                      toastLength: Toast.LENGTH_SHORT,
-                                                      gravity: ToastGravity.CENTER,
-                                                      timeInSecForIos: 1,
-                                                      backgroundColor: Colors.green,
-                                                      textColor: Colors.white,
-                                                      fontSize: 16.0
-                                                  );
-                                                  this.setState((){
-                                                    _requestState = RequestState.SUCCESS;
-                                                  });
-                                                }else{
-                                                  Fluttertoast.showToast(
-                                                      msg: response["error"],
-                                                      toastLength: Toast.LENGTH_SHORT,
-                                                      gravity: ToastGravity.CENTER,
-                                                      timeInSecForIos: 1,
-                                                      backgroundColor: Colors.red,
-                                                      textColor: Colors.white,
-                                                      fontSize: 16.0
-                                                  );
-                                                  this.setState((){
-                                                    _requestState = RequestState.ERROR;
-                                                  });
-                                                }
+                                            if(response != null){
+                                              if(response["error"] == null){
+                                                //success
+                                                Fluttertoast.showToast(
+                                                    msg: "Successfully saved",
+                                                    toastLength: Toast.LENGTH_SHORT,
+                                                    gravity: ToastGravity.CENTER,
+                                                    timeInSecForIos: 1,
+                                                    backgroundColor: Colors.green,
+                                                    textColor: Colors.white,
+                                                    fontSize: 16.0
+                                                );
+                                                this.setState((){
+                                                  _requestState = RequestState.SUCCESS;
+                                                });
                                               }else{
+                                                Fluttertoast.showToast(
+                                                    msg: response["error"],
+                                                    toastLength: Toast.LENGTH_SHORT,
+                                                    gravity: ToastGravity.CENTER,
+                                                    timeInSecForIos: 1,
+                                                    backgroundColor: Colors.red,
+                                                    textColor: Colors.white,
+                                                    fontSize: 16.0
+                                                );
                                                 this.setState((){
                                                   _requestState = RequestState.ERROR;
                                                 });
                                               }
-
+                                            }else{
+                                              this.setState((){
+                                                _requestState = RequestState.ERROR;
+                                              });
                                             }
-                                          },
+
+                                          }
+                                        },
                                         child: Container(
                                           width: double.infinity,
                                           decoration: BoxDecoration(
@@ -404,7 +413,6 @@ class _InviteContactState extends State<InviteContact > {
                                         ),
                                       ),
                                     ),
-
                                   ],
                                 ),
                               ),
