@@ -17,9 +17,22 @@ class EnterEmail extends StatefulWidget {
 
 class _EnterEmailState extends State<EnterEmail> {
 
-  TextEditingController _textEditingController = TextEditingController();
+  TextEditingController _emailAddressController = TextEditingController();
   RequestState _requestState;
   GlobalKey<FormState> _formKey = GlobalKey();
+
+  String validateEmail(String value) {
+    if(value == ""){
+      return 'Please enter Email Address';
+    }
+    Pattern pattern =
+        r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+    RegExp regex = RegExp(pattern);
+    if (!regex.hasMatch(value))
+      return 'Enter valid Email Address';
+    else
+      return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,22 +59,18 @@ class _EnterEmailState extends State<EnterEmail> {
                     ),
                     Container(
                       margin: EdgeInsets.only(bottom: 80.0),
-                      padding: EdgeInsets.all(5.0),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
-                        color: Colors.white,
                       ),
                       child: TextFormField(
-                        validator: (value){
-                          if(value == ""){
-                            return "Email cannot be empty";
-                          }
-                          return null;
-                        },
-                        controller: _textEditingController,
+                        validator: validateEmail,
+                        controller: _emailAddressController,
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
-                          contentPadding: EdgeInsets.all(10.0),
+                          errorStyle: TextStyle(color: Colors.white),
+                          filled: true,
+                          fillColor: Colors.white,
+                          contentPadding: EdgeInsets.all(15.0),
                           hintText: 'Email Address',
                           hintStyle: TextStyle(
                             color: Color(0xff9d9d9d),
@@ -79,7 +88,7 @@ class _EnterEmailState extends State<EnterEmail> {
                     this.setState((){
                       _requestState = RequestState.WAITING;
                     });
-                    var response = await UserProvider.sendResetPasswordOTP(_textEditingController.text);
+                    var response = await UserProvider.sendResetPasswordOTP(_emailAddressController.text);
                     if(response["error"] == null){
                       this.setState((){
                         _requestState = RequestState.SUCCESS;
