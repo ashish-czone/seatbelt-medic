@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
-
 import 'signinemail.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
 import '../resources/UserProvider.dart';
-
-
 
 
 enum RequestState{
@@ -14,22 +10,17 @@ enum RequestState{
   ERROR
 }
 
-
-
 class ResetPassword extends StatefulWidget {
   @override
   _ResetPasswordState createState() => _ResetPasswordState();
 }
 
-
-
-
-
 class _ResetPasswordState extends State<ResetPassword> {
 
 
-  TextEditingController _textEditingController1 = TextEditingController();
-  TextEditingController _textEditingController2 =TextEditingController();
+  TextEditingController _passwordController = TextEditingController();
+  TextEditingController _confirmPasswordController = TextEditingController();
+
   RequestState _requestState;
   GlobalKey<FormState> _formKey = GlobalKey();
 
@@ -86,7 +77,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
-                      controller: _textEditingController1,
+                      controller: _passwordController,
                       obscureText: true,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
@@ -106,7 +97,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                       color: Colors.white,
                     ),
                     child: TextFormField(
-                      controller: _textEditingController2,
+                      controller: _confirmPasswordController,
                       obscureText: true,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.all(10.0),
@@ -134,8 +125,8 @@ class _ResetPasswordState extends State<ResetPassword> {
                            var response = await UserProvider
                                .postAccountPassword(
 
-                               _textEditingController1.text,
-                               _textEditingController2.text
+                               _passwordController.text,
+                               _confirmPasswordController.text
                            );
                            if (response["error"] == null) {
                              this.setState(() {
@@ -169,16 +160,16 @@ class _ResetPasswordState extends State<ResetPassword> {
                               style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                             ),
                             Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
-                        _requestState == RequestState.WAITING?
-                            Container(
-                              width: 15.0,
-                              height: 15.0,
-                              child: CircularProgressIndicator(
-                                backgroundColor: Colors.red,
-                                strokeWidth: 2.0,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                              ),
-                            ): Container()
+                            _requestState == RequestState.WAITING?
+                                Container(
+                                  width: 15.0,
+                                  height: 15.0,
+                                  child: CircularProgressIndicator(
+                                    backgroundColor: Colors.red,
+                                    strokeWidth: 2.0,
+                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                  ),
+                                ): Container()
                           ],
                         ),
                       ),
