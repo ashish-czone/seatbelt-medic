@@ -14,6 +14,13 @@ class UserProvider {
     return response;
   }
 
+  static Future<Map> updateCountry(String country) async {
+    Map response = await ApiProvider.post("updateprofile", {
+      "country": country
+    });
+    return response;
+  }
+
   static Future<Map<String, dynamic>> register(User user) async {
     final response = await ApiProvider.post("signup", user.toJson());
     if (response != null && response["user"] != null) {

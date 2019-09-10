@@ -149,7 +149,7 @@ app.post("/signup",userController.postSignup);
 app.post("/forgot", userController.postForgot);
 app.post("/reset/:token", userController.postReset);
 app.get("/validateToken/:token", userController.validateToken);
-app.get("/validateCode/:code", userController.validateCode);
+app.get("/validateCode/:code", passport.authenticate("jwt", { session: false }), userController.validateCode);
 app.post("/updateprofile", passport.authenticate("jwt", { session: false }), userController.postUpdateProfile);
 app.post("/account/password", passport.authenticate("jwt", { session: false }), userController.postUpdatePassword);
 

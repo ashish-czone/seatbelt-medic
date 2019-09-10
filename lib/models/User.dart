@@ -46,6 +46,8 @@ class User {
   String avatar;
   SocialAccount fbAccount;
   Map<String, dynamic> settings = Map();
+  String country;
+  DateTime purchaseCodeValidated;
 
   User({
   this.id,

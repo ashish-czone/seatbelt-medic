@@ -267,17 +267,27 @@ export const validateToken = (req: Request, res: Response, next: NextFunction) =
  */
 export const validateCode = (req: Request, res: Response, next: NextFunction) => {
     User
-        .findOne({ purchaseCode: req.params.code })
+    
+        .findOne({ 
+            purchaseCode: parseInt(req.params.code),
+            _id: req.user.id 
+        })
         //.where("passwordResetExpires").gt(Date.now())
         .exec((err, user) => {
             if (err) { 
                 res.json({
                     error: "An error ocurred"
                 });
+                return;
             }
             if (!user) {
                 res.json({ error: "Purchase code is invalid." });
+                return;
             }
+            var dt = new Date().toISOString();
+            User.findByIdAndUpdate(user.id, {
+                purchaseCodeValidated: dt
+            }).exec();
             res.json({success: true, user: user});
         });
 };
