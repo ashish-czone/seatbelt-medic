@@ -328,7 +328,7 @@ class _EnterOTPState extends State<EnterOTP> {
                         "Send",
                         style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                       ),
-                      _requestState == RequestState.WAITING? CircularProgressIndicator():Container()
+                      _requestState == RequestState.WAITING? CircularProgressIndicator():Container(),
                     ],
                   ),
                 ),

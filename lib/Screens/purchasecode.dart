@@ -1,7 +1,7 @@
-import 'package:alert_app/Screens/resetpassword.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'selectcountry.dart';
 
 enum RequestState{
@@ -9,6 +9,7 @@ enum RequestState{
   SUCCESS,
   ERROR
 }
+
 
 
 class PurchaseCode extends StatefulWidget {
@@ -34,6 +35,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
   TextEditingController _textEditingController6 = TextEditingController();
   RequestState _requestState;
   GlobalKey<FormState> _formKey = GlobalKey();
+
 
   @override
   void initState() {
@@ -66,7 +68,6 @@ class _PurchaseCodeState extends State<PurchaseCode> {
       body:
         Form(
         key: _formKey,
-
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -269,46 +270,56 @@ class _PurchaseCodeState extends State<PurchaseCode> {
               child: Column(
                 children: <Widget>[
                   RawMaterialButton(
-                    onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
+                    onPressed: () async{
+                      if(_formKey.currentState.validate()) {
+                        this.setState(() {
+                          _requestState = RequestState.WAITING;
+                        });
+                        var response = await UserProvider.validatePurchaseCode(
+                            _textEditingController1.text
+                                + _textEditingController2.text
+                                + _textEditingController3.text
+                                + _textEditingController4.text
+                                + _textEditingController5.text
+                                + _textEditingController6.text);
+
+                        if (response["error"] == null) {
+                          this.setState(() {
+                            _requestState = RequestState.SUCCESS;
+                          });
+                          Navigator.push(context, MaterialPageRoute(
+                              builder: (context) => SelectCountry()));
+                        }
+                        else {
+                          this.setState(() {
+                            _requestState = RequestState.ERROR;
+                          });
+                          Fluttertoast.showToast(msg: response["error"]);
+                        }
+                      }
                     },
                     child: Container(
-                      width: 150.0,
+                      width: double.infinity,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
-                        color: Color(0xffEB3939),
+                        color: Colors.white,
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0,),
-                      child: Text(
-                        "Submit",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white, fontSize: 20.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0),
+                      child: Row(
+                        children: <Widget>[
+                          Text(
+                            "Send",
+                            style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                          ),
+                          _requestState == RequestState.WAITING? CircularProgressIndicator():Container(),
+                        ],
                       ),
                     ),
                   ),
                   Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                   RawMaterialButton(
-                    onPressed: () async{
-                     if(_formKey.currentState.validate())
-                        {
-                          this.setState(() {
-                          _requestState = RequestState.WAITING;
-                             });
+                    onPressed: () {
 
-                        var response = await UserProvider.validatePurchaseCode(
-                        _textEditingController1.text
-                        + _textEditingController2.text
-                        + _textEditingController3.text
-                        + _textEditingController4.text
-                        + _textEditingController5.text
-                        + _textEditingController6.text);
-                        if (response["error"] == null) {
-                        this.setState(() {
-                        _requestState = RequestState.SUCCESS;
-                        });
-                        Navigator.push(context, MaterialPageRoute(
-                        builder: (context) => ()));
-                        }
                     },
                     child: Container(
                       width: 150.0,
