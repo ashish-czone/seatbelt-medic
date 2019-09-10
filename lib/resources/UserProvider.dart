@@ -1,16 +1,18 @@
-import 'package:http/http.dart' as http;
 import 'package:alert_app/models/User.dart';
-import 'dart:io';
-import 'dart:convert';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'ApiProvider.dart';
-import 'package:alert_app/models/User.dart';
-import 'package:alert_app/bloc/AuthBloc.dart';
 
 class UserProvider {
 
   static Future<Map> updateProfile(User user) async {
     Map response = await ApiProvider.post("updateprofile", user.toJson());
+    return response;
+  }
+
+  static Future<Map> updateCountry(String country) async {
+    Map response = await ApiProvider.post("updateprofile", {
+      "country": country
+    });
     return response;
   }
 

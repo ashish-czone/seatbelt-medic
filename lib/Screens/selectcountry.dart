@@ -1,9 +1,8 @@
+import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'splashscreen.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:alert_app/models/User.dart';
-import 'package:alert_app/resources/UserProvider.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 
 
 enum RequestState{
@@ -12,6 +11,7 @@ enum RequestState{
   ERROR
 }
 
+
 class SelectCountry extends StatefulWidget {
   @override
   _SelectCountryState createState() => _SelectCountryState();
@@ -19,53 +19,32 @@ class SelectCountry extends StatefulWidget {
 
 class _SelectCountryState extends State<SelectCountry > {
 
+
   RequestState _requestState;
 
-  User user = User();
+  Future updateCountry(String country) async {
 
-  void selectCountry(){
-    _requestState == RequestState.WAITING ? null : () async {
-        Map response = await UserProvider.updateProfile(user);
-        if(response != null){
-          if(response["error"] == null){
-            //success
-            Fluttertoast.showToast(
-                msg: "Successfully registered",
-                toastLength: Toast.LENGTH_SHORT,
-                // ignore: unnecessary_statements
-                gravity: ToastGravity.CENTER,
-                timeInSecForIos: 1,
-                backgroundColor: Colors.green,
-                textColor: Colors.white,
-                fontSize: 16.0
-            );
-            this.setState((){
-              _requestState = RequestState.SUCCESS;
-            });
-            Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen()));
-          }else{
-            Fluttertoast.showToast(
-                msg: response["error"],
-                toastLength: Toast.LENGTH_SHORT,
-                gravity: ToastGravity.CENTER,
-                timeInSecForIos: 1,
-                backgroundColor: Colors.red,
-                textColor: Colors.white,
-                fontSize: 16.0
-            );
-            this.setState((){
-              _requestState = RequestState.ERROR;
-            });
 
-          }
-        }else{
-          this.setState((){
-            _requestState = RequestState.ERROR;
-          });
-        }
-    };
-  }
 
+      this.setState((){
+        _requestState = RequestState.WAITING;
+      });
+
+      var response = await UserProvider.updateCountry(country);
+      if (response["error"] == null) {
+        this.setState(() {
+          _requestState = RequestState.SUCCESS;
+        });
+        Navigator.push(context, MaterialPageRoute(
+            builder: (context) => SplashScreen()));
+      }
+      else {
+        this.setState(() {
+          _requestState = RequestState.ERROR;
+        });
+        Fluttertoast.showToast(msg: response["error"]);
+      }
+    }
 
   @override
   Widget build(BuildContext context) {
@@ -91,42 +70,82 @@ class _SelectCountryState extends State<SelectCountry > {
             Container(
               child: Column(
                 children: <Widget>[
+
                   RawMaterialButton(
-                    onPressed: () {
-                      selectCountry();
+                    onPressed:  _requestState == RequestState.WAITING? null : () async{
+                      this.updateCountry("North America");
+                      //Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen()));
                     },
                     child: Container(
-                      width: 150.0,
+                      width: 180.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Colors.white,
                       ),
                       padding: EdgeInsets.symmetric(vertical: 15.0,),
-                      child: Text(
-                        "North America",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            "North America",
+                            style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                          ),
+                          Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                          _requestState == RequestState.WAITING ?
+                          Container(
+                            width: 15.0,
+                            height: 15.0,
+                            child: CircularProgressIndicator(
+                              backgroundColor: Colors.red,
+                              strokeWidth: 2.0,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          ) :
+                          Container()
+                        ],
                       ),
+
                     ),
                   ),
                   Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                   RawMaterialButton(
-                    onPressed: () {
-                      selectCountry();
+                    onPressed: _requestState == RequestState.WAITING? null : () async{
+                      this.updateCountry("South Africa");
+                      //Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen()));
                     },
                     child: Container(
-                      width: 150.0,
+                      width: 180.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
                         color: Colors.white,
                       ),
                       padding: EdgeInsets.symmetric(vertical: 15.0,),
-                      child: Text(
-                        "South Africa",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            "South Africa",
+                            style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                          ),
+                          Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                          _requestState == RequestState.WAITING ?
+                          Container(
+                            width: 15.0,
+                            height: 15.0,
+                            child: CircularProgressIndicator(
+                              backgroundColor: Colors.red,
+                              strokeWidth: 2.0,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          ) :
+                          Container()
+                        ],
                       ),
+
                     ),
+
                   ),
                 ],
               ),
