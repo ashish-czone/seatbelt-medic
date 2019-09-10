@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import '../resources/UserProvider.dart';
 import 'resetpassword.dart';
 
@@ -34,6 +35,7 @@ class _EnterOTPState extends State<EnterOTP> {
   TextEditingController _textEditingController5 = TextEditingController();
   TextEditingController _textEditingController6 = TextEditingController();
   RequestState _requestState;
+  GlobalKey<FormState> _formKey = GlobalKey();
 
   @override
   void initState() {
@@ -65,7 +67,11 @@ class _EnterOTPState extends State<EnterOTP> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xffD82B2B),
-      body: Center(
+      body:
+      Form(
+      key: _formKey,
+
+      child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -275,13 +281,40 @@ class _EnterOTPState extends State<EnterOTP> {
               padding: EdgeInsets.symmetric(horizontal: 30.0),
               child: RawMaterialButton(
                 onPressed: ()async {
+                  // ignore: missing_identifier
 
-                  String otp = _textEditingController1.text+_textEditingController2.text
-                               +_textEditingController3.text+_textEditingController4.text
-                               + _textEditingController5.text+_textEditingController6.text;
-                  UserProvider.validatePasswordOTP(otp);
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => ResetPassword()));
+                  if(_formKey.currentState.validate())
+                  {
+                    this.setState(() {
+                      _requestState = RequestState.WAITING;
+                    });
+
+                    var response = await UserProvider.validatePasswordOTP(
+                                      _textEditingController1.text
+                                   + _textEditingController2.text
+                                   + _textEditingController3.text
+                                   + _textEditingController4.text
+                                   + _textEditingController5.text
+                                   + _textEditingController6.text);
+                    if (response["error"] == null) {
+                      this.setState(() {
+                        _requestState = RequestState.SUCCESS;
+                      });
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => ResetPassword()));
+                    }
+                    else {
+                      this.setState(() {
+                        _requestState = RequestState.ERROR;
+                      });
+
+                      Fluttertoast.showToast(msg: response["error"]);
+
+                    }
+
+                  }
                 },
+
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
@@ -289,16 +322,21 @@ class _EnterOTPState extends State<EnterOTP> {
                     color: Colors.white,
                   ),
                   padding: EdgeInsets.symmetric(vertical: 15.0),
-                  child: Text(
-                    "Submit",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                  child: Row(
+                    children: <Widget>[
+                      Text(
+                        "Send",
+                        style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                      ),
+                      _requestState == RequestState.WAITING? CircularProgressIndicator():Container(),
+                    ],
                   ),
                 ),
               ),
             ),
           ],
         ),
+      ),
       ),
     );
   }

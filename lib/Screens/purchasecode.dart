@@ -1,6 +1,16 @@
+import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'selectcountry.dart';
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
+
+
 
 class PurchaseCode extends StatefulWidget {
   @override
@@ -15,6 +25,17 @@ class _PurchaseCodeState extends State<PurchaseCode> {
   FocusNode focusNode4;
   FocusNode focusNode5;
   FocusNode focusNode6;
+
+
+  TextEditingController _textEditingController1 = TextEditingController();
+  TextEditingController _textEditingController2 = TextEditingController();
+  TextEditingController _textEditingController3 = TextEditingController();
+  TextEditingController _textEditingController4 = TextEditingController();
+  TextEditingController _textEditingController5 = TextEditingController();
+  TextEditingController _textEditingController6 = TextEditingController();
+  RequestState _requestState;
+  GlobalKey<FormState> _formKey = GlobalKey();
+
 
   @override
   void initState() {
@@ -44,7 +65,10 @@ class _PurchaseCodeState extends State<PurchaseCode> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
+      body:
+        Form(
+        key: _formKey,
+      child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
@@ -89,6 +113,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                   color: Color(0x10000000),
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController1,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -113,6 +138,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                   color: Color(0x10000000),
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController2,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -136,6 +162,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                   color: Color(0x10000000),
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController3,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -167,6 +194,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                   color: Color(0x10000000),
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController4,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -191,6 +219,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                   color: Color(0x10000000),
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController5,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -215,6 +244,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                   color: Color(0x10000000),
                                 ),
                                 child: TextField(
+                                  controller: _textEditingController6,
                                   textAlign: TextAlign.center,
                                   inputFormatters: [
                                     LengthLimitingTextInputFormatter(1)
@@ -240,20 +270,49 @@ class _PurchaseCodeState extends State<PurchaseCode> {
               child: Column(
                 children: <Widget>[
                   RawMaterialButton(
-                    onPressed: () {
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
+                    onPressed: () async{
+                      if(_formKey.currentState.validate()) {
+                        this.setState(() {
+                          _requestState = RequestState.WAITING;
+                        });
+                        var response = await UserProvider.validatePurchaseCode(
+                            _textEditingController1.text
+                                + _textEditingController2.text
+                                + _textEditingController3.text
+                                + _textEditingController4.text
+                                + _textEditingController5.text
+                                + _textEditingController6.text);
+
+                        if (response["error"] == null) {
+                          this.setState(() {
+                            _requestState = RequestState.SUCCESS;
+                          });
+                          Navigator.push(context, MaterialPageRoute(
+                              builder: (context) => SelectCountry()));
+                        }
+                        else {
+                          this.setState(() {
+                            _requestState = RequestState.ERROR;
+                          });
+                          Fluttertoast.showToast(msg: response["error"]);
+                        }
+                      }
                     },
                     child: Container(
-                      width: 150.0,
+                      width: double.infinity,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
-                        color: Color(0xffEB3939),
+                        color: Colors.white,
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0,),
-                      child: Text(
-                        "Submit",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white, fontSize: 20.0),
+                      padding: EdgeInsets.symmetric(vertical: 15.0),
+                      child: Row(
+                        children: <Widget>[
+                          Text(
+                            "Send",
+                            style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                          ),
+                          _requestState == RequestState.WAITING? CircularProgressIndicator():Container(),
+                        ],
                       ),
                     ),
                   ),
@@ -282,6 +341,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
           ],
         ),
       ),
+        ),
     );
   }
 }

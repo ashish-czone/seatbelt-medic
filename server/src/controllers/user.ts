@@ -97,6 +97,7 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
     if (!errors.isEmpty()) {
         return res.json(errors);        
     }
+    req.body.purchaseCode = this.getRandomInt(100000, 999999);
     const user = new User(req.body);
 
     User.findOne({ email: req.body.email }, (err, existingUser) => {
@@ -105,6 +106,7 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
             res.json({ error: "Account with that email already exists." });
             return;
         }
+        
         user.save((err) => {
             if (err) { return next(err); }
             const token = jwt.sign({email: req.body.email }, JWT_SECRET);
@@ -169,8 +171,7 @@ export const postUpdatePassword = (req: Request, res: Response, next: NextFuncti
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
-        req.flash("errors", errors.array());
-        return res.redirect("/account");
+        res.json({"error": errors});
     }
 
     User.findById(req.user.id, (err, user: UserDocument) => {
@@ -261,6 +262,27 @@ export const validateToken = (req: Request, res: Response, next: NextFunction) =
 };
 
 /**
+ * GET /validateCode/:code
+ * Process the reset password request.
+ */
+export const validateCode = (req: Request, res: Response, next: NextFunction) => {
+    User
+        .findOne({ purchaseCode: req.params.code })
+        //.where("passwordResetExpires").gt(Date.now())
+        .exec((err, user) => {
+            if (err) { 
+                res.json({
+                    error: "An error ocurred"
+                });
+            }
+            if (!user) {
+                res.json({ error: "Purchase code is invalid." });
+            }
+            res.json({success: true, user: user});
+        });
+};
+
+/**
  * POST /reset/:token
  * Process the reset password request.
  */
@@ -335,6 +357,12 @@ export const getForgot = (req: Request, res: Response) => {
     });
 };
 
+export const getRandomInt = (min: number, max: number) => {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min)) + min; //The maximum is exclusive and the minimum is inclusive
+}
+
 /**
  * POST /forgot
  * Create a random token, then the send user an email with a reset link.
@@ -351,14 +379,14 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
         // return res.redirect("/forgot");
         return res.json({error: errors});
     }
-
+    var _this = this;
     async.waterfall([
         function createRandomToken(done: Function) {
             // crypto.randomBytes(16, (err, buf) => {
             //     const token = buf.toString("hex");
             //     done(err, token);
             // });
-            done(null, getRandomInt(100000, 999999));
+            done(null, _this.getRandomInt(100000, 999999));
         },
         function setRandomToken(token: AuthToken, done: Function) {
             User.findOne({ email: req.body.email }, (err, user: any) => {
@@ -403,9 +431,5 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
         return res.json({success: true});
     });
 
-    function getRandomInt(min: number, max: number) {
-        min = Math.ceil(min);
-        max = Math.floor(max);
-        return Math.floor(Math.random() * (max - min)) + min; //The maximum is exclusive and the minimum is inclusive
-    }
+    
 };
