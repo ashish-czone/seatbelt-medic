@@ -1,11 +1,6 @@
-import 'package:http/http.dart' as http;
 import 'package:alert_app/models/User.dart';
-import 'dart:io';
-import 'dart:convert';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'ApiProvider.dart';
-import 'package:alert_app/models/User.dart';
-import 'package:alert_app/bloc/AuthBloc.dart';
 
 class UserProvider {
 

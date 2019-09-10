@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'dart:io';
 
 /// This allows the `User` class to access private members in
 /// the generated file. The value for this is *.g.dart, where
@@ -48,6 +46,7 @@ class User {
   Map<String, dynamic> settings = Map();
   String country;
   DateTime purchaseCodeValidated;
+  DateTime profileAdded;
 
   User({
   this.id,
@@ -72,7 +71,8 @@ class User {
   this.medicalCondition,
   this.medication,
   this.additionalInfo,
-  this.fbAccount
+  this.fbAccount,
+  this.profileAdded,
   });
 
   /// A necessary factory constructor for creating a new User instance
