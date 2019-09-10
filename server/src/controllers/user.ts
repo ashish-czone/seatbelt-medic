@@ -97,7 +97,7 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
     if (!errors.isEmpty()) {
         return res.json(errors);        
     }
-    req.body.purchaseCode = this.getRandomInt(100000, 999999);
+    req.body.purchaseCode = getRandomInt(100000, 999999);
     const user = new User(req.body);
 
     User.findOne({ email: req.body.email }, (err, existingUser) => {
@@ -367,7 +367,7 @@ export const getForgot = (req: Request, res: Response) => {
     });
 };
 
-export const getRandomInt = (min: number, max: number) => {
+export const getRandomInt = (min: number, max: number):any => {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min)) + min; //The maximum is exclusive and the minimum is inclusive
@@ -396,7 +396,7 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
             //     const token = buf.toString("hex");
             //     done(err, token);
             // });
-            done(null, _this.getRandomInt(100000, 999999));
+            done(null, getRandomInt(100000, 999999));
         },
         function setRandomToken(token: AuthToken, done: Function) {
             User.findOne({ email: req.body.email }, (err, user: any) => {
