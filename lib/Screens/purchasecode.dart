@@ -299,19 +299,32 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                       }
                     },
                     child: Container(
-                      width: double.infinity,
+                      width: 150.0,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(4.0),
-                        color: Colors.white,
+                        color: Color(0xffEB3939),
                       ),
                       padding: EdgeInsets.symmetric(vertical: 15.0),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           Text(
                             "Send",
-                            style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                            style: TextStyle(color: Colors.white, fontSize: 20.0),
                           ),
-                          _requestState == RequestState.WAITING? CircularProgressIndicator():Container(),
+                          Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                          _requestState == RequestState.WAITING ?
+                          Container(
+                            width: 15.0,
+                            height: 15.0,
+                            child: CircularProgressIndicator(
+                              backgroundColor: Colors.red,
+                              strokeWidth: 2.0,
+                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            ),
+                          ) :
+                          Container()
                         ],
                       ),
                     ),
