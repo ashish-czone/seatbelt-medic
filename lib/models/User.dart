@@ -45,6 +45,7 @@ class User {
   String additionalInfo;
   String avatar;
   SocialAccount fbAccount;
+  Map<String, dynamic> settings = Map();
 
   User({
   this.id,

@@ -13,78 +13,80 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
     return Scaffold(
       backgroundColor: Color(0xff55B2BF),
       body: SafeArea(
-          child: SingleChildScrollView(
-            child: Container(
-              margin: EdgeInsets.only(bottom: 50.0),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Container(
-                        margin: EdgeInsets.only(top: 50.0, bottom: 15.0,),
-                        child: SvgPicture.asset("assets/badge_icon.svg", fit: BoxFit.cover,)
-                    ),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 50.0),
-                      margin: EdgeInsets.only(bottom: 25.0),
-                      child: Text(
-                        "TERMS AND CONDITIONS",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 30.0),
-                      margin: EdgeInsets.only(bottom: 50.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            "Please read our Terms and Conditions before use.",
-                            textAlign: TextAlign.left,
-                            style: TextStyle(fontSize: 18.0, color: Colors.white),
-                          ),
-                          Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                          Text(
-                            "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                "case of a emergency. We can not be held laible for any deaths to occur."
-                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                "case of a emergency. We can not be held laible for any deaths to occur."
-                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                "case of a emergency. We can not be held laible for any deaths to occur."
-                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                "case of a emergency. We can not be held laible for any deaths to occur."
-                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                "case of a emergency. We can not be held laible for any deaths to occur."
-                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                "case of a emergency. We can not be held laible for any deaths to occur."
-                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                "case of a emergency. We can not be held laible for any deaths to occur.",
-                            style: TextStyle(fontSize: 18.0, color: Colors.white),
-                          ),
-                        ],
-                      ),
-                    ),
-                    RawMaterialButton(
-                      onPressed: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4.0),
-                          color: Colors.white,
+          child: Center(
+            child: SingleChildScrollView(
+                child: Container(
+                  margin: EdgeInsets.only(bottom: 50.0),
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Container(
+                            margin: EdgeInsets.only(top: 50.0, bottom: 15.0,),
+                            child: SvgPicture.asset("assets/badge_icon.svg", fit: BoxFit.cover,)
                         ),
-                        padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
-                        child: Text(
-                          "Accept",
-                          style: TextStyle(color: Color(0xff55B2BF), fontSize: 20.0),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 50.0),
+                          margin: EdgeInsets.only(bottom: 25.0),
+                          child: Text(
+                            "TERMS AND CONDITIONS",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
+                          ),
                         ),
-                      ),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 30.0),
+                          margin: EdgeInsets.only(bottom: 50.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                "Please read our Terms and Conditions before use.",
+                                textAlign: TextAlign.left,
+                                style: TextStyle(fontSize: 18.0, color: Colors.white),
+                              ),
+                              Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+                              Text(
+                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
+                                    "case of a emergency. We can not be held laible for any deaths to occur."
+                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
+                                    "case of a emergency. We can not be held laible for any deaths to occur."
+                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
+                                    "case of a emergency. We can not be held laible for any deaths to occur."
+                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
+                                    "case of a emergency. We can not be held laible for any deaths to occur."
+                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
+                                    "case of a emergency. We can not be held laible for any deaths to occur."
+                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
+                                    "case of a emergency. We can not be held laible for any deaths to occur."
+                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
+                                    "case of a emergency. We can not be held laible for any deaths to occur.",
+                                style: TextStyle(fontSize: 18.0, color: Colors.white),
+                              ),
+                            ],
+                          ),
+                        ),
+                        RawMaterialButton(
+                          onPressed: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(4.0),
+                              color: Colors.white,
+                            ),
+                            padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                            child: Text(
+                              "Accept",
+                              style: TextStyle(color: Color(0xff55B2BF), fontSize: 20.0),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            )
+                  ),
+                )
+            ),
           ),
       ),
     );
