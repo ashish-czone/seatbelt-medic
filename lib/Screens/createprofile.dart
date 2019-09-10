@@ -19,8 +19,8 @@ class BasicDateField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final format = DateFormat("yyyy-MM-dd");
-    return Column(children: <Widget>[
-      DateTimeField(
+    return Container(
+        child: DateTimeField(
         format: format,
         onShowPicker: (context, currentValue) {
           return showDatePicker(
@@ -29,8 +29,8 @@ class BasicDateField extends StatelessWidget {
               initialDate: currentValue ?? DateTime.now(),
               lastDate: DateTime(2100));
         },
-      ),
-    ]);
+      )
+    );
   }
 }
 
@@ -43,24 +43,19 @@ class _CreateprofileState extends State<Createprofile> {
 
   final format = DateFormat("yyyy-MM-dd");
   DateTime profileDob = DateTime.now();
-
   File _image;
 
   RequestState _requestState;
 
   Future getImage() async {
     var imageFromCamera = await ImagePicker.pickImage(source: ImageSource.camera);
-    //var imageFromGallery = await ImagePicker.pickImage(source: ImageSource.gallery);
-
     setState(() {
       _image = imageFromCamera;
     });
   }
 
   Future getImageFromGallery() async {
-
     var imageFromGallery = await ImagePicker.pickImage(source: ImageSource.gallery);
-
     setState(() {
       _image = imageFromGallery;
     });
