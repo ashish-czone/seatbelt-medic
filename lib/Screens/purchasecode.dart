@@ -287,8 +287,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                           this.setState(() {
                             _requestState = RequestState.SUCCESS;
                           });
-                          Navigator.push(context, MaterialPageRoute(
-                              builder: (context) => SelectCountry()));
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
                         }
                         else {
                           this.setState(() {
@@ -332,7 +331,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                   Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                   RawMaterialButton(
                     onPressed: () {
-
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
                     },
                     child: Container(
                       width: 150.0,
