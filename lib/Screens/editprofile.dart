@@ -56,6 +56,7 @@ class _EditprofileState extends State<Editprofile>  {
                       ],
                     ),
                   ),
+
                   Container(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1363,6 +1364,7 @@ class _EditprofileState extends State<Editprofile>  {
                       ],
                     ),
                   ),
+
                   Container(
                     margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(

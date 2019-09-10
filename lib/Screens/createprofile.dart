@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'startpage.dart';
+import 'home.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:share/share.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -8,6 +12,7 @@ import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 import 'dart:convert';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 enum RequestState{
   WAITING,
@@ -95,6 +100,7 @@ class _CreateprofileState extends State<Createprofile> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
+                    authBloc.user.profileAdded == null ?
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.only(top: 50.0, bottom: 10.0, left: 10.0),
@@ -112,6 +118,34 @@ class _CreateprofileState extends State<Createprofile> {
                       child: Text(
                         "CREATE PROFILE",
                         style: TextStyle(color: Colors.white, fontSize: 22.0, fontWeight: FontWeight.bold),
+                      ),
+                    ) :
+                    Container(
+                      height: 100.0,
+                      color: Colors.red,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: <Widget>[
+                          GestureDetector(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                            },
+                            child: Container(
+                                width: 75.0,
+                                color: Color(0xff55B2BF),
+                                child: Center(
+                                  child: SvgPicture.asset("assets/back_icon.svg"),
+                                )
+                            ),
+                          ),
+                          Expanded(
+                              child: Container(
+                                padding: EdgeInsets.all(10.0),
+                                child: Text("PROFILE",
+                                  style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                              )
+                          ),
+                        ],
                       ),
                     ),
                     Container(
@@ -1480,6 +1514,7 @@ class _CreateprofileState extends State<Createprofile> {
                         ],
                       ),
                     ),
+                    authBloc.user.profileAdded == null ?
                     Container(
                       margin: EdgeInsets.only(bottom: 100.0),
                       child: Column(
@@ -1682,7 +1717,99 @@ class _CreateprofileState extends State<Createprofile> {
                           )
                         ],
                       ),
-                    ),
+                    ) :
+                    Container(
+                      margin: EdgeInsets.only(bottom: 100.0),
+                      child: Column(
+                        children: <Widget>[
+                          Container(
+                            margin: EdgeInsets.only(bottom: 15.0),
+                            child: Column(
+                              children: <Widget>[
+                                Container(
+                                  margin: EdgeInsets.only(bottom: 30.0),
+                                  padding: EdgeInsets.symmetric(horizontal: 25.0),
+                                  child: RawMaterialButton(
+                                    onPressed: () {},
+                                    child: Container(
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(4.0),
+                                        color: Color(0xffE60000),
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: 15.0, horizontal: 30.0),
+                                      child: Text(
+                                        "Save Changes",
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            color: Colors.white, fontSize: 20.0),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  padding: EdgeInsets.symmetric(horizontal: 25.0),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: <Widget>[
+                                      Container(
+                                        child: RawMaterialButton(
+                                          onPressed: () {
+                                            Share.share('Share');
+                                          },
+                                          child: Container(
+                                              decoration: BoxDecoration(
+                                                  borderRadius: BorderRadius.circular(4.0),
+                                                  color: Colors.white,
+                                                  border: Border.all(color: Color(0xb3000000))
+                                              ),
+                                              padding: EdgeInsets.symmetric(
+                                                  vertical: 15.0, horizontal: 20.0),
+                                              child: Row(
+                                                children: <Widget>[
+                                                  Icon(FontAwesomeIcons.shareAlt, size: 14.0,),
+                                                  Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                                                  Text(
+                                                    "Share",
+                                                    textAlign: TextAlign.center,
+                                                    style:
+                                                    TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                                  ),
+                                                ],
+                                              )
+                                          ),
+                                        ),
+                                      ),
+                                      Container(
+                                        child: RawMaterialButton(
+                                          onPressed: () { },
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(4.0),
+                                                color: Colors.white,
+                                                border: Border.all(color: Color(0xb3000000))
+                                            ),
+                                            padding: EdgeInsets.symmetric(
+                                                vertical: 15.0, horizontal: 20.0),
+                                            child: Text(
+                                              "Export PDF",
+                                              textAlign: TextAlign.center,
+                                              style:
+                                              TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
                   ],
                 ),
               ),
