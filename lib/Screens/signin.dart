@@ -45,7 +45,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
         user.firstName = profile["first_name"];
         user.surName = profile["last_name"];
         user.email = profile["email"];
-        user.fbAccount = SocialAccount(id: profile["id"], token: token, expiry: result.accessToken.expires);
+        user.fbAccount = SocialAccount(accountId: profile["id"], token: token, expiry: result.accessToken.expires);
         var response = await UserProvider.register(user);
         if(response["error"] == null){
           Fluttertoast.showToast(msg: "You have signed up via Facebook");

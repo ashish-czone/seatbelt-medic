@@ -20,6 +20,7 @@ class UserProvider {
     final response = await ApiProvider.post("signup", user.toJson());
     if (response != null && response["user"] != null) {
       user = User.fromJson(response["user"]);
+      authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
 
     }
@@ -30,6 +31,7 @@ class UserProvider {
     final response = await ApiProvider.post("login", user.toJson());
     if (response != null && response["user"] != null) {
       user = User.fromJson(response["user"]);
+      authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
     }
     return response;
