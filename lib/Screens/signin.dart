@@ -150,7 +150,10 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                                   hintStyle: TextStyle(
                                     color: Color(0xff9d9d9d),
                                   ),
-                                  border: InputBorder.none,
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
