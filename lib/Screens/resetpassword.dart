@@ -73,41 +73,49 @@ class _ResetPasswordState extends State<ResetPassword> {
                             ),
                             Container(
                               margin: EdgeInsets.only(bottom: 20.0),
-                              padding: EdgeInsets.all(5.0),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                color: Colors.white,
                               ),
                               child: TextFormField(
                                 controller: _passwordController,
                                 obscureText: true,
                                 decoration: InputDecoration(
-                                  contentPadding: EdgeInsets.all(10.0),
+                                  errorStyle: TextStyle(color: Colors.white),
+                                  filled: true,
+                                  fillColor: Colors.white,
+                                  contentPadding: EdgeInsets.all(15.0),
                                   hintText: 'Enter New Password',
                                   hintStyle: TextStyle(
                                     color: Color(0xff9d9d9d),
                                   ),
-                                  border: InputBorder.none,
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
                             Container(
                               margin: EdgeInsets.only(bottom: 10.0),
-                              padding: EdgeInsets.all(5.0),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
-                                color: Colors.white,
                               ),
                               child: TextFormField(
                                 controller: _confirmPasswordController,
                                 obscureText: true,
                                 decoration: InputDecoration(
-                                  contentPadding: EdgeInsets.all(10.0),
+                                  errorStyle: TextStyle(color: Colors.white),
+                                  filled: true,
+                                  fillColor: Colors.white,
+                                  contentPadding: EdgeInsets.all(15.0),
                                   hintText: 'Confirm New Password',
                                   hintStyle: TextStyle(
                                     color: Color(0xff9d9d9d),
                                   ),
-                                  border: InputBorder.none,
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
