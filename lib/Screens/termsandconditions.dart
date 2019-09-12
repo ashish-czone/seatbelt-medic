@@ -8,6 +8,9 @@ class TermsAndConditions extends StatefulWidget {
 }
 
 class _TermsAndConditionsState extends State<TermsAndConditions > {
+
+  bool termAndCondition = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

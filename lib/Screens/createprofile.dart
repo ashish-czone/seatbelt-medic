@@ -1615,7 +1615,7 @@ class _CreateprofileState extends State<Createprofile> {
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
                                   onPressed: () {
-
+                                    UserProvider.downloadPDF();
                                   },
                                   child: Container(
                                     width: double.infinity,
