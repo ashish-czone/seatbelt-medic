@@ -344,6 +344,7 @@ class _SettingsState extends State<Settings > {
                   child: Column(
                     children: <Widget>[
                       Container(
+                        margin: EdgeInsets.only(top: 20.0),
                         child: RawMaterialButton(
                           onPressed: () {
                             Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy()));
