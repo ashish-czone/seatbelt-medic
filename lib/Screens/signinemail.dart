@@ -142,7 +142,7 @@ class _SignInEmailState extends State<SignInEmail> {
                         text: TextSpan(
                           children: <TextSpan>[
                             TextSpan(
-                                text: 'Forgot our password?',
+                                text: 'Forgot your password?',
                                 style: TextStyle(color: Colors.white, fontFamily: 'Helvetica')),
                             TextSpan(
                                 text: ' Reset.',

@@ -46,6 +46,7 @@ class _InviteContactState extends State<InviteContact > {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomPadding: false,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Form(
