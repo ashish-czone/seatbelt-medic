@@ -126,10 +126,6 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               controller: _firstNameController,
                                               decoration: InputDecoration(
@@ -140,7 +136,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -163,10 +162,6 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               controller: _surNameController,
                                               decoration: InputDecoration(
@@ -178,7 +173,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -201,10 +199,6 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               keyboardType: TextInputType.emailAddress,
                                               validator: validateEmail,
@@ -218,7 +212,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -241,11 +238,6 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                              color: Color(0xfff6f6f6),
-                                            ),
                                             child: TextFormField(
                                               keyboardType: TextInputType.phone,
                                               controller: _mobileNumberController,
@@ -258,7 +250,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
