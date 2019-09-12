@@ -84,7 +84,6 @@ class _CreateprofileState extends State<Createprofile> {
   TextEditingController _medicalAidNumberController = TextEditingController();
   TextEditingController _additionalInfoController = TextEditingController();
 
-
   @override
   void initState() {
     // TODO: implement initState
@@ -223,10 +222,6 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               validator: (value) {
                                                 if (value == "") {
@@ -245,7 +240,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -272,10 +269,6 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               validator: (value) {
                                                 if (value == "") {
@@ -294,7 +287,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -321,10 +316,6 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               keyboardType:
                                                   TextInputType.emailAddress,
@@ -345,7 +336,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -372,10 +365,6 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               keyboardType: TextInputType.phone,
                                               validator: (value) {
@@ -396,7 +385,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -470,27 +461,30 @@ class _CreateprofileState extends State<Createprofile> {
                                           getImage();
                                         },
                                         child: _image == null
-                                            ? user.avatar != null? 
-                                            Image.network(Config.apiUrl+user.avatar)
-                                            :Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: <Widget>[
-                                                  Icon(Icons.add,
-                                                      color: Colors.white,
-                                                      size: 30.0),
-                                                  Padding(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              vertical: 4.0)),
-                                                  Text(
-                                                    "Add Image",
-                                                    style: TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 18.0),
-                                                  ),
-                                                ],
-                                              )
+                                            ? user.avatar != null
+                                                ? Image.network(
+                                                    Config.apiUrl + user.avatar)
+                                                : Column(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: <Widget>[
+                                                      Icon(Icons.add,
+                                                          color: Colors.white,
+                                                          size: 30.0),
+                                                      Padding(
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                                  vertical:
+                                                                      4.0)),
+                                                      Text(
+                                                        "Add Image",
+                                                        style: TextStyle(
+                                                            color: Colors.white,
+                                                            fontSize: 18.0),
+                                                      ),
+                                                    ],
+                                                  )
                                             : Image.file(
                                                 _image,
                                                 fit: BoxFit.cover,
@@ -622,10 +616,6 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                            ),
                                             child: DateTimeField(
                                               initialValue: user.dob,
                                               validator: (date) => date == null
@@ -641,7 +631,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -687,10 +679,6 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               keyboardType:
                                                   TextInputType.number,
@@ -713,7 +701,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -971,7 +961,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                   EdgeInsets.only(bottom: 10.0),
                                               child: Row(
                                                 children: <Widget>[
-                                                  Icon(Icons.favorite),
+                                                  SvgPicture.asset("assets/heart_icon.svg"),
                                                   Padding(
                                                       padding:
                                                           EdgeInsets.symmetric(
@@ -1060,7 +1050,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -1115,7 +1107,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                   EdgeInsets.only(bottom: 10.0),
                                               child: Row(
                                                 children: <Widget>[
-                                                  Icon(Icons.business_center),
+                                                  SvgPicture.asset("assets/briefcase_icon.svg"),
                                                   Padding(
                                                       padding:
                                                           EdgeInsets.symmetric(
@@ -1206,7 +1198,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -1246,7 +1240,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -1317,50 +1313,52 @@ class _CreateprofileState extends State<Createprofile> {
                                     ),
                                     MultipleEntries(
                                       label: "Allergies",
-                                      note: "Add allergies for an accurate record",
+                                      note:
+                                          "Add allergies for an accurate record",
                                       hintText: "Enter Allergies...",
                                       entries: user.allergies,
-                                      onAdded: (String entry){
-                                        if(user.allergies == null){
+                                      onAdded: (String entry) {
+                                        if (user.allergies == null) {
                                           user.allergies = List();
                                         }
                                         user.allergies.add(entry);
                                       },
-                                      onRemoved: (String entry){
+                                      onRemoved: (String entry) {
                                         user.allergies.remove(entry);
                                       },
                                     ),
                                     MultipleEntries(
                                       label: "Medical Condition/s",
-                                      note: "Add medical conditions for an accurate record",
+                                      note:
+                                          "Add medical conditions for an accurate record",
                                       hintText: "Enter Medical Condition...",
                                       entries: user.medicalConditions,
-                                      onAdded: (String entry){
-                                        if(user.medicalConditions == null){
+                                      onAdded: (String entry) {
+                                        if (user.medicalConditions == null) {
                                           user.medicalConditions = List();
                                         }
                                         user.medicalConditions.add(entry);
                                       },
-                                      onRemoved: (String entry){
+                                      onRemoved: (String entry) {
                                         user.medicalConditions.remove(entry);
                                       },
                                     ),
                                     MultipleEntries(
                                       label: "Your Medication",
-                                      note: "List ALL the medication you are currently taking",
+                                      note:
+                                          "List ALL the medication you are currently taking",
                                       hintText: "Enter Medication...",
                                       entries: user.medications,
-                                      onAdded: (String entry){
-                                        if(user.medications == null){
+                                      onAdded: (String entry) {
+                                        if (user.medications == null) {
                                           user.medications = List();
                                         }
                                         user.medications.add(entry);
                                       },
-                                      onRemoved: (String entry){
+                                      onRemoved: (String entry) {
                                         user.medications.remove(entry);
                                       },
                                     ),
-
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: Column(
@@ -1396,7 +1394,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                   color: Color(0xff999999),
                                                 ),
                                                 border: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  borderRadius:
+                                                      BorderRadius.all(
+                                                    Radius.circular(4.0),
                                                   ),
                                                 ),
                                               ),
@@ -1638,14 +1638,14 @@ class _CreateprofileState extends State<Createprofile> {
                                             BorderRadius.circular(4.0),
                                         color: Colors.white,
                                         border: Border.all(
-                                            color: Color(0x70373a3c))),
+                                            color: Color(0xb3000000))),
                                     padding: EdgeInsets.symmetric(
                                         vertical: 15.0, horizontal: 30.0),
                                     child: Text(
                                       "Export PDF",
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
-                                          color: Colors.black12,
+                                          color: Color(0xb3373a3c),
                                           fontSize: 20.0),
                                     ),
                                   ),
@@ -1777,9 +1777,7 @@ class _CreateprofileState extends State<Createprofile> {
   }
 }
 
-
-class MultipleEntries extends StatefulWidget{
-
+class MultipleEntries extends StatefulWidget {
   final Function onAdded;
   final Function onRemoved;
   final String label;
@@ -1787,14 +1785,19 @@ class MultipleEntries extends StatefulWidget{
   final String hintText;
   final List<String> entries;
 
-  MultipleEntries({this.onAdded, this.onRemoved, this.label, this.note, this.hintText, this.entries});
+  MultipleEntries(
+      {this.onAdded,
+      this.onRemoved,
+      this.label,
+      this.note,
+      this.hintText,
+      this.entries});
 
   @override
   _MultipleEntriesState createState() => _MultipleEntriesState();
 }
 
 class _MultipleEntriesState extends State<MultipleEntries> {
-
   List<String> entries = List();
 
   TextEditingController _textEditingController = TextEditingController();
@@ -1812,92 +1815,73 @@ class _MultipleEntriesState extends State<MultipleEntries> {
     return Container(
       margin: EdgeInsets.only(bottom: 10.0),
       child: Column(
-        crossAxisAlignment:
-        CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Container(
-            padding:
-            EdgeInsets.only(bottom: 10.0),
-            child: Text(
-              widget.label,
-              style: TextStyle(
-                  color: Color(0xb3373a3c),
-                  fontSize: 16.0),
+            padding: EdgeInsets.only(bottom: 10.0),
+            child:
+            Row(
+              children: <Widget>[
+                SvgPicture.asset("assets/steth_icon.svg"),
+                Padding(
+                    padding:
+                    EdgeInsets.symmetric(
+                        horizontal: 5.0)),
+                Text(
+                  widget.label,
+                  style: TextStyle(color: Color(0xb3373a3c), fontSize: 16.0),
+                ),
+              ],
             ),
           ),
           Container(
-              margin:
-              EdgeInsets.only(bottom: 5.0),
+              margin: EdgeInsets.only(bottom: 5.0),
               child: Row(
                 children: <Widget>[
                   Expanded(
                     child: Container(
-                      padding:
-                      EdgeInsets.all(5.0),
-                      decoration: BoxDecoration(
-                        borderRadius:
-                        BorderRadius
-                            .circular(4.0),
-                        color:
-                        Color(0xfff6f6f6),
-                      ),
                       child: TextFormField(
-                        controller:
-                        _textEditingController,
-                        decoration:
-                        InputDecoration(
-                          contentPadding:
-                          EdgeInsets.all(
-                              10.0),
-                          hintText:
-                          widget.hintText,
+                        controller: _textEditingController,
+                        decoration: InputDecoration(
+                          filled: true,
+                          fillColor: Color(0xfff6f6f6),
+                          contentPadding: EdgeInsets.all(15.0),
+                          hintText: widget.hintText,
                           hintStyle: TextStyle(
-                            color: Color(
-                                0xff999999),
+                            color: Color(0xff999999),
                           ),
-                          border:
-                          InputBorder.none,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(4.0),
+                            ),
+                          ),
                         ),
                       ),
                     ),
                   ),
                   Padding(
-                    padding:
-                    EdgeInsets.symmetric(
-                        horizontal: 5.0),
+                    padding: EdgeInsets.symmetric(horizontal: 5.0),
                   ),
                   RawMaterialButton(
                     onPressed: () {
-                      if(_textEditingController.text == ""){
+                      if (_textEditingController.text == "") {
                         return;
                       }
-                      if(entries == null){
+                      if (entries == null) {
                         entries = List();
                       }
                       setState(() {
-                        entries.add(
-                            _textEditingController
-                                .text);
+                        entries.add(_textEditingController.text);
                         widget.onAdded(_textEditingController.text);
                         _textEditingController.text = "";
-
                       });
                     },
                     child: Container(
                         decoration: BoxDecoration(
-                            borderRadius:
-                            BorderRadius
-                                .circular(
-                                4.0),
+                            borderRadius: BorderRadius.circular(4.0),
                             color: Colors.white,
-                            border: Border.all(
-                                color: Color(
-                                    0x70373a3c))),
-                        padding: EdgeInsets
-                            .symmetric(
-                            vertical: 15.0,
-                            horizontal:
-                            25.0),
+                            border: Border.all(color: Color(0x70373a3c))),
+                        padding: EdgeInsets.symmetric(
+                            vertical: 15.0, horizontal: 25.0),
                         child: Row(
                           children: <Widget>[
                             Icon(
@@ -1907,10 +1891,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                             Text(
                               "Add",
                               style: TextStyle(
-                                  color: Color(
-                                      0xB3000000),
-                                  fontSize:
-                                  15.0),
+                                  color: Color(0xB3000000), fontSize: 15.0),
                             ),
                           ],
                         )),
@@ -1918,33 +1899,30 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                 ],
               )),
           Container(
-            padding:
-            EdgeInsets.only(bottom: 10.0),
+            padding: EdgeInsets.only(bottom: 10.0),
             child: Text(
               widget.note,
-              style: TextStyle(
-                  color: Color(0xff818A91),
-                  fontSize: 14.0),
+              style: TextStyle(color: Color(0xff818A91), fontSize: 14.0),
             ),
           ),
-          entries != null?
-          Wrap(
-
-            children: entries.map((allergy){
-              return Padding(
-                padding: const EdgeInsets.only(right: 8.0),
-                child: Chip(label: Text(allergy), onDeleted: (){
-
-                  setState(() {
-                    entries.remove(allergy);
-                    widget.onRemoved(allergy);
-                  });
-                },),
-              );
-            }).toList(),
-
-
-          ): Container()
+          entries != null
+              ? Wrap(
+                  children: entries.map((allergy) {
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: Chip(
+                        label: Text(allergy),
+                        onDeleted: () {
+                          setState(() {
+                            entries.remove(allergy);
+                            widget.onRemoved(allergy);
+                          });
+                        },
+                      ),
+                    );
+                  }).toList(),
+                )
+              : Container()
         ],
       ),
     );
