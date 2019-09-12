@@ -1,6 +1,7 @@
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'ApiProvider.dart';
+import 'dart:io';
 
 class UserProvider {
 
@@ -61,9 +62,10 @@ class UserProvider {
     return response;
   }
 
-  static Future<Map> downloadPDF(String code) async {
-    Map response = await ApiProvider.get("account/downloadPDF");
+  static Future<File> downloadPDF() async {
+    File response = await ApiProvider.downloadFile("account/downloadPDF", "profile.pdf");
     return response;
   }
+  
 
 }
