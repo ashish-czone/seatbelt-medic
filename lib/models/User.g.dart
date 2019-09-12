@@ -8,6 +8,7 @@ part of 'User.dart';
 
 SocialAccount _$SocialAccountFromJson(Map<String, dynamic> json) {
   return SocialAccount(
+      accountId: json['accountId'] as String,
       token: json['token'] as String,
       expiry: json['expiry'] == null
           ? null
@@ -16,6 +17,7 @@ SocialAccount _$SocialAccountFromJson(Map<String, dynamic> json) {
 
 Map<String, dynamic> _$SocialAccountToJson(SocialAccount instance) =>
     <String, dynamic>{
+      'accountId': instance.accountId,
       'token': instance.token,
       'expiry': instance.expiry?.toIso8601String()
     };
@@ -51,13 +53,16 @@ User _$UserFromJson(Map<String, dynamic> json) {
           : SocialAccount.fromJson(json['fbAccount'] as Map<String, dynamic>),
       profileAdded: json['profileAdded'] == null
           ? null
-          : DateTime.parse(json['profileAdded'] as String))
+          : DateTime.parse(json['profileAdded'] as String),
+      termsAccepted: json['termsAccepted'] == null
+          ? null
+          : DateTime.parse(json['termsAccepted'] as String),
+      purchaseCodeValidated: json['purchaseCodeValidated'] == null
+          ? null
+          : DateTime.parse(json['purchaseCodeValidated'] as String),
+      country: json['country'] as String)
     ..avatar = json['avatar'] as String
-    ..settings = json['settings'] as Map<String, dynamic>
-    ..country = json['country'] as String
-    ..purchaseCodeValidated = json['purchaseCodeValidated'] == null
-        ? null
-        : DateTime.parse(json['purchaseCodeValidated'] as String);
+    ..settings = json['settings'] as Map<String, dynamic>;
 }
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -88,5 +93,6 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'country': instance.country,
       'purchaseCodeValidated':
           instance.purchaseCodeValidated?.toIso8601String(),
+      'termsAccepted': instance.termsAccepted?.toIso8601String(),
       'profileAdded': instance.profileAdded?.toIso8601String()
     };

@@ -44,7 +44,7 @@ class _SignInEmailState extends State<SignInEmail> {
       return null;
   }
 
-  Widget getNextScreen(){
+  Future<Widget> getNextScreen() async {
     if(authBloc.user.purchaseCodeValidated == null){
       return PurchaseCode();
     }else if(authBloc.user.country == null) {
