@@ -1048,17 +1048,13 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            padding: EdgeInsets.all(5.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xfff6f6f6),
-                                            ),
                                             child: TextFormField(
                                               controller: _religionController,
                                               decoration: InputDecoration(
+                                                filled: true,
+                                                fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
-                                                    EdgeInsets.all(10.0),
+                                                    EdgeInsets.all(15.0),
                                                 hintText: 'Enter Religion',
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
@@ -1196,18 +1192,14 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            padding: EdgeInsets.all(5.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xfff6f6f6),
-                                            ),
                                             child: TextFormField(
                                               controller:
                                                   _medicalAidNameController,
                                               decoration: InputDecoration(
+                                                filled: true,
+                                                fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
-                                                    EdgeInsets.all(10.0),
+                                                    EdgeInsets.all(15.0),
                                                 hintText:
                                                     'Enter Medical Aid Name',
                                                 hintStyle: TextStyle(
@@ -1241,18 +1233,14 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            padding: EdgeInsets.all(5.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xfff6f6f6),
-                                            ),
                                             child: TextFormField(
                                               controller:
                                                   _medicalAidNumberController,
                                               decoration: InputDecoration(
+                                                filled: true,
+                                                fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
-                                                    EdgeInsets.all(10.0),
+                                                    EdgeInsets.all(15.0),
                                                 hintText: 'Enter Medical Aid',
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
@@ -1392,12 +1380,6 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
-                                            padding: EdgeInsets.all(5.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xfff6f6f6),
-                                            ),
                                             child: TextFormField(
                                               controller:
                                                   _additionalInfoController,
@@ -1405,8 +1387,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                   TextInputType.multiline,
                                               maxLines: 5,
                                               decoration: InputDecoration(
+                                                filled: true,
+                                                fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
-                                                    EdgeInsets.all(10.0),
+                                                    EdgeInsets.all(15.0),
                                                 hintText: 'Enter Description',
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),

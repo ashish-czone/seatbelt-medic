@@ -56,7 +56,6 @@ class _EditprofileState extends State<Editprofile>  {
                       ],
                     ),
                   ),
-
                   Container(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -780,7 +779,6 @@ class _EditprofileState extends State<Editprofile>  {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            padding: EdgeInsets.all(5.0),
                                             decoration: BoxDecoration(
                                               borderRadius:
                                                   BorderRadius.circular(4.0),
@@ -789,7 +787,7 @@ class _EditprofileState extends State<Editprofile>  {
                                             child: TextFormField(
                                               decoration: InputDecoration(
                                                 contentPadding:
-                                                    EdgeInsets.all(10.0),
+                                                    EdgeInsets.all(15.0),
                                                 hintText: 'Enter Religion',
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
@@ -1364,7 +1362,6 @@ class _EditprofileState extends State<Editprofile>  {
                       ],
                     ),
                   ),
-
                   Container(
                     margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(

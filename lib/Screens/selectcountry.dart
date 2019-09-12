@@ -74,6 +74,7 @@ class _SelectCountryState extends State<SelectCountry > {
                   Container(
                     width: 15.0,
                     height: 15.0,
+                    margin: EdgeInsets.only(bottom: 20.0),
                     child: CircularProgressIndicator(
                       backgroundColor: Colors.red,
                       strokeWidth: 2.0,

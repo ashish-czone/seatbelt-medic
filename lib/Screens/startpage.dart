@@ -5,6 +5,7 @@ import 'editprofile.dart';
 import 'settings.dart';
 import 'emergencycontact.dart';
 import 'home.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class StartPage extends StatefulWidget {
   @override
@@ -28,36 +29,145 @@ class _StartPageState extends State<StartPage > {
         navigatorKey: _navigatorKey,
         home: screens[selectedIndex],
       ),
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: Container(
+          height: 75.0,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0.0, 0.45, 1.0],
+              colors: [
+                Colors.white,
+                Color(0xffeeeeee),
+                Color(0xffd8d8d8),
+              ],
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              GestureDetector(
+                onTap: (){
+                  this.setState((){
+                    selectedIndex = 1;
+                  });
+                  _navigatorKey.currentState.maybePop();
+                },
+                child: Container(
+                  width: MediaQuery.of(context).size.width*0.22,
+                  padding: EdgeInsets.symmetric(horizontal: 15.0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        left: BorderSide(color: Colors.white, width: 4.0),
+                        right: BorderSide(color: Colors.white, width: 2.0))),
+                 child: Column(
+                   mainAxisAlignment: MainAxisAlignment.center,
+                   children: <Widget>[
+                     Stack(
+                       children: <Widget>[
+                         Container(
+                           child: SvgPicture.asset("assets/alert_icon.svg", fit: BoxFit.contain,),
+                         ),
+                         Positioned(
+                           top: 7.0,
+                           right: -1.0,
+                           child: Container(
+                             width: 15.0,
+                             height: 15.0,
+                             decoration: BoxDecoration(
+                               shape: BoxShape.circle,
+                               color: Colors.red,
+                               border: Border.all(color: Colors.white, width: 1.5)
+                             ),
+                           ),
+                         ),
+                       ],
+                     ),
+                     Text("ALERTS", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                   ],
+                 ),
+                ),
+              ),
+              GestureDetector(
+                onTap: (){
+                  this.setState((){
+                    selectedIndex = 2;
+                  });
+                  _navigatorKey.currentState.maybePop();
+                },
+                child: Container(
+                  width: MediaQuery.of(context).size.width*0.22,
+                  padding: EdgeInsets.symmetric(horizontal: 15.0),
+                  decoration: BoxDecoration(
+                      border: Border(
+                          left: BorderSide(color: Colors.white, width: 2.0),
+                          right: BorderSide(color: Colors.white, width: 2.0))),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Container(
+                        child: SvgPicture.asset("assets/profile_icon.svg", fit: BoxFit.contain,),
+                      ),
+                      Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                    ],
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: (){
+                  this.setState((){
+                    selectedIndex = 3;
+                  });
+                  _navigatorKey.currentState.maybePop();
+                },
+                child: Container(
+                  width: MediaQuery.of(context).size.width*0.22,
+                  padding: EdgeInsets.symmetric(horizontal: 15.0),
+                  decoration: BoxDecoration(
+                      border: Border(
+                          left: BorderSide(color: Colors.white, width: 2.0),
+                          right: BorderSide(color: Colors.white, width: 2.0))),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Container(
+                        child: SvgPicture.asset("assets/setting_icon.svg", fit: BoxFit.contain,),
+                      ),
+                      Text("SETTINGS", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                    ],
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: (){
+                  this.setState((){
+                    selectedIndex = 4;
 
-        type: BottomNavigationBarType.fixed,
-        items: <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.add_alert, color: Colors.black,),
-            title: Text('ALERTS', style: TextStyle(color: Colors.black),),
+                  });
+                  _navigatorKey.currentState.maybePop();
+                },
+                child: Container(
+                  width: MediaQuery.of(context).size.width*0.22,
+                  padding: EdgeInsets.symmetric(horizontal: 15.0),
+                  decoration: BoxDecoration(
+                      border: Border(
+                          left: BorderSide(color: Colors.white, width: 2.0),
+                          right: BorderSide(color: Colors.white, width: 4.0))),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Container(
+                        child: SvgPicture.asset("assets/contact_icon.svg", fit: BoxFit.contain,),
+                      ),
+                      Text("CONTACTS", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person, color: Colors.black,),
-            title: Text('PROFILE', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings, color: Colors.black,),
-            title: Text('SETTINGS', style: TextStyle(color: Colors.black),),
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.group, color: Colors.black,),
-            title: Text('CONTACTS', style: TextStyle(color: Colors.black),),
-          ),
-        ],
-        selectedItemColor: Colors.red,
-
-        onTap: (int index){
-          this.setState((){
-            this.selectedIndex = index + 1;
-          });
-          _navigatorKey.currentState.maybePop();
-        },
-      ),
+      )
     );
   }
 }
