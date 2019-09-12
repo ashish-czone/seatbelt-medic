@@ -69,9 +69,9 @@ flutter:
     - assets/3.0x/onboarding2.png
     - assets/3.0x/onboarding3.png
     - assets/3.0x/onboarding4.png
-    - assets/loader.png
-    - assets/2.0x/loader.png
-    - assets/3.0x/loader.png
+    - assets/new_loader.png
+    - assets/2.0x/new_loader.png
+    - assets/3.0x/new_loader.png
     - assets/sally.png
     - assets/mom.png
     - assets/alert.svg

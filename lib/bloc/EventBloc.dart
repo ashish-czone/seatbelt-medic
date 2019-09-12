@@ -1,12 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
-import 'package:date_format/date_format.dart';
 import 'package:alert_app/models/User.dart';
-import 'package:http/http.dart' as http;
 import 'package:alert_app/resources/ApiProvider.dart';
-import 'package:alert_app/models/User.dart';
 import 'package:alert_app/models/Event.dart';
 import 'package:alert_app/models/Participant.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';

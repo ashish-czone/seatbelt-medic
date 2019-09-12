@@ -2,14 +2,8 @@ import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl/intl.dart';
-import 'startpage.dart';
 import 'package:alert_app/models/User.dart';
-import 'package:image_picker/image_picker.dart';
-import 'dart:io';
-import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 
 
 enum RequestState{
@@ -36,6 +30,19 @@ class _InviteContactState extends State<InviteContact > {
   TextEditingController _surNameController = TextEditingController();
   TextEditingController _emailController = TextEditingController();
   TextEditingController _mobileNumberController = TextEditingController();
+
+  String validateEmail(String value) {
+    if(value == ""){
+      return 'Please enter Email Address';
+    }
+    Pattern pattern =
+        r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+    RegExp regex = RegExp(pattern);
+    if (!regex.hasMatch(value))
+      return 'Enter valid Email Address';
+    else
+      return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,6 +82,7 @@ class _InviteContactState extends State<InviteContact > {
                     ),
                   ),
                   Container(
+                    margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -118,10 +126,6 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               controller: _firstNameController,
                                               decoration: InputDecoration(
@@ -132,7 +136,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -155,10 +162,6 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               controller: _surNameController,
                                               decoration: InputDecoration(
@@ -170,7 +173,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -193,18 +199,9 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                            ),
                                             child: TextFormField(
                                               keyboardType: TextInputType.emailAddress,
-                                              validator: (value){
-                                                if(value == ""){
-                                                  return "Please enter Email Address";
-                                                }
-                                                return null;
-                                              },
+                                              validator: validateEmail,
                                               controller: _emailController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -215,7 +212,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -238,11 +238,6 @@ class _InviteContactState extends State<InviteContact > {
                                           ),
                                           Container(
                                             margin: EdgeInsets.only(bottom: 10.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(4.0),
-                                              color: Color(0xfff6f6f6),
-                                            ),
                                             child: TextFormField(
                                               keyboardType: TextInputType.phone,
                                               controller: _mobileNumberController,
@@ -255,7 +250,10 @@ class _InviteContactState extends State<InviteContact > {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -320,54 +318,54 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       padding: EdgeInsets.only(top: 20.0),
                                       child: RawMaterialButton(
-                                          onPressed: _requestState == RequestState.WAITING? null: () async {
-                                            if(_formKey.currentState.validate()){
-                                              user.firstName = _firstNameController.text;
-                                              user.surName = _surNameController.text;
-                                              user.email = _emailController.text;
-                                              user.mobileNumber = _mobileNumberController.text;
-                                              this.setState((){
-                                                _requestState = RequestState.WAITING;
-                                              });
-                                              Map response = await ContactProvider.invite(user);
+                                        onPressed: _requestState == RequestState.WAITING? null: () async {
+                                          if(_formKey.currentState.validate()){
+                                            user.firstName = _firstNameController.text;
+                                            user.surName = _surNameController.text;
+                                            user.email = _emailController.text;
+                                            user.mobileNumber = _mobileNumberController.text;
+                                            this.setState((){
+                                              _requestState = RequestState.WAITING;
+                                            });
+                                            Map response = await ContactProvider.invite(user);
 
-                                              if(response != null){
-                                                if(response["error"] == null){
-                                                  //success
-                                                  Fluttertoast.showToast(
-                                                      msg: "Successfully saved",
-                                                      toastLength: Toast.LENGTH_SHORT,
-                                                      gravity: ToastGravity.CENTER,
-                                                      timeInSecForIos: 1,
-                                                      backgroundColor: Colors.green,
-                                                      textColor: Colors.white,
-                                                      fontSize: 16.0
-                                                  );
-                                                  this.setState((){
-                                                    _requestState = RequestState.SUCCESS;
-                                                  });
-                                                }else{
-                                                  Fluttertoast.showToast(
-                                                      msg: response["error"],
-                                                      toastLength: Toast.LENGTH_SHORT,
-                                                      gravity: ToastGravity.CENTER,
-                                                      timeInSecForIos: 1,
-                                                      backgroundColor: Colors.red,
-                                                      textColor: Colors.white,
-                                                      fontSize: 16.0
-                                                  );
-                                                  this.setState((){
-                                                    _requestState = RequestState.ERROR;
-                                                  });
-                                                }
+                                            if(response != null){
+                                              if(response["error"] == null){
+                                                //success
+                                                Fluttertoast.showToast(
+                                                    msg: "Successfully saved",
+                                                    toastLength: Toast.LENGTH_SHORT,
+                                                    gravity: ToastGravity.CENTER,
+                                                    timeInSecForIos: 1,
+                                                    backgroundColor: Colors.green,
+                                                    textColor: Colors.white,
+                                                    fontSize: 16.0
+                                                );
+                                                this.setState((){
+                                                  _requestState = RequestState.SUCCESS;
+                                                });
                                               }else{
+                                                Fluttertoast.showToast(
+                                                    msg: response["error"],
+                                                    toastLength: Toast.LENGTH_SHORT,
+                                                    gravity: ToastGravity.CENTER,
+                                                    timeInSecForIos: 1,
+                                                    backgroundColor: Colors.red,
+                                                    textColor: Colors.white,
+                                                    fontSize: 16.0
+                                                );
                                                 this.setState((){
                                                   _requestState = RequestState.ERROR;
                                                 });
                                               }
-
+                                            }else{
+                                              this.setState((){
+                                                _requestState = RequestState.ERROR;
+                                              });
                                             }
-                                          },
+
+                                          }
+                                        },
                                         child: Container(
                                           width: double.infinity,
                                           decoration: BoxDecoration(
@@ -404,7 +402,6 @@ class _InviteContactState extends State<InviteContact > {
                                         ),
                                       ),
                                     ),
-
                                   ],
                                 ),
                               ),

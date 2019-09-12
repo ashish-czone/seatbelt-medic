@@ -1,11 +1,6 @@
-import 'package:http/http.dart' as http;
 import 'package:alert_app/models/User.dart';
-import 'dart:io';
-import 'dart:convert';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'ApiProvider.dart';
-import 'package:alert_app/models/User.dart';
-import 'package:alert_app/bloc/AuthBloc.dart';
 
 class UserProvider {
 
@@ -14,10 +9,18 @@ class UserProvider {
     return response;
   }
 
+  static Future<Map> updateCountry(String country) async {
+    Map response = await ApiProvider.post("updateprofile", {
+      "country": country
+    });
+    return response;
+  }
+
   static Future<Map<String, dynamic>> register(User user) async {
     final response = await ApiProvider.post("signup", user.toJson());
     if (response != null && response["user"] != null) {
       user = User.fromJson(response["user"]);
+      authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
 
     }
@@ -28,6 +31,7 @@ class UserProvider {
     final response = await ApiProvider.post("login", user.toJson());
     if (response != null && response["user"] != null) {
       user = User.fromJson(response["user"]);
+      authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
     }
     return response;
@@ -41,13 +45,25 @@ class UserProvider {
   }
 
   static Future<Map> validatePasswordOTP(String otp) async {
-    Map response = await ApiProvider.post("validateToken", {
-      "otp": otp
+    Map response = await ApiProvider.get("validateToken/$otp");
+    return response;
+  }
+
+  static Future<Map> postAccountPassword(String password, String text) async {
+    Map response = await ApiProvider.post("account/password", {
+      "password": password
     });
     return response;
   }
 
+  static Future<Map> validatePurchaseCode(String code) async {
+    Map response = await ApiProvider.get("validateCode/$code");
+    return response;
+  }
 
-
+  static Future<Map> downloadPDF(String code) async {
+    Map response = await ApiProvider.get("account/downloadPDF");
+    return response;
+  }
 
 }

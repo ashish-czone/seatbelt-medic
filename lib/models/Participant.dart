@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-import 'dart:convert';
 import 'package:alert_app/models/User.dart';
 
 class Participant {

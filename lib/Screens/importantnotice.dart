@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'termsandconditions.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'onboarding.dart';
 
 class ImportantNotice extends StatefulWidget {
   @override
@@ -51,7 +53,12 @@ class _ImportantNoticeState extends State<ImportantNotice > {
             ),
             RawMaterialButton(
               onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditions()));
+                if(authBloc.user.termsAccepted == null){
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditions()));
+                }else{
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
+                }
+
               },
               child: Container(
                 decoration: BoxDecoration(

@@ -21,7 +21,7 @@ class SignIn extends StatefulWidget {
   _SignInState createState() => _SignInState();
 }
 
-class _SignInState extends State<SignIn> {
+class _SignInState extends State<SignIn> with TickerProviderStateMixin {
 
   RequestState _requestState;
 
@@ -45,7 +45,7 @@ class _SignInState extends State<SignIn> {
         user.firstName = profile["first_name"];
         user.surName = profile["last_name"];
         user.email = profile["email"];
-        user.fbAccount = SocialAccount(id: profile["id"], token: token, expiry: result.accessToken.expires);
+        user.fbAccount = SocialAccount(accountId: profile["id"], token: token, expiry: result.accessToken.expires);
         var response = await UserProvider.register(user);
         if(response["error"] == null){
           Fluttertoast.showToast(msg: "You have signed up via Facebook");
@@ -83,247 +83,259 @@ class _SignInState extends State<SignIn> {
     return Scaffold(
       backgroundColor: Color(0xffD82B2B),
       body: Center(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 50.0),
-                child: Column(
-                  children: <Widget>[
-                    Container(
-                      margin: EdgeInsets.only(bottom: 25.0),
-                      child: Text(
-                        "Sign Up",
-                        style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    Container(
-                      margin: EdgeInsets.only(bottom: 20.0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4.0),
-                      ),
-                      child: TextFormField(
-                        validator: validateEmail,
-                        controller: _emailAddressController,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                          errorStyle: TextStyle(color: Colors.white),
-                          filled: true,
-                          fillColor: Colors.white,
-                          contentPadding: EdgeInsets.all(15.0),
-                          hintText: 'Enter Email Address',
-                          hintStyle: TextStyle(
-                            color: Color(0xff9d9d9d),
-                          ),
-                          border: InputBorder.none,
+        child: SingleChildScrollView(
+            child: Container(
+              child: Center(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 50.0),
+                        child: Column(
+                          children: <Widget>[
+                            Container(
+                              margin: EdgeInsets.only(bottom: 25.0),
+                              child: Text(
+                                "Sign Up",
+                                style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                            Container(
+                              margin: EdgeInsets.only(bottom: 20.0),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4.0),
+                              ),
+                              child: TextFormField(
+                                validator: validateEmail,
+                                controller: _emailAddressController,
+                                keyboardType: TextInputType.emailAddress,
+                                decoration: InputDecoration(
+                                  errorStyle: TextStyle(color: Colors.white),
+                                  filled: true,
+                                  fillColor: Colors.white,
+                                  contentPadding: EdgeInsets.all(15.0),
+                                  hintText: 'Enter Email Address',
+                                  hintStyle: TextStyle(
+                                    color: Color(0xff9d9d9d),
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Container(
+                              margin: EdgeInsets.only(bottom: 25.0),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4.0),
+                              ),
+                              child: TextFormField(
+                                validator: (value){
+                                  if(value == ""){
+                                    return "Please enter Password";
+                                  }
+                                  return null;
+                                },
+                                controller: _passwordController,
+                                obscureText: true,
+                                decoration: InputDecoration(
+                                  errorStyle: TextStyle(color: Colors.white),
+                                  filled: true,
+                                  fillColor: Colors.white,
+                                  contentPadding: EdgeInsets.all(15.0),
+                                  hintText: 'Enter Password',
+                                  hintStyle: TextStyle(
+                                    color: Color(0xff9d9d9d),
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ),
-                    Container(
-                      margin: EdgeInsets.only(bottom: 25.0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4.0),
-                      ),
-                      child: TextFormField(
-                        validator: (value){
-                          if(value == ""){
-                            return "Please enter Password";
-                          }
-                          return null;
-                        },
-                        controller: _passwordController,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          errorStyle: TextStyle(color: Colors.white),
-                          filled: true,
-                          fillColor: Colors.white,
-                          contentPadding: EdgeInsets.all(15.0),
-                          hintText: 'Enter Password',
-                          hintStyle: TextStyle(
-                            color: Color(0xff9d9d9d),
-                          ),
-                          border: InputBorder.none,
+                      Container(
+                        margin: EdgeInsets.only(bottom: 25.0),
+                        child: Text(
+                          "OR",
+                          style: TextStyle(fontSize: 30.0, color: Colors.white, fontWeight: FontWeight.bold),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                margin: EdgeInsets.only(bottom: 25.0),
-                child: Text(
-                  "OR",
-                  style: TextStyle(fontSize: 30.0, color: Colors.white, fontWeight: FontWeight.bold),
-                ),
-              ),
-              Container(
-                margin: EdgeInsets.only(bottom: 25.0),
-                child: Column(
-                  children: <Widget>[
-                    RawMaterialButton(
-                      onPressed: (){
-                        this.fbLogin();
-                      },
-                      child: Container(
-                          width: 250.0,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(4.0),
-                            color: Color(0xff3b5998),
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            vertical: 15.0,),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              Icon(FontAwesomeIcons.facebookF, color: Colors.white, size: 16.0,),
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 5.0),
-                              ),
-                              Text(
-                                "Sign up with Facebook",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 13.0),
-                              ),
-                            ],
-                          )),
-                    ),
-                    Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                    RawMaterialButton(
-                      onPressed: (){},
-                      child: Container(
-                          width: 250.0,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(4.0),
-                            color: Color(0xff1DADEB),
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            vertical: 15.0,),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              Icon(FontAwesomeIcons.twitter, color: Colors.white, size: 16.0,),
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 5.0),
-                              ),
-                              Text(
-                                "Sign up with Twitter",
-                                style: TextStyle(
-                                    color: Colors.white, fontSize: 13.0),
-                              ),
-                            ],
-                          )),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                margin: EdgeInsets.only(bottom: 25.0),
-                child: RichText(
-                  text: TextSpan(
-                    children: <TextSpan>[
-                      TextSpan(
-                          text: 'Already have an account?',
-                          style: TextStyle(color: Colors.white, fontFamily: "Helvetica")),
-                      TextSpan(
-                          text: ' Sign In.',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                              fontFamily: "Helvetica"
-                          ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () => Navigator.push(context, MaterialPageRoute(builder: (context) => SignInEmail()))
+                      Container(
+                        margin: EdgeInsets.only(bottom: 25.0),
+                        child: Column(
+                          children: <Widget>[
+                            RawMaterialButton(
+                              onPressed: (){
+                                this.fbLogin();
+                              },
+                              child: Container(
+                                  width: 250.0,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(4.0),
+                                    color: Color(0xff3b5998),
+                                  ),
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 15.0,),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: <Widget>[
+                                      Icon(FontAwesomeIcons.facebookF, color: Colors.white, size: 16.0,),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: 5.0),
+                                      ),
+                                      Text(
+                                        "Sign up with Facebook",
+                                        style: TextStyle(
+                                            color: Colors.white, fontSize: 13.0),
+                                      ),
+                                    ],
+                                  )),
+                            ),
+                            Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+                            RawMaterialButton(
+                              onPressed: (){},
+                              child: Container(
+                                  width: 250.0,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(4.0),
+                                    color: Color(0xff1DADEB),
+                                  ),
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 15.0,),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: <Widget>[
+                                      Icon(FontAwesomeIcons.twitter, color: Colors.white, size: 16.0,),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(horizontal: 5.0),
+                                      ),
+                                      Text(
+                                        "Sign up with Twitter",
+                                        style: TextStyle(
+                                            color: Colors.white, fontSize: 13.0),
+                                      ),
+                                    ],
+                                  )),
+                            ),
+                          ],
+                        ),
                       ),
+                      Container(
+                        margin: EdgeInsets.only(bottom: 25.0),
+                        child: RichText(
+                          text: TextSpan(
+                            children: <TextSpan>[
+                              TextSpan(
+                                  text: 'Already have an account?',
+                                  style: TextStyle(color: Colors.white, fontFamily: "Helvetica")),
+                              TextSpan(
+                                  text: ' Sign In.',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white,
+                                      fontFamily: "Helvetica"
+                                  ),
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () => Navigator.push(context, MaterialPageRoute(builder: (context) => SignInEmail()))
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                          child: RawMaterialButton(
+                            onPressed: _requestState == RequestState.WAITING? null : () async {
+                              if(_formKey.currentState.validate()){
+                                user.email = _emailAddressController.text;
+                                user.password = _passwordController.text;
+                                this.setState((){
+                                  _requestState = RequestState.WAITING;
+                                });
+                                Map response = await UserProvider.register(user);
+
+                                if(response != null){
+                                  if(response["error"] == null){
+                                    //success
+                                    Fluttertoast.showToast(
+                                        msg: "Successfully registered",
+                                        toastLength: Toast.LENGTH_SHORT,
+                                        gravity: ToastGravity.CENTER,
+                                        timeInSecForIos: 1,
+                                        backgroundColor: Colors.green,
+                                        textColor: Colors.white,
+                                        fontSize: 16.0
+                                    );
+                                    this.setState((){
+                                      _requestState = RequestState.SUCCESS;
+                                    });
+                                    Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+                                  }else{
+                                    Fluttertoast.showToast(
+                                        msg: response["error"],
+                                        toastLength: Toast.LENGTH_SHORT,
+                                        gravity: ToastGravity.CENTER,
+                                        timeInSecForIos: 1,
+                                        backgroundColor: Colors.red,
+                                        textColor: Colors.white,
+                                        fontSize: 16.0
+                                    );
+                                    this.setState((){
+                                      _requestState = RequestState.ERROR;
+                                    });
+
+                                  }
+                                }else{
+                                  this.setState((){
+                                    _requestState = RequestState.ERROR;
+                                  });
+                                }
+                              }
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4.0),
+                                color: Colors.white,
+                              ),
+                              padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Text(
+                                    "Submit",
+                                    style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                                  ),
+                                  Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                                  _requestState == RequestState.WAITING ?
+                                  Container(
+                                    width: 15.0,
+                                    height: 15.0,
+                                    child: CircularProgressIndicator(
+                                      backgroundColor: Colors.red,
+                                      strokeWidth: 2.0,
+                                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                    ),
+                                  ) :
+                                  Container()
+                                ],
+                              ),
+                            ),
+                          )
+                      )
                     ],
                   ),
                 ),
               ),
-              Container(
-                  child: RawMaterialButton(
-                    onPressed: _requestState == RequestState.WAITING? null : () async {
-                      if(_formKey.currentState.validate()){
-                        user.email = _emailAddressController.text;
-                        user.password = _passwordController.text;
-                        this.setState((){
-                          _requestState = RequestState.WAITING;
-                        });
-                        Map response = await UserProvider.register(user);
-
-                        if(response != null){
-                          if(response["error"] == null){
-                            //success
-                            Fluttertoast.showToast(
-                                msg: "Successfully registered",
-                                toastLength: Toast.LENGTH_SHORT,
-                                gravity: ToastGravity.CENTER,
-                                timeInSecForIos: 1,
-                                backgroundColor: Colors.green,
-                                textColor: Colors.white,
-                                fontSize: 16.0
-                            );
-                            this.setState((){
-                              _requestState = RequestState.SUCCESS;
-                            });
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
-                          }else{
-                            Fluttertoast.showToast(
-                                msg: response["error"],
-                                toastLength: Toast.LENGTH_SHORT,
-                                gravity: ToastGravity.CENTER,
-                                timeInSecForIos: 1,
-                                backgroundColor: Colors.red,
-                                textColor: Colors.white,
-                                fontSize: 16.0
-                            );
-                            this.setState((){
-                              _requestState = RequestState.ERROR;
-                            });
-
-                          }
-                        }else{
-                          this.setState((){
-                            _requestState = RequestState.ERROR;
-                          });
-                        }
-                      }
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4.0),
-                        color: Colors.white,
-                      ),
-                      padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Text(
-                            "Submit",
-                            style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
-                          ),
-                          Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
-                          _requestState == RequestState.WAITING ?
-                          Container(
-                            width: 15.0,
-                            height: 15.0,
-                            child: CircularProgressIndicator(
-                              backgroundColor: Colors.red,
-                              strokeWidth: 2.0,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          ) :
-                          Container()
-                        ],
-                      ),
-                    ),
-                  )
-              )
-            ],
-          ),
+            )
         ),
       ),
     );

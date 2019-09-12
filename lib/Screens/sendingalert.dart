@@ -21,11 +21,16 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
     // TODO: implement initState
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 5000),
+      duration: const Duration(milliseconds: 1000),
       vsync: this,
     );
 
     _controller.forward();
+    _controller.addStatusListener((status){
+      if(status == AnimationStatus.completed){
+        _controller.repeat();
+      }
+    });
     timer = Timer.periodic(Duration(seconds: 1), (timer){
       if(counter <= 1){
         timer.cancel();
@@ -59,21 +64,21 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
             children: <Widget>[
               Stack(
                 children: <Widget>[
-                  
                    Positioned(
                       top: 0,
-                      left: 140,
+                      left: 0,
+                      right: 0,
+                      bottom: 50.0,
                       child: RotationTransition(
                         turns: Tween(begin: 0.0, end: 1.0).animate(_controller),
-                        child: SizedBox(
-                          width: 300,
-                          height: 300,
-                          child: Image.asset("assets/loader.png", fit: BoxFit.contain,
+                        child: Container(
+                          width: 100.0,
+                          height: 100.0,
+                          child: Image.asset("assets/new_loader.png", fit: BoxFit.contain,
                           ),
                         ),
                       ),
                     ),
-
                   Container(
                     margin: EdgeInsets.only(bottom: 60.0),
                     padding: EdgeInsets.all(40.0),

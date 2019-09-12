@@ -3,8 +3,6 @@ import 'package:http/http.dart' as http;
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:alert_app/config.dart';
 import 'dart:convert';
-import 'package:alert_app/models/Event.dart';
-import 'package:alert_app/models/Participant.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter/material.dart';
 
@@ -69,9 +67,6 @@ class ApiProvider{
               fontSize: 16.0
           );
         }
-
-
-
       print(e);
     }
   }

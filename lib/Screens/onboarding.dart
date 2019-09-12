@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'createprofile.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'home.dart';
 
 class Onboarding extends StatefulWidget {
   @override
@@ -195,7 +196,12 @@ class _OnboardingState extends State<Onboarding > {
                 margin: EdgeInsets.only(bottom: 40.0),
                 child: RawMaterialButton(
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => Createprofile()));
+                    if(authBloc.user.firstName == null){
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => Createprofile()));
+                    }else{
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                    }
+
                   },
                   child: Container(
                     decoration: BoxDecoration(
