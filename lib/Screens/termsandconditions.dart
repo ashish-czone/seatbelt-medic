@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'onboarding.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 
@@ -28,13 +29,13 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
       _requestState = RequestState.WAITING;
     });
 
-    var response = await UserProvider.(country);
+    var response = await UserProvider.postTermAndCondittion(termAndCondittion);
     if (response["error"] == null) {
       this.setState(() {
         _requestState = RequestState.SUCCESS;
       });
       Navigator.push(context, MaterialPageRoute(
-          builder: (context) => SplashScreen()));
+          builder: (context) => Onboarding()));
     }
     else {
       this.setState(() {
@@ -105,9 +106,14 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                           ),
                         ),
                         RawMaterialButton(
-                          onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
+                          onPressed:  _requestState == RequestState.WAITING? null : () async{
+                            this.termAndCondittion(true);
+                            //Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen()));
                           },
+
+//                          onPressed: () {
+//                            Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
+//                          },
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(4.0),
