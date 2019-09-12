@@ -151,7 +151,7 @@ app.post("/reset/:token", userController.postReset);
 app.get("/validateToken/:token", userController.validateToken);
 app.get("/validateCode/:code", passport.authenticate("jwt", { session: false }), userController.validateCode);
 app.post("/updateprofile", passport.authenticate("jwt", { session: false }), userController.postUpdateProfile);
-app.post("/termandcondition", passport.authenticate("jwt", { session: false }), userController.postTermAndCondittion);
+app.post("/termAndCondittion", passport.authenticate("jwt", { session: false }), userController.postTermAndCondittion);
 app.post("/account/password", passport.authenticate("jwt", { session: false }), userController.postUpdatePassword);
 app.get("/account/downloadPDF", userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
