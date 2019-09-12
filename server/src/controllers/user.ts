@@ -175,7 +175,9 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
     
     
 
-    User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
+    User.findByIdAndUpdate(req.user.id, {
+        termsAccepted: new Date().toISOString()
+    }, (err, user: UserDocument) => {
         if(err){
             res.json({error: err});
         }else{
