@@ -119,7 +119,7 @@ class _OnboardingState extends State<Onboarding > {
                           ),
                           Container(
                             child: Text(
-                              "Export and print your infomation and fill in you Medi-Wallet card found in your packing",
+                              "Export and print your infomation or fill in you Medi-Wallet card found in your packing",
                               textAlign: TextAlign.center,
                               style: TextStyle(fontSize: 20.0, color: Color(0x70373a3c)),
                             ),
