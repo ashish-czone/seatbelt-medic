@@ -244,7 +244,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -290,7 +293,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -338,7 +344,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -386,7 +395,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -628,7 +640,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                               format: format,
                                               onShowPicker: (context,
@@ -697,7 +712,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -1045,7 +1063,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -1192,7 +1213,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -1233,7 +1257,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -1384,7 +1411,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
-                                                border: InputBorder.none,
+                                                border: OutlineInputBorder(
+                                                  borderRadius: BorderRadius.all(Radius.circular(4.0),
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),
