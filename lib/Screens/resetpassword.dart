@@ -96,7 +96,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                               ),
                             ),
                             Container(
-                              margin: EdgeInsets.only(bottom: 10.0),
+                              margin: EdgeInsets.only(bottom: 40.0),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
                               ),
@@ -118,11 +118,6 @@ class _ResetPasswordState extends State<ResetPassword> {
                                   ),
                                 ),
                               ),
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(bottom: 40.0),
-                              child: Text("*Passwords do not match",
-                                style: TextStyle(color: Colors.white, fontSize: 14.0),),
                             ),
                             Container(
                               child: RawMaterialButton(
@@ -166,7 +161,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: <Widget>[
                                       Text(
-                                        "Send",
+                                        "Submit",
                                         style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                                       ),
                                       Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
