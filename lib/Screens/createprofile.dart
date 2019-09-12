@@ -1328,6 +1328,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       },
                                     ),
                                     MultipleEntries(
+                                      icon: 'assets/steth_icon.svg',
                                       label: "Medical Condition/s",
                                       note:
                                           "Add medical conditions for an accurate record",
@@ -1344,6 +1345,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       },
                                     ),
                                     MultipleEntries(
+                                      icon: 'assets/container_icon.svg',
                                       label: "Your Medication",
                                       note:
                                           "List ALL the medication you are currently taking",
@@ -1783,6 +1785,7 @@ class MultipleEntries extends StatefulWidget {
   final String label;
   final String note;
   final String hintText;
+  final String icon;
   final List<String> entries;
 
   MultipleEntries(
@@ -1791,7 +1794,8 @@ class MultipleEntries extends StatefulWidget {
       this.label,
       this.note,
       this.hintText,
-      this.entries});
+      this.entries,
+      this.icon});
 
   @override
   _MultipleEntriesState createState() => _MultipleEntriesState();
@@ -1822,11 +1826,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
             child:
             Row(
               children: <Widget>[
-                SvgPicture.asset("assets/steth_icon.svg"),
-                Padding(
-                    padding:
-                    EdgeInsets.symmetric(
-                        horizontal: 5.0)),
+                widget.icon != null? Container( padding: EdgeInsets.only(right: 10.0), child: SvgPicture.asset(widget.icon),): Container(),
                 Text(
                   widget.label,
                   style: TextStyle(color: Color(0xb3373a3c), fontSize: 16.0),
