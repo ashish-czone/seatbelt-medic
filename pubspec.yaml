@@ -80,3 +80,7 @@ flutter:
     - assets/location_pin.svg
     - assets/map.png
     - assets/share.png
+    - assets/alert_icon.svg
+    - assets/profile_icon.svg
+    - assets/setting_icon.svg
+    - assets/contact_icon.svg
