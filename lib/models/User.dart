@@ -61,6 +61,7 @@ class User {
   Map<String, dynamic> settings = Map();
   String country;
   DateTime purchaseCodeValidated;
+  DateTime termsAccepted;
   DateTime profileAdded;
 
   User({
@@ -87,6 +88,9 @@ class User {
   this.additionalInfo,
   this.fbAccount,
   this.profileAdded,
+  this.termsAccepted,
+  this.purchaseCodeValidated,
+  this.country
   });
 
   /// A necessary factory constructor for creating a new User instance

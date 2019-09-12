@@ -61,5 +61,9 @@ class UserProvider {
     return response;
   }
 
+  static Future<Map> downloadPDF(String code) async {
+    Map response = await ApiProvider.get("account/downloadPDF");
+    return response;
+  }
 
 }

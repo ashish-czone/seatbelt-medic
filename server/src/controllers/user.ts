@@ -444,11 +444,18 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
     
 };
 
+export const viewProfile = (req: Request, res: Response, next: NextFunction) => {
+    res.render("account/pdf", {
+        user: {
+            email: "test@test.com"
+        }
+    });
+}
 
 export const downloadPDF = async(req: Request, res: Response, next: NextFunction) => {
     const browser = await puppeteer.launch({ headless: true });
   const page = await browser.newPage();
-  await page.goto('https://news.ycombinator.com', {waitUntil: 'networkidle2'});
+  await page.goto('http://localhost:3000/account/viewProfile', {waitUntil: 'networkidle2'});
   const pdf = await page.pdf({path: 'hn.pdf', format: 'A4'});
 
   await browser.close();

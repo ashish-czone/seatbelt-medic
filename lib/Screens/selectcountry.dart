@@ -70,7 +70,17 @@ class _SelectCountryState extends State<SelectCountry > {
             Container(
               child: Column(
                 children: <Widget>[
-
+                  _requestState == RequestState.WAITING ?
+                  Container(
+                    width: 15.0,
+                    height: 15.0,
+                    child: CircularProgressIndicator(
+                      backgroundColor: Colors.red,
+                      strokeWidth: 2.0,
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    ),
+                  ) :
+                  Container(),
                   RawMaterialButton(
                     onPressed:  _requestState == RequestState.WAITING? null : () async{
                       this.updateCountry("North America");
@@ -92,17 +102,7 @@ class _SelectCountryState extends State<SelectCountry > {
                             style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                           ),
                           Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
-                          _requestState == RequestState.WAITING ?
-                          Container(
-                            width: 15.0,
-                            height: 15.0,
-                            child: CircularProgressIndicator(
-                              backgroundColor: Colors.red,
-                              strokeWidth: 2.0,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          ) :
-                          Container()
+
                         ],
                       ),
 
@@ -130,17 +130,7 @@ class _SelectCountryState extends State<SelectCountry > {
                             style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                           ),
                           Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
-                          _requestState == RequestState.WAITING ?
-                          Container(
-                            width: 15.0,
-                            height: 15.0,
-                            child: CircularProgressIndicator(
-                              backgroundColor: Colors.red,
-                              strokeWidth: 2.0,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          ) :
-                          Container()
+
                         ],
                       ),
 

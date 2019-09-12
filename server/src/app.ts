@@ -78,7 +78,7 @@ mongoose.connect(mongoUrl, { useNewUrlParser: true} ).then(
 // Express configuration
 app.set("port", process.env.PORT || 3000);
 app.set("views", path.join(__dirname, "../views"));
-app.set("view engine", "pug");
+app.set("view engine", "ejs");
 app.use(compression());
 app.use(bodyParser.json({limit: "50mb"}));
 app.use(bodyParser.urlencoded({ extended: true, limit: "50mb" }));
@@ -153,7 +153,7 @@ app.get("/validateCode/:code", passport.authenticate("jwt", { session: false }),
 app.post("/updateprofile", passport.authenticate("jwt", { session: false }), userController.postUpdateProfile);
 app.post("/account/password", passport.authenticate("jwt", { session: false }), userController.postUpdatePassword);
 app.get("/account/downloadPDF", userController.downloadPDF);
-
+app.get("/account/viewProfile", userController.viewProfile);
 
 //fileupload
 var storage =   multer.diskStorage({

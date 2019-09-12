@@ -6,6 +6,9 @@ import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'purchasecode.dart';
+import 'selectcountry.dart';
+import 'splashscreen.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 enum RequestState{
   WAITING,
@@ -39,6 +42,16 @@ class _SignInEmailState extends State<SignInEmail> {
       return 'Enter valid Email Address';
     else
       return null;
+  }
+
+  Widget getNextScreen(){
+    if(authBloc.user.purchaseCodeValidated == null){
+      return PurchaseCode();
+    }else if(authBloc.user.country == null) {
+      return SelectCountry();
+    }else{
+      return SplashScreen();
+    }
   }
 
   @override
