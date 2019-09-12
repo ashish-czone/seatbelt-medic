@@ -69,10 +69,8 @@ class UserProvider {
   }
 
 
-  static Future<Map> postTermAndCondittion( ) async {
-    Map response = await ApiProvider.post("termAndCondittion", {
-      "termsAccepted": true
-    });
+  static Future<Map> postTermAndCondittion() async {
+    Map response = await ApiProvider.post("termAndCondittion", {});
     return response;
   }
 
