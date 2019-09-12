@@ -60,7 +60,8 @@ User _$UserFromJson(Map<String, dynamic> json) {
       purchaseCodeValidated: json['purchaseCodeValidated'] == null
           ? null
           : DateTime.parse(json['purchaseCodeValidated'] as String),
-      country: json['country'] as String)
+      country: json['country'] as String,
+      termAndCondittion: json['termAndCondittion'] as bool)
     ..avatar = json['avatar'] as String
     ..settings = json['settings'] as Map<String, dynamic>;
 }
@@ -83,6 +84,7 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'medicalAidName': instance.medicalAidName,
       'medicalAidNumber': instance.medicalAidNumber,
       'diabetes': instance.diabetes,
+      'termAndCondittion': instance.termAndCondittion,
       'allergies': instance.allergies,
       'medicalConditions': instance.medicalConditions,
       'medications': instance.medications,
