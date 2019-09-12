@@ -152,7 +152,7 @@ app.get("/validateToken/:token", userController.validateToken);
 app.get("/validateCode/:code", passport.authenticate("jwt", { session: false }), userController.validateCode);
 app.post("/updateprofile", passport.authenticate("jwt", { session: false }), userController.postUpdateProfile);
 app.post("/account/password", passport.authenticate("jwt", { session: false }), userController.postUpdatePassword);
-
+app.get("/account/downloadPDF", userController.downloadPDF);
 
 
 //fileupload

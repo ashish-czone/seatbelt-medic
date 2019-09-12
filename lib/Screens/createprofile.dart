@@ -482,7 +482,7 @@ class _CreateprofileState extends State<Createprofile> {
                                               )
                                             : Image.file(
                                                 _image,
-                                                fit: BoxFit.fill,
+                                                fit: BoxFit.cover,
                                               ),
                                       ),
                                     ),

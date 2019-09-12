@@ -11,7 +11,7 @@ import "../config/passport";
 import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
-
+import puppeteer from 'puppeteer';
 /**
  * GET /login
  * Login page.
@@ -443,3 +443,15 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
 
     
 };
+
+
+export const downloadPDF = async(req: Request, res: Response, next: NextFunction) => {
+    const browser = await puppeteer.launch({ headless: true });
+  const page = await browser.newPage();
+  await page.goto('https://news.ycombinator.com', {waitUntil: 'networkidle2'});
+  const pdf = await page.pdf({path: 'hn.pdf', format: 'A4'});
+
+  await browser.close();
+  res.set({ 'Content-Type': 'application/pdf', 'Content-Length': pdf.length })
+	res.send(pdf)
+}
