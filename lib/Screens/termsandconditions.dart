@@ -29,7 +29,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
       _requestState = RequestState.WAITING;
     });
 
-    var response = await UserProvider.postTermAndCondittion(termAndCondittion);
+    var response = await UserProvider.postTermAndCondittion();
     if (response["error"] == null) {
       this.setState(() {
         _requestState = RequestState.SUCCESS;
@@ -108,12 +108,8 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                         RawMaterialButton(
                           onPressed:  _requestState == RequestState.WAITING? null : () async{
                             this.termAndCondittion(true);
-                            //Navigator.push(context, MaterialPageRoute(builder: (context) => SplashScreen()));
                           },
 
-//                          onPressed: () {
-//                            Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
-//                          },
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(4.0),
