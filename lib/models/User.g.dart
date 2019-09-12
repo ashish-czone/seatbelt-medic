@@ -36,6 +36,7 @@ User _$UserFromJson(Map<String, dynamic> json) {
       weight: json['weight'] as String,
       bloodType: json['bloodType'] as String,
       isOrganDonor: json['isOrganDonor'] as String,
+      termAndCondittion: json['termAndCondittion'] as bool,
       religion: json['religion'] as String,
       hasHealthInsurance: json['hasHealthInsurance'] as String,
       medicalAidName: json['medicalAidName'] as String,
@@ -91,6 +92,7 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'fbAccount': instance.fbAccount?.toJson(),
       'settings': instance.settings,
       'country': instance.country,
+      'termAndCondittion': instance.termAndCondittion,
       'purchaseCodeValidated':
           instance.purchaseCodeValidated?.toIso8601String(),
       'termsAccepted': instance.termsAccepted?.toIso8601String(),

@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'onboarding.dart';
+import 'package:alert_app/resources/UserProvider.dart';
+
+
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
 
 class TermsAndConditions extends StatefulWidget {
   @override
@@ -9,7 +18,33 @@ class TermsAndConditions extends StatefulWidget {
 
 class _TermsAndConditionsState extends State<TermsAndConditions > {
 
-  bool termAndCondition = false;
+  RequestState _requestState;
+
+  Future termAndCondittion(bool termAndCondittion) async {
+
+
+
+    this.setState((){
+      _requestState = RequestState.WAITING;
+    });
+
+    var response = await UserProvider.(country);
+    if (response["error"] == null) {
+      this.setState(() {
+        _requestState = RequestState.SUCCESS;
+      });
+      Navigator.push(context, MaterialPageRoute(
+          builder: (context) => SplashScreen()));
+    }
+    else {
+      this.setState(() {
+        _requestState = RequestState.ERROR;
+      });
+      Fluttertoast.showToast(msg: response["error"]);
+    }
+  }
+
+
 
   @override
   Widget build(BuildContext context) {
