@@ -160,6 +160,51 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
     
 };
 
+//postTermAndCondittion
+
+
+export const postTermAndCondittion = async(req: Request, res: Response, next: NextFunction) => {
+    //check("email", "Please enter a valid email address.").isEmail();
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    sanitize("email").normalizeEmail({ gmail_remove_dots: false });
+
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        res.json({"errors": errors});
+        return;
+    }
+
+    if(req.body.avatar){
+        var img = req.body.avatar;
+        var realFile = Buffer.from(img,"base64");
+        var lowerCase = img.toLowerCase();
+        var extension = undefined;
+        if (lowerCase.indexOf("png") !== -1) extension = "png";
+        else if (lowerCase.indexOf("jpg") !== -1 || lowerCase.indexOf("jpeg") !== -1)
+            extension = "jpg";
+        var name = (new Date()).toISOString()+"."+extension;
+        req.body.avatar = "images/"+name;
+        await fs.writeFile("./src/public/images/"+name, realFile, function(err: any) {
+            if(!err){
+                req.body.avatar = name;
+            }
+        });
+    }
+    
+
+    User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
+        if(err){
+            res.json({error: err});
+        }else{
+            res.json({success: true});
+        }
+    });
+    
+};
+
+
+
 /**
  * POST /account/password
  * Update current password.

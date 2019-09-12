@@ -3,6 +3,7 @@ import 'package:alert_app/bloc/AuthBloc.dart';
 import 'ApiProvider.dart';
 import 'dart:io';
 
+
 class UserProvider {
 
   static Future<Map> updateProfile(User user) async {
@@ -62,10 +63,18 @@ class UserProvider {
     return response;
   }
 
-  static Future<File> downloadPDF() async {
-    File response = await ApiProvider.downloadFile("account/downloadPDF", "profile.pdf");
+  static Future<void> downloadPDF() async {
+    await ApiProvider.downloadFile("account/downloadPDF", "profile.pdf");
+
+  }
+
+
+  static Future<Map> postTermAndCondittion(bool termAndCondittion ) async {
+    Map response = await ApiProvider.post("termAndCondittion", {
+      "termAndCondittion": termAndCondittion
+    });
     return response;
   }
-  
+
 
 }

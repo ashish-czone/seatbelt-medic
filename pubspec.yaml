@@ -86,3 +86,7 @@ flutter:
     - assets/profile_icon.svg
     - assets/setting_icon.svg
     - assets/contact_icon.svg
+    - assets/heart_icon.svg
+    - assets/briefcase_icon.svg
+    - assets/steth_icon.svg
+    - assets/container_icon.svg

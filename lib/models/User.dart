@@ -52,6 +52,7 @@ class User {
   String medicalAidName;
   String medicalAidNumber;
   String diabetes;
+  bool termAndCondittion;
   List<String> allergies = List();
   List<String> medicalConditions = List();
   List<String> medications = List();
@@ -90,7 +91,8 @@ class User {
   this.profileAdded,
   this.termsAccepted,
   this.purchaseCodeValidated,
-  this.country
+  this.country,
+  this.termAndCondittion,
   });
 
   /// A necessary factory constructor for creating a new User instance
