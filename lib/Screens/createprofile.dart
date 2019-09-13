@@ -1460,6 +1460,9 @@ class _CreateprofileState extends State<Createprofile> {
                                             "isOrganDonor":isOrganDonor,
                                             "religion":
                                                 _religionController.text,
+                                              "medicalConditions":user.medicalConditions,
+                                              "allergies":user.allergies,
+                                              "medications":user.medications,
                                             "hasHealthInsurance":
                                                 hasHealthInsurance,
                                             "medicalAidName":
