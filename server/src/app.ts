@@ -154,6 +154,7 @@ app.post("/updateprofile", passport.authenticate("jwt", { session: false }), use
 app.post("/account/password", passport.authenticate("jwt", { session: false }), userController.postUpdatePassword);
 app.get("/account/downloadPDF", userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
+app.post("/account/termAndConditionValue", userController.termAndCondition);
 
 //fileupload
 var storage =   multer.diskStorage({
