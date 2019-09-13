@@ -6,40 +6,21 @@ import 'package:permission_handler/permission_handler.dart';
 import 'dart:io';
 import 'package:alert_app/config.dart';
 
-void main() {
-  runApp(new MyApp());
-}
 
-class MyApp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final platform = Theme.of(context).platform;
 
-    return new MaterialApp(
-      title: 'Flutter Demo',
-      theme: new ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: new MyHomePage(
-        title: 'Downloader',
-        platform: platform,
-      ),
-    );
-  }
-}
 
-class MyHomePage extends StatefulWidget {
+class Downloader extends StatefulWidget {
   final TargetPlatform platform;
 
-  MyHomePage({Key key, this.title, this.platform}) : super(key: key);
+  Downloader({Key key, this.title, this.platform}) : super(key: key);
 
   final String title;
 
   @override
-  _MyHomePageState createState() => new _MyHomePageState();
+  _DownloaderState createState() => new _DownloaderState();
 }
 
-class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
+class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   final _documents = [
     {
       'name': 'Profile PDF',
@@ -137,17 +118,14 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return new Scaffold(
-      appBar: new AppBar(
-        title: new Text(widget.title),
-      ),
-      body: Builder(
+    return Builder(
           builder: (context) => _isLoading
               ? new Center(
             child: new CircularProgressIndicator(),
           )
               : _permissisonReady
               ? new Container(
+            height: 200,
             child: new ListView(
               padding: const EdgeInsets.symmetric(vertical: 16.0),
               children: _items
@@ -271,7 +249,7 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
                 ],
               ),
             ),
-          )),
+          )
     );
   }
 
