@@ -154,9 +154,9 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
         if(err){
             res.json({error: err});
         }else{
-            res.json({success: true});
+            res.json({user:user});
         }
-    });
+    }).exec();
     
 };
 
@@ -181,7 +181,7 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
         if(err){
             res.json({error: err});
         }else{
-            res.json({success: true});
+            res.json({success: true,user:user});
         }
     });
     

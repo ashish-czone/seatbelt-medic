@@ -24,8 +24,6 @@ class _SelectCountryState extends State<SelectCountry > {
 
   Future updateCountry(String country) async {
 
-
-
       this.setState((){
         _requestState = RequestState.WAITING;
       });
