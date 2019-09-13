@@ -1444,41 +1444,70 @@ class _CreateprofileState extends State<Createprofile> {
                                       : () async {
                                           if (_formKey.currentState
                                               .validate()) {
-                                            user.firstName =
-                                                _firstNameController.text;
-                                            user.surName =
-                                                _surNameController.text;
-                                            user.email = _emailController.text;
-                                            user.mobileNumber =
-                                                _mobileNumberController.text;
-                                            user.identityNumber =
-                                                _identityNumberController.text;
-                                            user.gender = gender;
-                                            user.height = height;
-                                            user.weight = weight;
-                                            user.dob = profileDob;
-                                            user.bloodType = bloodType;
-                                            user.isOrganDonor = isOrganDonor;
-                                            user.religion =
-                                                _religionController.text;
-                                            user.hasHealthInsurance =
-                                                hasHealthInsurance;
-                                            user.medicalAidName =
-                                                _medicalAidNameController.text;
-                                            user.medicalAidNumber =
+                                            Map<String, dynamic> formData = {
+                                            "firstName": _firstNameController.text,
+                                            "surName":  _surNameController.text,
+                                            "email":_emailController.text,
+                                            "mobileNumber":
+                                                _mobileNumberController.text,
+                                            "identityNumber":
+                                                _identityNumberController.text,
+                                            "gender":gender,
+                                            "height":height,
+                                            "weight": weight,
+                                            "dob":profileDob?.toIso8601String(),
+                                            "bloodType":bloodType,
+                                            "isOrganDonor":isOrganDonor,
+                                            "religion":
+                                                _religionController.text,
+                                            "hasHealthInsurance":
+                                                hasHealthInsurance,
+                                            "medicalAidName":
+                                                _medicalAidNameController.text,
+                                            "medicalAidNumber":
                                                 _medicalAidNumberController
-                                                    .text;
-                                            user.diabetes = diabetes;
-                                            user.additionalInfo =
-                                                _additionalInfoController.text;
-                                            user.avatar = base64Encode(
-                                                _image.readAsBytesSync());
+                                                    .text,
+                                            "diabetes":diabetes,
+                                            "additionalInfo":
+                                                _additionalInfoController.text,
+                                            "avatar":base64Encode(
+                                                _image.readAsBytesSync())
+                                            };
+//                                            user.firstName =
+//                                                _firstNameController.text;
+//                                            user.surName =
+//                                                _surNameController.text;
+//                                            user.email = _emailController.text;
+//                                            user.mobileNumber =
+//                                                _mobileNumberController.text;
+//                                            user.identityNumber =
+//                                                _identityNumberController.text;
+//                                            user.gender = gender;
+//                                            user.height = height;
+//                                            user.weight = weight;
+//                                            user.dob = profileDob;
+//                                            user.bloodType = bloodType;
+//                                            user.isOrganDonor = isOrganDonor;
+//                                            user.religion =
+//                                                _religionController.text;
+//                                            user.hasHealthInsurance =
+//                                                hasHealthInsurance;
+//                                            user.medicalAidName =
+//                                                _medicalAidNameController.text;
+//                                            user.medicalAidNumber =
+//                                                _medicalAidNumberController
+//                                                    .text;
+//                                            user.diabetes = diabetes;
+//                                            user.additionalInfo =
+//                                                _additionalInfoController.text;
+//                                            user.avatar = base64Encode(
+//                                                _image.readAsBytesSync());
                                             this.setState(() {
                                               _requestState =
                                                   RequestState.WAITING;
                                             });
                                             Map response = await UserProvider
-                                                .updateProfile(user);
+                                                .updateProfile(formData);
 
                                             if (response != null) {
                                               if (response["error"] == null) {

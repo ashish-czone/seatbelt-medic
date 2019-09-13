@@ -58,7 +58,9 @@ class User {
   String additionalInfo;
   String avatar;
   SocialAccount fbAccount;
-  Map<String, dynamic> settings = Map();
+  //Map<String, dynamic> settings = Map();
+  String receiveNotificationSetting;
+
   String country;
   DateTime purchaseCodeValidated;
   DateTime termsAccepted;
@@ -92,7 +94,7 @@ class User {
   this.purchaseCodeValidated,
   this.country,
     this.avatar,
-    this.settings
+    this.receiveNotificationSetting
   });
 
   /// A necessary factory constructor for creating a new User instance
