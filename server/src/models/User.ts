@@ -7,6 +7,7 @@ export type UserDocument = mongoose.Document & {
     password: string;
     passwordResetToken: string;
     passwordResetExpires: Date;
+    id:String;
 
     facebook: string;
     tokens: AuthToken[];
@@ -33,6 +34,7 @@ export interface AuthToken {
 const userSchema = new mongoose.Schema({
     email: { type: String, unique: true },
     password: String,
+    id:String,
     passwordResetToken: String,
     passwordResetExpires: Date,
     

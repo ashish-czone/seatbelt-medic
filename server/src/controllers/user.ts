@@ -167,7 +167,6 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
         });
     }
     
-
     User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
         if(err){
             res.json({error: err});
