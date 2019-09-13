@@ -6,8 +6,8 @@ import 'dart:io';
 
 class UserProvider {
 
-  static Future<Map> updateProfile(User user) async {
-    Map response = await ApiProvider.post("updateprofile", user.toJson());
+  static Future<Map> updateProfile(Map formData) async {
+    Map response = await ApiProvider.post("updateprofile", formData);
     return response;
   }
 

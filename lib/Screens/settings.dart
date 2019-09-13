@@ -35,8 +35,10 @@ class _SettingsState extends State<Settings > {
   String dropdownValue = '5 Seconds';
 
   void changeSetting(key, value) async{
-    user.settings[key] = value;
-    Map response = await UserProvider.updateProfile(user);
+    //user.settings[key] = value;
+    Map response = await UserProvider.updateProfile({
+      key: value
+    });
     if(response != null){
       if(response["error"] == null){
         //success
