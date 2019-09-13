@@ -1,3 +1,4 @@
+import 'package:alert_app/ui/ExportPDF.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'startpage.dart';
@@ -1643,12 +1644,20 @@ class _CreateprofileState extends State<Createprofile> {
                                             color: Color(0xb3000000))),
                                     padding: EdgeInsets.symmetric(
                                         vertical: 15.0, horizontal: 30.0),
-                                    child: Text(
-                                      "Export PDF",
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          color: Color(0xb3373a3c),
-                                          fontSize: 20.0),
+                                    child: Row(
+                                      children: <Widget>[
+                                        Text(
+                                          "Export PDF",
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              color: Color(0xb3373a3c),
+                                              fontSize: 20.0),
+                                        ),
+                                        Downloader(
+                                          title: 'Export PDF',
+                                          platform: Theme.of(context).platform,
+                                        )
+                                      ],
                                     ),
                                   ),
                                 ),
