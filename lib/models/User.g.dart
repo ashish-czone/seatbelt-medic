@@ -1,0 +1,98 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'User.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+SocialAccount _$SocialAccountFromJson(Map<String, dynamic> json) {
+  return SocialAccount(
+      accountId: json['accountId'] as String,
+      token: json['token'] as String,
+      expiry: json['expiry'] == null
+          ? null
+          : DateTime.parse(json['expiry'] as String));
+}
+
+Map<String, dynamic> _$SocialAccountToJson(SocialAccount instance) =>
+    <String, dynamic>{
+      'accountId': instance.accountId,
+      'token': instance.token,
+      'expiry': instance.expiry?.toIso8601String()
+    };
+
+User _$UserFromJson(Map<String, dynamic> json) {
+  return User(
+      email: json['email'] as String,
+      password: json['password'] as String,
+      firstName: json['firstName'] as String,
+      surName: json['surName'] as String,
+      mobileNumber: json['mobileNumber'] as String,
+      dob: json['dob'] == null ? null : DateTime.parse(json['dob'] as String),
+      identityNumber: json['identityNumber'] as String,
+      gender: json['gender'] as String,
+      height: json['height'] as String,
+      weight: json['weight'] as String,
+      bloodType: json['bloodType'] as String,
+      isOrganDonor: json['isOrganDonor'] as String,
+      religion: json['religion'] as String,
+      hasHealthInsurance: json['hasHealthInsurance'] as String,
+      medicalAidName: json['medicalAidName'] as String,
+      medicalAidNumber: json['medicalAidNumber'] as String,
+      diabetes: json['diabetes'] as String,
+      allergies: (json['allergies'] as List)?.map((e) => e as String)?.toList(),
+      medicalConditions: (json['medicalConditions'] as List)
+          ?.map((e) => e as String)
+          ?.toList(),
+      medications:
+          (json['medications'] as List)?.map((e) => e as String)?.toList(),
+      additionalInfo: json['additionalInfo'] as String,
+      fbAccount: json['fbAccount'] == null
+          ? null
+          : SocialAccount.fromJson(json['fbAccount'] as Map<String, dynamic>),
+      profileAdded: json['profileAdded'] == null
+          ? null
+          : DateTime.parse(json['profileAdded'] as String),
+      termsAccepted: json['termsAccepted'] == null
+          ? null
+          : DateTime.parse(json['termsAccepted'] as String),
+      purchaseCodeValidated: json['purchaseCodeValidated'] == null
+          ? null
+          : DateTime.parse(json['purchaseCodeValidated'] as String),
+      country: json['country'] as String,
+      avatar: json['avatar'] as String,
+      settings: json['settings'] as Map<String, dynamic>);
+}
+
+Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
+      'email': instance.email,
+      'password': instance.password,
+      'firstName': instance.firstName,
+      'surName': instance.surName,
+      'mobileNumber': instance.mobileNumber,
+      'dob': instance.dob?.toIso8601String(),
+      'identityNumber': instance.identityNumber,
+      'gender': instance.gender,
+      'height': instance.height,
+      'weight': instance.weight,
+      'bloodType': instance.bloodType,
+      'isOrganDonor': instance.isOrganDonor,
+      'religion': instance.religion,
+      'hasHealthInsurance': instance.hasHealthInsurance,
+      'medicalAidName': instance.medicalAidName,
+      'medicalAidNumber': instance.medicalAidNumber,
+      'diabetes': instance.diabetes,
+      'allergies': instance.allergies,
+      'medicalConditions': instance.medicalConditions,
+      'medications': instance.medications,
+      'additionalInfo': instance.additionalInfo,
+      'avatar': instance.avatar,
+      'fbAccount': instance.fbAccount?.toJson(),
+      'settings': instance.settings,
+      'country': instance.country,
+      'purchaseCodeValidated':
+          instance.purchaseCodeValidated?.toIso8601String(),
+      'termsAccepted': instance.termsAccepted?.toIso8601String(),
+      'profileAdded': instance.profileAdded?.toIso8601String()
+    };
