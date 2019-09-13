@@ -82,6 +82,24 @@ export const getSignup = (req: Request, res: Response) => {
     });
 };
 
+export const termAndCondition= (req: Request, res: Response, next: NextFunction) => {
+
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        res.json({"errors": errors});
+        return;
+    }
+    
+    User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
+        if(err){
+            res.json({error: err});
+        }else{
+            res.json({success: true});
+        }
+    });
+}
+
 /**
  * POST /signup
  * Create a new local account.
@@ -154,9 +172,9 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
         if(err){
             res.json({error: err});
         }else{
-            res.json({success: true});
+            res.json({user:user});
         }
-    });
+    }).exec();
     
 };
 
@@ -181,7 +199,7 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
         if(err){
             res.json({error: err});
         }else{
-            res.json({success: true});
+            res.json({success: true,user:user});
         }
     });
     

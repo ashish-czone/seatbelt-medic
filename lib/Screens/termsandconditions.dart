@@ -21,9 +21,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
 
   RequestState _requestState;
 
-  Future termAndCondittion(bool termAndCondittion) async {
-
-
+  Future termAndCondittion() async {
 
     this.setState((){
       _requestState = RequestState.WAITING;
@@ -107,7 +105,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                         ),
                         RawMaterialButton(
                           onPressed:  _requestState == RequestState.WAITING? null : () async{
-                            this.termAndCondittion(true);
+                            this.termAndCondittion();
                           },
 
                           child: Container(
@@ -116,10 +114,29 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                               color: Colors.white,
                             ),
                             padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
-                            child: Text(
-                              "Accept",
-                              style: TextStyle(color: Color(0xff55B2BF), fontSize: 20.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Text(
+                                  "Accept",
+                                  style: TextStyle(color: Color(0xff55B2BF), fontSize: 20.0),
+                                ),
+                                Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                                _requestState == RequestState.WAITING ?
+                                Container(
+                                  width: 15.0,
+                                  height: 15.0,
+                                  child: CircularProgressIndicator(
+                                    backgroundColor: Colors.red,
+                                    strokeWidth: 2.0,
+                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                  ),
+                                ) :
+                                Container()
+                              ],
                             ),
+
                           ),
                         ),
                       ],

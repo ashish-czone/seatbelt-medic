@@ -61,8 +61,8 @@ User _$UserFromJson(Map<String, dynamic> json) {
           ? null
           : DateTime.parse(json['purchaseCodeValidated'] as String),
       country: json['country'] as String,
-      avatar: json['avatar'] as String,
-      settings: json['settings'] as Map<String, dynamic>);
+      avatar: json['avatar'] as String)
+    ..receiveNotificationSetting = json['receiveNotificationSetting'] as String;
 }
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -89,7 +89,8 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'additionalInfo': instance.additionalInfo,
       'avatar': instance.avatar,
       'fbAccount': instance.fbAccount?.toJson(),
-      'settings': instance.settings,
+      'fbAccount': instance.fbAccount?.toJson(),
+      'receiveNotificationSetting': instance.receiveNotificationSetting,
       'country': instance.country,
       'purchaseCodeValidated':
           instance.purchaseCodeValidated?.toIso8601String(),
