@@ -332,10 +332,10 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                             ),
                           )
                       ),
-                      Downloader(
-                        title: 'Export PDF',
-                        platform: Theme.of(context).platform,
-                      )
+//                      Downloader(
+//                        title: 'Export PDF',
+//                        platform: Theme.of(context).platform,
+//                      )
                     ],
                   ),
                 ),
