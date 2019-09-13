@@ -178,6 +178,35 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
     
 };
 
+//postTermAndCondittion
+
+
+export const postTermAndCondittion = async(req: Request, res: Response, next: NextFunction) => {
+    
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        res.json({"errors": errors});
+        return;
+    }
+
+    
+    
+
+    User.findByIdAndUpdate(req.user.id, {
+        termsAccepted: new Date().toISOString()
+    }, (err, user: UserDocument) => {
+        if(err){
+            res.json({error: err});
+        }else{
+            res.json({success: true});
+        }
+    });
+    
+};
+
+
+
 /**
  * POST /account/password
  * Update current password.

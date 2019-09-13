@@ -44,7 +44,8 @@ class _SignInEmailState extends State<SignInEmail> {
       return null;
   }
 
-  Future<Widget> getNextScreen() async {
+  Widget getNextScreen() {
+
     if(authBloc.user.purchaseCodeValidated == null){
       return PurchaseCode();
     }else if(authBloc.user.country == null) {
@@ -142,7 +143,7 @@ class _SignInEmailState extends State<SignInEmail> {
                         text: TextSpan(
                           children: <TextSpan>[
                             TextSpan(
-                                text: 'Forgot our password?',
+                                text: 'Forgot your password?',
                                 style: TextStyle(color: Colors.white, fontFamily: 'Helvetica')),
                             TextSpan(
                                 text: ' Reset.',
@@ -182,7 +183,7 @@ class _SignInEmailState extends State<SignInEmail> {
                                   this.setState((){
                                     _requestState = RequestState.SUCCESS;
                                   });
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => this.getNextScreen()));
                                 }else{
                                   Fluttertoast.showToast(
                                       msg: response["error"],

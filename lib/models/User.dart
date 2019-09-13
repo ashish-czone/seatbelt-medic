@@ -90,7 +90,9 @@ class User {
   this.profileAdded,
   this.termsAccepted,
   this.purchaseCodeValidated,
-  this.country
+  this.country,
+    this.avatar,
+    this.settings
   });
 
   /// A necessary factory constructor for creating a new User instance

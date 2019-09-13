@@ -3,6 +3,7 @@ import 'package:alert_app/Screens/signin.dart';
 import 'config.dart';
 import 'Screens/purchasecode.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
+import 'Screens/settings.dart';
 
 void main() => runApp(MyApp());
 

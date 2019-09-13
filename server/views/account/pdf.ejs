@@ -58,6 +58,7 @@
         }
         .template .wrapper .emergency_info_wrapper {
             background-color: #d82b2b;
+	    -webkit-print-color-adjust: exact;
         }
         .template .wrapper .emergency_info_wrapper .emergency_info_title {
             font-size: 1.25rem;
@@ -130,6 +131,7 @@
         }
         .template .wrapper .what_is_mw_wrapper {
             background-color: #64b7c3;
+	    -webkit-print-color-adjust: exact;
             padding: 1em;
             position: relative;
         }
@@ -150,19 +152,24 @@
             line-height: .9rem;
             color: #fff;
         }
+	.template .wrapper .heading_wrapper {
+		text-align: center;
+	}
         .template .wrapper .heading_wrapper .prevention {
             position: relative;
             text-align: center;
+            display: inline-block;
         }
         .template .wrapper .heading_wrapper .prevention::after {
             position: absolute;
             content: "";
             bottom: 0;
-            left: 135px;
+            left: -48px;
             width: 190px;
             height: 3px;
             z-index: -1;
             background-color: #000;
+	    -webkit-print-color-adjust: exact;
         }
         .template .wrapper .heading_wrapper .prevention h5 {
             display: inline-block;

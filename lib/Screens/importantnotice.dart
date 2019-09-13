@@ -33,7 +33,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
             ),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 30.0),
-              margin: EdgeInsets.only(bottom: 25.0),
+              margin: EdgeInsets.only(bottom: 30.0),
               child: Column(
                 children: <Widget>[
                   Text(

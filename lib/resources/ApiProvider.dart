@@ -5,6 +5,8 @@ import 'package:alert_app/config.dart';
 import 'dart:convert';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 
 class DataList<T> {
   final bool success;
@@ -95,6 +97,34 @@ class ApiProvider{
     }
     return null;
   }
-  
 
+  static Future<void> downloadFile(String url, String filename) async {
+    CustomerAccessToken token = await authBloc.getToken();
+    Map<String, String> headers = {
+      //HttpHeaders.contentTypeHeader: "application/json",
+      //HttpHeaders.acceptHeader: "application/json"
+    };
+    if(token != null){
+      headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
+    }
+    var completeUrl = "${Config.apiUrl}${url}";
+
+    //String dir = (await getApplicationDocumentsDirectory()).path;
+    //File file = new File('$dir/$filename');
+    //await file.writeAsBytes(bytes);
+    var _localPath = (await findLocalPath()) + '/Download';
+    await FlutterDownloader.enqueue(
+        url: completeUrl,
+        headers: headers,
+        savedDir: _localPath,
+        showNotification: true,
+        fileName: filename,
+        openFileFromNotification: true);
+    //return file;
+  }
+
+  static Future<String> findLocalPath() async {
+    final directory = await getApplicationDocumentsDirectory();
+    return directory.path;
+  }
 }
