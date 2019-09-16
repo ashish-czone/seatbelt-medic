@@ -6,8 +6,6 @@ import 'package:permission_handler/permission_handler.dart';
 import 'dart:io';
 import 'package:alert_app/config.dart';
 
-
-
 class Downloader extends StatefulWidget {
   final TargetPlatform platform;
 
@@ -65,72 +63,63 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     return Builder(
           builder: (context) => _isLoading
               ? Center(
-            child: CircularProgressIndicator(),
-          )
+                child: CircularProgressIndicator(),
+                )
               : _permissionReady
               ? Container(
             height: 200,
             child:  Container(
-                padding: EdgeInsets.only(
-                    left: 16.0, right: 8.0),
-                child: InkWell(
+                padding: EdgeInsets.symmetric(horizontal : 8.0),
+                child: GestureDetector(
                   onTap: item.task.status ==
                       DownloadTaskStatus.complete
                       ? () {
                     _openDownloadedFile(item.task)
                         .then((success) {
                       if (!success) {
-                        Scaffold.of(context)
-                            .showSnackBar(SnackBar(
-                            content: Text(
-                                'Cannot open this file')));
+                        Scaffold.of(context).showSnackBar(SnackBar(content: Text('Cannot open this file')));
                       }
                     });
-                  }
-                      : null,
-                  child: _buildActionForTask(
-                                  item.task)
+                  } : null,
+                  child: _buildActionForTask(item.task)
                 ),
               ))
-
               : Container(
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding:
-                    EdgeInsets.symmetric(horizontal: 24.0),
-                    child: Text(
-                      'Please grant accessing storage permission to continue -_-',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: Colors.blueGrey, fontSize: 18.0),
-                    ),
+                 child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10.0),
+                          margin: EdgeInsets.only(bottom: 20.0),
+                          child: Text(
+                            'Please grant accessing storage permission to continue -_-',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: Colors.blueGrey, fontSize: 18.0),
+                          ),
+                        ),
+                        RawMaterialButton(
+                            onPressed: () {
+                              _checkPermission().then((hasGranted) {
+                                setState(() {
+                                  _permissionReady = hasGranted;
+                                });
+                              });
+                            },
+                            child: Text(
+                              'Retry',
+                              style: TextStyle(
+                                  color: Colors.blue,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18.0),
+                            )
+                        )
+                      ],
                   ),
-                  SizedBox(
-                    height: 32.0,
-                  ),
-                  FlatButton(
-                      onPressed: () {
-                        _checkPermission().then((hasGranted) {
-                          setState(() {
-                            _permissionReady = hasGranted;
-                          });
-                        });
-                      },
-                      child: Text(
-                        'Retry',
-                        style: TextStyle(
-                            color: Colors.blue,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20.0),
-                      ))
-                ],
-              ),
-            ),
-          )
+                ),
+           )
     );
   }
 
@@ -235,12 +224,6 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
 
   Future<bool> _openDownloadedFile(_TaskInfo task) {
     return FlutterDownloader.open(taskId: task.taskId);
-  }
-
-  void _delete(_TaskInfo task) async {
-    await FlutterDownloader.remove(taskId: task.taskId, shouldDeleteContent: true);
-    await _prepare();
-    setState(() {});
   }
 
   Future<bool> _checkPermission() async {
