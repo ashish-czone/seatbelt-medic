@@ -1,0 +1,1 @@
+{"version":3,"file":"Course.js","sourceRoot":"","sources":["../../src/models/Course.ts"],"names":[],"mappings":";;;;;AAAA,wDAAgC;AAOhC,MAAM,YAAY,GAAG,IAAI,kBAAQ,CAAC,MAAM,CAAC;IACrC,GAAG,EAAE,MAAM;IACX,UAAU,EAAE,IAAI;CACnB,EAAE,EAAE,UAAU,EAAE,IAAI,EAAE,CAAC,CAAC;AAGZ,QAAA,MAAM,GAAG,kBAAQ,CAAC,KAAK,CAAiB,QAAQ,EAAE,YAAY,CAAC,CAAC"}
