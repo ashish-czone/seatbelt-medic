@@ -128,7 +128,7 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                                   width: 15.0,
                                   height: 15.0,
                                   child: CircularProgressIndicator(
-                                    backgroundColor: Colors.red,
+                                    backgroundColor: Color(0xff55B2BF),
                                     strokeWidth: 2.0,
                                     valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                                   ),
@@ -136,7 +136,6 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                                 Container()
                               ],
                             ),
-
                           ),
                         ),
                       ],
