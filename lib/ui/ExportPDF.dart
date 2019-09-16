@@ -195,7 +195,18 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     if (task.status == DownloadTaskStatus.undefined) {
       return new RawMaterialButton(
         onPressed: () {
-          _requestDownload(task);
+          if(!_permissisonReady){
+            _checkPermission().then((hasGranted) {
+              setState(() {
+                _permissisonReady = hasGranted;
+              });
+              _requestDownload(task);
+            });
+          }else{
+            _requestDownload(task);
+          }
+
+
         },
         child: new Icon(Icons.file_download),
         shape: new CircleBorder(),
