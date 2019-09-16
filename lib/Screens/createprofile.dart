@@ -18,24 +18,6 @@ import 'package:alert_app/config.dart';
 
 enum RequestState { WAITING, SUCCESS, ERROR }
 
-class BasicDateField extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final format = DateFormat("yyyy-MM-dd");
-    return Container(
-        child: DateTimeField(
-      format: format,
-      onShowPicker: (context, currentValue) {
-        return showDatePicker(
-            context: context,
-            firstDate: DateTime(1900),
-            initialDate: currentValue ?? DateTime.now(),
-            lastDate: DateTime(2100));
-      },
-    ));
-  }
-}
-
 class Createprofile extends StatefulWidget {
   @override
   _CreateprofileState createState() => _CreateprofileState();
@@ -962,7 +944,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                   EdgeInsets.only(bottom: 10.0),
                                               child: Row(
                                                 children: <Widget>[
-                                                  SvgPicture.asset("assets/heart_icon.svg"),
+                                                  SvgPicture.asset(
+                                                      "assets/heart_icon.svg"),
                                                   Padding(
                                                       padding:
                                                           EdgeInsets.symmetric(
@@ -1108,7 +1091,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                   EdgeInsets.only(bottom: 10.0),
                                               child: Row(
                                                 children: <Widget>[
-                                                  SvgPicture.asset("assets/briefcase_icon.svg"),
+                                                  SvgPicture.asset(
+                                                      "assets/briefcase_icon.svg"),
                                                   Padding(
                                                       padding:
                                                           EdgeInsets.symmetric(
@@ -1446,36 +1430,43 @@ class _CreateprofileState extends State<Createprofile> {
                                           if (_formKey.currentState
                                               .validate()) {
                                             Map<String, dynamic> formData = {
-                                            "firstName": _firstNameController.text,
-                                            "surName":  _surNameController.text,
-                                            "email":_emailController.text,
-                                            "mobileNumber":
-                                                _mobileNumberController.text,
-                                            "identityNumber":
-                                                _identityNumberController.text,
-                                            "gender":gender,
-                                            "height":height,
-                                            "weight": weight,
-                                            "dob":profileDob?.toIso8601String(),
-                                            "bloodType":bloodType,
-                                            "isOrganDonor":isOrganDonor,
-                                            "religion":
-                                                _religionController.text,
-                                              "medicalConditions":user.medicalConditions,
-                                              "allergies":user.allergies,
-                                              "medications":user.medications,
-                                            "hasHealthInsurance":
-                                                hasHealthInsurance,
-                                            "medicalAidName":
-                                                _medicalAidNameController.text,
-                                            "medicalAidNumber":
-                                                _medicalAidNumberController
-                                                    .text,
-                                            "diabetes":diabetes,
-                                            "additionalInfo":
-                                                _additionalInfoController.text,
-                                            "avatar":base64Encode(
-                                                _image.readAsBytesSync())
+                                              "firstName":
+                                                  _firstNameController.text,
+                                              "surName":
+                                                  _surNameController.text,
+                                              "email": _emailController.text,
+                                              "mobileNumber":
+                                                  _mobileNumberController.text,
+                                              "identityNumber":
+                                                  _identityNumberController
+                                                      .text,
+                                              "gender": gender,
+                                              "height": height,
+                                              "weight": weight,
+                                              "dob":
+                                                  profileDob?.toIso8601String(),
+                                              "bloodType": bloodType,
+                                              "isOrganDonor": isOrganDonor,
+                                              "religion":
+                                                  _religionController.text,
+                                              "medicalConditions":
+                                                  user.medicalConditions,
+                                              "allergies": user.allergies,
+                                              "medications": user.medications,
+                                              "hasHealthInsurance":
+                                                  hasHealthInsurance,
+                                              "medicalAidName":
+                                                  _medicalAidNameController
+                                                      .text,
+                                              "medicalAidNumber":
+                                                  _medicalAidNumberController
+                                                      .text,
+                                              "diabetes": diabetes,
+                                              "additionalInfo":
+                                                  _additionalInfoController
+                                                      .text,
+                                              "avatar": base64Encode(
+                                                  _image.readAsBytesSync())
                                             };
 //                                            user.firstName =
 //                                                _firstNameController.text;
@@ -1864,10 +1855,14 @@ class _MultipleEntriesState extends State<MultipleEntries> {
         children: <Widget>[
           Container(
             padding: EdgeInsets.only(bottom: 10.0),
-            child:
-            Row(
+            child: Row(
               children: <Widget>[
-                widget.icon != null? Container( padding: EdgeInsets.only(right: 10.0), child: SvgPicture.asset(widget.icon),): Container(),
+                widget.icon != null
+                    ? Container(
+                        padding: EdgeInsets.only(right: 10.0),
+                        child: SvgPicture.asset(widget.icon),
+                      )
+                    : Container(),
                 Text(
                   widget.label,
                   style: TextStyle(color: Color(0xb3373a3c), fontSize: 16.0),
@@ -1892,7 +1887,8 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                             color: Color(0xff999999),
                           ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(4.0),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(4.0),
                             ),
                           ),
                         ),
@@ -1967,5 +1963,23 @@ class _MultipleEntriesState extends State<MultipleEntries> {
         ],
       ),
     );
+  }
+}
+
+class BasicDateField extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final format = DateFormat("yyyy-MM-dd");
+    return Container(
+        child: DateTimeField(
+          format: format,
+          onShowPicker: (context, currentValue) {
+            return showDatePicker(
+                context: context,
+                firstDate: DateTime(1900),
+                initialDate: currentValue ?? DateTime.now(),
+                lastDate: DateTime(2100));
+          },
+        ));
   }
 }
