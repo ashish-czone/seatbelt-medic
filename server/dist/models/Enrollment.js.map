@@ -1,0 +1,1 @@
+{"version":3,"file":"Enrollment.js","sourceRoot":"","sources":["../../src/models/Enrollment.ts"],"names":[],"mappings":";;;;;AAAA,wDAAgC;AAQhC,MAAM,gBAAgB,GAAG,IAAI,kBAAQ,CAAC,MAAM,CAAC;IACzC,OAAO,EAAE,MAAM;IACf,KAAK,EAAE,MAAM;IACb,OAAO,EAAE,MAAM;CAClB,EAAE,EAAE,UAAU,EAAE,IAAI,EAAE,CAAC,CAAC;AAGZ,QAAA,UAAU,GAAG,kBAAQ,CAAC,KAAK,CAAqB,YAAY,EAAE,gBAAgB,CAAC,CAAC"}
