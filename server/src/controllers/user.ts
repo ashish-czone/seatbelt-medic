@@ -7,11 +7,11 @@ import { Request, Response, NextFunction, json } from "express";
 import { IVerifyOptions } from "passport-local";
 import { WriteError } from "mongodb";
 import { check, sanitize, validationResult } from "express-validator";
-import "../config/passport.2";
+import "../config/passport";
 import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
-import puppeteer from 'puppeteer';
+import puppeteer from "puppeteer";
 /**
  * GET /login
  * Login page.
@@ -98,7 +98,7 @@ export const termAndCondition= (req: Request, res: Response, next: NextFunction)
             res.json({success: true});
         }
     });
-}
+};
 
 /**
  * POST /signup
@@ -413,11 +413,11 @@ export const getForgot = (req: Request, res: Response) => {
     });
 };
 
-export const getRandomInt = (min: number, max: number):any => {
+export const getRandomInt = (min: number, max: number): any => {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min)) + min; //The maximum is exclusive and the minimum is inclusive
-}
+};
 
 /**
  * POST /forgot
@@ -468,7 +468,7 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
                 }
             });
             const mailOptions = {
-                //to: user.email,
+                to: user.email,
                 from: "hackathon@starter.com",
                 subject: "Reset your password on Hackathon Starter",
                 text: `You are receiving this email because you (or someone else) have requested the reset of the password for your account.\n\n
@@ -496,15 +496,15 @@ export const viewProfile = (req: Request, res: Response, next: NextFunction) => 
             email: "test@test.com"
         }
     });
-}
+};
 
 export const downloadPDF = async(req: Request, res: Response, next: NextFunction) => {
     const browser = await puppeteer.launch({ headless: true });
-  const page = await browser.newPage();
-  await page.goto('http://localhost:3000/account/viewProfile', {waitUntil: 'networkidle2'});
-  const pdf = await page.pdf({path: 'hn.pdf', format: 'A4'});
+    const page = await browser.newPage();
+    await page.goto("http://localhost:3000/account/viewProfile", {waitUntil: "networkidle2"});
+    const pdf = await page.pdf({path: "hn.pdf", format: "A4"});
 
-  await browser.close();
-  res.set({ 'Content-Type': 'application/pdf', 'Content-Length': pdf.length })
-	res.send(pdf)
-}
+    await browser.close();
+    res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
+    res.send(pdf);
+};

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>PDF Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        a, abbr, acronym, address, applet, article, aside, audio, b, big, blockquote, body, canvas, caption, center, cite, code, dd, del, details, dfn, div, dl, dt, em, embed, fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hgroup, html, i, iframe, img, ins, kbd, label, legend, li, mark, menu, nav, object, ol, output, p, pre, q, ruby, s, samp, section, small, span, strike, strong, sub, summary, sup, table, tbody, td, tfoot, th, thead, time, tr, tt, u, ul, var, video {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            vertical-align: baseline;
+        }
+        .mt-2{
+            margin-top: 2rem;
+        }
+        .mb-2{
+            margin-bottom: 2rem;
+        }
+        a{
+            text-decoration: none;
+            color: inherit;
+        }
+        a:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+        .justify-content-center {
+            justify-content: center!important;
+        }
+        .template {
+            margin: 3rem 0;
+        }
+        .template .container{
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+            max-width: 900px;
+        }
+
+        .template .container .row{
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+
+        .template .container .row .col-6{
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+
+        .template .wrapper {
+            border: 1px solid #979797;
+        }
+        .template .wrapper .emergency_info_wrapper {
+            background-color: #d82b2b;
+	    -webkit-print-color-adjust: exact;
+        }
+        .template .wrapper .emergency_info_wrapper .emergency_info_title {
+            font-size: 1.25rem;
+            letter-spacing: .25rem;
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .template .wrapper .emergency_info_wrapper .image_details_wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            padding-bottom: 1rem;
+        }
+        .template .wrapper .emergency_info_wrapper .image_details_wrapper .image {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background-color: #fff;
+        }
+        .template .wrapper .emergency_info_wrapper .image_details_wrapper .details h2 {
+            font-size: 1.25rem;
+            color: #fff;
+        }
+        .template .wrapper .emergency_info_wrapper .image_details_wrapper .details h3 {
+            font-size: .75rem;
+            color: #fff;
+        }
+        .template .wrapper .contact_description_wrapper_1 {
+            padding: 1rem;
+        }
+        .template .wrapper .contact_description_wrapper_1 h4 {
+            font-size: .75rem;
+            color: rgba(55, 58, 60, .7);
+        }
+        .template .wrapper .contact_description_wrapper_2 {
+            padding: 1rem;
+            border-top: 1px solid #dadada;
+            border-bottom: 1px solid #dadada;
+        }
+        .template .wrapper .contact_description_wrapper_2 h4 {
+            font-size: .75rem;
+            color: rgba(55, 58, 60, .7);
+        }
+        .template .wrapper .emergency_contacts_wrapper {
+            padding: 1rem;
+        }
+        .template .wrapper .emergency_contacts_wrapper h3 {
+            font-size: 1.25rem;
+            color: #d82b2b;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1rem;
+        }
+        .template .wrapper .emergency_contacts_wrapper .contact-1{
+            padding-top: .5rem;
+        }
+        .template .wrapper .emergency_contacts_wrapper .contact-1 h4 {
+            font-size: .75rem;
+            color: rgba(55, 58, 60, .7);
+        }
+        .template .wrapper .emergency_contacts_wrapper .contact-2 {
+            padding-top: .5rem;
+        }
+        .template .wrapper .emergency_contacts_wrapper .contact-2 h4 {
+            font-size: .75rem;
+            color: rgba(55, 58, 60, .7);
+        }
+        .template .wrapper .what_is_mw_wrapper {
+            background-color: #64b7c3;
+	    -webkit-print-color-adjust: exact;
+            padding: 1em;
+            position: relative;
+        }
+        .template .wrapper .what_is_mw_wrapper::before {
+            position: absolute;
+            content: '';
+            height: 5rem;
+            width: 10rem;
+            top: -2.5rem;
+            left: 0;
+            background-image: url('http://172.16.0.10:3000/images/strap.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .template .wrapper .what_is_mw_wrapper p {
+            font-size: .75rem;
+            line-height: .9rem;
+            color: #fff;
+        }
+	.template .wrapper .heading_wrapper {
+		text-align: center;
+	}
+        .template .wrapper .heading_wrapper .prevention {
+            position: relative;
+            text-align: center;
+            display: inline-block;
+        }
+        .template .wrapper .heading_wrapper .prevention::after {
+            position: absolute;
+            content: "";
+            bottom: 0;
+            left: -48px;
+            width: 190px;
+            height: 3px;
+            z-index: -1;
+            background-color: #000;
+	    -webkit-print-color-adjust: exact;
+        }
+        .template .wrapper .heading_wrapper .prevention h5 {
+            display: inline-block;
+            color: #d82b2b;
+            font-size: 1rem;
+            font-weight: 700;
+            border-left: .5px solid #d82b2b;
+            border-right: .5px solid #d82b2b;
+            border-bottom: 3px solid #d82b2b;
+            padding: 1rem .5rem .5rem .5rem;
+        }
+        .template .wrapper .heading_wrapper .title {
+            text-align: center;
+            padding: 1rem;
+        }
+        .template .wrapper .heading_wrapper .title .seat h4 {
+            color: #020303;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .template .wrapper .heading_wrapper .title .life {
+            margin-top: .5rem;
+        }
+        .template .wrapper .heading_wrapper .title .life h6 {
+            text-transform: uppercase;
+            letter-spacing: .25rem;
+            font-size: .5rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<section class="template">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-6">
+                <div class="wrapper">
+                    <div class="emergency_info_wrapper">
+                        <h3 class="emergency_info_title">Emergency Information</h3>
+                        <div class="image_details_wrapper">
+                            <div class="image"></div>
+                            <div class="details">
+                                <h2>Alice Johnston</h2>
+                                <h3>Age: 25</h3>
+                                <h3>Gender: Female</h3>
+                                <h3>Date of Birth: 04-11-1994</h3>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="contact_description_wrapper_1">
+                        <h4>Email: <%=user.email%></h4>
+                        <h4> No: 082 894 2637</h4>
+                        <h4>Height: 1.6 m</h4>
+                        <h4>Weight: 60</h4>
+                        <h4>Blood Type: A+</h4>
+                        <h4>Organ Donar: Yes</h4>
+                        <h4>Religion: Catholic</h4>
+                        <h4>Diabetes: Yes</h4>
+                        <h4>Diabetes type: Type 2</h4>
+                    </div>
+                    <div class="contact_description_wrapper_2">
+                        <h4>Medical Aid: Discovery</h4>
+                        <h4>Medical Aid no: 9474292733</h4>
+                        <h4>Medical Conditions: Neck surgery, plates inserted, more medical info here</h4>
+                        <h4>Allergies: Nuts, Fish</h4>
+                        <h4>Your medication: Names of medication here</h4>
+                    </div>
+                    <div class="emergency_contacts_wrapper">
+                        <h3>Emergency Contacts</h3>
+                        <div class="contact-1">
+                            <h4>Sally Weirdo - Friend</h4>
+                            <h4>082 573 2638</h4>
+                        </div>
+                        <div class="contact-2 mb-2">
+                            <h4>John Snow - Brother</h4>
+                            <h4>082 573 2638</h4>
+                        </div>
+                    </div>
+                    <div class="what_is_mw_wrapper">
+                        <p class="mt-2">The Medi-Wallet allows people to save their important medical data in a format that is easily accessible if they are ever in an emergency situation and unable to communicate with FIRST RESPONDERS.</p>
+                    </div>
+                    <div class="heading_wrapper">
+                        <div class="prevention">
+                            <h5>Prevention</h5>
+                        </div>
+                        <div class="title">
+                            <div class="seat">
+                                <h4>Seatbelt Medic</h4>
+                            </div>
+                            <div class="life">
+                                <h6>Life-saving medical info</h6>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

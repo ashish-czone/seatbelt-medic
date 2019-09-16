@@ -18,7 +18,7 @@ const JwtStrategy = passportJwt.Strategy;
 const ExtractJwt = passportJwt.ExtractJwt;
 
 passport.serializeUser<any, any>((user, done) => {
-    done(undefined, user.id);
+    done(undefined, user._id);
 });
 
 passport.deserializeUser((id, done) => {

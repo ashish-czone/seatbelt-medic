@@ -16,37 +16,23 @@ import { MONGODB_URI, SESSION_SECRET } from "./util/secrets";
 const MongoStore = mongo(session);
 
 // Controllers (route handlers)
-import * as homeController from "./controllers/home";
+
 import * as userController from "./controllers/user";
 // import UsersController from './controllers/user';
-import CouponsController from "./controllers/coupons";
-import BranchesController from "./controllers/branch";
-import BatchesController from "./controllers/batch";
-import CourseController from  "./controllers/course";
-import CreditController from "./controllers/credit";
-import EnrollmentController from "./controllers/enrollment";
+
 // import EventController from "./controllers/event";
 import NotificationController from "./controllers/notification";
-import ReviewController from "./controllers/review";
-import CategorieController from "./controllers/categorie";
-import StudentContoller from "./controllers/student";
+
 import * as apiController from "./controllers/api";
-import * as contactController from "./controllers/contact";
 
 
 
-//CF controller
-import EventController from "./controllers/event";
-import ParticipantController from "./controllers/participant";
-import SurveyController from "./controllers/survey";
 
 //invite
 import InviteController from "./controllers/invite";
 
 // API keys and Passport configuration
-import * as passportConfig from "./config/passport.2";
-import { Enrollment } from "./models/Enrollment";
-import CfController from "./controllers/cfController";
+import * as passportConfig from "./config/passport";
 import { Invite } from "./models/Invite";
 
 const multer  = require("multer");
@@ -192,59 +178,11 @@ app.use(inviteController.router);
 
 
 
-//Event
-const eventsController = new EventController(app);
-app.use(eventsController.router);
-
-//
-const participantsController = new ParticipantController(app);
-app.use(participantsController.router);
-
-const SurveysController = new SurveyController(app);
-app.use(SurveysController.router);
-
-const cfController = new CfController(app);
-app.use(cfController.router);
-
-//coupon
-const couponsController = new CouponsController(app);
-app.use(couponsController.router);
-
-//Branch
-const branchesController = new BranchesController(app);
-app.use(branchesController.router);
-
-//Batch
-const batchesController = new BatchesController(app);
-app.use(batchesController.router);
-
-//Course
-const coursesController = new CourseController(app);
-app.use(coursesController.router);
-
-//Course
-const creditsController = new CreditController(app);
-app.use(creditsController.router);
-
-//Enrollment
-const enrollmentsController = new EnrollmentController(app);
-app.use(enrollmentsController.router);
-
 //Notification
 const notificationsController = new NotificationController(app);
 app.use(notificationsController.router);
 
-//Review
-const reviewsController = new ReviewController(app);
-app.use(reviewsController.router);
 
-//Categorie
-const categoriesController = new CategorieController(app);
-app.use(categoriesController.router);
-
-//Student
-const studentsController = new StudentContoller(app);
-app.use(studentsController.router);
 
 
 /**
