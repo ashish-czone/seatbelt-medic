@@ -3,11 +3,10 @@ import crypto from "crypto";
 import mongoose from "mongoose";
 
 export type UserDocument = mongoose.Document & {
-    email: string;
+    username: string;
     password: string;
     passwordResetToken: string;
     passwordResetExpires: Date;
-    id:String;
 
     facebook: string;
     tokens: AuthToken[];
@@ -32,9 +31,8 @@ export interface AuthToken {
 }
 
 const userSchema = new mongoose.Schema({
-    email: { type: String, unique: true },
+    username: { type: String, unique: true },
     password: String,
-    id:String,
     passwordResetToken: String,
     passwordResetExpires: Date,
     

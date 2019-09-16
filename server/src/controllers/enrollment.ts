@@ -1,6 +1,6 @@
 import { Enrollment, EnrollmentDocument } from "../models/Enrollment";
 import { Request, Response, NextFunction, Router } from "express";
-import "../config/passport";
+import "../config/passport.2";
 import { DocumentQuery, DeepPartial } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";

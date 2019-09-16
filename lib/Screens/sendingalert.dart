@@ -48,9 +48,10 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
   @override
   void dispose() {
     // TODO: implement dispose
-    super.dispose();
+
     _controller.dispose();
     timer.cancel();
+    super.dispose();
   }
 
   @override

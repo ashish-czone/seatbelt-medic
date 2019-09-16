@@ -7,7 +7,7 @@ import { Request, Response, NextFunction, json } from "express";
 import { IVerifyOptions } from "passport-local";
 import { WriteError } from "mongodb";
 import { check, sanitize, validationResult } from "express-validator";
-import "../config/passport";
+import "../config/passport.2";
 import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
@@ -91,7 +91,7 @@ export const termAndCondition= (req: Request, res: Response, next: NextFunction)
         return;
     }
     
-    User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
+    User.findByIdAndUpdate(req.user._id, req.body, (err, user: UserDocument) => {
         if(err){
             res.json({error: err});
         }else{
@@ -167,7 +167,7 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
         });
     }
     
-    User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
+    User.findByIdAndUpdate(req.user._id, req.body, (err, user: UserDocument) => {
         if(err){
             res.json({error: err});
         }else{
@@ -192,7 +192,7 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
     
     
 
-    User.findByIdAndUpdate(req.user.id, {
+    User.findByIdAndUpdate(req.user._id, {
         termsAccepted: new Date().toISOString()
     }, (err, user: UserDocument) => {
         if(err){
@@ -316,7 +316,7 @@ export const validateCode = (req: Request, res: Response, next: NextFunction) =>
     
         .findOne({ 
             purchaseCode: parseInt(req.params.code),
-            _id: req.user.id 
+            _id: req.user._id 
         })
         //.where("passwordResetExpires").gt(Date.now())
         .exec((err, user) => {
@@ -331,7 +331,7 @@ export const validateCode = (req: Request, res: Response, next: NextFunction) =>
                 return;
             }
             var dt = new Date().toISOString();
-            User.findByIdAndUpdate(user.id, {
+            User.findByIdAndUpdate(user._id, {
                 purchaseCodeValidated: dt
             }).exec();
             res.json({success: true, user: user});
@@ -468,7 +468,7 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
                 }
             });
             const mailOptions = {
-                to: user.email,
+                //to: user.email,
                 from: "hackathon@starter.com",
                 subject: "Reset your password on Hackathon Starter",
                 text: `You are receiving this email because you (or someone else) have requested the reset of the password for your account.\n\n

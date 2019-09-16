@@ -1,6 +1,6 @@
 import { Participant, ParticipantDocument } from "../models/Participant";
 import { Request, Response, NextFunction, Router } from "express";
-import "../config/passport";
+import "../config/passport.2";
 import { DocumentQuery, DeepPartial } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
@@ -26,9 +26,9 @@ export default class ParticipantsController extends Crud<ParticipantDocument>{
         this.router.get("/participants/event", async (req: Request, res: Response) => {
             res.json({data: await this._model
                 .find({eventId: req.query.eventId})
-                .populate("userId")
+                .populate('userId')
                 //.populate('eventId')
-                .exec()});
+            .exec()});
         });
 
         this.router.post("/participants/rsvp", async (req: Request, res: Response) => {

@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 
 export type SurveyDocument = mongoose.Document & {
-    question: string;
-    answer: string;
+    question: String;
+    answer: String;
 };
 
 const SurveySchema = new mongoose.Schema({

@@ -33,8 +33,7 @@ import StudentContoller from "./controllers/student";
 import * as apiController from "./controllers/api";
 import * as contactController from "./controllers/contact";
 
-//test
-import TestController from "./controllers/test";
+
 
 //CF controller
 import EventController from "./controllers/event";
@@ -45,7 +44,7 @@ import SurveyController from "./controllers/survey";
 import InviteController from "./controllers/invite";
 
 // API keys and Passport configuration
-import * as passportConfig from "./config/passport";
+import * as passportConfig from "./config/passport.2";
 import { Enrollment } from "./models/Enrollment";
 import CfController from "./controllers/cfController";
 import { Invite } from "./models/Invite";
@@ -191,8 +190,7 @@ app.post("/upload",function(req,res){
 const inviteController =new InviteController(app);
 app.use(inviteController.router);
 
-const testController = new TestController(app);
-app.use(testController.router);
+
 
 //Event
 const eventsController = new EventController(app);

@@ -1,11 +1,11 @@
 import { Event, EventDocument } from "../models/Event";
-import {Participant} from "../models/Participant";
+import {Participant} from "../models/Participant"
 import { Request, Response, NextFunction, Router } from "express";
-import "../config/passport";
+import "../config/passport.2";
 import mongoose, { DocumentQuery, DeepPartial } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
-import passport from "passport";
+import passport from 'passport'
 
 export default class EventsController extends Crud<EventDocument>{
 
@@ -24,7 +24,7 @@ export default class EventsController extends Crud<EventDocument>{
 
     public intializeRoutes() {
         
-        this.router.get("/events", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
+        this.router.get("/events", passport.authenticate('jwt', { session: false }), async (req: Request, res: Response) => {
             const page = (req.query.page > 0 ? req.query.page : 1) - 1;
             // const _id = req.query.item;
             const limit = 10;
@@ -57,16 +57,16 @@ export default class EventsController extends Crud<EventDocument>{
                         eventId: value.id,
                         userId: req.user.id
                     })
-                        .exec();
+                    .exec();
                     
                     return newValue;
-                }));                              
+                }))                              
                 
                 res.json({data: response});   
             } catch(err) {
                 res.json({error: err});
             }
-        });
+        })
         super.intializeRoutes();        
     }    
 }
