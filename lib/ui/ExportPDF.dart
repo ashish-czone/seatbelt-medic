@@ -19,10 +19,7 @@ class Downloader extends StatefulWidget {
 
 class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   final _documents = [
-    {
-      'name': 'Profile PDF1',
-      'link': Config.apiUrl + "account/downloadPDF"
-    }
+    {'name': 'Profile PDF1', 'link': Config.apiUrl + "account/downloadPDF"}
   ];
 
   List<_TaskInfo> _tasks;
@@ -61,88 +58,86 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     var item = _items[0];
     return Builder(
-          builder: (context) => _isLoading
-              ? Center(
+        builder: (context) => _isLoading
+            ? Center(
                 child: CircularProgressIndicator(),
-                )
-              : _permissionReady
-              ? Container(
-            height: 200,
-            child:  Container(
-                padding: EdgeInsets.symmetric(horizontal : 8.0),
-                child: GestureDetector(
-                  onTap: item.task.status ==
-                      DownloadTaskStatus.complete
-                      ? () {
-                    _openDownloadedFile(item.task)
-                        .then((success) {
-                      if (!success) {
-                        Scaffold.of(context).showSnackBar(SnackBar(content: Text('Cannot open this file')));
-                      }
-                    });
-                  } : null,
-                  child: _buildActionForTask(item.task)
-                ),
-              ))
-              : Container(
-                 child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10.0),
-                          margin: EdgeInsets.only(bottom: 20.0),
-                          child: Text(
-                            'Please grant accessing storage permission to continue -_-',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                color: Colors.blueGrey, fontSize: 18.0),
-                          ),
-                        ),
-                        RawMaterialButton(
-                            onPressed: () {
-                              _checkPermission().then((hasGranted) {
-                                setState(() {
-                                  _permissionReady = hasGranted;
-                                });
-                              });
-                            },
+              )
+            : _permissionReady
+                ? Container(
+                    height: 200,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8.0),
+                      child: GestureDetector(
+                          onTap: item.task.status == DownloadTaskStatus.complete
+                              ? () {
+                                  _openDownloadedFile(item.task)
+                                      .then((success) {
+                                    if (!success) {
+                                      Scaffold.of(context).showSnackBar(
+                                          SnackBar(
+                                              content: Text(
+                                                  'Cannot open this file')));
+                                    }
+                                  });
+                                }
+                              : null,
+                          child: _buildActionForTask(item.task)),
+                    ))
+                : Container(
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 10.0),
+                            margin: EdgeInsets.only(bottom: 20.0),
                             child: Text(
-                              'Retry',
+                              'Please grant accessing storage permission to continue -_-',
+                              textAlign: TextAlign.center,
                               style: TextStyle(
-                                  color: Colors.blue,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18.0),
-                            )
-                        )
-                      ],
-                  ),
-                ),
-           )
-    );
+                                  color: Colors.blueGrey, fontSize: 18.0),
+                            ),
+                          ),
+                          RawMaterialButton(
+                              onPressed: () {
+                                _checkPermission().then((hasGranted) {
+                                  setState(() {
+                                    _permissionReady = hasGranted;
+                                  });
+                                });
+                              },
+                              child: Text(
+                                'Retry',
+                                style: TextStyle(
+                                    color: Colors.blue,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18.0),
+                              ))
+                        ],
+                      ),
+                    ),
+                  ));
   }
 
   Widget _buildActionForTask(_TaskInfo task) {
     if (task.status == DownloadTaskStatus.undefined) {
-      return new RawMaterialButton(
+      return RawMaterialButton(
         onPressed: () {
-          if(!_permissionReady){
+          if (!_permissionReady) {
             _checkPermission().then((hasGranted) {
               setState(() {
                 _permissionReady = hasGranted;
               });
               _requestDownload(task);
             });
-          }else{
+          } else {
             _requestDownload(task);
           }
-
-
         },
-        child: new Icon(Icons.file_download),
-        shape: new CircleBorder(),
-        constraints: new BoxConstraints(minHeight: 32.0, minWidth: 32.0),
+        child: Icon(Icons.file_download),
+        shape: CircleBorder(),
+        constraints: BoxConstraints(minHeight: 32.0, minWidth: 32.0),
       );
     } else if (task.status == DownloadTaskStatus.running) {
       return Row(
@@ -204,9 +199,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   void _requestDownload(_TaskInfo task) async {
     task.taskId = await FlutterDownloader.enqueue(
         url: task.link,
-        headers: {
-          "auth": "test_for_sql_encoding"
-        },
+        headers: {"auth": "test_for_sql_encoding"},
         savedDir: _localPath,
         showNotification: true,
         openFileFromNotification: true);
@@ -232,8 +225,8 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
           .checkPermissionStatus(PermissionGroup.storage);
       if (permission != PermissionStatus.granted) {
         Map<PermissionGroup, PermissionStatus> permissions =
-        await PermissionHandler()
-            .requestPermissions([PermissionGroup.storage]);
+            await PermissionHandler()
+                .requestPermissions([PermissionGroup.storage]);
         if (permissions[PermissionGroup.storage] == PermissionStatus.granted) {
           return true;
         }
@@ -247,7 +240,6 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   }
 
   Future<Null> _prepare() async {
-
     int count = 0;
     _tasks = [];
     _items = [];
