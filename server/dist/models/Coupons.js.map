@@ -1,0 +1,1 @@
+{"version":3,"file":"Coupons.js","sourceRoot":"","sources":["../../src/models/Coupons.ts"],"names":[],"mappings":";;;;;AAAA,wDAAgC;AAOhC,MAAM,aAAa,GAAG,IAAI,kBAAQ,CAAC,MAAM,CAAC;IACtC,MAAM,EAAE,MAAM;IACd,UAAU,EAAE,MAAM;CACrB,EAAE,EAAE,UAAU,EAAE,IAAI,EAAE,CAAC,CAAC;AAGZ,QAAA,OAAO,GAAG,kBAAQ,CAAC,KAAK,CAAkB,SAAS,EAAE,aAAa,CAAC,CAAC"}
