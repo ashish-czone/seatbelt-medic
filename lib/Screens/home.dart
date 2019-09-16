@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'alerts.dart';
-import 'editprofile.dart';
-import 'settings.dart';
-import 'emergencycontact.dart';
 import 'sendingalert.dart';
 import 'package:alert_app/config.dart';
 
@@ -16,7 +12,6 @@ class _HomeState extends State<Home> {
 
   int selectedIndex = 0;
 
-  final screens =[Alerts(), Editprofile(), Settings(), EmergencyContact()];
 
   @override
   Widget build(BuildContext context) {
