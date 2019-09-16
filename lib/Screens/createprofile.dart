@@ -1683,17 +1683,25 @@ class _CreateprofileState extends State<Createprofile> {
                                     padding: EdgeInsets.symmetric(
                                         vertical: 15.0, horizontal: 30.0),
                                     child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
                                       children: <Widget>[
-                                        Text(
-                                          "Export PDF",
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              color: Color(0xb3373a3c),
-                                              fontSize: 20.0),
+                                        Container(
+                                          padding: EdgeInsets.only(right: 10.0),
+                                          child: Text(
+                                            "Export PDF",
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                                color: Color(0xb3373a3c),
+                                                fontSize: 20.0),
+                                          ),
                                         ),
-                                        Downloader(
-                                          title: 'Export PDF',
-                                          platform: Theme.of(context).platform,
+                                        SizedBox(
+                                          width: 20.0,
+                                          height: 20.0,
+                                          child: Downloader(
+                                            title: 'Export PDF',
+                                            platform: Theme.of(context).platform,
+                                          )
                                         )
                                       ],
                                     ),

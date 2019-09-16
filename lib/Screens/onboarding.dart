@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'createprofile.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
+import 'startpage.dart';
 import 'home.dart';
 
 class Onboarding extends StatefulWidget {
@@ -199,7 +200,7 @@ class _OnboardingState extends State<Onboarding > {
                     if(authBloc.user.firstName == null){
                       Navigator.push(context, MaterialPageRoute(builder: (context) => Createprofile(isEditMode: false,)));
                     }else{
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
                     }
 
                   },
