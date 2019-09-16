@@ -1418,7 +1418,7 @@ class _CreateprofileState extends State<Createprofile> {
                       ],
                     ),
                   ),
-                  Container(
+                  widget.isEditMode == true ? Container() : Container(
                     margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(
                       children: <Widget>[
