@@ -44,7 +44,7 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.blue,
           fontFamily: 'Helvetica'
       ),
-      home: token == null ? Home() : PurchaseCode(),
+      home: token == null ? SignIn() : PurchaseCode(),
     );
   }
 }
