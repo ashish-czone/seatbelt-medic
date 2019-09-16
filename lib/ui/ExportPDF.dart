@@ -132,7 +132,9 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
       );
     } else if (task.status == DownloadTaskStatus.running) {
       return RawMaterialButton(
-        onPressed: () {},
+        onPressed: () {
+          
+        },
         child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
@@ -169,8 +171,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
           ),
         ),
       );
-    }
-    else if (task.status == DownloadTaskStatus.failed) {
+    } else if (task.status == DownloadTaskStatus.failed) {
       return RawMaterialButton(
         onPressed: () {
           _retryDownload(task);
