@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'alerts.dart';
-import 'editprofile.dart';
+import 'createprofile.dart';
 import 'settings.dart';
 import 'emergencycontact.dart';
 import 'home.dart';
@@ -16,7 +16,7 @@ class _StartPageState extends State<StartPage > {
 
   int selectedIndex = 0;
 
-  final screens =[Home(), Alerts(), Editprofile(), Settings(), EmergencyContact()];
+  final screens =[Home(), Alerts(), Createprofile(), Settings(), EmergencyContact()];
 
   final _navigatorKey = GlobalKey<NavigatorState>();
 

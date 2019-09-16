@@ -19,6 +19,11 @@ import 'package:alert_app/config.dart';
 enum RequestState { WAITING, SUCCESS, ERROR }
 
 class Createprofile extends StatefulWidget {
+
+  final bool isEditMode;
+
+  Createprofile({this.isEditMode = true});
+
   @override
   _CreateprofileState createState() => _CreateprofileState();
 }

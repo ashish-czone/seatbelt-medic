@@ -197,7 +197,7 @@ class _OnboardingState extends State<Onboarding > {
                 child: RawMaterialButton(
                   onPressed: () {
                     if(authBloc.user.firstName == null){
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => Createprofile()));
+                      Navigator.push(context, MaterialPageRoute(builder: (context) => Createprofile(isEditMode: false,)));
                     }else{
                       Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
                     }
