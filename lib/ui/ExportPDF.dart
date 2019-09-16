@@ -19,7 +19,10 @@ class Downloader extends StatefulWidget {
 
 class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   final _documents = [
-    {'name': 'Profile PDF1', 'link': Config.apiUrl + "account/downloadPDF"}
+    {
+      'name': 'Profile PDF1',
+      'link': Config.apiUrl + "account/downloadPDF"
+    }
   ];
 
   List<_TaskInfo> _tasks;
