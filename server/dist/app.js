@@ -23,31 +23,16 @@ const passport_1 = __importDefault(require("passport"));
 const bluebird_1 = __importDefault(require("bluebird"));
 const secrets_1 = require("./util/secrets");
 const MongoStore = connect_mongo_1.default(express_session_1.default);
+// Controllers (route handlers)
 const userController = __importStar(require("./controllers/user"));
 // import UsersController from './controllers/user';
-const coupons_1 = __importDefault(require("./controllers/coupons"));
-const branch_1 = __importDefault(require("./controllers/branch"));
-const batch_1 = __importDefault(require("./controllers/batch"));
-const course_1 = __importDefault(require("./controllers/course"));
-const credit_1 = __importDefault(require("./controllers/credit"));
-const enrollment_1 = __importDefault(require("./controllers/enrollment"));
 // import EventController from "./controllers/event";
 const notification_1 = __importDefault(require("./controllers/notification"));
-const review_1 = __importDefault(require("./controllers/review"));
-const categorie_1 = __importDefault(require("./controllers/categorie"));
-const student_1 = __importDefault(require("./controllers/student"));
 const apiController = __importStar(require("./controllers/api"));
-//test
-const test_1 = __importDefault(require("./controllers/test"));
-//CF controller
-const event_1 = __importDefault(require("./controllers/event"));
-const participant_1 = __importDefault(require("./controllers/participant"));
-const survey_1 = __importDefault(require("./controllers/survey"));
 //invite
 const invite_1 = __importDefault(require("./controllers/invite"));
 // API keys and Passport configuration
 const passportConfig = __importStar(require("./config/passport"));
-const cfController_1 = __importDefault(require("./controllers/cfController"));
 const multer = require("multer");
 const cors = require("cors");
 // Create Express server
@@ -169,48 +154,9 @@ app.post("/upload", function (req, res) {
 //invite
 const inviteController = new invite_1.default(app);
 app.use(inviteController.router);
-const testController = new test_1.default(app);
-app.use(testController.router);
-//Event
-const eventsController = new event_1.default(app);
-app.use(eventsController.router);
-//
-const participantsController = new participant_1.default(app);
-app.use(participantsController.router);
-const SurveysController = new survey_1.default(app);
-app.use(SurveysController.router);
-const cfController = new cfController_1.default(app);
-app.use(cfController.router);
-//coupon
-const couponsController = new coupons_1.default(app);
-app.use(couponsController.router);
-//Branch
-const branchesController = new branch_1.default(app);
-app.use(branchesController.router);
-//Batch
-const batchesController = new batch_1.default(app);
-app.use(batchesController.router);
-//Course
-const coursesController = new course_1.default(app);
-app.use(coursesController.router);
-//Course
-const creditsController = new credit_1.default(app);
-app.use(creditsController.router);
-//Enrollment
-const enrollmentsController = new enrollment_1.default(app);
-app.use(enrollmentsController.router);
 //Notification
 const notificationsController = new notification_1.default(app);
 app.use(notificationsController.router);
-//Review
-const reviewsController = new review_1.default(app);
-app.use(reviewsController.router);
-//Categorie
-const categoriesController = new categorie_1.default(app);
-app.use(categoriesController.router);
-//Student
-const studentsController = new student_1.default(app);
-app.use(studentsController.router);
 /**
  * API examples routes.
  */

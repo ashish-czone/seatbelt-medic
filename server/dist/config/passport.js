@@ -16,7 +16,7 @@ const secrets_1 = require("../util/secrets");
 const JwtStrategy = passport_jwt_1.default.Strategy;
 const ExtractJwt = passport_jwt_1.default.ExtractJwt;
 passport_1.default.serializeUser((user, done) => {
-    done(undefined, user.id);
+    done(undefined, user._id);
 });
 passport_1.default.deserializeUser((id, done) => {
     User_1.User.findById(id, (err, user) => {

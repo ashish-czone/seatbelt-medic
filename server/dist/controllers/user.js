@@ -101,7 +101,7 @@ exports.termAndCondition = (req, res, next) => {
         res.json({ "errors": errors });
         return;
     }
-    User_1.User.findByIdAndUpdate(req.user.id, req.body, (err, user) => {
+    User_1.User.findByIdAndUpdate(req.user._id, req.body, (err, user) => {
         if (err) {
             res.json({ error: err });
         }
@@ -173,7 +173,7 @@ exports.postUpdateProfile = (req, res, next) => __awaiter(this, void 0, void 0, 
             }
         });
     }
-    User_1.User.findByIdAndUpdate(req.user.id, req.body, (err, user) => {
+    User_1.User.findByIdAndUpdate(req.user._id, req.body, (err, user) => {
         if (err) {
             res.json({ error: err });
         }
@@ -189,7 +189,7 @@ exports.postTermAndCondittion = (req, res, next) => __awaiter(this, void 0, void
         res.json({ "errors": errors });
         return;
     }
-    User_1.User.findByIdAndUpdate(req.user.id, {
+    User_1.User.findByIdAndUpdate(req.user._id, {
         termsAccepted: new Date().toISOString()
     }, (err, user) => {
         if (err) {
@@ -311,7 +311,7 @@ exports.validateCode = (req, res, next) => {
     User_1.User
         .findOne({
         purchaseCode: parseInt(req.params.code),
-        _id: req.user.id
+        _id: req.user._id
     })
         //.where("passwordResetExpires").gt(Date.now())
         .exec((err, user) => {
@@ -326,7 +326,7 @@ exports.validateCode = (req, res, next) => {
             return;
         }
         var dt = new Date().toISOString();
-        User_1.User.findByIdAndUpdate(user.id, {
+        User_1.User.findByIdAndUpdate(user._id, {
             purchaseCodeValidated: dt
         }).exec();
         res.json({ success: true, user: user });
@@ -492,10 +492,10 @@ exports.viewProfile = (req, res, next) => {
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     const browser = yield puppeteer_1.default.launch({ headless: true });
     const page = yield browser.newPage();
-    yield page.goto('http://localhost:3000/account/viewProfile', { waitUntil: 'networkidle2' });
-    const pdf = yield page.pdf({ path: 'hn.pdf', format: 'A4' });
+    yield page.goto("http://localhost:3000/account/viewProfile", { waitUntil: "networkidle2" });
+    const pdf = yield page.pdf({ path: "hn.pdf", format: "A4" });
     yield browser.close();
-    res.set({ 'Content-Type': 'application/pdf', 'Content-Length': pdf.length });
+    res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
     res.send(pdf);
 });
 //# sourceMappingURL=user.js.map

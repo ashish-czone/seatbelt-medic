@@ -56,8 +56,8 @@ class _StartPageState extends State<StartPage > {
                 },
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
-                  padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
+                      color: selectedIndex == 1? Colors.white: Colors.transparent,
                     border: Border(
                         left: BorderSide(color: Colors.white, width: 4.0),
                         right: BorderSide(color: Colors.white, width: 2.0))),
@@ -84,7 +84,7 @@ class _StartPageState extends State<StartPage > {
                          ),
                        ],
                      ),
-                     Text("ALERTS", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
+                     Text("ALERTS", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
                    ],
                  ),
                 ),
@@ -98,8 +98,8 @@ class _StartPageState extends State<StartPage > {
                 },
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
-                  padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
+                    color: selectedIndex == 2? Colors.white: Colors.transparent,
                       border: Border(
                           left: BorderSide(color: Colors.white, width: 2.0),
                           right: BorderSide(color: Colors.white, width: 2.0))),
@@ -109,7 +109,7 @@ class _StartPageState extends State<StartPage > {
                       Container(
                         child: SvgPicture.asset("assets/profile_icon.svg", fit: BoxFit.contain,),
                       ),
-                      Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
+                      Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
                     ],
                   ),
                 ),
@@ -123,8 +123,8 @@ class _StartPageState extends State<StartPage > {
                 },
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
-                  padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
+                      color: selectedIndex == 3? Colors.white: Colors.transparent,
                       border: Border(
                           left: BorderSide(color: Colors.white, width: 2.0),
                           right: BorderSide(color: Colors.white, width: 2.0))),
@@ -134,7 +134,7 @@ class _StartPageState extends State<StartPage > {
                       Container(
                         child: SvgPicture.asset("assets/setting_icon.svg", fit: BoxFit.contain,),
                       ),
-                      Text("SETTINGS", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
+                      Text("SETTINGS", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
                     ],
                   ),
                 ),
@@ -149,8 +149,8 @@ class _StartPageState extends State<StartPage > {
                 },
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
-                  padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
+                      color: selectedIndex == 4? Colors.white: Colors.transparent,
                       border: Border(
                           left: BorderSide(color: Colors.white, width: 2.0),
                           right: BorderSide(color: Colors.white, width: 4.0))),
@@ -160,7 +160,7 @@ class _StartPageState extends State<StartPage > {
                       Container(
                         child: SvgPicture.asset("assets/contact_icon.svg", fit: BoxFit.contain,),
                       ),
-                      Text("CONTACTS", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
+                      Text("CONTACTS", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
                     ],
                   ),
                 ),

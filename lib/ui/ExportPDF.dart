@@ -43,6 +43,22 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
         task?.status = status;
         task?.progress = progress;
       });
+      if(task.status == DownloadTaskStatus.complete){
+        _openDownloadedFile(task)
+            .then((success) {
+          if (!success) {
+            Scaffold.of(context).showSnackBar(
+                SnackBar(
+                    content: Text(
+                        'Cannot open this file')));
+          }
+        });
+      }else if(task.status == DownloadTaskStatus.failed){
+        Scaffold.of(context).showSnackBar(
+            SnackBar(
+                content: Text(
+                    'Download failed, please try again!')));
+      }
     });
 
     _isLoading = true;
@@ -62,137 +78,42 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     var item = _items[0];
     return Builder(
         builder: (context) => _isLoading
-            ? Center(
-                child: CircularProgressIndicator(),
-              )
-            : _permissionReady
-                ? Container(
-                    height: 200,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8.0),
-                      child: GestureDetector(
-                          onTap: item.task.status == DownloadTaskStatus.complete
-                              ? () {
-                                  _openDownloadedFile(item.task)
-                                      .then((success) {
-                                    if (!success) {
-                                      Scaffold.of(context).showSnackBar(
-                                          SnackBar(
-                                              content: Text(
-                                                  'Cannot open this file')));
-                                    }
-                                  });
-                                }
-                              : null,
-                          child: _buildActionForTask(item.task)),
-                    ))
-                : Container(
-                    child: Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(horizontal: 10.0),
-                            margin: EdgeInsets.only(bottom: 20.0),
-                            child: Text(
-                              'Please grant accessing storage permission to continue -_-',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  color: Colors.blueGrey, fontSize: 18.0),
-                            ),
-                          ),
-                          RawMaterialButton(
-                              onPressed: () {
-                                _checkPermission().then((hasGranted) {
-                                  setState(() {
-                                    _permissionReady = hasGranted;
-                                  });
-                                });
-                              },
-                              child: Text(
-                                'Retry',
-                                style: TextStyle(
-                                    color: Colors.blue,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 18.0),
-                              ))
-                        ],
-                      ),
-                    ),
-                  ));
+            ? CircularProgressIndicator()
+            : Container(
+                child: _buildActionForTask(item.task),)
+               );
   }
 
   Widget _buildActionForTask(_TaskInfo task) {
-    if (task.status == DownloadTaskStatus.undefined) {
-      return RawMaterialButton(
-        onPressed: () {
-          if (!_permissionReady) {
-            _checkPermission().then((hasGranted) {
-              setState(() {
-                _permissionReady = hasGranted;
+    if (task.status == DownloadTaskStatus.undefined || task.status == DownloadTaskStatus.complete) {
+      return IconButton(
+          padding: EdgeInsets.zero,
+          icon: Icon(Icons.file_download),
+          onPressed: (){
+            if (!_permissionReady) {
+              _checkPermission().then((hasGranted) {
+                setState(() {
+                  _permissionReady = hasGranted;
+                });
+                _requestDownload(task);
               });
+            } else {
               _requestDownload(task);
-            });
-          } else {
-            _requestDownload(task);
+            }
           }
-        },
-        child: Icon(Icons.file_download),
-        shape: CircleBorder(),
-        constraints: BoxConstraints(minHeight: 32.0, minWidth: 32.0),
       );
     } else if (task.status == DownloadTaskStatus.running) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          CircularProgressIndicator(),
-        ],
+      return CircularProgressIndicator(
+        backgroundColor: Colors.red,
+        strokeWidth: 2.0,
       );
-    } else if (task.status == DownloadTaskStatus.paused) {
-      return new RawMaterialButton(
-        onPressed: () {
-          _resumeDownload(task);
-        },
-        child: Icon(
-          Icons.play_arrow,
-          color: Colors.green,
-        ),
-        shape: CircleBorder(),
-        constraints: BoxConstraints(minHeight: 32.0, minWidth: 32.0),
-      );
-    } else if (task.status == DownloadTaskStatus.complete) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Icon(
-            Icons.check,
-            color: Colors.green,
-          ),
-        ],
-      );
-    } else if (task.status == DownloadTaskStatus.canceled) {
-      return Text('Canceled', style: TextStyle(color: Colors.red));
-    } else if (task.status == DownloadTaskStatus.failed) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Text('Failed', style: TextStyle(color: Colors.red)),
-          RawMaterialButton(
-            onPressed: () {
-              _retryDownload(task);
-            },
-            child: Icon(
-              Icons.refresh,
-              color: Colors.green,
-            ),
-            shape: CircleBorder(),
-            constraints: BoxConstraints(minHeight: 32.0, minWidth: 32.0),
-          )
-        ],
+    }
+    else if (task.status == DownloadTaskStatus.failed) {
+      return IconButton(
+        padding: EdgeInsets.zero,
+        color: Colors.green,
+        icon: Icon(Icons.refresh),
+        onPressed: (){ _retryDownload(task); },
       );
     } else {
       return null;
@@ -206,11 +127,6 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
         savedDir: _localPath,
         showNotification: true,
         openFileFromNotification: true);
-  }
-
-  void _resumeDownload(_TaskInfo task) async {
-    String newTaskId = await FlutterDownloader.resume(taskId: task.taskId);
-    task.taskId = newTaskId;
   }
 
   void _retryDownload(_TaskInfo task) async {

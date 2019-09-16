@@ -9,7 +9,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
-const authController_1 = require("../controllers/authController");
+const authController_1 = require("./authController");
 class Crud {
     constructor(model, path) {
         this.router = express_1.Router();
@@ -63,7 +63,7 @@ class Crud {
             }
         });
         this.update = (req, res, id) => __awaiter(this, void 0, void 0, function* () {
-            const documentData = this._update(req);
+            const documentData = req;
             try {
                 const document = yield this._model
                     .findByIdAndUpdate(req.params[this.getParamName()], documentData)
