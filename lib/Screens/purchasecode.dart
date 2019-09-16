@@ -312,7 +312,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: <Widget>[
                                     Text(
-                                      "Send",
+                                      "Submit",
                                       style: TextStyle(color: Colors.white, fontSize: 20.0),
                                     ),
                                     Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
