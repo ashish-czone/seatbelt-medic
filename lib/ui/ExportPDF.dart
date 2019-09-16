@@ -79,7 +79,9 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     return Builder(
         builder: (context) => _isLoading
             ? CircularProgressIndicator()
-            : _buildActionForTask(item.task),
+            : Container(
+                child: _buildActionForTask(item.task),
+        ),
     );
   }
 
@@ -133,7 +135,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     } else if (task.status == DownloadTaskStatus.running) {
       return RawMaterialButton(
         onPressed: () {
-          
+
         },
         child: Container(
           width: double.infinity,
