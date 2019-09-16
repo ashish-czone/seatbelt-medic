@@ -57,7 +57,7 @@ class _StartPageState extends State<StartPage > {
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                      color: selectedIndex == 1? Colors.white: Colors.transparent,
                     border: Border(
                         left: BorderSide(color: Colors.white, width: 4.0),
                         right: BorderSide(color: Colors.white, width: 2.0))),
@@ -99,6 +99,7 @@ class _StartPageState extends State<StartPage > {
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
                   decoration: BoxDecoration(
+                    color: selectedIndex == 2? Colors.white: Colors.transparent,
                       border: Border(
                           left: BorderSide(color: Colors.white, width: 2.0),
                           right: BorderSide(color: Colors.white, width: 2.0))),
@@ -123,6 +124,7 @@ class _StartPageState extends State<StartPage > {
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
                   decoration: BoxDecoration(
+                      color: selectedIndex == 3? Colors.white: Colors.transparent,
                       border: Border(
                           left: BorderSide(color: Colors.white, width: 2.0),
                           right: BorderSide(color: Colors.white, width: 2.0))),
@@ -148,6 +150,7 @@ class _StartPageState extends State<StartPage > {
                 child: Container(
                   width: MediaQuery.of(context).size.width*0.23,
                   decoration: BoxDecoration(
+                      color: selectedIndex == 4? Colors.white: Colors.transparent,
                       border: Border(
                           left: BorderSide(color: Colors.white, width: 2.0),
                           right: BorderSide(color: Colors.white, width: 4.0))),
