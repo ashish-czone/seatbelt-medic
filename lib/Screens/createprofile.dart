@@ -1672,44 +1672,9 @@ class _CreateprofileState extends State<Createprofile> {
                               Container(
                                 margin: EdgeInsets.only(bottom: 10.0),
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
-                                child: RawMaterialButton(
-                                  onPressed: () {
-                                    //UserProvider.downloadPDF();
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(4.0),
-                                        color: Colors.white,
-                                        border: Border.all(
-                                            color: Color(0xb3000000))),
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 15.0, horizontal: 30.0),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: <Widget>[
-                                        Container(
-                                          padding: EdgeInsets.only(right: 10.0),
-                                          child: Text(
-                                            "Export PDF",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: Color(0xb3373a3c),
-                                                fontSize: 20.0),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 20.0,
-                                          height: 20.0,
-                                          child: Downloader(
-                                            title: 'Export PDF',
-                                            platform: Theme.of(context).platform,
-                                          )
-                                        )
-                                      ],
-                                    ),
-                                  ),
+                                child: Downloader(
+                                  title: 'Export PDF',
+                                  platform: Theme.of(context).platform,
                                 ),
                               ),
                               validateExport == true ? Container(
