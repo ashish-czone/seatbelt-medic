@@ -8,7 +8,6 @@ import 'package:alert_app/config.dart';
 
 
 
-
 class Downloader extends StatefulWidget {
   final TargetPlatform platform;
 
@@ -24,70 +23,14 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   final _documents = [
     {
       'name': 'Profile PDF1',
-      'link': Config.apiUrl+"account/downloadPDF"
+      'link': Config.apiUrl + "account/downloadPDF"
     }
-//    {
-//      'name': 'Learning Android Studio',
-//      'link':
-//      'http://barbra-coco.dyndns.org/student/learning_android_studio.pdf'
-//    },
-//    {
-//      'name': 'Android Programming Cookbook',
-//      'link':
-//      'http://enos.itcollege.ee/~jpoial/allalaadimised/reading/Android-Programming-Cookbook.pdf'
-//    },
-//    {
-//      'name': 'iOS Programming Guide',
-//      'link':
-//      'http://darwinlogic.com/uploads/education/iOS_Programming_Guide.pdf'
-//    },
-//    {
-//      'name': 'Objective-C Programming (Pre-Course Workbook',
-//      'link':
-//      'https://www.bignerdranch.com/documents/objective-c-prereading-assignment.pdf'
-//    },
-  ];
-
-  final _images = [
-//    {
-//      'name': 'Arches National Park',
-//      'link':
-//      'https://upload.wikimedia.org/wikipedia/commons/6/60/The_Organ_at_Arches_National_Park_Utah_Corrected.jpg'
-//    },
-//    {
-//      'name': 'Canyonlands National Park',
-//      'link':
-//      'https://upload.wikimedia.org/wikipedia/commons/7/78/Canyonlands_National_Park%E2%80%A6Needles_area_%286294480744%29.jpg'
-//    },
-//    {
-//      'name': 'Death Valley National Park',
-//      'link':
-//      'https://upload.wikimedia.org/wikipedia/commons/b/b2/Sand_Dunes_in_Death_Valley_National_Park.jpg'
-//    },
-//    {
-//      'name': 'Gates of the Arctic National Park and Preserve',
-//      'link':
-//      'https://upload.wikimedia.org/wikipedia/commons/e/e4/GatesofArctic.jpg'
-//    }
-  ];
-
-  final _videos = [
-//    {
-//      'name': 'Big Buck Bunny',
-//      'link':
-//      'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
-//    },
-//    {
-//      'name': 'Elephant Dream',
-//      'link':
-//      'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'
-//    }
   ];
 
   List<_TaskInfo> _tasks;
   List<_ItemHolder> _items;
   bool _isLoading;
-  bool _permissisonReady;
+  bool _permissionReady;
   String _localPath;
 
   @override
@@ -105,7 +48,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     });
 
     _isLoading = true;
-    _permissisonReady = false;
+    _permissionReady = false;
 
     _prepare();
   }
@@ -121,14 +64,14 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     var item = _items[0];
     return Builder(
           builder: (context) => _isLoading
-              ? new Center(
-            child: new CircularProgressIndicator(),
+              ? Center(
+            child: CircularProgressIndicator(),
           )
-              : _permissisonReady
-              ? new Container(
+              : _permissionReady
+              ? Container(
             height: 200,
-            child:  new Container(
-                padding: const EdgeInsets.only(
+            child:  Container(
+                padding: EdgeInsets.only(
                     left: 16.0, right: 8.0),
                 child: InkWell(
                   onTap: item.task.status ==
@@ -150,7 +93,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
                 ),
               ))
 
-              : new Container(
+              : Container(
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -158,7 +101,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
                 children: [
                   Padding(
                     padding:
-                    const EdgeInsets.symmetric(horizontal: 24.0),
+                    EdgeInsets.symmetric(horizontal: 24.0),
                     child: Text(
                       'Please grant accessing storage permission to continue -_-',
                       textAlign: TextAlign.center,
@@ -173,7 +116,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
                       onPressed: () {
                         _checkPermission().then((hasGranted) {
                           setState(() {
-                            _permissisonReady = hasGranted;
+                            _permissionReady = hasGranted;
                           });
                         });
                       },
@@ -195,10 +138,10 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     if (task.status == DownloadTaskStatus.undefined) {
       return new RawMaterialButton(
         onPressed: () {
-          if(!_permissisonReady){
+          if(!_permissionReady){
             _checkPermission().then((hasGranted) {
               setState(() {
-                _permissisonReady = hasGranted;
+                _permissionReady = hasGranted;
               });
               _requestDownload(task);
             });
@@ -213,34 +156,11 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
         constraints: new BoxConstraints(minHeight: 32.0, minWidth: 32.0),
       );
     } else if (task.status == DownloadTaskStatus.running) {
-//      return new RawMaterialButton(
-//        onPressed: () {
-//          _pauseDownload(task);
-//        },
-//        child: new Icon(
-//          Icons.pause,
-//          color: Colors.red,
-//        ),
-//        shape: new CircleBorder(),
-//        constraints: new BoxConstraints(minHeight: 32.0, minWidth: 32.0),
-//      );
-
       return Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           CircularProgressIndicator(),
-//          RawMaterialButton(
-//            onPressed: () {
-//              _delete(task);
-//            },
-//            child: Icon(
-//              Icons.delete_forever,
-//              color: Colors.red,
-//            ),
-//            shape: new CircleBorder(),
-//            constraints: new BoxConstraints(minHeight: 32.0, minWidth: 32.0),
-//          )
         ],
       );
     } else if (task.status == DownloadTaskStatus.paused) {
@@ -248,12 +168,12 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
         onPressed: () {
           _resumeDownload(task);
         },
-        child: new Icon(
+        child: Icon(
           Icons.play_arrow,
           color: Colors.green,
         ),
-        shape: new CircleBorder(),
-        constraints: new BoxConstraints(minHeight: 32.0, minWidth: 32.0),
+        shape: CircleBorder(),
+        constraints: BoxConstraints(minHeight: 32.0, minWidth: 32.0),
       );
     } else if (task.status == DownloadTaskStatus.complete) {
       return Row(
@@ -264,27 +184,16 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
             Icons.check,
             color: Colors.green,
           ),
-//          RawMaterialButton(
-//            onPressed: () {
-//              _delete(task);
-//            },
-//            child: Icon(
-//              Icons.delete_forever,
-//              color: Colors.red,
-//            ),
-//            shape: new CircleBorder(),
-//            constraints: new BoxConstraints(minHeight: 32.0, minWidth: 32.0),
-//          )
         ],
       );
     } else if (task.status == DownloadTaskStatus.canceled) {
-      return new Text('Canceled', style: new TextStyle(color: Colors.red));
+      return Text('Canceled', style: TextStyle(color: Colors.red));
     } else if (task.status == DownloadTaskStatus.failed) {
       return Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          new Text('Failed', style: new TextStyle(color: Colors.red)),
+          Text('Failed', style: TextStyle(color: Colors.red)),
           RawMaterialButton(
             onPressed: () {
               _retryDownload(task);
@@ -293,8 +202,8 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
               Icons.refresh,
               color: Colors.green,
             ),
-            shape: new CircleBorder(),
-            constraints: new BoxConstraints(minHeight: 32.0, minWidth: 32.0),
+            shape: CircleBorder(),
+            constraints: BoxConstraints(minHeight: 32.0, minWidth: 32.0),
           )
         ],
       );
@@ -312,14 +221,6 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
         savedDir: _localPath,
         showNotification: true,
         openFileFromNotification: true);
-  }
-
-  void _cancelDownload(_TaskInfo task) async {
-    await FlutterDownloader.cancel(taskId: task.taskId);
-  }
-
-  void _pauseDownload(_TaskInfo task) async {
-    await FlutterDownloader.pause(taskId: task.taskId);
   }
 
   void _resumeDownload(_TaskInfo task) async {
@@ -363,7 +264,6 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   }
 
   Future<Null> _prepare() async {
-    final tasks = await FlutterDownloader.loadTasks();
 
     int count = 0;
     _tasks = [];
@@ -371,42 +271,12 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
 
     _tasks.addAll(_documents.map((document) =>
         _TaskInfo(name: document['name'], link: document['link'])));
-
-    //_items.add(_ItemHolder(name: 'Documents'));
     for (int i = count; i < _tasks.length; i++) {
       _items.add(_ItemHolder(name: _tasks[i].name, task: _tasks[i]));
       count++;
     }
 
-//    _tasks.addAll(_images
-//        .map((image) => _TaskInfo(name: image['name'], link: image['link'])));
-//
-//    _items.add(_ItemHolder(name: 'Images'));
-//    for (int i = count; i < _tasks.length; i++) {
-//      _items.add(_ItemHolder(name: _tasks[i].name, task: _tasks[i]));
-//      count++;
-//    }
-//
-//    _tasks.addAll(_videos
-//        .map((video) => _TaskInfo(name: video['name'], link: video['link'])));
-//
-//    _items.add(_ItemHolder(name: 'Videos'));
-//    for (int i = count; i < _tasks.length; i++) {
-//      _items.add(_ItemHolder(name: _tasks[i].name, task: _tasks[i]));
-//      count++;
-//    }
-
-//    tasks?.forEach((task) {
-//      for (_TaskInfo info in _tasks) {
-//        if (info.link == task.url) {
-//          info.taskId = task.taskId;
-//          info.status = task.status;
-//          info.progress = task.progress;
-//        }
-//      }
-//    });
-
-    _permissisonReady = await _checkPermission();
+    _permissionReady = await _checkPermission();
 
     _localPath = (await _findLocalPath()) + '/Download';
 
