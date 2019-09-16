@@ -60,6 +60,7 @@ class _CreateprofileState extends State<Createprofile> {
   String diabetes = 'Select Option';
 
   String buttonClick;
+  bool isFormValid;
 
   User user;
   GlobalKey<FormState> _formKey = GlobalKey();
@@ -1433,12 +1434,11 @@ class _CreateprofileState extends State<Createprofile> {
                                           RequestState.WAITING
                                       ? null
                                       : () async {
+                                        buttonClick = "save";
                                           if (_formKey.currentState.validate()) {
 
                                             this.setState((){
-                                              validateSave = false;
-                                              validateContinue = false;
-                                              validateExport = false;
+                                              isFormValid = true;
                                             });
 
                                             Map<String, dynamic> formData = {
@@ -1558,9 +1558,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             }
                                           }else{
                                             this.setState((){
-                                              validateSave = false;
-                                              validateContinue = false;
-                                              validateExport = false;
+                                              isFormValid = false;
                                             });
                                           }
 
@@ -1615,7 +1613,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       fontSize: 14.0, color: Color(0xff6bbb17)),
                                 ),
                               ):Container(),
-                              validateSave == true ? Container(
+                              (buttonClick == "save" && !isFormValid) ? Container(
                                 child: Text(
                                   "*Please fill in required fields",
                                   style: TextStyle(
@@ -1634,10 +1632,21 @@ class _CreateprofileState extends State<Createprofile> {
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
                                   onPressed: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => StartPage()));
+                                    buttonClick = "continue";
+                                    if (_formKey.currentState.validate()) {
+                                      this.setState(() {
+                                        isFormValid = true;
+                                      });
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => StartPage()));
+                                    }else{
+                                      this.setState(() {
+                                        isFormValid = false;
+                                      });
+                                    }
+
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -1656,7 +1665,7 @@ class _CreateprofileState extends State<Createprofile> {
                                   ),
                                 ),
                               ),
-                              validateContinue == true ? Container(
+                              (buttonClick == 'continue' && isFormValid == false) ? Container(
                                 child: Text(
                                   "*Save your profile information before continuing.",
                                   style: TextStyle(
@@ -1677,7 +1686,7 @@ class _CreateprofileState extends State<Createprofile> {
                                   platform: Theme.of(context).platform,
                                 ),
                               ),
-                              validateExport == true ? Container(
+                              buttonClick == '' ? Container(
                                 child: Text(
                                   "*Save your profile information before export",
                                   style: TextStyle(
