@@ -55,7 +55,7 @@ class _StartPageState extends State<StartPage > {
                   _navigatorKey.currentState.maybePop();
                 },
                 child: Container(
-                  width: MediaQuery.of(context).size.width*0.22,
+                  width: MediaQuery.of(context).size.width*0.23,
                   padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
                     border: Border(
@@ -84,7 +84,7 @@ class _StartPageState extends State<StartPage > {
                          ),
                        ],
                      ),
-                     Text("ALERTS", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                     Text("ALERTS", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
                    ],
                  ),
                 ),
@@ -97,7 +97,7 @@ class _StartPageState extends State<StartPage > {
                   _navigatorKey.currentState.maybePop();
                 },
                 child: Container(
-                  width: MediaQuery.of(context).size.width*0.22,
+                  width: MediaQuery.of(context).size.width*0.23,
                   padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
                       border: Border(
@@ -109,7 +109,7 @@ class _StartPageState extends State<StartPage > {
                       Container(
                         child: SvgPicture.asset("assets/profile_icon.svg", fit: BoxFit.contain,),
                       ),
-                      Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                      Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
                     ],
                   ),
                 ),
@@ -122,7 +122,7 @@ class _StartPageState extends State<StartPage > {
                   _navigatorKey.currentState.maybePop();
                 },
                 child: Container(
-                  width: MediaQuery.of(context).size.width*0.22,
+                  width: MediaQuery.of(context).size.width*0.23,
                   padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
                       border: Border(
@@ -134,7 +134,7 @@ class _StartPageState extends State<StartPage > {
                       Container(
                         child: SvgPicture.asset("assets/setting_icon.svg", fit: BoxFit.contain,),
                       ),
-                      Text("SETTINGS", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                      Text("SETTINGS", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
                     ],
                   ),
                 ),
@@ -148,7 +148,7 @@ class _StartPageState extends State<StartPage > {
                   _navigatorKey.currentState.maybePop();
                 },
                 child: Container(
-                  width: MediaQuery.of(context).size.width*0.22,
+                  width: MediaQuery.of(context).size.width*0.23,
                   padding: EdgeInsets.symmetric(horizontal: 15.0),
                   decoration: BoxDecoration(
                       border: Border(
@@ -160,7 +160,7 @@ class _StartPageState extends State<StartPage > {
                       Container(
                         child: SvgPicture.asset("assets/contact_icon.svg", fit: BoxFit.contain,),
                       ),
-                      Text("CONTACTS", style: TextStyle(color: Colors.black, fontSize: 12.0, fontWeight: FontWeight.w700),)
+                      Text("CONTACTS", style: TextStyle(color: Colors.black, fontSize: 8.0, fontWeight: FontWeight.w700),)
                     ],
                   ),
                 ),
