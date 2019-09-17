@@ -94,7 +94,8 @@ class User {
   this.purchaseCodeValidated,
   this.country,
     this.avatar,
-    this.receiveNotificationSetting
+    this.receiveNotificationSetting,
+
   });
 
   /// A necessary factory constructor for creating a new User instance

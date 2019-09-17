@@ -509,60 +509,6 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     res.send(pdf);
 };
 
-/** Send Email For Invites Contacts
-POST /invitesemail
-**/
-export const postInviteContact = (req: Request, res: Response, next: NextFunction) => {
-    check("email", "Please enter a valid email address.").isEmail();
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    sanitize("email").normalizeEmail({ gmail_remove_dots: false });
 
-    const errors = validationResult(req);
-
-    if (!errors.isEmpty()) {
-        // req.flash("errors", errors.array());
-        // return res.redirect("/forgot");
-        return res.json({error: errors});
-    }
-    var _this = this;
-    async.waterfall([
-        function createRandomToken(done: Function) {
-            // crypto.randomBytes(16, (err, buf) => {
-            //     const token = buf.toString("hex");
-            //     done(err, token);
-            // });
-            done(null, getRandomInt(100000, 999999));
-        },
-       
-        function sendForgotPasswordEmail(token: AuthToken, user: UserDocument, done: Function) {
-            const transporter = nodemailer.createTransport({
-                service: "SendGrid",
-                auth: {
-                    user: process.env.SENDGRID_USER,
-                    pass: process.env.SENDGRID_PASSWORD
-                }
-            });
-            const mailOptions = {
-                to: user.email,
-                from: "hackathon@starter.com",
-                subject: "Reset your password on Hackathon Starter",
-                text: `You are receiving this email because you (or someone else) have requested the reset of the password for your account.\n\n
-          Please click on the following link, or paste this into your browser to complete the process:\n\n
-          http://${req.headers.host}/reset/${token}\n\n
-          If you did not request this, please ignore this email and your password will remain unchanged.\n`
-            };
-            transporter.sendMail(mailOptions, (err) => {
-                // req.flash("info", { msg: `An e-mail has been sent to ${user.email} with further instructions.` });
-                done(err);
-            });
-        }
-    ], (err) => {
-        if (err) { return next(err); }
-        // res.redirect("/forgot");
-        return res.json({success: true});
-    });
-
-    
-};
 
 
