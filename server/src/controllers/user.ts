@@ -12,6 +12,7 @@ import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
 import puppeteer from "puppeteer";
+import moment from "moment";
 /**
  * GET /login
  * Login page.
@@ -132,6 +133,7 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
         });
     });
 };
+
 
 
 /**
@@ -490,21 +492,31 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
     
 };
 
-export const viewProfile = (req: Request, res: Response, next: NextFunction) => {
+export const viewProfile = async (req: Request, res: Response, next: NextFunction) => {
+    var user = await User.findById(req.query.user_id).exec();
+    var obj = user.toJSON();
+    obj.age = calculateAge(moment(obj.dob))
     res.render("account/pdf", {
-        user: {
-            email: "test@test.com"
-        }
+        user: obj
     });
 };
 
 export const downloadPDF = async(req: Request, res: Response, next: NextFunction) => {
     const browser = await puppeteer.launch({ headless: true });
     const page = await browser.newPage();
-    await page.goto("http://localhost:3000/account/viewProfile", {waitUntil: "networkidle2"});
+    
+    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user.id, {waitUntil: "networkidle2"});
     const pdf = await page.pdf({path: "hn.pdf", format: "A4"});
 
     await browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
     res.send(pdf);
 };
+
+const calculateAge = (birthday:any) => { 
+    console.log(birthday)
+    var ageDifMs = Date.now() - birthday.getTime();
+    var ageDate = new Date(ageDifMs); 
+    var age= Math.abs(ageDate.getUTCFullYear() - 1970);
+    return age;
+}

@@ -1,12 +1,17 @@
 import mongoose from "mongoose";
 
 export type InviteDocument = mongoose.Document & {
-    title: string;
-
+    firstName: String;
+    surName: String;
+    email:String;
+    phone:Number;
 };
 
 const InviteSchema = new mongoose.Schema({
-    title: String,
+    firstName: String,
+    surName: String,
+    email:String,
+    phone:Number,
 }, { timestamps: true , strict: false});
 
 

@@ -126,6 +126,7 @@ app.post("/account/password", passport_1.default.authenticate("jwt", { session: 
 app.get("/account/downloadPDF", userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
+// app.post("/invite", userController.inviteEmergencyContact);
 //fileupload
 var storage = multer.diskStorage({
     destination: function (req, file, callback) {

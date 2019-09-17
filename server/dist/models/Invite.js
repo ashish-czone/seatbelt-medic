@@ -5,7 +5,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importDefault(require("mongoose"));
 const InviteSchema = new mongoose_1.default.Schema({
-    title: String,
+    firstName: String,
+    surName: String,
+    email: String,
+    phone: Number,
 }, { timestamps: true, strict: false });
 exports.Invite = mongoose_1.default.model("Invite", InviteSchema);
 //# sourceMappingURL=Invite.js.map
