@@ -59,7 +59,8 @@ class _CreateprofileState extends State<Createprofile> {
   String hasHealthInsurance = 'Select Option';
   String diabetes = 'Select Option';
 
-  bool validate = false;
+  String buttonClick;
+  bool isFormValid;
 
   User user;
   GlobalKey<FormState> _formKey = GlobalKey();
@@ -1417,7 +1418,7 @@ class _CreateprofileState extends State<Createprofile> {
                       ],
                     ),
                   ),
-                  Container(
+                  widget.isEditMode == true ? Container() : Container(
                     margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(
                       children: <Widget>[
@@ -1433,10 +1434,11 @@ class _CreateprofileState extends State<Createprofile> {
                                           RequestState.WAITING
                                       ? null
                                       : () async {
+                                        buttonClick = "save";
                                           if (_formKey.currentState.validate()) {
 
                                             this.setState((){
-                                              validate = false;
+                                              isFormValid = true;
                                             });
 
                                             Map<String, dynamic> formData = {
@@ -1556,7 +1558,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             }
                                           }else{
                                             this.setState((){
-                                              validate = true;
+                                              isFormValid = false;
                                             });
                                           }
 
@@ -1611,7 +1613,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       fontSize: 14.0, color: Color(0xff6bbb17)),
                                 ),
                               ):Container(),
-                              validate == true ? Container(
+                              (buttonClick == "save" && !isFormValid) ? Container(
                                 child: Text(
                                   "*Please fill in required fields",
                                   style: TextStyle(
@@ -1630,10 +1632,21 @@ class _CreateprofileState extends State<Createprofile> {
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
                                   onPressed: () {
-                                    _requestState == RequestState.SUCCESS ? Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => StartPage())) : null;
+                                    buttonClick = "continue";
+                                    if (_formKey.currentState.validate()) {
+                                      this.setState(() {
+                                        isFormValid = true;
+                                      });
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => StartPage()));
+                                    }else{
+                                      this.setState(() {
+                                        isFormValid = false;
+                                      });
+                                    }
+
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -1652,7 +1665,7 @@ class _CreateprofileState extends State<Createprofile> {
                                   ),
                                 ),
                               ),
-                              validate == true ? Container(
+                              (buttonClick == 'continue' && isFormValid == false) ? Container(
                                 child: Text(
                                   "*Save your profile information before continuing.",
                                   style: TextStyle(
@@ -1668,47 +1681,12 @@ class _CreateprofileState extends State<Createprofile> {
                               Container(
                                 margin: EdgeInsets.only(bottom: 10.0),
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
-                                child: RawMaterialButton(
-                                  onPressed: () {
-                                    //UserProvider.downloadPDF();
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(4.0),
-                                        color: Colors.white,
-                                        border: Border.all(
-                                            color: Color(0xb3000000))),
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 15.0, horizontal: 30.0),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: <Widget>[
-                                        Container(
-                                          padding: EdgeInsets.only(right: 10.0),
-                                          child: Text(
-                                            "Export PDF",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: Color(0xb3373a3c),
-                                                fontSize: 20.0),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 20.0,
-                                          height: 20.0,
-                                          child: Downloader(
-                                            title: 'Export PDF',
-                                            platform: Theme.of(context).platform,
-                                          )
-                                        )
-                                      ],
-                                    ),
-                                  ),
+                                child: Downloader(
+                                  title: 'Export PDF',
+                                  platform: Theme.of(context).platform,
                                 ),
                               ),
-                              validate == true ? Container(
+                              buttonClick == '' ? Container(
                                 child: Text(
                                   "*Save your profile information before export",
                                   style: TextStyle(

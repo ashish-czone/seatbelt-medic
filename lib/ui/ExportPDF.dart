@@ -80,45 +80,144 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
         builder: (context) => _isLoading
             ? CircularProgressIndicator()
             : Container(
-                child: _buildActionForTask(item.task),)
-               );
+                child: _buildActionForTask(item.task),
+        ),
+    );
   }
 
   Widget _buildActionForTask(_TaskInfo task) {
     if (task.status == DownloadTaskStatus.undefined || task.status == DownloadTaskStatus.complete) {
-      return IconButton(
-          padding: EdgeInsets.zero,
-          icon: Icon(Icons.file_download),
-          onPressed: (){
-            if (!_permissionReady) {
-              _checkPermission().then((hasGranted) {
-                setState(() {
-                  _permissionReady = hasGranted;
-                });
-                _requestDownload(task);
+      return RawMaterialButton(
+        onPressed: () {
+          if (!_permissionReady) {
+            _checkPermission().then((hasGranted) {
+              setState(() {
+                _permissionReady = hasGranted;
               });
-            } else {
               _requestDownload(task);
-            }
+            });
+          } else {
+            _requestDownload(task);
           }
+        },
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+              borderRadius:
+              BorderRadius.circular(4.0),
+              color: Colors.white,
+              border: Border.all(
+                  color: Color(0xb3000000))),
+          padding: EdgeInsets.symmetric(
+              vertical: 15.0, horizontal: 30.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Container(
+                padding: EdgeInsets.only(right: 10.0),
+                child: Text(
+                  "Export PDF",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Color(0xb3373a3c),
+                      fontSize: 20.0),
+                ),
+              ),
+              SizedBox(
+                  width: 20.0,
+                  height: 20.0,
+                  child: Icon(Icons.file_download,)
+              )
+            ],
+          ),
+        ),
       );
     } else if (task.status == DownloadTaskStatus.running) {
-      return CircularProgressIndicator(
-        backgroundColor: Colors.red,
-        strokeWidth: 2.0,
+      return RawMaterialButton(
+        onPressed: () {
+
+        },
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+              borderRadius:
+              BorderRadius.circular(4.0),
+              color: Colors.white,
+              border: Border.all(
+                  color: Color(0xb3000000))),
+          padding: EdgeInsets.symmetric(
+              vertical: 15.0, horizontal: 30.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Container(
+                padding: EdgeInsets.only(right: 10.0),
+                child: Text(
+                  "Export PDF",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Color(0xb3373a3c),
+                      fontSize: 20.0),
+                ),
+              ),
+              SizedBox(
+                  width: 20.0,
+                  height: 20.0,
+                  child: CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    backgroundColor: Colors.red,
+                    strokeWidth: 2.0,
+                  )
+              )
+            ],
+          ),
+        ),
       );
-    }
-    else if (task.status == DownloadTaskStatus.failed) {
-      return IconButton(
-        padding: EdgeInsets.zero,
-        color: Colors.green,
-        icon: Icon(Icons.refresh),
-        onPressed: (){ _retryDownload(task); },
+    } else if (task.status == DownloadTaskStatus.failed) {
+      return RawMaterialButton(
+        onPressed: () {
+          _retryDownload(task);
+        },
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+              borderRadius:
+              BorderRadius.circular(4.0),
+              color: Colors.white,
+              border: Border.all(
+                  color: Color(0xb3000000))),
+          padding: EdgeInsets.symmetric(
+              vertical: 15.0, horizontal: 30.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Container(
+                padding: EdgeInsets.only(right: 10.0),
+                child: Text(
+                  "Export PDF",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Color(0xb3373a3c),
+                      fontSize: 20.0),
+                ),
+              ),
+              SizedBox(
+                  width: 20.0,
+                  height: 20.0,
+                  child: Icon(Icons.refresh, color: Colors.green,)
+              )
+            ],
+          ),
+        ),
       );
     } else {
       return null;
     }
   }
+
+
+
+
 
   void _requestDownload(_TaskInfo task) async {
     task.taskId = await FlutterDownloader.enqueue(
