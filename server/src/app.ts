@@ -141,6 +141,7 @@ app.post("/account/password", passport.authenticate("jwt", { session: false }), 
 app.get("/account/downloadPDF", userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
+app.post("/invitesemail", userController.postInviteContact);
 
 //fileupload
 var storage =   multer.diskStorage({

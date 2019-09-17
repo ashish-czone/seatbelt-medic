@@ -79,5 +79,12 @@ class UserProvider {
     return response;
   }
 
+  static Future<Map> inviteEmail(String email) async {
+    Map response = await ApiProvider.post("invitesemail", {
+      "email": email
+    });
+    return response;
+  }
+
 
 }
