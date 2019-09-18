@@ -16,11 +16,15 @@ Invite _$InviteFromJson(Map<String, dynamic> json) {
       mobileNumber: json['mobileNumber'] as String,
       relationShip: json['relationShip'] as String,
       status: json['status'] as String)
-    ..id = json['_id'] as String;
+    ..id = json['_id'] as String
+    ..user = json['user'] == null
+        ? null
+        : User.fromJson(json['user'] as Map<String, dynamic>);
 }
 
 Map<String, dynamic> _$InviteToJson(Invite instance) => <String, dynamic>{
       '_id': instance.id,
+      'user': instance.user?.toJson(),
       'userId': instance.userId,
       'email': instance.email,
       'password': instance.password,

@@ -9,6 +9,13 @@ const InviteSchema = new mongoose_1.default.Schema({
     surName: String,
     email: String,
     phone: Number,
-}, { timestamps: true, strict: false });
+    userId: String,
+}, { timestamps: true, strict: false, toJSON: { virtuals: true } });
+InviteSchema.virtual('user', {
+    ref: 'User',
+    localField: 'userId',
+    foreignField: '_id',
+    justOne: true
+});
 exports.Invite = mongoose_1.default.model("Invite", InviteSchema);
 //# sourceMappingURL=Invite.js.map

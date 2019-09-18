@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:alert_app/models/User.dart';
 
 /// This allows the `User` class to access private members in
 /// the generated file. The value for this is *.g.dart, where
@@ -16,6 +17,7 @@ class Invite {
 
   @JsonKey(name: '_id')
   String id;
+  User user;
   String userId;
   String email;
   String password;

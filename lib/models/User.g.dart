@@ -62,7 +62,12 @@ User _$UserFromJson(Map<String, dynamic> json) {
           : DateTime.parse(json['purchaseCodeValidated'] as String),
       country: json['country'] as String,
       avatar: json['avatar'] as String,
-      receiveNotificationSetting: json['receiveNotificationSetting'] as String)
+      receiveNotificationSetting: json['receiveNotificationSetting'] as String,
+      isReceivingAlertEnabled: json['isReceivingAlertEnabled'] as bool,
+      isSendingAlertEnabled: json['isSendingAlertEnabled'] as bool,
+      isVibrationEnabled: json['isVibrationEnabled'] as bool,
+      isImpactDetectionEnabled: json['isImpactDetectionEnabled'] as bool,
+      alertTimer: json['alertTimer'] as String)
     ..id = json['_id'] as String;
 }
 
@@ -83,6 +88,11 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'religion': instance.religion,
       'hasHealthInsurance': instance.hasHealthInsurance,
       'medicalAidName': instance.medicalAidName,
+      'isReceivingAlertEnabled': instance.isReceivingAlertEnabled,
+      'isSendingAlertEnabled': instance.isSendingAlertEnabled,
+      'isImpactDetectionEnabled': instance.isImpactDetectionEnabled,
+      'isVibrationEnabled': instance.isVibrationEnabled,
+      'alertTimer': instance.alertTimer,
       'medicalAidNumber': instance.medicalAidNumber,
       'diabetes': instance.diabetes,
       'allergies': instance.allergies,

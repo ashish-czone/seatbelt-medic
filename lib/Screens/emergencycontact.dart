@@ -181,7 +181,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                               })
 
                       ),
-
                       Divider(
                         color: Color(0xffdadada),
                         height: 1.0,
@@ -262,7 +261,17 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                           children: pendingInvites.map((Invite invite) {
                                             return GestureDetector(
                                                 onTap: (){
-                                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,)));
+                                                  invite.userId != null ?
+                                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,))) :
+                                                  Fluttertoast.showToast(
+                                                      msg: "you are not register",
+                                                      toastLength: Toast.LENGTH_SHORT,
+                                                      gravity: ToastGravity.CENTER,
+                                                      timeInSecForIos: 1,
+                                                      backgroundColor: Colors.green,
+                                                      textColor: Colors.white,
+                                                      fontSize: 16.0
+                                                  );
                                                 },
                                               child: Row(
                                                 children: <Widget>[
@@ -435,7 +444,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                         color: Color(0xffdadada),
                         height: 1.0,
                       ),
-
                       Container(
                           padding: EdgeInsets.all(25.0),
                           child:  FutureBuilder<Map<String, dynamic>>(
@@ -526,9 +534,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                               })
 
                       ),
-
-
-
                     ],
                   ),
                 ),

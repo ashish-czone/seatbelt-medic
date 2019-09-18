@@ -12,7 +12,14 @@ const InviteSchema = new mongoose.Schema({
     surName: String,
     email:String,
     phone:Number,
-}, { timestamps: true , strict: false});
+    userId: String,
+}, { timestamps: true , strict: false, toJSON: { virtuals: true }});
 
+InviteSchema.virtual('user',{
+    ref: 'User',
+    localField: 'userId',
+    foreignField: '_id',
+    justOne: true
+});
 
 export const Invite = mongoose.model<InviteDocument>("Invite", InviteSchema);

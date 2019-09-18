@@ -76,9 +76,15 @@ class InviteController extends crud_1.Crud {
         }));
         this.router.get("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
-                const invitesReceived = yield this._model.find({ status: 'Received' }).exec();
-                const acceptedPending = yield this._model.find({ status: 'Pending' }).exec();
-                const acceptedInvites = yield this._model.find({ status: 'Invites' }).exec();
+                const invitesReceived = yield this._model.find({ status: 'Received' })
+                    .populate('user')
+                    .exec();
+                const acceptedPending = yield this._model.find({ status: 'Pending' })
+                    .populate('user')
+                    .exec();
+                const acceptedInvites = yield this._model.find({ status: 'Invites' })
+                    .populate('user')
+                    .exec();
                 res.json({ invites_received: invitesReceived, accepted_pending: acceptedPending, accepted_invites: acceptedInvites });
             }
             catch (err) {

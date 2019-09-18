@@ -74,11 +74,17 @@ export default class InviteController extends Crud<InviteDocument>{
 
         this.router.get("/invite", async (req: Request, res: Response) => {
             try{
-                const invitesReceived = await this._model.find({status:'Received'}).exec();
+                const invitesReceived = await this._model.find({status:'Received'})
+                .populate('user')
+                .exec();
 
-                const acceptedPending = await this._model.find({status:'Pending'}).exec();
+                const acceptedPending = await this._model.find({status:'Pending'})
+                .populate('user')
+                .exec();
 
-                const acceptedInvites = await this._model.find({status:'Invites'}).exec();
+                const acceptedInvites = await this._model.find({status:'Invites'})
+                .populate('user')
+                .exec();
                
                 res.json({invites_received: invitesReceived, accepted_pending: acceptedPending, accepted_invites: acceptedInvites});
 
