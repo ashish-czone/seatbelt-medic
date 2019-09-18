@@ -215,7 +215,7 @@
                             <div class="image"></div>
                             <div class="details">
                                 <h2><%=user.firstName%></h2>
-                                <h3>Age: <%=user.age%></h3>
+                                <h3>Age: </h3>
                                 <h3>Gender: <%=user.gender%></h3>
                                 <h3>Date of Birth:</h3>
                             </div>
@@ -231,7 +231,7 @@
                         <h4>Organ Donar: <%=user.isOrganDonor%></h4>
                         <h4>Religion: <%=user.religion%></h4>
                         <h4>Diabetes: <%=user.diabetes%></h4>
-                        <h4>Diabetes type: </h4>
+                        <h4>Diabetes type: <%=user.%></h4>
                     </div>
                     <div class="contact_description_wrapper_2">
                         <h4>Medical Aid: <%=user.medicalAidName%></h4>
@@ -275,6 +275,15 @@
 
     </div>
 </section>
+
+<script>
+    function _calculateAge(birthday) { 
+    var ageDifMs = Date.now() - birthday.getTime();
+    var ageDate = new Date(ageDifMs); 
+    var age= Math.abs(ageDate.getUTCFullYear() - 1970);
+    return age;
+}
+</script>
 
 </body>
 </html>

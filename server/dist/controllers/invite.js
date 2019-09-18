@@ -7,15 +7,62 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const Invite_1 = require("../models/Invite");
 require("../config/passport");
 const crud_1 = require("./crud");
+const nodemailer_1 = __importDefault(require("nodemailer"));
+const email_templates_1 = __importDefault(require("email-templates"));
 class InviteController extends crud_1.Crud {
     constructor(app) {
         super(Invite_1.Invite, "invite");
     }
+    sendEmail(req, res) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const transporter = nodemailer_1.default.createTransport({
+                service: "SendGrid",
+                auth: {
+                    user: process.env.SENDGRID_USER,
+                    pass: process.env.SENDGRID_PASSWORD
+                }
+            });
+            const email = new email_templates_1.default({
+                message: {
+                    from: 'niftylettuce@gmail.com'
+                },
+                // uncomment below to send emails in development/test env:
+                // send: true
+                transport: transporter,
+                views: {
+                    options: {
+                        extension: 'ejs' // <---- HERE
+                    }
+                }
+            });
+            let emailStr = yield email.render('invite/html', {
+                user: req.body
+            });
+            const mailOptions = {
+                to: 'shahid.ahmad@czonetechnologies.com',
+                from: "express-ts@starter.com",
+                subject: "Your password has been changed",
+                html: emailStr
+                // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
+            };
+            transporter.sendMail(mailOptions, (err) => {
+                console.log(err);
+                console.log('sent');
+            });
+        });
+    }
     intializeRoutes() {
+        this.router.get("/sendMail", (req, res) => __awaiter(this, void 0, void 0, function* () {
+            this.sendEmail(req, res);
+            return res.json({ success: true });
+        }));
         this.router.post("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
             req.body.status = 'Pending';
             const Invite = new this._model(req.body);

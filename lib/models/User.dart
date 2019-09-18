@@ -49,6 +49,11 @@ class User {
   String religion;
   String hasHealthInsurance;
   String medicalAidName;
+  bool isReceivingAlertEnabled = true;
+  bool isSendingAlertEnabled = true;
+  bool isImpactDetectionEnabled = true;
+  bool isVibrationEnabled = true;
+  String alertTimer = '5 Seconds';
   String medicalAidNumber;
   String diabetes;
   List<String> allergies = List();
@@ -92,8 +97,13 @@ class User {
   this.termsAccepted,
   this.purchaseCodeValidated,
   this.country,
-    this.avatar,
-    this.receiveNotificationSetting
+  this.avatar,
+  this.receiveNotificationSetting,
+  this.isReceivingAlertEnabled,
+  this.isSendingAlertEnabled,
+  this.isVibrationEnabled,
+  this.isImpactDetectionEnabled,
+  this.alertTimer
   });
 
   /// A necessary factory constructor for creating a new User instance

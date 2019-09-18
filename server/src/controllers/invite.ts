@@ -4,7 +4,8 @@ import "../config/passport";
 import { DocumentQuery } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
-
+import nodemailer from "nodemailer";
+import Email from 'email-templates';
 
 export default class InviteController extends Crud<InviteDocument>{
 
@@ -12,8 +13,51 @@ export default class InviteController extends Crud<InviteDocument>{
         super(Invite, "invite");
     }
 
+    public async sendEmail(req: Request, res: Response){
+        const transporter = nodemailer.createTransport({
+            service: "SendGrid",
+            auth: {
+                user: process.env.SENDGRID_USER,
+                pass: process.env.SENDGRID_PASSWORD
+            }
+        });
+        const email = new Email({
+            message: {
+              from: 'niftylettuce@gmail.com'
+            },
+            // uncomment below to send emails in development/test env:
+            // send: true
+            transport: transporter,
+            views: {
+                options: {
+                  extension: 'ejs' // <---- HERE
+                }
+              }
+          });
+          let emailStr = await email.render('invite/html', {
+              user: req.body
+          });
+          const mailOptions = {
+            to: 'shahid.ahmad@czonetechnologies.com',
+            from: "express-ts@starter.com",
+            subject: "Your password has been changed",
+            html: emailStr
+            // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
+        };
+        transporter.sendMail(mailOptions, (err) => {
+            console.log(err)
+            console.log('sent')
+        });
+          
+          
+    }
 
     public intializeRoutes() {
+
+        this.router.get("/sendMail", async (req: Request, res: Response) => {
+            this.sendEmail(req, res);
+            return res.json({success: true});
+        })
 
         this.router.post("/invite", async (req: Request, res: Response) => {
         req.body.status = 'Pending';
@@ -21,6 +65,7 @@ export default class InviteController extends Crud<InviteDocument>{
         
             try{
                 const inviteResponse = await Invite.save();
+                
                 res.json({invite: inviteResponse});
             } catch(err) {
                 res.json({error: err});
