@@ -1771,26 +1771,10 @@ class _CreateprofileState extends State<Createprofile> {
                                             )),
                                       ),
                                     ),
-                                    Container(
-                                      child: RawMaterialButton(
-                                        onPressed: () {},
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Colors.white,
-                                              border: Border.all(
-                                                  color: Color(0xb3000000))),
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: 15.0, horizontal: 20.0),
-                                          child: Text(
-                                            "Export PDF",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: Color(0xb3373a3c),
-                                                fontSize: 20.0),
-                                          ),
-                                        ),
+                                    Expanded(
+                                      child: Downloader(
+                                        title: 'Export PDF',
+                                        platform: Theme.of(context).platform,
                                       ),
                                     )
                                   ],

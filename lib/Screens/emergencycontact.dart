@@ -5,6 +5,8 @@ import 'invitecontact.dart';
 import 'viewcontact.dart';
 import 'home.dart';
 
+enum RequestState { WAITING, SUCCESS, ERROR }
+
 class EmergencyContact extends StatefulWidget {
   @override
   _EmergencyContactState createState() => _EmergencyContactState();
@@ -13,6 +15,8 @@ class EmergencyContact extends StatefulWidget {
 class _EmergencyContactState extends State<EmergencyContact > {
 
   String dropdownValue = '5 Seconds';
+
+  RequestState _requestState;
 
   @override
   Widget build(BuildContext context) {

@@ -142,6 +142,7 @@ app.get("/account/downloadPDF", userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
 
+// app.post("/invite", userController.inviteEmergencyContact);
 
 //fileupload
 var storage =   multer.diskStorage({
@@ -182,8 +183,6 @@ app.use(inviteController.router);
 //Notification
 const notificationsController = new NotificationController(app);
 app.use(notificationsController.router);
-
-
 
 
 /**
