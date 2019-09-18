@@ -67,7 +67,7 @@ export abstract class Crud<T extends mongoose.Document> {
            
             res.json({data: coupons});
         } catch(err) {
-            res.json(err);
+            res.json({error: err});
         }
     }
 

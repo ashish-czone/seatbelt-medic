@@ -26,6 +26,39 @@ export default class InviteController extends Crud<InviteDocument>{
                 res.json({error: err});
             }    
         });
+
+        this.router.get("/invite", async (req: Request, res: Response) => {
+            try{
+                const invitesReceived = await this._model.find({status:'Received'}).exec();
+
+                const acceptedPending = await this._model.find({status:'Pending'}).exec();
+
+                const acceptedInvites = await this._model.find({status:'Invites'}).exec();
+               
+                res.json({invites_received: invitesReceived, accepted_pending: acceptedPending, accepted_invites: acceptedInvites});
+
+            } catch(err) {
+                res.json({error: err});
+            }
+        });
+
+        
+
+
+
+        this.router.delete("/invite", async (req: Request, res: Response) => {
+
+            try{
+                const document = await this._model
+                    .findByIdAndDelete(req.body.id)
+                    .exec()
+                ;
+                res.json({success: true});
+            } catch(err){
+                res.json({error: err});
+            }      
+        })
+
         super.intializeRoutes();
     }
     

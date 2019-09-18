@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/models/Invite.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'emergencycontact.dart';
 
 enum RequestState{
   WAITING,
@@ -359,6 +360,7 @@ class _InviteContactState extends State<InviteContact > {
                                           this.setState((){
                                             _requestState = RequestState.SUCCESS;
                                           });
+                                          Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
                                         }else{
                                           Fluttertoast.showToast(
                                               msg: response["error"],

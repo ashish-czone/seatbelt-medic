@@ -13,9 +13,9 @@ part 'Invite.g.dart';
 class Invite {
 
   String _id;
-  String get id{
-    return _id;
-  }
+
+  @JsonKey(name: '_id')
+  String id;
   String email;
   String password;
   String firstName;

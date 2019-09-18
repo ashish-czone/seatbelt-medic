@@ -494,10 +494,10 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
 
 export const viewProfile = async (req: Request, res: Response, next: NextFunction) => {
     var user = await User.findById(req.query.user_id).exec();
-    var obj = user.toJSON();
-    obj.age = calculateAge(moment(obj.dob))
+    // var obj = user.toJSON();
+    // obj.age = calculateAge(moment(obj.dob))
     res.render("account/pdf", {
-        user: obj
+        user: user.toJSON()
     });
 };
 
@@ -513,10 +513,10 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     res.send(pdf);
 };
 
-const calculateAge = (birthday:any) => { 
-    console.log(birthday)
-    var ageDifMs = Date.now() - birthday.getTime();
-    var ageDate = new Date(ageDifMs); 
-    var age= Math.abs(ageDate.getUTCFullYear() - 1970);
-    return age;
-}
+// const calculateAge = (birthday:any) => { 
+//     console.log(birthday)
+//     var ageDifMs = Date.now() - birthday.getTime();
+//     var ageDate = new Date(ageDifMs); 
+//     var age= Math.abs(ageDate.getUTCFullYear() - 1970);
+//     return age;
+// }

@@ -38,7 +38,7 @@ class Crud {
                 res.json({ data: coupons });
             }
             catch (err) {
-                res.json(err);
+                res.json({ error: err });
             }
         });
         this.create = (req, res) => __awaiter(this, void 0, void 0, function* () {

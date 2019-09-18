@@ -28,7 +28,6 @@ const jwt = __importStar(require("jsonwebtoken"));
 const secrets_1 = require("../util/secrets");
 const fs_1 = __importDefault(require("fs"));
 const puppeteer_1 = __importDefault(require("puppeteer"));
-const moment_1 = __importDefault(require("moment"));
 /**
  * GET /login
  * Login page.
@@ -485,10 +484,10 @@ exports.postForgot = (req, res, next) => {
 };
 exports.viewProfile = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     var user = yield User_1.User.findById(req.query.user_id).exec();
-    var obj = user.toJSON();
-    obj.age = calculateAge(moment_1.default(obj.dob));
+    // var obj = user.toJSON();
+    // obj.age = calculateAge(moment(obj.dob))
     res.render("account/pdf", {
-        user: obj
+        user: user.toJSON()
     });
 });
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
@@ -500,11 +499,11 @@ exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, functi
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
     res.send(pdf);
 });
-const calculateAge = (birthday) => {
-    console.log(birthday);
-    var ageDifMs = Date.now() - birthday.getTime();
-    var ageDate = new Date(ageDifMs);
-    var age = Math.abs(ageDate.getUTCFullYear() - 1970);
-    return age;
-};
+// const calculateAge = (birthday:any) => { 
+//     console.log(birthday)
+//     var ageDifMs = Date.now() - birthday.getTime();
+//     var ageDate = new Date(ageDifMs); 
+//     var age= Math.abs(ageDate.getUTCFullYear() - 1970);
+//     return age;
+// }
 //# sourceMappingURL=user.js.map

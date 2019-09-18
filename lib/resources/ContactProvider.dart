@@ -9,4 +9,14 @@ class ContactProvider {
     return response;
   }
 
+  static Future<Map<String, dynamic>> getInviteContact() async {
+    final response = await ApiProvider.get("invite");
+    return response;
+  }
+
+  static Future<Map<String, dynamic>> rejectInviteContact(String inviteId) async {
+    final response = await ApiProvider.delete("invite/$inviteId");
+    return response;
+  }
+
 }

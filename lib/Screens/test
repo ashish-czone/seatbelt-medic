@@ -1,0 +1,50 @@
+Container(
+                                width: 80.0,
+                                height: 80.0,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  image: DecorationImage(
+                                    image: AssetImage("assets/sally.png"),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                child: null
+                            ),
+                            Expanded(
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text("Tammy Weiss",
+                                        style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
+                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                      Text("083-451-6574",
+                                        style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
+                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                      Text("heremail@address.com",
+                                        style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
+                                    ],
+                                  ),
+                                )
+                            ),
+                            Container(
+                              child: RawMaterialButton(
+                                onPressed: () {
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(4.0),
+                                      color: Colors.white,
+                                      border: Border.all(color: Color(0xb3000000))
+                                  ),
+                                  padding: EdgeInsets.all(15.0),
+                                  child: Text(
+                                    "Cancel",
+                                    textAlign: TextAlign.center,
+                                    style:
+                                    TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                  ),
+                                ),
+                              ),
+                            ),
