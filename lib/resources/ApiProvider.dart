@@ -98,6 +98,32 @@ class ApiProvider{
     return null;
   }
 
+
+  static Future<Map<String, dynamic>> delete(String url) async{
+    try{
+      CustomerAccessToken token = await authBloc.getToken();
+      Map<String, String> headers = {
+        HttpHeaders.contentTypeHeader: "application/json",
+        HttpHeaders.acceptHeader: "application/json"
+      };
+      if(token != null){
+        headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
+      }
+      var response = await http.delete("${Config.apiUrl}${url}", headers: headers);
+      if(response.statusCode == 200){
+        Map<String, dynamic> jsonData = json.decode(response.body);
+        return jsonData;
+      }else{
+        // Do something
+      }
+    }
+    on Exception catch(e){
+      print(e);
+    }
+    return null;
+  }
+
+
   static Future<void> downloadFile(String url, String filename) async {
     CustomerAccessToken token = await authBloc.getToken();
     Map<String, String> headers = {
