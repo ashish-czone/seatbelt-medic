@@ -148,6 +148,7 @@ app.post("/account/termAndConditionValue", userController.termAndCondition);
 var storage =   multer.diskStorage({
     destination: function (req: any, file: any, callback: any) {
         callback(null, "src/public/images");
+
     },
     filename: function (req: any, file: any, callback: any) {
         let extension = file.originalname.split(".").pop();
