@@ -8,6 +8,7 @@ part of 'Invite.dart';
 
 Invite _$InviteFromJson(Map<String, dynamic> json) {
   return Invite(
+      userId: json['userId'] as String,
       email: json['email'] as String,
       password: json['password'] as String,
       firstName: json['firstName'] as String,
@@ -20,6 +21,7 @@ Invite _$InviteFromJson(Map<String, dynamic> json) {
 
 Map<String, dynamic> _$InviteToJson(Invite instance) => <String, dynamic>{
       '_id': instance.id,
+      'userId': instance.userId,
       'email': instance.email,
       'password': instance.password,
       'firstName': instance.firstName,

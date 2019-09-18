@@ -66,6 +66,8 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     ],
                   ),
                 ),
+
+
                 Container(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,72 +254,74 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                   } else {
                                     if(snapshot.hasData){
                                       if(snapshot.data.length > 0) {
-                                        List<Invite> pendingInvites = (snapshot
-                                            .data["accepted_pending"] as List)
-                                            .map((item) {
+                                        List<Invite> pendingInvites = (snapshot.data["accepted_pending"] as List).map((item) {
                                           return Invite.fromJson(item);
                                         }).toList();
-                                        return Column(
-                                          children: pendingInvites.map((
-                                              Invite invite) {
-                                            return Row(
-                                              children: <Widget>[
-                                                Container(
-                                                    width: 80.0,
-                                                    height: 80.0,
-                                                    decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      image: DecorationImage(
-                                                        image: AssetImage(
-                                                            "assets/sally.png"),
-                                                        fit: BoxFit.cover,
-                                                      ),
-                                                    ),
-                                                    child: null
-                                                ),
-                                                Expanded(
-                                                    child: Container(
-                                                      padding: EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 20.0),
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment
-                                                            .start,
-                                                        children: <Widget>[
-                                                          Text(
-                                                            invite.firstName +
-                                                                '' +
-                                                                invite.surName,
-                                                            style: TextStyle(
-                                                                fontSize: 18.0,
-                                                                color: Color(
-                                                                    0xb3000000)),),
-                                                          Padding(
-                                                            padding: EdgeInsets
-                                                                .symmetric(
-                                                                vertical: 2.0),),
-                                                          Text(invite.mobileNumber,
-                                                            style: TextStyle(
-                                                                fontSize: 14.0,
-                                                                color: Color(
-                                                                    0xff9c9c9c)),),
-                                                          Padding(
-                                                            padding: EdgeInsets
-                                                                .symmetric(
-                                                                vertical: 2.0),),
-                                                          Text(invite.email,
-                                                            style: TextStyle(
-                                                                fontSize: 14.0,
-                                                                color: Color(
-                                                                    0xffd80000)),),
-                                                        ],
-                                                      ),
-                                                    )
 
-                                                ),
-                                                Container(
-                                                  child: RawMaterialButton(
-                                                    onPressed:  _requestState == RequestState.WAITING? null: () async {
+                                        return Column(
+                                          children: pendingInvites.map((Invite invite) {
+                                            return GestureDetector(
+                                                onTap: (){
+                                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,)));
+                                                },
+                                              child: Row(
+                                                children: <Widget>[
+                                                  Container(
+                                                      width: 80.0,
+                                                      height: 80.0,
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        image: DecorationImage(
+                                                          image: AssetImage(
+                                                              "assets/sally.png"),
+                                                          fit: BoxFit.cover,
+                                                        ),
+                                                      ),
+                                                      child: null
+                                                  ),
+                                                  Expanded(
+                                                      child: Container(
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                            horizontal: 20.0),
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment
+                                                              .start,
+                                                          children: <Widget>[
+                                                            Text(
+                                                              invite.firstName +
+                                                                  '' +
+                                                                  invite.surName,
+                                                              style: TextStyle(
+                                                                  fontSize: 18.0,
+                                                                  color: Color(
+                                                                      0xb3000000)),),
+                                                            Padding(
+                                                              padding: EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 2.0),),
+                                                            Text(invite.mobileNumber,
+                                                              style: TextStyle(
+                                                                  fontSize: 14.0,
+                                                                  color: Color(
+                                                                      0xff9c9c9c)),),
+                                                            Padding(
+                                                              padding: EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 2.0),),
+                                                            Text(invite.email,
+                                                              style: TextStyle(
+                                                                  fontSize: 14.0,
+                                                                  color: Color(
+                                                                      0xffd80000)),),
+                                                          ],
+                                                        ),
+                                                      )
+
+                                                  ),
+                                                  Container(
+                                                    child: RawMaterialButton(
+                                                      onPressed:  _requestState == RequestState.WAITING? null: () async {
                                                         this.setState((){
                                                           _requestState = RequestState.WAITING;
                                                         });
@@ -357,20 +361,20 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                             _requestState = RequestState.ERROR;
                                                           });
                                                         }
-                                                    },
-                                                    child: Container(
-                                                    decoration: BoxDecoration(
-                                                    borderRadius: BorderRadius.circular(4.0),
-                                                    color: Colors.white,
-                                                    border: Border.all(color: Color(0xb3000000))),
-                                                    padding: EdgeInsets.all(15.0),
-                                                    child: Text("Cancel",
-                                                      textAlign: TextAlign.center,
-                                                      style:TextStyle(color: Color(0xb3373a3c),fontSize: 20.0),
+                                                      },
+                                                      child: Container(
+                                                        decoration: BoxDecoration(
+                                                            borderRadius: BorderRadius.circular(4.0),
+                                                            color: Colors.white,
+                                                            border: Border.all(color: Color(0xb3000000))),
+                                                        padding: EdgeInsets.all(15.0),
+                                                        child: Text("Cancel",
+                                                          textAlign: TextAlign.center,
+                                                          style:TextStyle(color: Color(0xb3373a3c),fontSize: 20.0),
+                                                        ),
+
+
                                                       ),
-
-
-                                                    ),
 
 
 //                                                       child: Row(
@@ -399,9 +403,10 @@ class _EmergencyContactState extends State<EmergencyContact > {
 //                                                      ],
 //                                                    ),
 
+                                                    ),
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             );
                                           }).toList(),);
 
@@ -418,7 +423,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     ],
                   ),
                 ),
-
                 Container(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -528,6 +532,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     ],
                   ),
                 ),
+
                 Container(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

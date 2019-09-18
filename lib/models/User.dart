@@ -32,9 +32,8 @@ class SocialAccount{
 class User {
 
   String _id;
-  String get id{
-    return _id;
-  }
+  @JsonKey(name: '_id')
+  String id;
   String email;
   String password;
   String firstName;

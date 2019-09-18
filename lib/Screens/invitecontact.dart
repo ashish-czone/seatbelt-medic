@@ -5,6 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/models/Invite.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'emergencycontact.dart';
+import 'package:alert_app/models/User.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 enum RequestState{
   WAITING,
@@ -24,12 +26,21 @@ class _InviteContactState extends State<InviteContact > {
   String relationship = 'Select Option';
 
   Invite invite = Invite();
+  User user;
+
   GlobalKey<FormState> _formKey = GlobalKey();
 
   TextEditingController _firstNameController = TextEditingController();
   TextEditingController _surNameController = TextEditingController();
   TextEditingController _emailController = TextEditingController();
   TextEditingController _mobileNumberController = TextEditingController();
+
+
+  @override
+  void initState() {
+    super.initState();
+    user = authBloc.user;
+  }
 
   String validateEmail(String value) {
     if(value == ""){
@@ -340,6 +351,7 @@ class _InviteContactState extends State<InviteContact > {
                                       invite.email = _emailController.text;
                                       invite.mobileNumber = _mobileNumberController.text;
                                       invite.relationShip = relationship;
+                                      invite.userId = user.id;
                                       this.setState((){
                                         _requestState = RequestState.WAITING;
                                       });

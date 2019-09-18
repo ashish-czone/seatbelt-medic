@@ -62,10 +62,12 @@ User _$UserFromJson(Map<String, dynamic> json) {
           : DateTime.parse(json['purchaseCodeValidated'] as String),
       country: json['country'] as String,
       avatar: json['avatar'] as String,
-      receiveNotificationSetting: json['receiveNotificationSetting'] as String);
+      receiveNotificationSetting: json['receiveNotificationSetting'] as String)
+    ..id = json['_id'] as String;
 }
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
+      '_id': instance.id,
       'email': instance.email,
       'password': instance.password,
       'firstName': instance.firstName,

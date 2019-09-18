@@ -16,6 +16,7 @@ class Invite {
 
   @JsonKey(name: '_id')
   String id;
+  String userId;
   String email;
   String password;
   String firstName;
@@ -25,6 +26,7 @@ class Invite {
   String relationShip;
 
   Invite({
+    this.userId,
     this.email,
     this.password,
     this.firstName,
