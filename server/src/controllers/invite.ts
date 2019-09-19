@@ -93,9 +93,35 @@ export default class InviteController extends Crud<InviteDocument>{
             }
         });
 
-        
+        this.router.get("/emergencysendalert", async (req: Request, res: Response) => {
+            var admin = require('firebase-admin');
+            var serviceAccount = require('./google-services.json');
+            admin.initializeApp({
+                credential: admin.credential.cert(serviceAccount),
+                databaseURL: 'https://nimnim-6f18d.firebaseio.com'
+            });
+            // Create a list containing up to 100 registration tokens.
+            // These registration tokens come from the client FCM SDKs.
+            const registrationTokens = [
+                'YOUR_REGISTRATION_TOKEN_1',
+                // …
+                'YOUR_REGISTRATION_TOKEN_N',
+            ];
 
+            const message = {
+                notification: {
+                    title: 'Notification',
+                    body: req.body
+                },
+                tokens: registrationTokens,
+            }
 
+            admin.messaging().sendMulticast(message)
+                .then((res:any) => {
+                    res.send({ "notification": "messages were sent successfully" });
+                });
+            // res.send('messages were sent successfully')
+        });
 
         this.router.delete("/invite", async (req: Request, res: Response) => {
 
@@ -109,10 +135,7 @@ export default class InviteController extends Crud<InviteDocument>{
                 res.json({error: err});
             }      
         })
-
         super.intializeRoutes();
     }
-    
-
 }
 

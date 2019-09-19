@@ -2,6 +2,7 @@ import 'package:alert_app/models/User.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'ApiProvider.dart';
 import 'dart:io';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 
 class UserProvider {
@@ -41,6 +42,15 @@ class UserProvider {
       user = User.fromJson(response["user"]);
       authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
+
+      FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
+      _firebaseMessaging.getToken().then((String token) {
+        assert(token != null);
+
+        //print(token);
+       sentAlert(token);
+
+      });
     }
     return response;
   }
@@ -74,12 +84,16 @@ class UserProvider {
 
   }
 
-
   static Future<Map> postTermAndCondittion() async {
     Map response = await ApiProvider.post("termAndCondittion", {});
     return response;
   }
 
-
+  static Future<Map> sentAlert(String fcmToken) async {
+    Map response = await ApiProvider.post("addDevice", {
+      "fcm_token": fcmToken
+    });
+    return response;
+  }
 
 }
