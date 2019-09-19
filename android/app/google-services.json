@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "591635393924",
+    "firebase_url": "https://seatbeltmedic-bfb99.firebaseio.com",
+    "project_id": "seatbeltmedic-bfb99",
+    "storage_bucket": "seatbeltmedic-bfb99.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:591635393924:android:85e5487b488e156523c1d1",
+        "android_client_info": {
+          "package_name": "com.seatbelt.medic"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "591635393924-rlif34adairjg76qlauke8tgi6lgvl54.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCESFFQrLHcMdRyKA3ky73-Ta5M1aAux0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "591635393924-rlif34adairjg76qlauke8tgi6lgvl54.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
