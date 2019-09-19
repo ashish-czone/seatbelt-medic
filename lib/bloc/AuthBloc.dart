@@ -65,17 +65,28 @@ class AuthBloc{
         assert(token != null);
 
         //print(token);
-
+        sentAlert(token);
 
       });
     }
     return response;
   }
 
+
+  static Future<Map> sentAlert(String fcmToken) async {
+    Map response = await ApiProvider.post("addDevices", {
+      "fcmToken": fcmToken
+    });
+    return response;
+  }
+
+
   Future<void> logout() async{
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.remove("auth.token");
   }
+
+
 
   Future<Map<String, dynamic>> register(User user) async{
 
