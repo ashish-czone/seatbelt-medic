@@ -1474,6 +1474,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   _medicalAidNumberController
                                                       .text,
                                               "diabetes": diabetes,
+                                              "isReceivingAlertEnabled": true,
+                                              "isSendingAlertEnabled": true,
+                                              "isImpactDetectionEnabled":true,
+                                              "isVibrationEnabled":true,
+                                              "alertTimer":"5 Seconds",
                                               "additionalInfo":
                                                   _additionalInfoController
                                                       .text,

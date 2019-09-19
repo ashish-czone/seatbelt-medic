@@ -41,11 +41,11 @@ class _SettingsState extends State<Settings > {
     // TODO: implement initState
     super.initState();
     //this.user = authBloc.user;
-    receivingAlerts = authBloc.user.isReceivingAlertEnabled;
-    sendingAlerts = authBloc.user.isSendingAlertEnabled;
-    vibration = authBloc.user.isVibrationEnabled;
-    impactDetection = authBloc.user.isImpactDetectionEnabled;
-    alertTimer = authBloc.user.alertTimer;
+    receivingAlerts = authBloc.user.isReceivingAlertEnabled == null ? receivingAlerts : authBloc.user.isReceivingAlertEnabled;
+    sendingAlerts = authBloc.user.isSendingAlertEnabled == null ? sendingAlerts : authBloc.user.isSendingAlertEnabled;
+    vibration = authBloc.user.isVibrationEnabled == null ? vibration : authBloc.user.isVibrationEnabled;
+    impactDetection = authBloc.user.isImpactDetectionEnabled == null ? impactDetection : authBloc.user.isImpactDetectionEnabled;
+    alertTimer = authBloc.user.alertTimer == null ? alertTimer : authBloc.user.alertTimer;
   }
 
   void changeSetting(key, value) async{
