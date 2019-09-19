@@ -28,6 +28,7 @@ const jwt = __importStar(require("jsonwebtoken"));
 const secrets_1 = require("../util/secrets");
 const fs_1 = __importDefault(require("fs"));
 const puppeteer_1 = __importDefault(require("puppeteer"));
+const _ = require('lodash');
 /**
  * GET /login
  * Login page.
@@ -308,8 +309,7 @@ exports.validateToken = (req, res, next) => {
  * Process the reset password request.
  */
 exports.validateCode = (req, res, next) => {
-    User_1.User
-        .findOne({
+    User_1.User.findOne({
         purchaseCode: parseInt(req.params.code),
         _id: req.user._id
     })
@@ -332,6 +332,36 @@ exports.validateCode = (req, res, next) => {
         res.json({ success: true, user: user });
     });
 };
+exports.addDevice = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
+    // const user = User.load({criteria: {_id:req.user.id}, select: 'first_name last_name _id devices'});
+    const user = yield User_1.User.findOne({ _id: req.user._id })
+        .select('devices')
+        .exec();
+    if (user) {
+        let data = _.find(user.devices, (device) => {
+            return device.fcm_token == req.body.fcm_token;
+        });
+        if (!data) {
+            user.devices.push({
+                fcm_token: req.body.fcm_token,
+            });
+            try {
+                user.save();
+                res.json(user);
+            }
+            catch (err) {
+                res.json({
+                    errors: err
+                });
+            }
+        }
+        else {
+            res.json({
+                "error": "Device already registered"
+            });
+        }
+    }
+});
 /**
  * POST /reset/:token
  * Process the reset password request.

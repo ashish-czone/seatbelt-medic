@@ -1,4 +1,4 @@
-import async from "async";
+import async, { select } from "async";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
 import passport from "passport";
@@ -13,6 +13,8 @@ import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
 import puppeteer from "puppeteer";
 import moment from "moment";
+const _ = require('lodash');
+
 /**
  * GET /login
  * Login page.
@@ -191,9 +193,6 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
         return;
     }
 
-    
-    
-
     User.findByIdAndUpdate(req.user._id, {
         termsAccepted: new Date().toISOString()
     }, (err, user: UserDocument) => {
@@ -314,9 +313,7 @@ export const validateToken = (req: Request, res: Response, next: NextFunction) =
  * Process the reset password request.
  */
 export const validateCode = (req: Request, res: Response, next: NextFunction) => {
-    User
-    
-        .findOne({ 
+    User.findOne({ 
             purchaseCode: parseInt(req.params.code),
             _id: req.user._id 
         })
@@ -339,6 +336,37 @@ export const validateCode = (req: Request, res: Response, next: NextFunction) =>
             res.json({success: true, user: user});
         });
 };
+
+
+export const addDevice = async(req: Request, res: Response, next: NextFunction) => {
+    // const user = User.load({criteria: {_id:req.user.id}, select: 'first_name last_name _id devices'});
+    const user = await User.findOne({ _id: req.user._id })
+    .select('devices')
+    .exec();
+
+    if (user) {
+        let data = _.find(user.devices,(device:any)=>{
+            return device.fcm_token == req.body.fcm_token
+          })
+          if(!data){
+            user.devices.push({
+              fcm_token: req.body.fcm_token,
+            });
+            try {
+              user.save();
+              res.json(user);
+            } catch (err) {
+              res.json({
+                errors: err
+              });
+            }
+          }else{
+            res.json({
+              "error": "Device already registered"
+            });
+          }
+    }
+  }  
 
 /**
  * POST /reset/:token

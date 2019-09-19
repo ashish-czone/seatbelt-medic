@@ -10,6 +10,11 @@ const userSchema = new mongoose_1.default.Schema({
     email: { type: String, unique: true },
     password: String,
     id: String,
+    devices: [
+        {
+            fcm_token: { type: String },
+        }
+    ],
     passwordResetToken: String,
     passwordResetExpires: Date,
 }, { timestamps: true, strict: false });
