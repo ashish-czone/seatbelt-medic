@@ -300,11 +300,12 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                     );
                                   } else {
                                     if(snapshot.hasData){
-                                      if(snapshot.data.length > 0) {
+                                      if(snapshot.data["accepted_pending"] == null){
+                                        return Container();
+                                      }
                                         List<Invite> pendingInvites = (snapshot.data["accepted_pending"] as List).map((item) {
                                           return Invite.fromJson(item);
                                         }).toList();
-
                                         return Column(
                                           children: pendingInvites.map((Invite invite) {
                                             return GestureDetector(
@@ -466,10 +467,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                               ),
                                             );
                                           }).toList(),);
-
-                                      } else{
-                                        return Text("No Invite found!");
-                                      }
                                     }
                                   }
                               }
@@ -513,7 +510,9 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       );
                                     } else {
                                       if(snapshot.hasData){
-                                        if(snapshot.data.length > 0) {
+                                        if(snapshot.data["accepted_invites"] == null){
+                                          return Container();
+                                        }
                                       List<Invite> invitesReceived = (snapshot.data["accepted_invites"] as List).map((item){
                                         return Invite.fromJson(item);
                                       }).toList();
@@ -571,9 +570,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 ],
                                               );
                                             }).toList(),);
-                                        } else{
-                                          return Text("No Invite found!");
-                                        }
                                       }
                                     }
                                 }
