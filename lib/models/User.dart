@@ -32,9 +32,8 @@ class SocialAccount{
 class User {
 
   String _id;
-  String get id{
-    return _id;
-  }
+  @JsonKey(name: '_id')
+  String id;
   String email;
   String password;
   String firstName;
@@ -50,6 +49,11 @@ class User {
   String religion;
   String hasHealthInsurance;
   String medicalAidName;
+  bool isReceivingAlertEnabled;
+  bool isSendingAlertEnabled;
+  bool isImpactDetectionEnabled;
+  bool isVibrationEnabled;
+  String alertTimer;
   String medicalAidNumber;
   String diabetes;
   List<String> allergies = List();
@@ -93,8 +97,13 @@ class User {
   this.termsAccepted,
   this.purchaseCodeValidated,
   this.country,
-    this.avatar,
-    this.receiveNotificationSetting
+  this.avatar,
+  this.receiveNotificationSetting,
+  this.isReceivingAlertEnabled,
+  this.isSendingAlertEnabled,
+  this.isVibrationEnabled,
+  this.isImpactDetectionEnabled,
+  this.alertTimer
   });
 
   /// A necessary factory constructor for creating a new User instance

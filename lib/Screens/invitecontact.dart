@@ -2,8 +2,11 @@ import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:alert_app/models/User.dart';
+import 'package:alert_app/models/Invite.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'emergencycontact.dart';
+import 'package:alert_app/models/User.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 enum RequestState{
   WAITING,
@@ -22,13 +25,22 @@ class _InviteContactState extends State<InviteContact > {
 
   String relationship = 'Select Option';
 
-  User user = User();
+  Invite invite = Invite();
+  User user;
+
   GlobalKey<FormState> _formKey = GlobalKey();
 
   TextEditingController _firstNameController = TextEditingController();
   TextEditingController _surNameController = TextEditingController();
   TextEditingController _emailController = TextEditingController();
   TextEditingController _mobileNumberController = TextEditingController();
+
+
+  @override
+  void initState() {
+    super.initState();
+    user = authBloc.user;
+  }
 
   String validateEmail(String value) {
     if(value == ""){
@@ -124,6 +136,12 @@ class _InviteContactState extends State<InviteContact > {
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
                                         controller: _firstNameController,
+                                        validator: (value) {
+                                          if (value == "") {
+                                            return "Please enter First Name";
+                                          }
+                                          return null;
+                                        },
                                         decoration: InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xfff6f6f6),
@@ -160,6 +178,12 @@ class _InviteContactState extends State<InviteContact > {
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
                                         controller: _surNameController,
+                                        validator: (value) {
+                                          if (value == "") {
+                                            return "Please enter SurName";
+                                          }
+                                          return null;
+                                        },
                                         decoration: InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xfff6f6f6),
@@ -237,6 +261,12 @@ class _InviteContactState extends State<InviteContact > {
                                       child: TextFormField(
                                         keyboardType: TextInputType.phone,
                                         controller: _mobileNumberController,
+                                        validator: (value) {
+                                          if (value == "") {
+                                            return "Please enter Mobile Number";
+                                          }
+                                          return null;
+                                        },
                                         decoration: InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xfff6f6f6),
@@ -316,14 +346,16 @@ class _InviteContactState extends State<InviteContact > {
                                 child: RawMaterialButton(
                                   onPressed: _requestState == RequestState.WAITING? null: () async {
                                     if(_formKey.currentState.validate()){
-                                      user.firstName = _firstNameController.text;
-                                      user.surName = _surNameController.text;
-                                      user.email = _emailController.text;
-                                      user.mobileNumber = _mobileNumberController.text;
+                                      invite.firstName = _firstNameController.text;
+                                      invite.surName = _surNameController.text;
+                                      invite.email = _emailController.text;
+                                      invite.mobileNumber = _mobileNumberController.text;
+                                      invite.relationShip = relationship;
+                                      invite.userId = user.id;
                                       this.setState((){
                                         _requestState = RequestState.WAITING;
                                       });
-                                      Map response = await ContactProvider.invite(user);
+                                      Map response = await ContactProvider.invite(invite);
 
                                       if(response != null){
                                         if(response["error"] == null){
@@ -340,6 +372,7 @@ class _InviteContactState extends State<InviteContact > {
                                           this.setState((){
                                             _requestState = RequestState.SUCCESS;
                                           });
+                                          Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
                                         }else{
                                           Fluttertoast.showToast(
                                               msg: response["error"],

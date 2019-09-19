@@ -18,25 +18,12 @@ import 'package:alert_app/config.dart';
 
 enum RequestState { WAITING, SUCCESS, ERROR }
 
-class BasicDateField extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final format = DateFormat("yyyy-MM-dd");
-    return Container(
-        child: DateTimeField(
-      format: format,
-      onShowPicker: (context, currentValue) {
-        return showDatePicker(
-            context: context,
-            firstDate: DateTime(1900),
-            initialDate: currentValue ?? DateTime.now(),
-            lastDate: DateTime(2100));
-      },
-    ));
-  }
-}
-
 class Createprofile extends StatefulWidget {
+
+  final bool isEditMode;
+
+  Createprofile({this.isEditMode = true});
+
   @override
   _CreateprofileState createState() => _CreateprofileState();
 }
@@ -71,6 +58,9 @@ class _CreateprofileState extends State<Createprofile> {
   String isOrganDonor = 'Select Option';
   String hasHealthInsurance = 'Select Option';
   String diabetes = 'Select Option';
+
+  String buttonClick;
+  bool isFormValid;
 
   User user;
   GlobalKey<FormState> _formKey = GlobalKey();
@@ -120,10 +110,10 @@ class _CreateprofileState extends State<Createprofile> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Container(
+                  widget.isEditMode == false ? Container(
                     width: double.infinity,
                     padding:
-                        EdgeInsets.only(top: 50.0, bottom: 10.0, left: 10.0),
+                    EdgeInsets.only(top: 50.0, bottom: 10.0, left: 10.0),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.centerLeft,
@@ -142,8 +132,7 @@ class _CreateprofileState extends State<Createprofile> {
                           fontSize: 22.0,
                           fontWeight: FontWeight.bold),
                     ),
-                  ),
-                  Container(
+                  ) : Container(
                     height: 100.0,
                     color: Colors.red,
                     child: Row(
@@ -962,7 +951,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                   EdgeInsets.only(bottom: 10.0),
                                               child: Row(
                                                 children: <Widget>[
-                                                  SvgPicture.asset("assets/heart_icon.svg"),
+                                                  SvgPicture.asset(
+                                                      "assets/heart_icon.svg"),
                                                   Padding(
                                                       padding:
                                                           EdgeInsets.symmetric(
@@ -1108,7 +1098,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                   EdgeInsets.only(bottom: 10.0),
                                               child: Row(
                                                 children: <Widget>[
-                                                  SvgPicture.asset("assets/briefcase_icon.svg"),
+                                                  SvgPicture.asset(
+                                                      "assets/briefcase_icon.svg"),
                                                   Padding(
                                                       padding:
                                                           EdgeInsets.symmetric(
@@ -1427,7 +1418,7 @@ class _CreateprofileState extends State<Createprofile> {
                       ],
                     ),
                   ),
-                  Container(
+                  widget.isEditMode == true ? Container() : Container(
                     margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(
                       children: <Widget>[
@@ -1443,39 +1434,56 @@ class _CreateprofileState extends State<Createprofile> {
                                           RequestState.WAITING
                                       ? null
                                       : () async {
-                                          if (_formKey.currentState
-                                              .validate()) {
+                                        buttonClick = "save";
+                                          if (_formKey.currentState.validate()) {
+
+                                            this.setState((){
+                                              isFormValid = true;
+                                            });
+
                                             Map<String, dynamic> formData = {
-                                            "firstName": _firstNameController.text,
-                                            "surName":  _surNameController.text,
-                                            "email":_emailController.text,
-                                            "mobileNumber":
-                                                _mobileNumberController.text,
-                                            "identityNumber":
-                                                _identityNumberController.text,
-                                            "gender":gender,
-                                            "height":height,
-                                            "weight": weight,
-                                            "dob":profileDob?.toIso8601String(),
-                                            "bloodType":bloodType,
-                                            "isOrganDonor":isOrganDonor,
-                                            "religion":
-                                                _religionController.text,
-                                              "medicalConditions":user.medicalConditions,
-                                              "allergies":user.allergies,
-                                              "medications":user.medications,
-                                            "hasHealthInsurance":
-                                                hasHealthInsurance,
-                                            "medicalAidName":
-                                                _medicalAidNameController.text,
-                                            "medicalAidNumber":
-                                                _medicalAidNumberController
-                                                    .text,
-                                            "diabetes":diabetes,
-                                            "additionalInfo":
-                                                _additionalInfoController.text,
-                                            "avatar":base64Encode(
-                                                _image.readAsBytesSync())
+                                              "firstName":
+                                                  _firstNameController.text,
+                                              "surName":
+                                                  _surNameController.text,
+                                              "email": _emailController.text,
+                                              "mobileNumber":
+                                                  _mobileNumberController.text,
+                                              "identityNumber":
+                                                  _identityNumberController
+                                                      .text,
+                                              "gender": gender,
+                                              "height": height,
+                                              "weight": weight,
+                                              "dob":
+                                                  profileDob?.toIso8601String(),
+                                              "bloodType": bloodType,
+                                              "isOrganDonor": isOrganDonor,
+                                              "religion":
+                                                  _religionController.text,
+                                              "medicalConditions":
+                                                  user.medicalConditions,
+                                              "allergies": user.allergies,
+                                              "medications": user.medications,
+                                              "hasHealthInsurance":
+                                                  hasHealthInsurance,
+                                              "medicalAidName":
+                                                  _medicalAidNameController
+                                                      .text,
+                                              "medicalAidNumber":
+                                                  _medicalAidNumberController
+                                                      .text,
+                                              "diabetes": diabetes,
+                                              "isReceivingAlertEnabled": true,
+                                              "isSendingAlertEnabled": true,
+                                              "isImpactDetectionEnabled":true,
+                                              "isVibrationEnabled":true,
+                                              "alertTimer":"5 Seconds",
+                                              "additionalInfo":
+                                                  _additionalInfoController
+                                                      .text,
+                                              "avatar": base64Encode(
+                                                  _image.readAsBytesSync())
                                             };
 //                                            user.firstName =
 //                                                _firstNameController.text;
@@ -1553,7 +1561,12 @@ class _CreateprofileState extends State<Createprofile> {
                                                     RequestState.ERROR;
                                               });
                                             }
+                                          }else{
+                                            this.setState((){
+                                              isFormValid = false;
+                                            });
                                           }
+
                                         },
                                   child: Container(
                                     width: double.infinity,
@@ -1598,20 +1611,20 @@ class _CreateprofileState extends State<Createprofile> {
                                   ),
                                 ),
                               ),
-                              Container(
+                              _requestState == RequestState.SUCCESS ? Container(
                                 child: Text(
                                   "*Information saved succesfully",
                                   style: TextStyle(
                                       fontSize: 14.0, color: Color(0xff6bbb17)),
                                 ),
-                              ),
-                              Container(
+                              ):Container(),
+                              (buttonClick == "save" && !isFormValid) ? Container(
                                 child: Text(
                                   "*Please fill in required fields",
                                   style: TextStyle(
                                       fontSize: 14.0, color: Color(0xffe60000)),
                                 ),
-                              ),
+                              ) : Container(),
                             ],
                           ),
                         ),
@@ -1624,10 +1637,21 @@ class _CreateprofileState extends State<Createprofile> {
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
                                   onPressed: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => StartPage()));
+                                    buttonClick = "continue";
+                                    if (_formKey.currentState.validate()) {
+                                      this.setState(() {
+                                        isFormValid = true;
+                                      });
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) => StartPage()));
+                                    }else{
+                                      this.setState(() {
+                                        isFormValid = false;
+                                      });
+                                    }
+
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -1646,13 +1670,13 @@ class _CreateprofileState extends State<Createprofile> {
                                   ),
                                 ),
                               ),
-                              Container(
+                              (buttonClick == 'continue' && isFormValid == false) ? Container(
                                 child: Text(
                                   "*Save your profile information before continuing.",
                                   style: TextStyle(
                                       fontSize: 14.0, color: Color(0xffe60000)),
                                 ),
-                              ),
+                              ):Container(),
                             ],
                           ),
                         ),
@@ -1662,52 +1686,25 @@ class _CreateprofileState extends State<Createprofile> {
                               Container(
                                 margin: EdgeInsets.only(bottom: 10.0),
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
-                                child: RawMaterialButton(
-                                  onPressed: () {
-                                    //UserProvider.downloadPDF();
-                                  },
-                                  child: Container(
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(4.0),
-                                        color: Colors.white,
-                                        border: Border.all(
-                                            color: Color(0xb3000000))),
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 15.0, horizontal: 30.0),
-                                    child: Row(
-                                      children: <Widget>[
-                                        Text(
-                                          "Export PDF",
-                                          textAlign: TextAlign.center,
-                                          style: TextStyle(
-                                              color: Color(0xb3373a3c),
-                                              fontSize: 20.0),
-                                        ),
-                                        Downloader(
-                                          title: 'Export PDF',
-                                          platform: Theme.of(context).platform,
-                                        )
-                                      ],
-                                    ),
-                                  ),
+                                child: Downloader(
+                                  title: 'Export PDF',
+                                  platform: Theme.of(context).platform,
                                 ),
                               ),
-                              Container(
+                              buttonClick == '' ? Container(
                                 child: Text(
                                   "*Save your profile information before export",
                                   style: TextStyle(
                                       fontSize: 14.0, color: Color(0xffe60000)),
                                 ),
-                              ),
+                              ) : Container(),
                             ],
                           ),
                         )
                       ],
                     ),
                   ),
-                  Container(
+                  widget.isEditMode == true ? Container(
                     margin: EdgeInsets.only(bottom: 100.0),
                     child: Column(
                       children: <Widget>[
@@ -1779,26 +1776,10 @@ class _CreateprofileState extends State<Createprofile> {
                                             )),
                                       ),
                                     ),
-                                    Container(
-                                      child: RawMaterialButton(
-                                        onPressed: () {},
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Colors.white,
-                                              border: Border.all(
-                                                  color: Color(0xb3000000))),
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: 15.0, horizontal: 20.0),
-                                          child: Text(
-                                            "Export PDF",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: Color(0xb3373a3c),
-                                                fontSize: 20.0),
-                                          ),
-                                        ),
+                                    Expanded(
+                                      child: Downloader(
+                                        title: 'Export PDF',
+                                        platform: Theme.of(context).platform,
                                       ),
                                     )
                                   ],
@@ -1809,7 +1790,7 @@ class _CreateprofileState extends State<Createprofile> {
                         ),
                       ],
                     ),
-                  )
+                  ) : Container()
                 ],
               ),
             ),
@@ -1864,10 +1845,14 @@ class _MultipleEntriesState extends State<MultipleEntries> {
         children: <Widget>[
           Container(
             padding: EdgeInsets.only(bottom: 10.0),
-            child:
-            Row(
+            child: Row(
               children: <Widget>[
-                widget.icon != null? Container( padding: EdgeInsets.only(right: 10.0), child: SvgPicture.asset(widget.icon),): Container(),
+                widget.icon != null
+                    ? Container(
+                        padding: EdgeInsets.only(right: 10.0),
+                        child: SvgPicture.asset(widget.icon),
+                      )
+                    : Container(),
                 Text(
                   widget.label,
                   style: TextStyle(color: Color(0xb3373a3c), fontSize: 16.0),
@@ -1892,7 +1877,8 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                             color: Color(0xff999999),
                           ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(Radius.circular(4.0),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(4.0),
                             ),
                           ),
                         ),
@@ -1967,5 +1953,23 @@ class _MultipleEntriesState extends State<MultipleEntries> {
         ],
       ),
     );
+  }
+}
+
+class BasicDateField extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final format = DateFormat("yyyy-MM-dd");
+    return Container(
+        child: DateTimeField(
+          format: format,
+          onShowPicker: (context, currentValue) {
+            return showDatePicker(
+                context: context,
+                firstDate: DateTime(1900),
+                initialDate: currentValue ?? DateTime.now(),
+                lastDate: DateTime(2100));
+          },
+        ));
   }
 }

@@ -1,24 +1,118 @@
 import { Invite,InviteDocument } from "../models/Invite";
 import { Request, Response, NextFunction, Router } from "express";
 import "../config/passport";
-import { DocumentQuery, DeepPartial } from "mongoose";
+import { DocumentQuery } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
-
+import nodemailer from "nodemailer";
+import Email from 'email-templates';
 
 export default class InviteController extends Crud<InviteDocument>{
 
     constructor(app: Application) { 
         super(Invite, "invite");
     }
-    
-    _create = (req: Request): DeepPartial<InviteDocument> => {
-        return req.body;
+
+    public async sendEmail(req: Request, res: Response){
+        const transporter = nodemailer.createTransport({
+            service: "SendGrid",
+            auth: {
+                user: process.env.SENDGRID_USER,
+                pass: process.env.SENDGRID_PASSWORD
+            }
+        });
+        const email = new Email({
+            message: {
+              from: 'niftylettuce@gmail.com'
+            },
+            // uncomment below to send emails in development/test env:
+            // send: true
+            transport: transporter,
+            views: {
+                options: {
+                  extension: 'ejs' // <---- HERE
+                }
+              }
+          });
+          let emailStr = await email.render('invite/html', {
+              user: req.body
+          });
+          const mailOptions = {
+            to: 'shahid.ahmad@czonetechnologies.com',
+            from: "express-ts@starter.com",
+            subject: "Your password has been changed",
+            html: emailStr
+            // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
+        };
+        transporter.sendMail(mailOptions, (err) => {
+            console.log(err)
+            console.log('sent')
+        });
+          
+          
     }
 
-    _update = (req: Request): DeepPartial<InviteDocument> => {
-        return req.body;
+    public intializeRoutes() {
+
+        this.router.get("/sendMail", async (req: Request, res: Response) => {
+            this.sendEmail(req, res);
+            return res.json({success: true});
+        })
+
+        this.router.post("/invite", async (req: Request, res: Response) => {
+        req.body.status = 'Pending';
+        const Invite = new this._model(req.body);
+        
+            try{
+                const inviteResponse = await Invite.save();
+                
+                res.json({invite: inviteResponse});
+            } catch(err) {
+                res.json({error: err});
+            }    
+        });
+
+        this.router.get("/invite", async (req: Request, res: Response) => {
+            try{
+                const invitesReceived = await this._model.find({status:'Received'})
+                .populate('user')
+                .exec();
+
+                const acceptedPending = await this._model.find({status:'Pending'})
+                .populate('user')
+                .exec();
+
+                const acceptedInvites = await this._model.find({status:'Invites'})
+                .populate('user')
+                .exec();
+               
+                res.json({invites_received: invitesReceived, accepted_pending: acceptedPending, accepted_invites: acceptedInvites});
+
+            } catch(err) {
+                res.json({error: err});
+            }
+        });
+
+        
+
+
+
+        this.router.delete("/invite", async (req: Request, res: Response) => {
+
+            try{
+                const document = await this._model
+                    .findByIdAndDelete(req.body.id)
+                    .exec()
+                ;
+                res.json({success: true});
+            } catch(err){
+                res.json({error: err});
+            }      
+        })
+
+        super.intializeRoutes();
     }
+    
 
 }
 

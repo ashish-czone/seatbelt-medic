@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction, Router, Application } from "express";
 import mongoose, { Mongoose } from "mongoose";
-import { AuthController } from "../controllers/authController";
+import { AuthController } from "./authController";
 
 
 export abstract class Crud<T extends mongoose.Document> {
@@ -67,13 +67,11 @@ export abstract class Crud<T extends mongoose.Document> {
            
             res.json({data: coupons});
         } catch(err) {
-            res.json(err);
+            res.json({error: err});
         }
     }
 
-    
-    abstract _create(req: Request): mongoose.DeepPartial<T>;
-    abstract _update(req: Request): mongoose.DeepPartial<T>;
+  
     
     create = async (req: Request, res: Response) => {
         const coupon = new this._model(req.body);
@@ -98,7 +96,7 @@ export abstract class Crud<T extends mongoose.Document> {
     };
 
     update = async(req: Request, res: Response, id: any) => {
-        const documentData = this._update(req);
+        const documentData = req;
         try{
             const document: T = await this._model
                 .findByIdAndUpdate(req.params[this.getParamName()], documentData)

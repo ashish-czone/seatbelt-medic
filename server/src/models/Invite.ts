@@ -1,13 +1,25 @@
 import mongoose from "mongoose";
 
 export type InviteDocument = mongoose.Document & {
-    title: string;
-
+    firstName: String;
+    surName: String;
+    email:String;
+    phone:Number;
 };
 
 const InviteSchema = new mongoose.Schema({
-    title: String,
-}, { timestamps: true , strict: false});
+    firstName: String,
+    surName: String,
+    email:String,
+    phone:Number,
+    userId: String,
+}, { timestamps: true , strict: false, toJSON: { virtuals: true }});
 
+InviteSchema.virtual('user',{
+    ref: 'User',
+    localField: 'userId',
+    foreignField: '_id',
+    justOne: true
+});
 
 export const Invite = mongoose.model<InviteDocument>("Invite", InviteSchema);

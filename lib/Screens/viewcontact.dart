@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:alert_app/models/Invite.dart';
 
 class ViewContact extends StatefulWidget {
+
+  final Invite invite;
+
+  ViewContact({this.invite});
+
   @override
   _ViewContactState createState() => _ViewContactState();
 }
@@ -10,6 +16,24 @@ class ViewContact extends StatefulWidget {
 class _ViewContactState extends State<ViewContact > {
   
   String dropdownValue = '5 Seconds';
+
+  String age;
+
+  void getAge(DateTime userDob){
+    DateTime dob = userDob;
+    Duration dur =  DateTime.now().difference(dob);
+    String differenceInYears = (dur.inDays/365).floor().toString();
+    this.setState((){
+      age = differenceInYears;
+    });
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getAge(widget.invite.user.dob);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +110,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Name:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Alice", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.firstName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -95,7 +119,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Surname:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Johnston", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.surName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -104,7 +128,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Age:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("32", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(age, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -113,7 +137,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Gender:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Female", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.gender, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -122,7 +146,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Height:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("5/10,156cm", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.height, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -131,7 +155,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Weight:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("110lbs/65kg", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.weight, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -140,7 +164,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("ID No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("76876876876", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -149,7 +173,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medical Aid:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Discovery", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.medicalAidName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -158,7 +182,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Med Aid No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("65656548568", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -167,16 +191,19 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Allergies:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Nuts", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.allergies.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
+
+
+
                       ),
                       Container(
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
                             Text("Medical Condition:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("Epilepsy", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -185,7 +212,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("None", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),

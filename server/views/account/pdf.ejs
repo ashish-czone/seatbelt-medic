@@ -142,7 +142,7 @@
             width: 10rem;
             top: -2.5rem;
             left: 0;
-            background-image: url('http://172.16.0.10:3000/images/strap.png');
+            background-image: url('http://172.16.0.5:3000/images/strap.png');
             background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
@@ -214,31 +214,31 @@
                         <div class="image_details_wrapper">
                             <div class="image"></div>
                             <div class="details">
-                                <h2>Alice Johnston</h2>
-                                <h3>Age: 25</h3>
-                                <h3>Gender: Female</h3>
-                                <h3>Date of Birth: 04-11-1994</h3>
+                                <h2><%=user.firstName%></h2>
+                                <h3>Age: </h3>
+                                <h3>Gender: <%=user.gender%></h3>
+                                <h3>Date of Birth:</h3>
                             </div>
                         </div>
 
                     </div>
                     <div class="contact_description_wrapper_1">
                         <h4>Email: <%=user.email%></h4>
-                        <h4> No: 082 894 2637</h4>
-                        <h4>Height: 1.6 m</h4>
-                        <h4>Weight: 60</h4>
-                        <h4>Blood Type: A+</h4>
-                        <h4>Organ Donar: Yes</h4>
-                        <h4>Religion: Catholic</h4>
-                        <h4>Diabetes: Yes</h4>
-                        <h4>Diabetes type: Type 2</h4>
+                        <h4>No: <%=user.mobileNumber%></h4>
+                        <h4>Height: <%=user.height%></h4>
+                        <h4>Weight: <%=user.weight%></h4>
+                        <h4>Blood Type: <%=user.bloodType%></h4>
+                        <h4>Organ Donar: <%=user.isOrganDonor%></h4>
+                        <h4>Religion: <%=user.religion%></h4>
+                        <h4>Diabetes: <%=user.diabetes%></h4>
+                        <h4>Diabetes type: <%=user.%></h4>
                     </div>
                     <div class="contact_description_wrapper_2">
-                        <h4>Medical Aid: Discovery</h4>
-                        <h4>Medical Aid no: 9474292733</h4>
-                        <h4>Medical Conditions: Neck surgery, plates inserted, more medical info here</h4>
-                        <h4>Allergies: Nuts, Fish</h4>
-                        <h4>Your medication: Names of medication here</h4>
+                        <h4>Medical Aid: <%=user.medicalAidName%></h4>
+                        <h4>Medical Aid no: <%=user.medicalAidNumber%></h4>
+                        <h4>Medical Conditions: <%=user.medicalConditions%></h4>
+                        <h4>Allergies: <%=user.allergies%></h4>
+                        <h4>Your medication: <%=user.medications%></h4>
                     </div>
                     <div class="emergency_contacts_wrapper">
                         <h3>Emergency Contacts</h3>
@@ -275,6 +275,15 @@
 
     </div>
 </section>
+
+<script>
+    function _calculateAge(birthday) { 
+    var ageDifMs = Date.now() - birthday.getTime();
+    var ageDate = new Date(ageDifMs); 
+    var age= Math.abs(ageDate.getUTCFullYear() - 1970);
+    return age;
+}
+</script>
 
 </body>
 </html>

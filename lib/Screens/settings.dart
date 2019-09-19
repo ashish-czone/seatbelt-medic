@@ -8,6 +8,7 @@ import 'home.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 
 
@@ -26,13 +27,26 @@ class _SettingsState extends State<Settings > {
 
   RequestState _requestState;
 
-  User user = User();
 
   bool receivingAlerts = true;
   bool sendingAlerts = true;
   bool impactDetection = true;
   bool vibration = true;
-  String dropdownValue = '5 Seconds';
+  String alertTimer = '5 Seconds';
+
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    //this.user = authBloc.user;
+    receivingAlerts = authBloc.user.isReceivingAlertEnabled == null ? receivingAlerts : authBloc.user.isReceivingAlertEnabled;
+    sendingAlerts = authBloc.user.isSendingAlertEnabled == null ? sendingAlerts : authBloc.user.isSendingAlertEnabled;
+    vibration = authBloc.user.isVibrationEnabled == null ? vibration : authBloc.user.isVibrationEnabled;
+    impactDetection = authBloc.user.isImpactDetectionEnabled == null ? impactDetection : authBloc.user.isImpactDetectionEnabled;
+    alertTimer = authBloc.user.alertTimer == null ? alertTimer : authBloc.user.alertTimer;
+  }
 
   void changeSetting(key, value) async{
     //user.settings[key] = value;
@@ -54,6 +68,7 @@ class _SettingsState extends State<Settings > {
         this.setState((){
           _requestState = RequestState.SUCCESS;
         });
+        //authBloc.user = value;
       }else{
         Fluttertoast.showToast(
             msg: response["error"],
@@ -152,7 +167,7 @@ class _SettingsState extends State<Settings > {
                                   this.setState((){
                                     receivingAlerts = value;
                                   });
-                                    changeSetting('receive_alerts', value);
+                                  changeSetting('isReceivingAlertEnabled', value);
                                 },
                               ),
                             ),
@@ -183,8 +198,11 @@ class _SettingsState extends State<Settings > {
                               child: CupertinoSwitch(
                                 activeColor: Color(0xffD80000),
                                 value: sendingAlerts,
-                                onChanged: (bool value) {
-                                  setState(() { sendingAlerts = value; });
+                                onChanged: _requestState == RequestState.WAITING ? null : (value) async {
+                                  this.setState((){
+                                    sendingAlerts = value;
+                                  });
+                                  changeSetting('isSendingAlertEnabled', value);
                                 },
                               ),
                             ),
@@ -232,8 +250,11 @@ class _SettingsState extends State<Settings > {
                               child: CupertinoSwitch(
                                 activeColor: Color(0xffD80000),
                                 value: impactDetection,
-                                onChanged: (bool value) {
-                                  setState(() { impactDetection = value; });
+                                onChanged: _requestState == RequestState.WAITING ? null : (value) async {
+                                  this.setState((){
+                                    impactDetection = value;
+                                  });
+                                  changeSetting('isImpactDetectionEnabled', value);
                                 },
                               ),
                             ),
@@ -273,12 +294,19 @@ class _SettingsState extends State<Settings > {
                                   child: DropdownButton<String>(
                                     hint: Text('DropdownButton Hint'),
                                     isExpanded: false,
-                                    value: dropdownValue,
-                                    onChanged: (String newValue) {
-                                      setState(() {
-                                        dropdownValue = newValue;
+                                    value: alertTimer,
+
+                                    onChanged: _requestState == RequestState.WAITING ? null : (value) async {
+                                      this.setState((){
+                                        alertTimer = value;
                                       });
+                                      changeSetting('alertTimer', value);
                                     },
+                                    //onChanged: (String newValue) {
+                                      //setState(() {
+                                        //alertTimer = newValue;
+                                      //});
+                                    //},
                                     items: <String>['5 Seconds', '10 Seconds', '15 Seconds', '20 Seconds']
                                         .map<DropdownMenuItem<String>>(
                                             (String value) {
@@ -326,8 +354,11 @@ class _SettingsState extends State<Settings > {
                               child: CupertinoSwitch(
                                 activeColor: Color(0xffD80000),
                                 value: vibration,
-                                onChanged: (bool value) {
-                                  setState(() { vibration = value; });
+                                onChanged: _requestState == RequestState.WAITING ? null : (value) async {
+                                  this.setState((){
+                                    vibration = value;
+                                  });
+                                  changeSetting('isVibrationEnabled', value);
                                 },
                               ),
                             ),

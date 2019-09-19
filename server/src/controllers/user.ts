@@ -11,7 +11,8 @@ import "../config/passport";
 import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
-import puppeteer from 'puppeteer';
+import puppeteer from "puppeteer";
+import moment from "moment";
 /**
  * GET /login
  * Login page.
@@ -91,14 +92,14 @@ export const termAndCondition= (req: Request, res: Response, next: NextFunction)
         return;
     }
     
-    User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
+    User.findByIdAndUpdate(req.user._id, req.body, (err, user: UserDocument) => {
         if(err){
             res.json({error: err});
         }else{
             res.json({success: true});
         }
     });
-}
+};
 
 /**
  * POST /signup
@@ -134,6 +135,7 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
 };
 
 
+
 /**
  * POST /account/profile
  * Update profile information.
@@ -167,8 +169,7 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
         });
     }
     
-
-    User.findByIdAndUpdate(req.user.id, req.body, (err, user: UserDocument) => {
+    User.findByIdAndUpdate(req.user._id, req.body, (err, user: UserDocument) => {
         if(err){
             res.json({error: err});
         }else{
@@ -193,7 +194,7 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
     
     
 
-    User.findByIdAndUpdate(req.user.id, {
+    User.findByIdAndUpdate(req.user._id, {
         termsAccepted: new Date().toISOString()
     }, (err, user: UserDocument) => {
         if(err){
@@ -317,7 +318,7 @@ export const validateCode = (req: Request, res: Response, next: NextFunction) =>
     
         .findOne({ 
             purchaseCode: parseInt(req.params.code),
-            _id: req.user.id 
+            _id: req.user._id 
         })
         //.where("passwordResetExpires").gt(Date.now())
         .exec((err, user) => {
@@ -332,7 +333,7 @@ export const validateCode = (req: Request, res: Response, next: NextFunction) =>
                 return;
             }
             var dt = new Date().toISOString();
-            User.findByIdAndUpdate(user.id, {
+            User.findByIdAndUpdate(user._id, {
                 purchaseCodeValidated: dt
             }).exec();
             res.json({success: true, user: user});
@@ -414,11 +415,11 @@ export const getForgot = (req: Request, res: Response) => {
     });
 };
 
-export const getRandomInt = (min: number, max: number):any => {
+export const getRandomInt = (min: number, max: number): any => {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min)) + min; //The maximum is exclusive and the minimum is inclusive
-}
+};
 
 /**
  * POST /forgot
@@ -491,21 +492,31 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
     
 };
 
-export const viewProfile = (req: Request, res: Response, next: NextFunction) => {
+export const viewProfile = async (req: Request, res: Response, next: NextFunction) => {
+    var user = await User.findById(req.query.user_id).exec();
+    // var obj = user.toJSON();
+    // obj.age = calculateAge(moment(obj.dob))
     res.render("account/pdf", {
-        user: {
-            email: "test@test.com"
-        }
+        user: user.toJSON()
     });
-}
+};
 
 export const downloadPDF = async(req: Request, res: Response, next: NextFunction) => {
     const browser = await puppeteer.launch({ headless: true });
-  const page = await browser.newPage();
-  await page.goto('http://localhost:3000/account/viewProfile', {waitUntil: 'networkidle2'});
-  const pdf = await page.pdf({path: 'hn.pdf', format: 'A4'});
+    const page = await browser.newPage();
+    
+    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user.id, {waitUntil: "networkidle2"});
+    const pdf = await page.pdf({path: "hn.pdf", format: "A4"});
 
-  await browser.close();
-  res.set({ 'Content-Type': 'application/pdf', 'Content-Length': pdf.length })
-	res.send(pdf)
-}
+    await browser.close();
+    res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
+    res.send(pdf);
+};
+
+// const calculateAge = (birthday:any) => { 
+//     console.log(birthday)
+//     var ageDifMs = Date.now() - birthday.getTime();
+//     var ageDate = new Date(ageDifMs); 
+//     var age= Math.abs(ageDate.getUTCFullYear() - 1970);
+//     return age;
+// }
