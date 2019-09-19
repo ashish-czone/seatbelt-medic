@@ -104,16 +104,14 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       );
                                     } else {
                                       if(snapshot.hasData){
-                                        if(snapshot.data.length > 0) {
-                                          if(snapshot.data["accepted_invites"] == null){
+                                          if(snapshot.data["invites_received"] == null){
                                             return Container();
                                           }
-                                      List<Invite> acceptedInvites = (snapshot.data["accepted_invites"] as List).map((item){
+                                      List<Invite> acceptedInvites = (snapshot.data["invites_received"] as List).map((item){
                                         return Invite.fromJson(item);
                                       }).toList();
                                           return Column(
-                                            children: acceptedInvites.map((
-                                                Invite invite) {
+                                            children: acceptedInvites.map((Invite invite) {
                                                 return Row(
                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                 children: <Widget>[
@@ -135,13 +133,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                         child: Column(
                                                           crossAxisAlignment: CrossAxisAlignment.start,
                                                           children: <Widget>[
-                                                            Text("Sally Weirdo",
+                                                            Text(invite.firstName+' '+invite.surName,
                                                               style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
                                                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                            Text("083-451-6574",
+                                                            Text(invite.mobileNumber,
                                                               style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                            Text("heremail@address.com",
+                                                            Text(invite.email,
                                                               style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
                                                           ],
                                                         ),
@@ -150,7 +148,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   Container(
                                                     child: RawMaterialButton(
                                                       onPressed: () {
-                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact()));
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,)));
                                                       },
                                                       child: Container(
                                                         decoration: BoxDecoration(
@@ -171,9 +169,59 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 ],
                                               );
                                             }).toList(),);
-                                        } else{
-                                          return Text("No Invite found!");
-                                        }
+                                      } else {
+                                        return Container(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: <Widget>[
+                                              Container(
+                                                padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
+                                                child: Text("You have no emergency contacts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
+                                              ),
+                                              Divider(
+                                                color: Color(0xffdadada),
+                                                height: 1.0,
+                                              ),
+                                              Container(
+                                                padding: EdgeInsets.symmetric(vertical: 20.0),
+                                                child: Center(
+                                                  child: SvgPicture.asset("assets/sad_smiley.svg", fit: BoxFit.cover,),
+                                                ),
+                                              ),
+                                              Container(
+                                                margin: EdgeInsets.symmetric(horizontal: 25.0, vertical: 20.0),
+                                                child: RawMaterialButton(
+                                                  onPressed: () {
+                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => InviteContact()));
+                                                  },
+                                                  child: Container(
+                                                      width: double.infinity,
+                                                      decoration: BoxDecoration(
+                                                          borderRadius: BorderRadius.circular(4.0),
+                                                          color: Colors.white,
+                                                          border: Border.all(color: Color(0xb3000000))
+                                                      ),
+                                                      padding: EdgeInsets.symmetric(
+                                                          vertical: 15.0),
+                                                      child: Row(
+                                                        mainAxisAlignment: MainAxisAlignment.center,
+                                                        children: <Widget>[
+                                                          Icon(Icons.add, color: Colors.black, size: 25.0,),
+                                                          Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
+                                                          Text(
+                                                            "Invite Emergency Contact",
+                                                            textAlign: TextAlign.center,
+                                                            style:
+                                                            TextStyle(color: Colors.black, fontSize: 20.0),
+                                                          ),
+                                                        ],
+                                                      )
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        );
                                       }
                                     }
                                 }
@@ -252,11 +300,12 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                     );
                                   } else {
                                     if(snapshot.hasData){
-                                      if(snapshot.data.length > 0) {
+                                      if(snapshot.data["accepted_pending"] == null){
+                                        return Container();
+                                      }
                                         List<Invite> pendingInvites = (snapshot.data["accepted_pending"] as List).map((item) {
                                           return Invite.fromJson(item);
                                         }).toList();
-
                                         return Column(
                                           children: pendingInvites.map((Invite invite) {
                                             return GestureDetector(
@@ -418,10 +467,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                               ),
                                             );
                                           }).toList(),);
-
-                                      } else{
-                                        return Text("No Invite found!");
-                                      }
                                     }
                                   }
                               }
@@ -465,13 +510,14 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       );
                                     } else {
                                       if(snapshot.hasData){
-                                        if(snapshot.data.length > 0) {
-                                      List<Invite> invitesReceived = (snapshot.data["invites_received"] as List).map((item){
+                                        if(snapshot.data["accepted_invites"] == null){
+                                          return Container();
+                                        }
+                                      List<Invite> invitesReceived = (snapshot.data["accepted_invites"] as List).map((item){
                                         return Invite.fromJson(item);
                                       }).toList();
                                           return Column(
-                                            children: invitesReceived.map((
-                                                Invite invite) {
+                                            children: invitesReceived.map((Invite invite) {
                                               return Row(
                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                 children: <Widget>[
@@ -493,13 +539,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                         child: Column(
                                                           crossAxisAlignment: CrossAxisAlignment.start,
                                                           children: <Widget>[
-                                                            Text("Another Person",
+                                                            Text(invite.firstName+' '+invite.surName,
                                                               style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
                                                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                            Text("083-451-6574",
+                                                            Text(invite.mobileNumber,
                                                               style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                            Text("heremail@address.com",
+                                                            Text(invite.email,
                                                               style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
                                                           ],
                                                         ),
@@ -524,9 +570,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 ],
                                               );
                                             }).toList(),);
-                                        } else{
-                                          return Text("No Invite found!");
-                                        }
                                       }
                                     }
                                 }
@@ -538,58 +581,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                   ),
                 ),
 
-                Container(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Container(
-                        padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
-                        child: Text("You have no emergency contacts", style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
-                      ),
-                      Divider(
-                        color: Color(0xffdadada),
-                        height: 1.0,
-                      ),
-                      Container(
-                        padding: EdgeInsets.symmetric(vertical: 20.0),
-                        child: Center(
-                          child: SvgPicture.asset("assets/sad_smiley.svg", fit: BoxFit.cover,),
-                        ),
-                      ),
-                      Container(
-                        margin: EdgeInsets.symmetric(horizontal: 25.0, vertical: 20.0),
-                        child: RawMaterialButton(
-                          onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => InviteContact()));
-                          },
-                          child: Container(
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4.0),
-                                  color: Colors.white,
-                                  border: Border.all(color: Color(0xb3000000))
-                              ),
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 15.0),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: <Widget>[
-                                  Icon(Icons.add, color: Colors.black, size: 25.0,),
-                                  Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
-                                  Text(
-                                    "Invite Emergency Contact",
-                                    textAlign: TextAlign.center,
-                                    style:
-                                    TextStyle(color: Colors.black, fontSize: 20.0),
-                                  ),
-                                ],
-                              )
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ],
             ),
           ),

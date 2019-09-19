@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/ApiProvider.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 enum FutureState{
   pending, error, success
@@ -59,6 +60,14 @@ class AuthBloc{
     if(response["user"] != null){
       user = User.fromJson(response["user"]);
       setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: response['user']['_id']));
+      FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
+      _firebaseMessaging.getToken().then((String token) {
+        assert(token != null);
+
+        //print(token);
+
+
+      });
     }
     return response;
   }
