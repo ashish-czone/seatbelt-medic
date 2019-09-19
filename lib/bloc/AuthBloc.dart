@@ -60,14 +60,13 @@ class AuthBloc{
     if(response["user"] != null){
       user = User.fromJson(response["user"]);
       setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: response['user']['_id']));
-      FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
-      _firebaseMessaging.getToken().then((String token) {
-        assert(token != null);
-
-        //print(token);
-
-
-      });
+//      FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
+//      _firebaseMessaging.getToken().then((String token) {
+//        assert(token != null);
+//
+//        //print(token);
+//
+//      });
     }
     return response;
   }

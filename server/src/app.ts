@@ -142,6 +142,9 @@ app.get("/account/downloadPDF", userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
 
+app.post('/addDevice', passport.authenticate("jwt", { session: false }), userController.addDevice);
+
+
 // app.post("/invite", userController.inviteEmergencyContact);
 
 //fileupload

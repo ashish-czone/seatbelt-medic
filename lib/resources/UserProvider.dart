@@ -30,6 +30,7 @@ class UserProvider {
       user = User.fromJson(response["user"]);
       authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
+
     }
     return response;
   }
