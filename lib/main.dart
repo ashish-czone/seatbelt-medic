@@ -104,7 +104,7 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'Alert App',
       theme: ThemeData(
-        primarySwatch: Colors.blue,
+        primarySwatch: Colors.red,
           fontFamily: 'Helvetica'
       ),
       home: token == null ? SignIn() : PurchaseCode(),
