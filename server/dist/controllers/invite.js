@@ -91,6 +91,33 @@ class InviteController extends crud_1.Crud {
                 res.json({ error: err });
             }
         }));
+        this.router.get("/emergencysendalert", (req, res) => __awaiter(this, void 0, void 0, function* () {
+            var admin = require('firebase-admin');
+            var serviceAccount = require('./google-services.json');
+            admin.initializeApp({
+                credential: admin.credential.cert(serviceAccount),
+                databaseURL: 'https://nimnim-6f18d.firebaseio.com'
+            });
+            // Create a list containing up to 100 registration tokens.
+            // These registration tokens come from the client FCM SDKs.
+            const registrationTokens = [
+                'YOUR_REGISTRATION_TOKEN_1',
+                // …
+                'YOUR_REGISTRATION_TOKEN_N',
+            ];
+            const message = {
+                notification: {
+                    title: 'Notification',
+                    body: req.body
+                },
+                tokens: registrationTokens,
+            };
+            admin.messaging().sendMulticast(message)
+                .then((res) => {
+                res.send({ "notification": "messages were sent successfully" });
+            });
+            // res.send('messages were sent successfully')
+        }));
         this.router.delete("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
                 const document = yield this._model

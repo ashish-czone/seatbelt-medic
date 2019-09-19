@@ -10,6 +10,14 @@ class AlertSent extends StatefulWidget {
 }
 
 class _AlertSentState extends State<AlertSent > {
+
+  @override
+  void initState()
+  {
+    super.initState();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

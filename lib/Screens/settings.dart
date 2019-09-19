@@ -303,9 +303,9 @@ class _SettingsState extends State<Settings > {
                                       changeSetting('alertTimer', value);
                                     },
                                     //onChanged: (String newValue) {
-                                      //setState(() {
-                                        //alertTimer = newValue;
-                                      //});
+                                    //setState(() {
+                                    //alertTimer = newValue;
+                                    //});
                                     //},
                                     items: <String>['5 Seconds', '10 Seconds', '15 Seconds', '20 Seconds']
                                         .map<DropdownMenuItem<String>>(

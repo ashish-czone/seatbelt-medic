@@ -19,4 +19,11 @@ class ContactProvider {
     return response;
   }
 
+  static Future<Map<String, dynamic>> emergencySendAlert() async {
+    final response = await ApiProvider.get("emergencysendalert");
+    return response;
+  }
+
+
+
 }
