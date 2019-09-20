@@ -96,4 +96,10 @@ class UserProvider {
     return response;
   }
 
+  static Future<Map> sendNotification() async {
+    Map response = await ApiProvider.get("sendnotification");
+    return response;
+  }
+
+
 }

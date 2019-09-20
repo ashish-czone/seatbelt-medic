@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'alertcancelled.dart';
 import 'startpage.dart';
+import 'package:alert_app/resources/UserProvider.dart';
 
 class AlertSent extends StatefulWidget {
   @override
@@ -15,6 +16,7 @@ class _AlertSentState extends State<AlertSent > {
   void initState()
   {
     super.initState();
+    UserProvider.sendNotification();
   }
 
 
