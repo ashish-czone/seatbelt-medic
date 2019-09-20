@@ -127,9 +127,7 @@ class _ResetPasswordState extends State<ResetPassword> {
                                       _requestState = RequestState.WAITING;
                                     });
 
-                                    var response = await UserProvider
-                                        .postAccountPassword(
-
+                                    var response = await UserProvider.postAccountPassword(
                                         _passwordController.text,
                                         _confirmPasswordController.text
                                     );

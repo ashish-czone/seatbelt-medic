@@ -71,7 +71,9 @@ class ApiProvider{
         }
       print(e);
     }
+    return null;
   }
+
 
   static Future<Map<String, dynamic>> get(String url) async{
     try{

@@ -9,6 +9,8 @@ const mongoose_1 = __importDefault(require("mongoose"));
 const userSchema = new mongoose_1.default.Schema({
     email: { type: String, unique: true },
     password: String,
+    firstName: String,
+    surName: String,
     id: String,
     devices: [
         {

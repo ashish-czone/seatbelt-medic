@@ -288,7 +288,7 @@ export const postUpdatePassword = (req: Request, res: Response, next: NextFuncti
         res.json({"error": errors});
     }
 
-    User.findById(req.user.id, (err, user: UserDocument) => {
+    User.findById(req.user._id, (err, user: UserDocument) => {
         if (err) { return next(err); }
         user.password = req.body.password;
         user.save((err: WriteError) => {
@@ -305,7 +305,7 @@ export const postUpdatePassword = (req: Request, res: Response, next: NextFuncti
  * Delete user account.
  */
 export const postDeleteAccount = (req: Request, res: Response, next: NextFunction) => {
-    User.remove({ _id: req.user.id }, (err) => {
+    User.remove({ _id: req.user._id }, (err) => {
         if (err) { return next(err); }
         req.logout();
         req.flash("info", { msg: "Your account has been deleted." });
@@ -319,7 +319,7 @@ export const postDeleteAccount = (req: Request, res: Response, next: NextFunctio
  */
 export const getOauthUnlink = (req: Request, res: Response, next: NextFunction) => {
     const provider = req.params.provider;
-    User.findById(req.user.id, (err, user: any) => {
+    User.findById(req.user._id, (err, user: any) => {
         if (err) { return next(err); }
         user[provider] = undefined;
         user.tokens = user.tokens.filter((token: AuthToken) => token.kind !== provider);
@@ -600,7 +600,7 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     const browser = await puppeteer.launch({ headless: true });
     const page = await browser.newPage();
     
-    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user.id, {waitUntil: "networkidle2"});
+    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user._id, {waitUntil: "networkidle2"});
     const pdf = await page.pdf({path: "hn.pdf", format: "A4"});
 
     await browser.close();
