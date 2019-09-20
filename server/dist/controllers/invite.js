@@ -16,6 +16,14 @@ require("../config/passport");
 const crud_1 = require("./crud");
 const nodemailer_1 = __importDefault(require("nodemailer"));
 const email_templates_1 = __importDefault(require("email-templates"));
+//Status-> user1 sends invitation to user2
+//userId (senderID), status (pending)
+//user2 accepts the invitation
+//status = accepted
+//user2 rejects the invitation
+//status = rejected
+//user1 cancels the invitation
+//delete the invitation
 class InviteController extends crud_1.Crud {
     constructor(app) {
         super(Invite_1.Invite, "invite");
@@ -76,7 +84,7 @@ class InviteController extends crud_1.Crud {
         }));
         this.router.get("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
-                const invitesReceived = yield this._model.find({ status: 'Received' })
+                const invitesReceived = yield this._model.find({ status: 'accepted' })
                     .populate('user')
                     .exec();
                 const acceptedPending = yield this._model.find({ status: 'Pending' })

@@ -17,5 +17,11 @@ InviteSchema.virtual('user', {
     foreignField: '_id',
     justOne: true
 });
+InviteSchema.virtual('contact', {
+    ref: 'User',
+    localField: 'email',
+    foreignField: 'email',
+    justOne: true
+});
 exports.Invite = mongoose_1.default.model("Invite", InviteSchema);
 //# sourceMappingURL=Invite.js.map
