@@ -5,6 +5,7 @@ export type InviteDocument = mongoose.Document & {
     surName: String;
     email:String;
     phone:Number;
+    userId: String;
 };
 
 const InviteSchema = new mongoose.Schema({
@@ -19,6 +20,12 @@ InviteSchema.virtual('user',{
     ref: 'User',
     localField: 'userId',
     foreignField: '_id',
+    justOne: true
+});
+InviteSchema.virtual('contact',{
+    ref: 'User',
+    localField: 'email',
+    foreignField: 'email',
     justOne: true
 });
 

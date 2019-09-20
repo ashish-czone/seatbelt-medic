@@ -6,6 +6,15 @@ import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
 import nodemailer from "nodemailer";
 import Email from 'email-templates';
+//Status-> user1 sends invitation to user2
+//userId (senderID), status (pending)
+
+//user2 accepts the invitation
+//status = accepted
+//user2 rejects the invitation
+//status = rejected
+//user1 cancels the invitation
+//delete the invitation
 
 export default class InviteController extends Crud<InviteDocument>{
 
@@ -74,7 +83,7 @@ export default class InviteController extends Crud<InviteDocument>{
 
         this.router.get("/invite", async (req: Request, res: Response) => {
             try{
-                const invitesReceived = await this._model.find({status:'Received'})
+                const invitesReceived = await this._model.find({status:'accepted'})
                 .populate('user')
                 .exec();
 
