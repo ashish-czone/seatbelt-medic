@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'home.dart';
-
+import 'package:alert_app/models/Invite.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:alert_app/resources/ContactProvider.dart';
 
 class Alerts extends StatefulWidget {
   @override
@@ -9,6 +10,16 @@ class Alerts extends StatefulWidget {
 }
 
 class _AlertsState extends State<Alerts > {
+
+  Future<Map<String, dynamic>> future;
+
+  @override
+  void initState()
+  {
+    super.initState();
+    future = ContactProvider.getInviteContact();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -58,39 +69,74 @@ class _AlertsState extends State<Alerts > {
                         height: 1.0,
                       ),
                       Container(
-                        padding: EdgeInsets.all(25.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Container(
-                              width: 75.0,
-                              height: 75.0,
-                              padding: EdgeInsets.all(15.0),
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0xffF14545)
-                              ),
-                              child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
-                            ),
-                            Expanded(
-                                child: Container(
-                                  padding: EdgeInsets.only(left: 20.0),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Text("Activated Friday 20 June 2019 at 20:30",
-                                        style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b)),),
-                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                      Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
-                                        style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
-                                      Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
-                                      Text("3 Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
-                                    ],
-                                  ),
-                                )
-                            ),
-                          ],
-                        ),
+                          padding: EdgeInsets.all(25.0),
+                          child:  FutureBuilder<Map<String, dynamic>>(
+                              future: future,
+                              builder: (BuildContext context,
+                                  AsyncSnapshot<Map<String, dynamic>> snapshot) {
+                                switch (snapshot.connectionState) {
+                                  case ConnectionState.none:
+                                    return new Text('Input a URL to start');
+                                  case ConnectionState.waiting:
+                                    return new Center(child: new CircularProgressIndicator());
+                                  case ConnectionState.active:
+                                    return new Text('');
+                                  case ConnectionState.done:
+                                    if (snapshot.hasError) {
+                                      return new Text(
+                                        '${snapshot.error}',
+                                        style: TextStyle(color: Colors.red),
+                                      );
+                                    } else {
+                                      if(snapshot.hasData){
+                                        if(snapshot.data["invites_received"] == null){
+                                          return Container();
+                                        }
+                                        List<Invite> invitesReceived = (snapshot.data["invites_received"] as List).map((item){
+                                          return Invite.fromJson(item);
+                                        }).toList();
+                                        return Column(
+                                          children: invitesReceived.map((Invite invite) {
+                                            return Row(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: <Widget>[
+                                                Container(
+                                                  width: 75.0,
+                                                  height: 75.0,
+                                                  padding: EdgeInsets.all(15.0),
+                                                  decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color: Color(0xffF14545)
+                                                  ),
+                                                  child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
+                                                ),
+                                                Expanded(
+                                                    child: Container(
+                                                      padding: EdgeInsets.only(left: 20.0),
+                                                      child: Column(
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: <Widget>[
+                                                          Text("Activated Friday 20 June 2019 at 20:30",
+                                                            style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b)),),
+                                                          Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                          Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
+                                                            style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
+                                                          Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
+                                                          Text("3 Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
+                                                        ],
+                                                      ),
+                                                    )
+                                                ),
+                                              ],
+                                            );
+                                          }).toList(),);
+                                      }
+
+                                    }
+                                }
+                                return Container();
+                              })
+
                       ),
                     ],
                   ),

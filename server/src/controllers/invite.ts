@@ -4,6 +4,7 @@ import "../config/passport";
 import { DocumentQuery } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
+import { check, sanitize, validationResult } from "express-validator";
 import nodemailer from "nodemailer";
 import Email from 'email-templates';
 //Status-> user1 sends invitation to user2
@@ -147,4 +148,28 @@ export default class InviteController extends Crud<InviteDocument>{
         super.intializeRoutes();
     }
 }
+
+
+//alertSenttimeStamp
+
+
+// export const alertSenttimeStamp = async(req: Request, res: Response, next: NextFunction) => {
+    
+//     const errors = validationResult(req);
+
+//     if (!errors.isEmpty()) {
+//         res.json({"errors": errors});
+//         return;
+//     }
+//     Invite.findByIdAndUpdate(req., {
+//         alertTimeStamp: new Date().toISOString()
+//     }, (err, user: InviteDocument) => {
+//         if(err){
+//             res.json({error: err});
+//         }else{
+//             res.json({success: true,user:user});
+//         }
+//     });
+    
+// };
 

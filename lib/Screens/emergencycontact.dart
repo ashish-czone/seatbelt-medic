@@ -24,6 +24,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
   RequestState _requestState;
   Future<Map<String, dynamic>> future;
 
+
   @override
   void initState() {
     // TODO: implement initState
