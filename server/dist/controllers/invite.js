@@ -181,4 +181,21 @@ class InviteController extends crud_1.Crud {
     }
 }
 exports.default = InviteController;
+//alertSenttimeStamp
+// export const alertSenttimeStamp = async(req: Request, res: Response, next: NextFunction) => {
+//     const errors = validationResult(req);
+//     if (!errors.isEmpty()) {
+//         res.json({"errors": errors});
+//         return;
+//     }
+//     Invite.findByIdAndUpdate(req., {
+//         alertTimeStamp: new Date().toISOString()
+//     }, (err, user: InviteDocument) => {
+//         if(err){
+//             res.json({error: err});
+//         }else{
+//             res.json({success: true,user:user});
+//         }
+//     });
+// };
 //# sourceMappingURL=invite.js.map

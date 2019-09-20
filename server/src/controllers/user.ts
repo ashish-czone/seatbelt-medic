@@ -3,6 +3,7 @@ import crypto from "crypto";
 import nodemailer from "nodemailer";
 import passport from "passport";
 import { User, UserDocument, AuthToken } from "../models/User";
+import { Invite, InviteDocument } from "../models/Invite";
 import { Request, Response, NextFunction, json } from "express";
 import { IVerifyOptions } from "passport-local";
 import { WriteError } from "mongodb";
@@ -13,6 +14,20 @@ import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
 import puppeteer from "puppeteer";
 import moment from "moment";
+const _ = require('lodash');
+var serviceAccount = {
+    "type": "service_account",
+    "project_id": "seatbeltmedic-bfb99",
+    "private_key_id": "4f26a2f2a5cf3c2ef1726ed1e3912be6233d1215",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC5HUHZNT1N6oQU\n2Cicpk5ZXW9Pfs4UW7cFzSTl7B/SUMqtg150tyokXHZSSC8aFRATcG1kBdouWHgs\nRJwHf3B6odhmEfNwprRUpxHx0b7zHiW1KWzwzKeClMGO79Z7Dnas5UmZqkw43X7x\n4rbmallA9VK+9fUi03DLZgTG6WQ+Mne0AEWDWcR6/w+e7lAlaM/sXlj+x8QEDYVU\nCW4PSXPyOeATmu3sZ+d8fX2HBEOOA+Y3ueK5BJ7+kswdUvrTmL/UYfWoEeW1syE8\nnO1XD6wNCwzQ0r/ExwisJzPAh3N8Tm4nJnZXTBjjTV4IXql0P3o0A7kbe7FlLyR+\nzK/YXi4xAgMBAAECggEACk0df/fdfHuDdCF/SRBcJc70Rck5sJpV+gWrevwD3VFP\npg48cGRM/Q8EKpoHvPzVEy/bdoh41sFnlpcO07/8w2ZEQ5HWKTutp1RQxFM2vBK+\naHFwtYm9/J9Ikiq4lcp9QivUR6/ZZAS3bsB+Cx557wp321aWmKSJj1gTBfqw8GEI\nO1QxDghTiN3j7rYLpfkklHSWxOZrLghWxpNyuskeR05hfV+J3n2kTqi3TXgRv9Si\n+E0zNeU5D1XoQ4ge9BCQb25H5XaO2ZODyTZPkhomX5MZfASbJy1eqUXp76kxLyDD\nNJGOMg1LObrcdzp90ct5cCKQzpaGLqUsb2Bv+3COnQKBgQDxIPmdn3vMTDhPAUnS\nFy4VP8zI3PC9lRdZji2mJsAzUNlSTXNFUY9LLbR9kEnWySejIdiG1uNH4Q2Ewgwm\nwee6Lv7pHGx1ujWGYgcrBxVdnTwrEasSt+pj3r60p1QgcY23Vsaweig4OvPH4zSH\nMaeA+sG6U4ZCndNWGnGmIbZZXwKBgQDEh+fQPH8GxQiJ9kzLRLcTSbj/JVYkX/lF\n5Cq6fBiV4xpxkrNCQkt2l5NNufvUu/0gjdTCFH/lSmCYVJTH15qqQL9m+WYZkDUj\neMwI5jbH5JQx5pkZPEbcEhaigaQjW3r8xlpibO9IQ2dmr/FF1CgjFkzzHjRp2m01\neCjS1HNSbwKBgQCFwLXVsj6Yj3r4kA1jxUnhrZcpoCzF7KqcGZrGvF4G2QUDe0TC\nocArgnnI4L2kr8YV3lNeUFqYZ4T5LC5TXWHty93IbuTW1OiV11CElJRMbkiO12ke\no/gXV9pPGTY4HOTwWukxwUEIF+Nb8HMVvvxcNjw539TspOEytM5vyel9XwKBgDa+\nIH0pjLyG/6TmPWfVYSV3QJeZf9AsB5RHRPui+3oswz3lfhczvi9vczGQX6xXHOAH\ngb751NI6kIN9899imAtac7YsPBtcxuB1kmfcMGAntHvd3sFfv+EnDLUBZYYPwkdM\nvPpzm4dGdzPsSEmKGhAD8zU5MaJWnFrreHuZf/HzAoGBALjFtBcrQOPsUPMXDmI9\n21bpzLzOJsT35JLJmyX2ooA5Ln6liPYnl5b6lLgRKXV3qfsPzowydB2U/dDvyIkl\n/BufShKd0rCyMCfl77HS1OUiq5AtQwD+1MjnaXaDt+2ATJ4Hfo+3vkbaxW/2Arte\nh2XT5Pqt6pOBy+01tTuz1S5J\n-----END PRIVATE KEY-----\n",
+    "client_email": "firebase-adminsdk-kmgno@seatbeltmedic-bfb99.iam.gserviceaccount.com",
+    "client_id": "100982044481240810058",
+   "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+    "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-kmgno%40seatbeltmedic-bfb99.iam.gserviceaccount.com"
+  };
+
 /**
  * GET /login
  * Login page.
@@ -134,6 +149,60 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
     });
 };
 
+//send-notification
+export const sendNotification = async(req: Request, res: Response, next: NextFunction) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.json(errors);
+    }
+
+    let invites:any[] = await Invite
+    .find({ $or: [{userId: req.user._id}, {status: "accepted"}] })
+    .populate('contact')
+    .exec();
+
+    let tokens:any[] = [];
+
+    invites.map((invite) => {
+        if(invite.contact && invite.contact.devices){
+            tokens.push(invite.contact.devices.map((device:any) => {
+                return device.fcm_token;
+            }))
+        }
+    })
+
+    var admin = require('firebase-admin');
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount),
+      databaseURL: "https://seatbeltmedic-bfb99.firebaseio.com",
+    });
+    // Create a list containing up to 100 registration tokens.
+    // These registration tokens come from the client FCM SDKs.
+    const registrationTokens =
+      'fMYEZc6gCPA:APA91bHDfSq8KcMpTSHXei8iEE7oVOv_-KFozlWgQdQF1zxQkHxTD2lv7Qaj4pOrN7p4AkllEPPsKna76PZmmnM-pSs39D2dXKA4STTdU9-ORubWPchxvhjm3pOHt5SwYF_Nqa9Y70Eg'
+
+      //'YOUR_REGISTRATION_TOKEN_N',
+    ;
+
+    const message = {
+      notification: {
+        title: 'Notification',
+        body: "req.body"
+      },
+      //token: registrationTokens,
+    }
+
+
+        admin.messaging().sendToDevice([registrationTokens], message)
+        .then((response:any) => {
+            console.log('Successfully sent message:', response);
+    }).catch((error:any) => {
+            console.log('Error sending message:', error);
+    });
+
+      res.json({success: true});
+}
 
 
 /**
@@ -314,9 +383,7 @@ export const validateToken = (req: Request, res: Response, next: NextFunction) =
  * Process the reset password request.
  */
 export const validateCode = (req: Request, res: Response, next: NextFunction) => {
-    User
-    
-        .findOne({ 
+    User.findOne({
             purchaseCode: parseInt(req.params.code),
             _id: req.user._id 
         })
@@ -339,6 +406,37 @@ export const validateCode = (req: Request, res: Response, next: NextFunction) =>
             res.json({success: true, user: user});
         });
 };
+
+
+export const addDevice = async(req: Request, res: Response, next: NextFunction) => {
+    // const user = User.load({criteria: {_id:req.user.id}, select: 'first_name last_name _id devices'});
+    const user = await User.findOne({ _id: req.user._id })
+    .select('devices')
+    .exec();
+
+    if (user) {
+        let data = _.find(user.devices,(device:any)=>{
+            return device.fcm_token == req.body.fcm_token
+          })
+          if(!data){
+            user.devices.push({
+              fcm_token: req.body.fcm_token,
+            });
+            try {
+              user.save();
+              res.json(user);
+            } catch (err) {
+              res.json({
+                errors: err
+              });
+            }
+          }else{
+            res.json({
+              "error": "Device already registered"
+            });
+          }
+    }
+  }
 
 /**
  * POST /reset/:token
