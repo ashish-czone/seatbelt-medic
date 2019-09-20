@@ -265,7 +265,7 @@ exports.postUpdatePassword = (req, res, next) => {
     if (!errors.isEmpty()) {
         res.json({ "error": errors });
     }
-    User_1.User.findById(req.user.id, (err, user) => {
+    User_1.User.findById(req.user._id, (err, user) => {
         if (err) {
             return next(err);
         }
@@ -283,7 +283,7 @@ exports.postUpdatePassword = (req, res, next) => {
  * Delete user account.
  */
 exports.postDeleteAccount = (req, res, next) => {
-    User_1.User.remove({ _id: req.user.id }, (err) => {
+    User_1.User.remove({ _id: req.user._id }, (err) => {
         if (err) {
             return next(err);
         }
@@ -298,7 +298,7 @@ exports.postDeleteAccount = (req, res, next) => {
  */
 exports.getOauthUnlink = (req, res, next) => {
     const provider = req.params.provider;
-    User_1.User.findById(req.user.id, (err, user) => {
+    User_1.User.findById(req.user._id, (err, user) => {
         if (err) {
             return next(err);
         }
@@ -576,7 +576,7 @@ exports.viewProfile = (req, res, next) => __awaiter(this, void 0, void 0, functi
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     const browser = yield puppeteer_1.default.launch({ headless: true });
     const page = yield browser.newPage();
-    yield page.goto("http://localhost:3000/account/viewProfile?user_id=" + req.user.id, { waitUntil: "networkidle2" });
+    yield page.goto("http://localhost:3000/account/viewProfile?user_id=" + req.user._id, { waitUntil: "networkidle2" });
     const pdf = yield page.pdf({ path: "hn.pdf", format: "A4" });
     yield browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });

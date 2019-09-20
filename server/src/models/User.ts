@@ -3,6 +3,8 @@ import crypto from "crypto";
 import mongoose from "mongoose";
 
 export type UserDocument = mongoose.Document & {
+    firstName: String;
+    surName:String;
     email: string;
     password: string;
     passwordResetToken: string;
@@ -39,6 +41,8 @@ export interface AuthToken {
 const userSchema = new mongoose.Schema({
     email: { type: String, unique: true },
     password: String,
+    firstName: String,
+    surName:String,
     id:String,
     devices: [
         {

@@ -3,7 +3,6 @@ import 'ApiProvider.dart';
 
 class ContactProvider {
 
-
   static Future<Map<String, dynamic>> invite(Invite invite) async {
     final response = await ApiProvider.post("invite", invite.toJson());
     return response;
@@ -19,7 +18,9 @@ class ContactProvider {
     return response;
   }
 
-
-
+  static Future<Map<String, dynamic>> acceptInviteContact(String inviteId) async {
+    final response = await ApiProvider.get("inviteaccept/$inviteId");
+    return response;
+  }
 
 }

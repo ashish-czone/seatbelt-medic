@@ -13,7 +13,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const Invite_1 = require("../models/Invite");
 require("../config/passport");
+const passport_1 = __importDefault(require("passport"));
 const crud_1 = require("./crud");
+const express_validator_1 = require("express-validator");
 const nodemailer_1 = __importDefault(require("nodemailer"));
 const email_templates_1 = __importDefault(require("email-templates"));
 //Status-> user1 sends invitation to user2
@@ -51,12 +53,13 @@ class InviteController extends crud_1.Crud {
                 }
             });
             let emailStr = yield email.render('invite/html', {
-                user: req.body
+                user: req.user,
+                invite: req.body
             });
             const mailOptions = {
-                to: 'shahid.ahmad@czonetechnologies.com',
+                to: req.body.email,
                 from: "express-ts@starter.com",
-                subject: "Your password has been changed",
+                subject: "Invited For Emergency Contact",
                 html: emailStr
                 // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
             };
@@ -71,17 +74,45 @@ class InviteController extends crud_1.Crud {
             this.sendEmail(req, res);
             return res.json({ success: true });
         }));
-        this.router.post("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
+        this.router.post("/invite", passport_1.default.authenticate("jwt", { session: false }), (req, res) => __awaiter(this, void 0, void 0, function* () {
+            express_validator_1.check("email", "Email is not valid").isEmail();
+            const errors = express_validator_1.validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.json(errors);
+            }
             req.body.status = 'Pending';
             const Invite = new this._model(req.body);
             try {
                 const inviteResponse = yield Invite.save();
+                this.sendEmail(req, res);
                 res.json({ invite: inviteResponse });
             }
             catch (err) {
                 res.json({ error: err });
             }
         }));
+        this.router.get("/inviteaccept/:inviteId", (req, res) => {
+            Invite_1.Invite.findOne({
+                _id: req.params.inviteId
+            })
+                //.where("passwordResetExpires").gt(Date.now())
+                .exec((err, user) => {
+                if (err) {
+                    res.json({
+                        error: "An error ocurred"
+                    });
+                    return;
+                }
+                if (!user) {
+                    res.json({ error: "this invite no longer exists" });
+                    return;
+                }
+                Invite_1.Invite.findByIdAndUpdate(user._id, {
+                    status: 'accepted'
+                }).exec();
+                res.json({ success: true, user: user });
+            });
+        });
         this.router.get("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
                 const invitesReceived = yield this._model.find({ status: 'accepted' })
@@ -126,16 +157,25 @@ class InviteController extends crud_1.Crud {
             });
             // res.send('messages were sent successfully')
         }));
-        this.router.delete("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
-            try {
-                const document = yield this._model
-                    .findByIdAndDelete(req.body.id)
-                    .exec();
+        this.router.delete("/invite:inviteId", (req, res) => __awaiter(this, void 0, void 0, function* () {
+            Invite_1.Invite.findOne({
+                _id: req.params.inviteId
+            })
+                //.where("passwordResetExpires").gt(Date.now())
+                .exec((err, invite) => {
+                if (err) {
+                    res.json({
+                        error: "An error ocurred"
+                    });
+                    return;
+                }
+                if (!invite) {
+                    res.json({ error: "item not delete" });
+                    return;
+                }
+                Invite_1.Invite.findByIdAndDelete(invite._id).exec();
                 res.json({ success: true });
-            }
-            catch (err) {
-                res.json({ error: err });
-            }
+            });
         }));
         super.intializeRoutes();
     }

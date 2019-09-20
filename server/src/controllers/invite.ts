@@ -1,6 +1,7 @@
 import { Invite,InviteDocument } from "../models/Invite";
 import { Request, Response, NextFunction, Router } from "express";
 import "../config/passport";
+import passport from "passport";
 import { DocumentQuery } from "mongoose";
 import {Crud} from "./crud";
 import { Application } from "express-serve-static-core";
@@ -45,12 +46,13 @@ export default class InviteController extends Crud<InviteDocument>{
               }
           });
           let emailStr = await email.render('invite/html', {
-              user: req.body
+              user: req.user,
+              invite: req.body
           });
           const mailOptions = {
-            to: 'shahid.ahmad@czonetechnologies.com',
+            to: req.body.email,
             from: "express-ts@starter.com",
-            subject: "Your password has been changed",
+            subject: "Invited For Emergency Contact",
             html: emailStr
             // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
         };
@@ -69,17 +71,50 @@ export default class InviteController extends Crud<InviteDocument>{
             return res.json({success: true});
         })
 
-        this.router.post("/invite", async (req: Request, res: Response) => {
+        this.router.post("/invite", passport.authenticate("jwt", { session: false }),async (req: Request, res: Response) => {
+        check("email", "Email is not valid").isEmail();
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            return res.json(errors);
+        }
+
         req.body.status = 'Pending';
         const Invite = new this._model(req.body);
-        
+
             try{
                 const inviteResponse = await Invite.save();
-                
+                this.sendEmail(req, res);
                 res.json({invite: inviteResponse});
             } catch(err) {
                 res.json({error: err});
             }    
+        });
+
+        this.router.get("/inviteaccept/:inviteId", (req: Request, res: Response) => {
+
+            Invite.findOne({
+                _id: req.params.inviteId 
+            })
+            //.where("passwordResetExpires").gt(Date.now())
+            .exec((err, user) => {
+                if (err) { 
+                    res.json({
+                        error: "An error ocurred"
+                    });
+                    return;
+                }
+                if (!user) {
+                    res.json({ error: "this invite no longer exists" });
+                    return;
+                }
+                Invite.findByIdAndUpdate(user._id, {
+                    status: 'accepted'
+                }).exec();
+                res.json({success: true, user: user});
+            });
+
         });
 
         this.router.get("/invite", async (req: Request, res: Response) => {
@@ -133,17 +168,26 @@ export default class InviteController extends Crud<InviteDocument>{
             // res.send('messages were sent successfully')
         });
 
-        this.router.delete("/invite", async (req: Request, res: Response) => {
+        this.router.delete("/invite:inviteId", async (req: Request, res: Response) => {
 
-            try{
-                const document = await this._model
-                    .findByIdAndDelete(req.body.id)
-                    .exec()
-                ;
+            Invite.findOne({
+                _id: req.params.inviteId 
+            })
+            //.where("passwordResetExpires").gt(Date.now())
+            .exec((err, invite) => {
+                if (err) { 
+                    res.json({
+                        error: "An error ocurred"
+                    });
+                    return;
+                }
+                if (!invite) {
+                    res.json({ error: "item not delete" });
+                    return;
+                }
+                Invite.findByIdAndDelete(invite._id).exec();
                 res.json({success: true});
-            } catch(err){
-                res.json({error: err});
-            }      
+            }); 
         })
         super.intializeRoutes();
     }
