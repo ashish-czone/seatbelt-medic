@@ -279,7 +279,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                     _requestState = RequestState.WAITING;
                                   });
                                   var response = await UserProvider.validatePurchaseCode(
-                                      _textEditingController1.text
+                                            _textEditingController1.text
                                           + _textEditingController2.text
                                           + _textEditingController3.text
                                           + _textEditingController4.text

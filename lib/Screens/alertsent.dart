@@ -167,7 +167,6 @@ class _AlertSentState extends State<AlertSent > {
                                           );
                                         }).toList(),);
                                     }
-
                                   }
                               }
                               return Container();
