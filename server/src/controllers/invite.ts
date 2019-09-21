@@ -69,11 +69,11 @@ export default class InviteController extends Crud<InviteDocument>{
         this.router.get("/sendMail", async (req: Request, res: Response) => {
             this.sendEmail(req, res);
             return res.json({success: true});
-        })
+        });
+
 
         this.router.post("/invite", passport.authenticate("jwt", { session: false }),async (req: Request, res: Response) => {
         check("email", "Email is not valid").isEmail();
-
         const errors = validationResult(req);
 
         if (!errors.isEmpty()) {
@@ -97,22 +97,21 @@ export default class InviteController extends Crud<InviteDocument>{
             Invite.findOne({
                 _id: req.params.inviteId 
             })
-            //.where("passwordResetExpires").gt(Date.now())
-            .exec(async (err, user) => {
+            .exec(async (err, invite) => {
                 if (err) { 
                     res.json({
                         error: "An error ocurred"
                     });
                     return;
                 }
-                if (!user) {
+                if (!invite) {
                     res.json({ error: "this invite no longer exists" });
                     return;
                 }
-                await Invite.findByIdAndUpdate(user._id, {
+                await Invite.findByIdAndUpdate(invite._id, {
                     status: 'accepted'
                 }).exec();
-                res.json({success: true, user: user});
+                res.json({success: true, invite: invite});
             });
 
         });
@@ -151,35 +150,35 @@ export default class InviteController extends Crud<InviteDocument>{
             }
         });
 
-        this.router.get("/emergencysendalert", async (req: Request, res: Response) => {
-            var admin = require('firebase-admin');
-            var serviceAccount = require('./google-services.json');
-            admin.initializeApp({
-                credential: admin.credential.cert(serviceAccount),
-                databaseURL: 'https://nimnim-6f18d.firebaseio.com'
-            });
-            // Create a list containing up to 100 registration tokens.
-            // These registration tokens come from the client FCM SDKs.
-            const registrationTokens = [
-                'YOUR_REGISTRATION_TOKEN_1',
-                // …
-                'YOUR_REGISTRATION_TOKEN_N',
-            ];
+        // this.router.get("/emergencysendalert", async (req: Request, res: Response) => {
+        //     var admin = require('firebase-admin');
+        //     var serviceAccount = require('./google-services.json');
+        //     admin.initializeApp({
+        //         credential: admin.credential.cert(serviceAccount),
+        //         databaseURL: 'https://nimnim-6f18d.firebaseio.com'
+        //     });
+        //     // Create a list containing up to 100 registration tokens.
+        //     // These registration tokens come from the client FCM SDKs.
+        //     const registrationTokens = [
+        //         'YOUR_REGISTRATION_TOKEN_1',
+        //         // …
+        //         'YOUR_REGISTRATION_TOKEN_N',
+        //     ];
 
-            const message = {
-                notification: {
-                    title: 'Notification',
-                    body: req.body
-                },
-                tokens: registrationTokens,
-            }
+        //     const message = {
+        //         notification: {
+        //             title: 'Notification',
+        //             body: req.body
+        //         },
+        //         tokens: registrationTokens,
+        //     }
 
-            admin.messaging().sendMulticast(message)
-                .then((res:any) => {
-                    res.send({ "notification": "messages were sent successfully" });
-                });
-            // res.send('messages were sent successfully')
-        });
+        //     admin.messaging().sendMulticast(message)
+        //         .then((res:any) => {
+        //             res.send({ "notification": "messages were sent successfully" });
+        //         });
+        //     // res.send('messages were sent successfully')
+        // });
 
         this.router.delete("/invite/:inviteId", async (req: Request, res: Response) => {
 
