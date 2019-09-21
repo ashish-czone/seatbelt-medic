@@ -259,9 +259,6 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
         return;
     }
 
-    
-    
-
     User.findByIdAndUpdate(req.user._id, {
         termsAccepted: new Date().toISOString()
     }, (err, user: UserDocument) => {

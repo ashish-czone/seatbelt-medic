@@ -123,10 +123,10 @@ class _AlertSentState extends State<AlertSent > {
                                     );
                                   } else {
                                     if(snapshot.hasData){
-                                      if(snapshot.data["invites_received"] == null){
+                                      if(snapshot.data["invites1"] == null){
                                         return Container();
                                       }
-                                      List<Invite> invitesReceived = (snapshot.data["invites_received"] as List).map((item){
+                                      List<Invite> invitesReceived = (snapshot.data["invites1"] as List).map((item){
                                         return Invite.fromJson(item);
                                       }).toList();
                                       return Column(
