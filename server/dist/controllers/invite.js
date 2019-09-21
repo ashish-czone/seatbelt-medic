@@ -80,7 +80,7 @@ class InviteController extends crud_1.Crud {
             if (!errors.isEmpty()) {
                 return res.json(errors);
             }
-            req.body.status = 'Pending';
+            req.body.status = 'pending';
             const Invite = new this._model(req.body);
             try {
                 const inviteResponse = yield Invite.save();
@@ -96,7 +96,7 @@ class InviteController extends crud_1.Crud {
                 _id: req.params.inviteId
             })
                 //.where("passwordResetExpires").gt(Date.now())
-                .exec((err, user) => {
+                .exec((err, user) => __awaiter(this, void 0, void 0, function* () {
                 if (err) {
                     res.json({
                         error: "An error ocurred"
@@ -107,24 +107,37 @@ class InviteController extends crud_1.Crud {
                     res.json({ error: "this invite no longer exists" });
                     return;
                 }
-                Invite_1.Invite.findByIdAndUpdate(user._id, {
+                yield Invite_1.Invite.findByIdAndUpdate(user._id, {
                     status: 'accepted'
                 }).exec();
                 res.json({ success: true, user: user });
-            });
+            }));
         });
-        this.router.get("/invite", (req, res) => __awaiter(this, void 0, void 0, function* () {
+        this.router.get("/invite", passport_1.default.authenticate("jwt", { session: false }), (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
-                const invitesReceived = yield this._model.find({ status: 'accepted' })
+                const invites1 = yield this._model.find({
+                    userId: req.user._id,
+                    status: 'accepted'
+                })
                     .populate('user')
                     .exec();
-                const acceptedPending = yield this._model.find({ status: 'Pending' })
+                const invites2 = yield this._model.find({
+                    userId: req.user._id,
+                    status: 'pending'
+                })
                     .populate('user')
                     .exec();
-                const acceptedInvites = yield this._model.find({ status: 'Invites' })
+                const invites3 = yield this._model.find({
+                    email: req.user.email,
+                    status: 'pending'
+                })
                     .populate('user')
                     .exec();
-                res.json({ invites_received: invitesReceived, accepted_pending: acceptedPending, accepted_invites: acceptedInvites });
+                res.json({
+                    invites1: invites1,
+                    invites2: invites2,
+                    invites3: invites3
+                });
             }
             catch (err) {
                 res.json({ error: err });
@@ -157,12 +170,12 @@ class InviteController extends crud_1.Crud {
             });
             // res.send('messages were sent successfully')
         }));
-        this.router.delete("/invite:inviteId", (req, res) => __awaiter(this, void 0, void 0, function* () {
+        this.router.delete("/invite/:inviteId", (req, res) => __awaiter(this, void 0, void 0, function* () {
             Invite_1.Invite.findOne({
                 _id: req.params.inviteId
             })
                 //.where("passwordResetExpires").gt(Date.now())
-                .exec((err, invite) => {
+                .exec((err, invite) => __awaiter(this, void 0, void 0, function* () {
                 if (err) {
                     res.json({
                         error: "An error ocurred"
@@ -173,9 +186,9 @@ class InviteController extends crud_1.Crud {
                     res.json({ error: "item not delete" });
                     return;
                 }
-                Invite_1.Invite.findByIdAndDelete(invite._id).exec();
+                yield Invite_1.Invite.findByIdAndDelete(invite._id).exec();
                 res.json({ success: true });
-            });
+            }));
         }));
         super.intializeRoutes();
     }

@@ -57,8 +57,6 @@ class _AlertSentState extends State<AlertSent > {
   }
 
 
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

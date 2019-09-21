@@ -80,7 +80,7 @@ export default class InviteController extends Crud<InviteDocument>{
             return res.json(errors);
         }
 
-        req.body.status = 'Pending';
+        req.body.status = 'pending';
         const Invite = new this._model(req.body);
 
             try{
@@ -98,7 +98,7 @@ export default class InviteController extends Crud<InviteDocument>{
                 _id: req.params.inviteId 
             })
             //.where("passwordResetExpires").gt(Date.now())
-            .exec((err, user) => {
+            .exec(async (err, user) => {
                 if (err) { 
                     res.json({
                         error: "An error ocurred"
@@ -109,7 +109,7 @@ export default class InviteController extends Crud<InviteDocument>{
                     res.json({ error: "this invite no longer exists" });
                     return;
                 }
-                Invite.findByIdAndUpdate(user._id, {
+                await Invite.findByIdAndUpdate(user._id, {
                     status: 'accepted'
                 }).exec();
                 res.json({success: true, user: user});
@@ -117,21 +117,34 @@ export default class InviteController extends Crud<InviteDocument>{
 
         });
 
-        this.router.get("/invite", async (req: Request, res: Response) => {
+        this.router.get("/invite", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
             try{
-                const invitesReceived = await this._model.find({status:'accepted'})
+                const invites1 = await this._model.find({
+                    userId: req.user._id,
+                    status:'accepted'
+                })
                 .populate('user')
                 .exec();
 
-                const acceptedPending = await this._model.find({status:'Pending'})
+                const invites2 = await this._model.find({
+                    userId: req.user._id,
+                    status:'pending'
+                })
                 .populate('user')
                 .exec();
 
-                const acceptedInvites = await this._model.find({status:'Invites'})
+                const invites3 = await this._model.find({
+                    email: req.user.email,
+                    status:'pending'
+                })
                 .populate('user')
                 .exec();
                
-                res.json({invites_received: invitesReceived, accepted_pending: acceptedPending, accepted_invites: acceptedInvites});
+                res.json({
+                    invites1: invites1,
+                    invites2: invites2, 
+                    invites3: invites3
+                });
 
             } catch(err) {
                 res.json({error: err});
@@ -168,13 +181,13 @@ export default class InviteController extends Crud<InviteDocument>{
             // res.send('messages were sent successfully')
         });
 
-        this.router.delete("/invite:inviteId", async (req: Request, res: Response) => {
+        this.router.delete("/invite/:inviteId", async (req: Request, res: Response) => {
 
             Invite.findOne({
                 _id: req.params.inviteId 
             })
             //.where("passwordResetExpires").gt(Date.now())
-            .exec((err, invite) => {
+            .exec(async (err, invite) => {
                 if (err) { 
                     res.json({
                         error: "An error ocurred"
@@ -185,7 +198,7 @@ export default class InviteController extends Crud<InviteDocument>{
                     res.json({ error: "item not delete" });
                     return;
                 }
-                Invite.findByIdAndDelete(invite._id).exec();
+                await Invite.findByIdAndDelete(invite._id).exec();
                 res.json({success: true});
             }); 
         })
