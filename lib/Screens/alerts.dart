@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'home.dart';
-import 'package:alert_app/models/Invite.dart';
+import 'package:alert_app/models/Alert.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:alert_app/resources/ContactProvider.dart';
+import 'package:alert_app/resources/AlertProvider.dart';
 
 class Alerts extends StatefulWidget {
   @override
@@ -10,15 +10,6 @@ class Alerts extends StatefulWidget {
 }
 
 class _AlertsState extends State<Alerts > {
-
-  Future<Map<String, dynamic>> future;
-
-  @override
-  void initState()
-  {
-    super.initState();
-    future = ContactProvider.getInviteContact();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +62,7 @@ class _AlertsState extends State<Alerts > {
                       Container(
                           padding: EdgeInsets.all(25.0),
                           child:  FutureBuilder<Map<String, dynamic>>(
-                              future: future,
+                              future: AlertProvider.getAlerts(),
                               builder: (BuildContext context,
                                   AsyncSnapshot<Map<String, dynamic>> snapshot) {
                                 switch (snapshot.connectionState) {
@@ -89,14 +80,14 @@ class _AlertsState extends State<Alerts > {
                                       );
                                     } else {
                                       if(snapshot.hasData){
-                                        if(snapshot.data["invites_received"] == null){
+                                        if(snapshot.data["data"] == null){
                                           return Container();
                                         }
-                                        List<Invite> invitesReceived = (snapshot.data["invites_received"] as List).map((item){
-                                          return Invite.fromJson(item);
+                                        List<Alert> alertsReceived = (snapshot.data["data"] as List).map((item){
+                                          return Alert.fromJson(item);
                                         }).toList();
                                         return Column(
-                                          children: invitesReceived.map((Invite invite) {
+                                          children: alertsReceived.map((Alert alert) {
                                             return Row(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: <Widget>[
@@ -122,7 +113,7 @@ class _AlertsState extends State<Alerts > {
                                                           Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
                                                             style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
                                                           Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
-                                                          Text("3 Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
+                                                          Text(alert.contacts.length.toString(), style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
                                                         ],
                                                       ),
                                                     )

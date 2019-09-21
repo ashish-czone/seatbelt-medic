@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class AlertShare extends StatefulWidget {
+
+  final String alertId;
+
+  AlertShare({this.alertId});
+
   @override
   _AlertShareState createState() => _AlertShareState();
 }

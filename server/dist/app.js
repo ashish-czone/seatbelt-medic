@@ -31,6 +31,8 @@ const notification_1 = __importDefault(require("./controllers/notification"));
 const apiController = __importStar(require("./controllers/api"));
 //invite
 const invite_1 = __importDefault(require("./controllers/invite"));
+//Alert
+const alert_1 = __importDefault(require("./controllers/alert"));
 // API keys and Passport configuration
 const passportConfig = __importStar(require("./config/passport"));
 const multer = require("multer");
@@ -157,6 +159,9 @@ app.post("/upload", function (req, res) {
 //invite
 const inviteController = new invite_1.default(app);
 app.use(inviteController.router);
+//invite
+const alertController = new alert_1.default(app);
+app.use(alertController.router);
 //Notification
 const notificationsController = new notification_1.default(app);
 app.use(notificationsController.router);

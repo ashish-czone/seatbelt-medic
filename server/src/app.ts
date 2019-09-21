@@ -31,6 +31,9 @@ import * as apiController from "./controllers/api";
 //invite
 import InviteController from "./controllers/invite";
 
+//Alert
+import AlertController from "./controllers/alert";
+
 // API keys and Passport configuration
 import * as passportConfig from "./config/passport";
 import { Invite } from "./models/Invite";
@@ -179,9 +182,12 @@ app.post("/upload",function(req,res){
 // app.use(usersController.router);
 
 //invite
-
 const inviteController =new InviteController(app);
 app.use(inviteController.router);
+
+//invite
+const alertController =new AlertController(app);
+app.use(alertController.router);
 
 
 
