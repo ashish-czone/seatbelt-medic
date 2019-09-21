@@ -30,6 +30,7 @@ const jwt = __importStar(require("jsonwebtoken"));
 const secrets_1 = require("../util/secrets");
 const fs_1 = __importDefault(require("fs"));
 const puppeteer_1 = __importDefault(require("puppeteer"));
+const moment_1 = __importDefault(require("moment"));
 const _ = require('lodash');
 var serviceAccount = {
     "type": "service_account",
@@ -201,14 +202,14 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         contacts: contacts
     });
     yield alert.save();
+    var alert = yield Alert_1.Alert.findOne({ _id: alert._id }).populate('user').exec();
     const message = {
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
             body: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok"
         },
         data: {
-            type: 'alert',
-            id: alert.id,
+            alert: JSON.stringify(alert.toJSON()),
             message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
             click_action: 'FLUTTER_NOTIFICATION_CLICK'
         },
@@ -592,11 +593,16 @@ exports.postForgot = (req, res, next) => {
 };
 exports.viewProfile = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     var user = yield User_1.User.findById(req.query.user_id).exec();
-    // var obj = user.toJSON();
-    // obj.age = calculateAge(moment(obj.dob))
-    res.render("account/pdf", {
-        user: user.toJSON()
-    });
+    if (!user) {
+        res.json({ error: "no such user" });
+    }
+    else {
+        var obj = user.toJSON();
+        obj.age = moment_1.default().diff(obj.dob, 'years');
+        res.render("account/pdf", {
+            user: obj
+        });
+    }
 });
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     const browser = yield puppeteer_1.default.launch({ headless: true });

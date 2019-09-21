@@ -7,6 +7,9 @@ import 'Screens/settings.dart';
 import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'Screens/alertshare.dart';
+import 'models/Alert.dart';
+import 'models/User.dart';
+import 'dart:convert';
 
 void main() => runApp(MaterialApp(
   home: MyApp(),
@@ -16,15 +19,16 @@ final Map<String, Item> _items = <String, Item>{};
 Item _itemForMessage(Map<String, dynamic> message) {
   final dynamic data = message['data'] ?? message;
   final String itemId = data['id'];
-  final Item item = _items.putIfAbsent(itemId, () => Item(itemId: itemId, message: data['message']))
+  final Item item = _items.putIfAbsent(itemId, () => Item(itemId: itemId, message: data['message'], alert: data['alert']))
     ..status = data['status'];
   return item;
 }
 
 class Item {
-  Item({this.itemId, this.message});
+  Item({this.itemId, this.message, this.alert});
   final String itemId;
   final String message;
+  final String alert;
 
   StreamController<Item> _controller = StreamController<Item>.broadcast();
   Stream<Item> get onChanged => _controller.stream;
@@ -39,11 +43,12 @@ class Item {
   static final Map<String, Route<void>> routes = <String, Route<void>>{};
   Route<void> get route {
     final String routeName = '/alert/$itemId';
+    Map<String, dynamic> alertMap = jsonDecode(alert);
     return routes.putIfAbsent(
       routeName,
           () => MaterialPageRoute<void>(
         settings: RouteSettings(name: routeName),
-        builder: (BuildContext context) => AlertShare(alertId: this.itemId),
+        builder: (BuildContext context) => AlertShare(alert: Alert.fromJson(alertMap),),
       ),
     );
   }

@@ -195,7 +195,7 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     //'YOUR_REGISTRATION_TOKEN_N',
     //;
 
-    var alert = new Alert({
+    var alert:any = new Alert({
         userId: req.user._id,
         location: {
             lat: 34.45,
@@ -206,15 +206,15 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
 
     await alert.save();
 
+    var alert:any = await Alert.findOne({_id: alert._id}).populate('user').exec();
+
     const message = {
       notification: {
         title: 'PREVENTION SEATBELT MEDIC',
         body: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok"
       },
       data: {
-        type: 'alert',  
-             
-        id: alert.id,
+        alert: JSON.stringify(alert.toJSON()),
         message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
         click_action: 'FLUTTER_NOTIFICATION_CLICK' 
       },
@@ -615,14 +615,19 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
     
 };
 
+
 export const viewProfile = async (req: Request, res: Response, next: NextFunction) => {
     var user = await User.findById(req.query.user_id).exec();
-    // var obj = user.toJSON();
-    // obj.age = calculateAge(moment(obj.dob))
+    if(!user){
+    res.json({error: "no such user"})
+    }else{
+    var obj = user.toJSON();
+    obj.age = moment().diff(obj.dob, 'years')
     res.render("account/pdf", {
-        user: user.toJSON()
+    user: obj
     });
-};
+    }
+    };
 
 export const downloadPDF = async(req: Request, res: Response, next: NextFunction) => {
     const browser = await puppeteer.launch({ headless: true });

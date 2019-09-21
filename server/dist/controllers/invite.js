@@ -193,8 +193,8 @@ class InviteController extends crud_1.Crud {
     }
 }
 exports.default = InviteController;
-//alertSenttimeStamp
-// export const alertSenttimeStamp = async(req: Request, res: Response, next: NextFunction) => {
+//alertTimeStamp
+// export const alertSentTimeStamp = async(req: Request, res: Response, next: NextFunction) => {
 //     const errors = validationResult(req);
 //     if (!errors.isEmpty()) {
 //         res.json({"errors": errors});
