@@ -191,7 +191,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Allergies:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.invite.user.allergies.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.allergies == null ? '' :widget.invite.user.allergies.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
 
@@ -203,7 +203,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medical Condition:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.invite.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.medicalConditions == null ? '' :widget.invite.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -212,7 +212,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.invite.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.invite.user.medications == null ? '' : widget.invite.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),

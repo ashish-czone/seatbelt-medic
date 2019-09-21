@@ -108,10 +108,10 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       );
                                     } else {
                                       if(snapshot.hasData){
-                                          if(snapshot.data["invites_received"] == null){
+                                          if(snapshot.data["invites1"] == null){
                                             return Container();
                                           }
-                                      List<Invite> acceptedInvites = (snapshot.data["invites_received"] as List).map((item){
+                                      List<Invite> acceptedInvites = (snapshot.data["invites1"] as List).map((item){
                                         return Invite.fromJson(item);
                                       }).toList();
                                           return Column(
@@ -304,18 +304,24 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                     );
                                   } else {
                                     if(snapshot.hasData){
-                                      if(snapshot.data["accepted_pending"] == null){
+                                      if(snapshot.data["invites2"] == null){
                                         return Container();
                                       }
-                                        List<Invite> pendingInvites = (snapshot.data["accepted_pending"] as List).map((item) {
+                                        List<Invite> pendingInvites = (snapshot.data["invites2"] as List).map((item) {
                                           return Invite.fromJson(item);
                                         }).toList();
                                         return Column(
                                           children: pendingInvites.map((Invite invite) {
+
+//                                            if(invite.userId == user.id){
+//
+//                                            }
+
                                             return GestureDetector(
                                                 onTap: (){
                                                   invite.userId != null ?
-                                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,))) :
+                                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,)))
+                                                      :
                                                   Fluttertoast.showToast(
                                                       msg: "you are not register",
                                                       toastLength: Toast.LENGTH_SHORT,
@@ -509,15 +515,15 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       );
                                     } else {
                                       if(snapshot.hasData){
-                                        if(snapshot.data["accepted_pending"] == null){
+                                        if(snapshot.data["invites3"] == null){
                                           return Container();
                                         }
-                                      List<Invite> invitesReceived = (snapshot.data["accepted_pending"] as List).map((item){
+                                      List<Invite> invitesReceived = (snapshot.data["invites3"] as List).map((item){
                                         return Invite.fromJson(item);
                                       }).toList();
                                           return Column(
                                             children: invitesReceived.map((Invite invite) {
-                                              if(invite.email == user.email){
+
                                                 return Row(
                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                   children: <Widget>[
@@ -652,9 +658,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                     ),
                                                   ],
                                                 );
-                                              }else{
-                                                return Container();
-                                              }
                                             }).toList(),);
                                       }
                                     }

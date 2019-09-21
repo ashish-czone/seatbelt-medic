@@ -179,10 +179,9 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     });
     // Create a list containing up to 100 registration tokens.
     // These registration tokens come from the client FCM SDKs.
-    const registrationTokens =
-      'fMYEZc6gCPA:APA91bHDfSq8KcMpTSHXei8iEE7oVOv_-KFozlWgQdQF1zxQkHxTD2lv7Qaj4pOrN7p4AkllEPPsKna76PZmmnM-pSs39D2dXKA4STTdU9-ORubWPchxvhjm3pOHt5SwYF_Nqa9Y70Eg'
-
-      //'YOUR_REGISTRATION_TOKEN_N',
+    const registrationTokens = 
+    'fMYEZc6gCPA:APA91bHDfSq8KcMpTSHXei8iEE7oVOv_-KFozlWgQdQF1zxQkHxTD2lv7Qaj4pOrN7p4AkllEPPsKna76PZmmnM-pSs39D2dXKA4STTdU9-ORubWPchxvhjm3pOHt5SwYF_Nqa9Y70Eg'
+    //'YOUR_REGISTRATION_TOKEN_N',
     ;
 
     const message = {
