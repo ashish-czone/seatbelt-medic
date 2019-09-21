@@ -206,10 +206,10 @@ export default class InviteController extends Crud<InviteDocument>{
 }
 
 
-//alertSenttimeStamp
+//alertTimeStamp
 
 
-// export const alertSenttimeStamp = async(req: Request, res: Response, next: NextFunction) => {
+// export const alertSentTimeStamp = async(req: Request, res: Response, next: NextFunction) => {
     
 //     const errors = validationResult(req);
 
