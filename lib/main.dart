@@ -6,8 +6,48 @@ import 'package:alert_app/bloc/AuthBloc.dart';
 import 'Screens/settings.dart';
 import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'Screens/alertshare.dart';
 
-void main() => runApp(MyApp());
+void main() => runApp(MaterialApp(
+  home: MyApp(),
+),);
+
+final Map<String, Item> _items = <String, Item>{};
+Item _itemForMessage(Map<String, dynamic> message) {
+  final dynamic data = message['data'] ?? message;
+  final String itemId = data['id'];
+  final Item item = _items.putIfAbsent(itemId, () => Item(itemId: itemId, message: data['message']))
+    ..status = data['status'];
+  return item;
+}
+
+class Item {
+  Item({this.itemId, this.message});
+  final String itemId;
+  final String message;
+
+  StreamController<Item> _controller = StreamController<Item>.broadcast();
+  Stream<Item> get onChanged => _controller.stream;
+
+  String _status;
+  String get status => _status;
+  set status(String value) {
+    _status = value;
+    _controller.add(this);
+  }
+
+  static final Map<String, Route<void>> routes = <String, Route<void>>{};
+  Route<void> get route {
+    final String routeName = '/alert/$itemId';
+    return routes.putIfAbsent(
+      routeName,
+          () => MaterialPageRoute<void>(
+        settings: RouteSettings(name: routeName),
+        builder: (BuildContext context) => AlertShare(alertId: this.itemId),
+      ),
+    );
+  }
+}
 
 class MyApp extends StatefulWidget {
 
@@ -22,36 +62,45 @@ class _MyAppState extends State<MyApp> {
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
 
-//  Widget _buildDialog(BuildContext context, Item item) {
-//    return AlertDialog(
-//      content: Text("Item ${item.itemId} has been updated"),
-//      actions: <Widget>[
-//        FlatButton(
-//          child: const Text('CLOSE'),
-//          onPressed: () {
-//            Navigator.pop(context, false);
-//          },
-//        ),
-//        FlatButton(
-//          child: const Text('SHOW'),
-//          onPressed: () {
-//            Navigator.pop(context, true);
-//          },
-//        ),
-//      ],
-//    );
-//  }
-//
-//  void _showItemDialog(Map<String, dynamic> message) {
-//    showDialog<bool>(
-//      context: context,
-//      builder: (_) => _buildDialog(context, _itemForMessage(message)),
-//    ).then((bool shouldNavigate) {
-//      if (shouldNavigate == true) {
-//        //_navigateToItemDetail(message);
-//      }
-//    });
-//  }
+  Widget _buildDialog(BuildContext context, Item item) {
+    return AlertDialog(
+      content: Text(item.message),
+      actions: <Widget>[
+        FlatButton(
+          child: const Text('CLOSE'),
+          onPressed: () {
+            Navigator.pop(context, false);
+          },
+        ),
+        FlatButton(
+          child: const Text('SHOW'),
+          onPressed: () {
+            Navigator.pop(context, true);
+          },
+        ),
+      ],
+    );
+  }
+
+  Future<bool> _showItemDialog(Map<String, dynamic> message) async {
+    Item _item = _itemForMessage(message);
+    return showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context){
+        return _buildDialog(context, _item);
+      },
+    );
+  }
+
+  void _navigateToItemDetail(Map<String, dynamic> message) {
+    final Item item = _itemForMessage(message);
+    // Clear away dialogs
+    Navigator.popUntil(context, (Route<dynamic> route) => route is PageRoute);
+    if (!item.route.isCurrent) {
+      Navigator.push(context, item.route);
+    }
+  }
 
 
   @override
@@ -61,15 +110,18 @@ class _MyAppState extends State<MyApp> {
     _firebaseMessaging.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");
-        //_showItemDialog(message);
+        bool shouldNavigate = await _showItemDialog(message);
+        if (shouldNavigate == true) {
+          _navigateToItemDetail(message);
+        }
       },
       onLaunch: (Map<String, dynamic> message) async {
         print("onLaunch: $message");
-        //_navigateToItemDetail(message);
+        _navigateToItemDetail(message);
       },
       onResume: (Map<String, dynamic> message) async {
         print("onResume: $message");
-        //_navigateToItemDetail(message);
+        _navigateToItemDetail(message);
       },
     );
     _firebaseMessaging.requestNotificationPermissions(

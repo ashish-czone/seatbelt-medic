@@ -23,6 +23,7 @@ const nodemailer_1 = __importDefault(require("nodemailer"));
 const passport_1 = __importDefault(require("passport"));
 const User_1 = require("../models/User");
 const Invite_1 = require("../models/Invite");
+const Alert_1 = require("../models/Alert");
 const express_validator_1 = require("express-validator");
 require("../config/passport");
 const jwt = __importStar(require("jsonwebtoken"));
@@ -42,6 +43,11 @@ var serviceAccount = {
     "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
     "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-kmgno%40seatbeltmedic-bfb99.iam.gserviceaccount.com"
 };
+var admin = require('firebase-admin');
+admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount),
+    databaseURL: "https://seatbeltmedic-bfb99.firebaseio.com",
+});
 /**
  * GET /login
  * Login page.
@@ -164,32 +170,51 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         return res.json(errors);
     }
     let invites = yield Invite_1.Invite
-        .find({ $or: [{ userId: req.user._id }, { status: "accepted" }] })
+        .find({ userId: req.user._id, status: "accepted" })
         .populate('contact')
         .exec();
     let tokens = [];
+    let contacts = [];
     invites.map((invite) => {
+        contacts.push({
+            email: invite.email
+        });
         if (invite.contact && invite.contact.devices) {
-            tokens.push(invite.contact.devices.map((device) => {
-                return device.fcm_token;
-            }));
+            for (var i = 0; i < invite.contact.devices.length; i++) {
+                tokens.push(invite.contact.devices[i].fcm_token);
+            }
         }
     });
-    var admin = require('firebase-admin');
-    admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
-        databaseURL: "https://seatbeltmedic-bfb99.firebaseio.com",
-    });
+    // return res.json(tokens)
     // Create a list containing up to 100 registration tokens.
     // These registration tokens come from the client FCM SDKs.
-    const registrationTokens = 'fMYEZc6gCPA:APA91bHDfSq8KcMpTSHXei8iEE7oVOv_-KFozlWgQdQF1zxQkHxTD2lv7Qaj4pOrN7p4AkllEPPsKna76PZmmnM-pSs39D2dXKA4STTdU9-ORubWPchxvhjm3pOHt5SwYF_Nqa9Y70Eg';
+    //const registrationTokens = 
+    //'fMYEZc6gCPA:APA91bHDfSq8KcMpTSHXei8iEE7oVOv_-KFozlWgQdQF1zxQkHxTD2lv7Qaj4pOrN7p4AkllEPPsKna76PZmmnM-pSs39D2dXKA4STTdU9-ORubWPchxvhjm3pOHt5SwYF_Nqa9Y70Eg'
+    //'YOUR_REGISTRATION_TOKEN_N',
+    //;
+    var alert = new Alert_1.Alert({
+        userId: req.user._id,
+        location: {
+            lat: 34.45,
+            long: 45.33
+        },
+        contacts: contacts
+    });
+    yield alert.save();
     const message = {
         notification: {
-            title: 'Notification',
-            body: "req.body"
+            title: 'PREVENTION SEATBELT MEDIC',
+            body: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok"
         },
+        data: {
+            type: 'alert',
+            id: alert.id,
+            message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
+            click_action: 'FLUTTER_NOTIFICATION_CLICK'
+        },
+        tokens: tokens,
     };
-    admin.messaging().sendToDevice([registrationTokens], message)
+    admin.messaging().sendMulticast(message)
         .then((response) => {
         console.log('Successfully sent message:', response);
     }).catch((error) => {

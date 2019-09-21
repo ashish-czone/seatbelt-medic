@@ -8,7 +8,6 @@ import 'startpage.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:alert_app/models/Invite.dart';
 
-
 enum RequestState{
   WAITING,
   SUCCESS,
