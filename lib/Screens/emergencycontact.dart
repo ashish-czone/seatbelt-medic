@@ -124,9 +124,10 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                       Avatar(url: invite.contact?.avatar,),
                                                       Expanded(
                                                           child: Column(
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: <Widget>[
                                                               Container(
-                                                                padding: EdgeInsets.only(left: 10.0),
+                                                                padding: EdgeInsets.only(left: 10.0, right: 10.0),
                                                                 child: Column(
                                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                                   children: <Widget>[
