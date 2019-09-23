@@ -202,14 +202,14 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         contacts: contacts
     });
     yield alert.save();
+    var alert = yield Alert_1.Alert.findOne({ _id: alert._id }).populate('user').exec();
     const message = {
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
             body: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok"
         },
         data: {
-            type: 'alert',
-            id: alert.id,
+            alert: JSON.stringify(alert.toJSON()),
             message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
             click_action: 'FLUTTER_NOTIFICATION_CLICK'
         },

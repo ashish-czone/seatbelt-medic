@@ -3,6 +3,8 @@ import 'home.dart';
 import 'package:alert_app/models/Alert.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/resources/AlertProvider.dart';
+import 'package:intl/intl.dart';
+
 
 class Alerts extends StatefulWidget {
   @override
@@ -107,13 +109,14 @@ class _AlertsState extends State<Alerts > {
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: <Widget>[
-                                                          Text("Activated Friday 20 June 2019 at 20:30",
+//                                                        Activated Friday 20 June 2019 at 20:30
+                                                          Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
                                                             style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b)),),
                                                           Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                           Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
                                                             style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
                                                           Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
-                                                          Text(alert.contacts.length.toString(), style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
+                                                          Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
                                                         ],
                                                       ),
                                                     )

@@ -1,17 +1,42 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:alert_app/models/Alert.dart';
+import 'package:intl/intl.dart';
+import 'package:alert_app/config.dart';
 
 class AlertShare extends StatefulWidget {
 
   final String alertId;
+  final Alert alert;
 
-  AlertShare({this.alertId});
+  AlertShare({this.alertId, this.alert});
 
   @override
   _AlertShareState createState() => _AlertShareState();
 }
 
 class _AlertShareState extends State<AlertShare> {
+
+  bool isShowMoreEnabled = false;
+
+  String age;
+
+  void getAge(DateTime userDob){
+    DateTime dob = userDob;
+    Duration dur =  DateTime.now().difference(dob);
+    String differenceInYears = (dur.inDays/365).floor().toString();
+    this.setState((){
+      age = differenceInYears;
+    });
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getAge(widget.alert.user.dob);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,7 +84,7 @@ class _AlertShareState extends State<AlertShare> {
                                 color: Color(0xffF50E0E),
                                 fontFamily: 'Helvetica')),
                         TextSpan(
-                          text: 'Alice Johnston',
+                          text: widget.alert.user.firstName,
                           style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Color(0xffF50E0E),
@@ -110,7 +135,7 @@ class _AlertShareState extends State<AlertShare> {
                                 border: Border.all(color: Colors.white, width: 5.0),
                                 shape: BoxShape.circle,
                                 image: DecorationImage(
-                                  image: ExactAssetImage('assets/share.png'),
+                                  image: NetworkImage(Config.apiUrl+widget.alert.user.avatar),
                                   fit: BoxFit.contain,
                                 ),
                               ),
@@ -147,7 +172,7 @@ class _AlertShareState extends State<AlertShare> {
                                   ),
                                   Container(
                                     child: Text(
-                                      "082-555-5555",
+                                      widget.alert.user.mobileNumber,
                                       style: TextStyle(
                                           color: Colors.black, fontSize: 18.0),
                                     ),
@@ -169,13 +194,13 @@ class _AlertShareState extends State<AlertShare> {
                       Container(
                         margin: EdgeInsets.only(top: 18.0, bottom: 5.0),
                         child: Text(
-                          "Alice Johnston",
+                          "${widget.alert.user.firstName} ${widget.alert.user.surName}",
                           style: TextStyle(fontSize: 29.0, color: Colors.black),
                         ),
                       ),
                       Container(
                         child: Text(
-                          "Activated friday 20 June 2019 at 20:30",
+                          "Activated "+DateFormat.yMEd().add_jms().format(widget.alert.createdAt),
                           style: TextStyle(fontSize: 18.0, color: Colors.red),
                         ),
                       ),
@@ -206,10 +231,14 @@ class _AlertShareState extends State<AlertShare> {
                     ],
                   ),
                 ),
-                Container(
+                isShowMoreEnabled? Container(): Container(
                   margin: EdgeInsets.all(20.0),
                   child: RawMaterialButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      this.setState((){
+                        this.isShowMoreEnabled = true;
+                      });
+                    },
                     child: Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
@@ -228,6 +257,167 @@ class _AlertShareState extends State<AlertShare> {
                     ),
                   ),
                 ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 45.0, left: 30.0, right: 30.0),
+                  child: isShowMoreEnabled?
+                  Container(
+                    margin: EdgeInsets.only(top: 30.0),
+                    padding: EdgeInsets.symmetric(horizontal: 35.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text("Vital Medical Information",
+                          style: TextStyle(
+                              fontSize: 18.0,
+                              color: Color(0xffD82B2B),
+                              fontWeight: FontWeight.bold
+                          ),
+                        ),
+                        Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
+                        Container(
+                          child: Row(
+                            children: <Widget>[
+                              Text("Name:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.firstName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Surname:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.surName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Age:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text("20", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Gender:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.gender, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Height:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.height, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Weight:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.weight, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("ID No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Medical Aid:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.medicalAidName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Med Aid No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Allergies:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.allergies == null ? '' :widget.alert.user.allergies.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+
+
+
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Medical Condition:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.medicalConditions == null ? '' :widget.alert.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top: 5.0),
+                          child: Row(
+                            children: <Widget>[
+                              Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                              Text(widget.alert.user.medications == null ? '' : widget.alert.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsets.only(top: 20.0),
+                          child: RawMaterialButton(
+                            onPressed: () { },
+                            child: Container(
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(4.0),
+                                    color: Colors.white,
+                                    border: Border.all(color: Color(0xb3000000))
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 15.0, horizontal: 15.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    Icon(Icons.content_copy),
+                                    Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
+                                    Text(
+                                      "Share",
+                                      textAlign: TextAlign.center,
+                                      style:
+                                      TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                    ),
+                                  ],
+                                )
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                        :
+                      Container(),
+                )
               ],
             ),
           ),

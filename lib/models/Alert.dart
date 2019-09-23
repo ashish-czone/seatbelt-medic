@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:alert_app/models/User.dart';
 
 /// This allows the `User` class to access private members in
 /// the generated file. The value for this is *.g.dart, where
@@ -15,10 +16,12 @@ class Alert {
 
   DateTime createdAt;
   String userId;
+  User user;
+
   Map<String, dynamic> location;
   List<Map<String, dynamic>> contacts;
 
-  Alert();
+  Alert({this.user, this.createdAt, this.contacts, this.location});
 
   /// A necessary factory constructor for creating a new User instance
   /// from a map. Pass the map to the generated `_$UserFromJson()` constructor.

@@ -10,6 +10,9 @@ import 'package:alert_app/resources/ApiProvider.dart';
 import 'package:alert_app/Screens/invitecontact.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
+import 'package:alert_app/config.dart';
+
+
 
 enum RequestState { WAITING, SUCCESS, ERROR }
 
@@ -125,7 +128,8 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                       decoration: BoxDecoration(
                                                         shape: BoxShape.circle,
                                                         image: DecorationImage(
-                                                          image: AssetImage("assets/sally.png"),
+//                                                            "assets/sally.png"
+                                                          image: NetworkImage(Config.apiUrl+invite.user.avatar),
                                                           fit: BoxFit.cover,
                                                         ),
                                                       ),
@@ -340,8 +344,8 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                       decoration: BoxDecoration(
                                                         shape: BoxShape.circle,
                                                         image: DecorationImage(
-                                                          image: AssetImage(
-                                                              "assets/sally.png"),
+//                                                          image: AssetImage("assets/sally.png"),
+                                                          image: NetworkImage(Config.apiUrl+invite.user.avatar),
                                                           fit: BoxFit.cover,
                                                         ),
                                                       ),
@@ -533,7 +537,8 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                         decoration: BoxDecoration(
                                                           shape: BoxShape.circle,
                                                           image: DecorationImage(
-                                                            image: AssetImage("assets/sally.png"),
+//                                                            image: AssetImage("assets/sally.png"),
+                                                            image:NetworkImage(Config.apiUrl+invite.user.avatar),
                                                             fit: BoxFit.cover,
                                                           ),
                                                         ),

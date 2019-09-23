@@ -88,7 +88,7 @@ class _ViewContactState extends State<ViewContact > {
                           child: null
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                      Text("Sally Wierdo", style: TextStyle(fontSize: 30.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),)
+                      Text(widget.invite.firstName, style: TextStyle(fontSize: 30.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),)
                     ],
                   ),
                 ),

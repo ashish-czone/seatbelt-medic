@@ -47,11 +47,39 @@ class _AlertSentState extends State<AlertSent > {
     }
   }
 
+  Future sendNotification() async {
+
+    this.setState((){
+      _requestState = RequestState.WAITING;
+    });
+
+    var response = await  UserProvider.sendNotification();
+    if (response["error"] == null) {
+      this.setState(() {
+        _requestState = RequestState.SUCCESS;
+      });
+      Fluttertoast.showToast(
+          msg: "Alert Sending",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.CENTER,
+          timeInSecForIos: 1,
+          backgroundColor: Colors.green,
+          textColor: Colors.white,
+          fontSize: 16.0
+      );
+    }
+    else {
+      this.setState(() {
+        _requestState = RequestState.ERROR;
+      });
+      Fluttertoast.showToast(msg: response["error"]);
+    }
+  }
+
   @override
-  void initState()
-  {
+  void initState() {
     super.initState();
-    UserProvider.sendNotification();
+    this.sendNotification();
     future = ContactProvider.getInviteContact();
   }
 
@@ -96,7 +124,6 @@ class _AlertSentState extends State<AlertSent > {
                   ],
                 ),
               ),
-
               Container(
                 margin: EdgeInsets.only(bottom: 40.0),
                 child: Column(
