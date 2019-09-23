@@ -13,7 +13,6 @@ part 'Invite.g.dart';
 @JsonSerializable(explicitToJson: true)
 class Invite {
 
-  String _id;
 
   @JsonKey(name: '_id')
   String id;

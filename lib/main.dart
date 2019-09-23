@@ -3,12 +3,10 @@ import 'package:alert_app/Screens/signin.dart';
 import 'config.dart';
 import 'Screens/purchasecode.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
-import 'Screens/settings.dart';
 import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'Screens/alertshare.dart';
 import 'models/Alert.dart';
-import 'models/User.dart';
 import 'dart:convert';
 
 void main() => runApp(MaterialApp(
@@ -135,13 +133,6 @@ class _MyAppState extends State<MyApp> {
         .listen((IosNotificationSettings settings) {
       print("Settings registered: $settings");
     });
-//    _firebaseMessaging.getToken().then((String token) {
-//      assert(token != null);
-//
-//    print(token);
-//
-//
-//    });
     checkToken();
 
   }
@@ -149,7 +140,6 @@ class _MyAppState extends State<MyApp> {
   void checkToken() async{
     CustomerAccessToken accessToken = await authBloc.getToken();
     setState(() {
-      //token = accessToken;
     });
   }
 

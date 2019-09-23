@@ -9,7 +9,6 @@ import 'purchasecode.dart';
 import 'package:flutter_facebook_login/flutter_facebook_login.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:alert_app/ui/ExportPDF.dart';
 
 enum RequestState{
   WAITING,

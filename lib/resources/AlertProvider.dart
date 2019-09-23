@@ -1,4 +1,3 @@
-import 'package:alert_app/models/Alert.dart';
 import 'ApiProvider.dart';
 
 class AlertProvider {

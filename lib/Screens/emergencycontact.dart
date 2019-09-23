@@ -6,11 +6,9 @@ import 'viewcontact.dart';
 import 'home.dart';
 import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:alert_app/models/Invite.dart';
-import 'package:alert_app/resources/ApiProvider.dart';
 import 'package:alert_app/Screens/invitecontact.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
-import 'package:alert_app/config.dart';
 import 'package:alert_app/ui/Avatar.dart';
 
 

@@ -5,7 +5,6 @@ import 'privacypolicy.dart';
 import 'termsnconditions.dart';
 import 'aboutseatbeltmedic.dart';
 import 'home.dart';
-import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
