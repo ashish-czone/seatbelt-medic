@@ -112,10 +112,13 @@ class InviteController extends crud_1.Crud {
                 res.json({ success: true, invite: invite });
             }));
         });
-        this.router.get("/checkcurrentcontact", (req, res) => __awaiter(this, void 0, void 0, function* () {
+        this.router.get("/checkcurrentcontact", passport_1.default.authenticate("jwt", { session: false }), (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
-                const checkContact = yield this._model.find({ status: 'accepted' });
-                return res.json({ checkContact });
+                const count = yield this._model.countDocuments({
+                    status: 'accepted',
+                    userId: req.user._id
+                }).exec();
+                return res.json({ contacts: count });
             }
             catch (err) {
                 res.json({ error: err });
@@ -127,13 +130,15 @@ class InviteController extends crud_1.Crud {
                     userId: req.user._id,
                     status: 'accepted'
                 })
-                    .populate('user')
+                    //.populate('user')
+                    .populate('contact')
                     .exec();
                 const invites2 = yield this._model.find({
                     userId: req.user._id,
                     status: 'pending'
                 })
-                    .populate('user')
+                    //.populate('user')
+                    .populate('contact')
                     .exec();
                 const invites3 = yield this._model.find({
                     email: req.user.email,
