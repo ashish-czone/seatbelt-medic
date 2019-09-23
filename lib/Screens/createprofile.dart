@@ -738,7 +738,6 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
                                               value: gender,
                                               onChanged: (String newValue) {
@@ -798,7 +797,6 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
                                               value: height,
                                               onChanged: (String newValue) {
@@ -857,7 +855,6 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
                                               value: weight,
                                               onChanged: (String newValue) {
@@ -917,7 +914,6 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
                                               value: bloodType,
                                               onChanged: (String newValue) {
@@ -987,7 +983,6 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
                                               value: isOrganDonor,
                                               onChanged: (String newValue) {
@@ -1134,7 +1129,6 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
                                               value: hasHealthInsurance,
                                               onChanged: (String newValue) {
@@ -1279,7 +1273,6 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                             child: DropdownButtonHideUnderline(
                                                 child: DropdownButton<String>(
-                                              hint: Text('DropdownButton Hint'),
                                               isExpanded: false,
                                               value: diabetes,
                                               onChanged: (String newValue) {

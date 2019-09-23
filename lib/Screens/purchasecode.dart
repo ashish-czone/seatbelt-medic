@@ -116,6 +116,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                             color: Color(0x10000000),
                                           ),
                                           child: TextField(
+                                            textInputAction: TextInputAction.next,
                                             controller: _textEditingController1,
                                             textAlign: TextAlign.center,
                                             inputFormatters: [
@@ -141,6 +142,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                             color: Color(0x10000000),
                                           ),
                                           child: TextField(
+                                            textInputAction: TextInputAction.next,
                                             controller: _textEditingController2,
                                             textAlign: TextAlign.center,
                                             inputFormatters: [
@@ -165,6 +167,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                             color: Color(0x10000000),
                                           ),
                                           child: TextField(
+                                            textInputAction: TextInputAction.next,
                                             controller: _textEditingController3,
                                             textAlign: TextAlign.center,
                                             inputFormatters: [
@@ -197,6 +200,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                             color: Color(0x10000000),
                                           ),
                                           child: TextField(
+                                            textInputAction: TextInputAction.next,
                                             controller: _textEditingController4,
                                             textAlign: TextAlign.center,
                                             inputFormatters: [
@@ -222,6 +226,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                             color: Color(0x10000000),
                                           ),
                                           child: TextField(
+                                            textInputAction: TextInputAction.next,
                                             controller: _textEditingController5,
                                             textAlign: TextAlign.center,
                                             inputFormatters: [
@@ -247,6 +252,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                             color: Color(0x10000000),
                                           ),
                                           child: TextField(
+                                            textInputAction: TextInputAction.done,
                                             controller: _textEditingController6,
                                             textAlign: TextAlign.center,
                                             inputFormatters: [
