@@ -5,6 +5,7 @@ import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'dart:io';
 import 'package:alert_app/config.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 class Downloader extends StatefulWidget {
   final TargetPlatform platform;
@@ -220,9 +221,13 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
 
 
   void _requestDownload(_TaskInfo task) async {
+    CustomerAccessToken token = await authBloc.getToken();
     task.taskId = await FlutterDownloader.enqueue(
         url: task.link,
-        headers: {"auth": "test_for_sql_encoding"},
+        headers: {
+          //"auth": "test_for_sql_encoding",
+          HttpHeaders.authorizationHeader: "Bearer ${token.accessToken}"
+        },
         savedDir: _localPath,
         showNotification: true,
         openFileFromNotification: true);
