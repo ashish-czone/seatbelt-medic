@@ -85,7 +85,6 @@ class _HomeState extends State<Home> {
                           this.setState((){
                             _requestState = RequestState.WAITING;
                           });
-
                           var response = await ContactProvider.checkCurrentContact();
                           if (response["error"] == null) {
                             this.setState(() {
