@@ -11,7 +11,7 @@ import 'package:alert_app/Screens/invitecontact.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:alert_app/config.dart';
-
+import 'package:alert_app/ui/Avatar.dart';
 
 
 enum RequestState { WAITING, SUCCESS, ERROR }
@@ -122,19 +122,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 return Row(
                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                 children: <Widget>[
-                                                  Container(
-                                                      width: 80.0,
-                                                      height: 80.0,
-                                                      decoration: BoxDecoration(
-                                                        shape: BoxShape.circle,
-                                                        image: DecorationImage(
-//                                                            "assets/sally.png"
-                                                          image: NetworkImage(Config.apiUrl+invite.user.avatar),
-                                                          fit: BoxFit.cover,
-                                                        ),
-                                                      ),
-                                                      child: null
-                                                  ),
+                                                  Avatar(url: invite.contact?.avatar,),
                                                   Expanded(
                                                       child: Container(
                                                         padding: EdgeInsets.symmetric(horizontal: 20.0),

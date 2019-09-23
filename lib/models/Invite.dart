@@ -18,6 +18,7 @@ class Invite {
   @JsonKey(name: '_id')
   String id;
   User user;
+  User contact;
   String userId;
   String email;
   String password;

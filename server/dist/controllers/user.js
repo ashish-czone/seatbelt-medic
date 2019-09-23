@@ -30,6 +30,7 @@ const jwt = __importStar(require("jsonwebtoken"));
 const secrets_1 = require("../util/secrets");
 const fs_1 = __importDefault(require("fs"));
 const puppeteer_1 = __importDefault(require("puppeteer"));
+const moment_1 = __importDefault(require("moment"));
 const _ = require('lodash');
 var serviceAccount = {
     "type": "service_account",
@@ -246,7 +247,7 @@ exports.postUpdateProfile = (req, res, next) => __awaiter(this, void 0, void 0, 
             extension = "jpg";
         var name = (new Date()).toISOString() + "." + extension;
         req.body.avatar = "images/" + name;
-        yield fs_1.default.writeFile("./src/public/images/" + name, realFile, function (err) {
+        yield fs_1.default.writeFile("./dist/public/images/" + name, realFile, function (err) {
             if (!err) {
                 req.body.avatar = name;
             }
@@ -592,10 +593,10 @@ exports.postForgot = (req, res, next) => {
 };
 exports.viewProfile = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     var user = yield User_1.User.findById(req.query.user_id).exec();
-    // var obj = user.toJSON();
-    // obj.age = calculateAge(moment(obj.dob))
+    var obj = user.toJSON();
+    obj.age = moment_1.default().diff(obj.dob, 'years');
     res.render("account/pdf", {
-        user: user.toJSON()
+        user: obj
     });
 });
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {

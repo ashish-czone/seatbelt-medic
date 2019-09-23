@@ -218,8 +218,6 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
 
 
 
-
-
   void _requestDownload(_TaskInfo task) async {
     CustomerAccessToken token = await authBloc.getToken();
     task.taskId = await FlutterDownloader.enqueue(

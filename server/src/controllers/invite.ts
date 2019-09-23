@@ -116,20 +116,34 @@ export default class InviteController extends Crud<InviteDocument>{
 
         });
 
+        this.router.get("/checkcurrentcontact", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
+            try{
+                const count = await this._model.countDocuments({ 
+                    status:'accepted',
+                    userId: req.user._id
+                }).exec()
+                return res.json({contacts: count})   
+            } catch(err) {
+                res.json({error: err});
+            }
+        });
+
         this.router.get("/invite", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
             try{
                 const invites1 = await this._model.find({
                     userId: req.user._id,
                     status:'accepted'
                 })
-                .populate('user')
+                //.populate('user')
+                .populate('contact')
                 .exec();
 
                 const invites2 = await this._model.find({
                     userId: req.user._id,
                     status:'pending'
                 })
-                .populate('user')
+                //.populate('user')
+                .populate('contact')
                 .exec();
 
                 const invites3 = await this._model.find({
@@ -149,36 +163,6 @@ export default class InviteController extends Crud<InviteDocument>{
                 res.json({error: err});
             }
         });
-
-        // this.router.get("/emergencysendalert", async (req: Request, res: Response) => {
-        //     var admin = require('firebase-admin');
-        //     var serviceAccount = require('./google-services.json');
-        //     admin.initializeApp({
-        //         credential: admin.credential.cert(serviceAccount),
-        //         databaseURL: 'https://nimnim-6f18d.firebaseio.com'
-        //     });
-        //     // Create a list containing up to 100 registration tokens.
-        //     // These registration tokens come from the client FCM SDKs.
-        //     const registrationTokens = [
-        //         'YOUR_REGISTRATION_TOKEN_1',
-        //         // …
-        //         'YOUR_REGISTRATION_TOKEN_N',
-        //     ];
-
-        //     const message = {
-        //         notification: {
-        //             title: 'Notification',
-        //             body: req.body
-        //         },
-        //         tokens: registrationTokens,
-        //     }
-
-        //     admin.messaging().sendMulticast(message)
-        //         .then((res:any) => {
-        //             res.send({ "notification": "messages were sent successfully" });
-        //         });
-        //     // res.send('messages were sent successfully')
-        // });
 
         this.router.delete("/invite/:inviteId", async (req: Request, res: Response) => {
 
@@ -204,28 +188,3 @@ export default class InviteController extends Crud<InviteDocument>{
         super.intializeRoutes();
     }
 }
-
-
-//alertTimeStamp
-
-
-// export const alertSentTimeStamp = async(req: Request, res: Response, next: NextFunction) => {
-    
-//     const errors = validationResult(req);
-
-//     if (!errors.isEmpty()) {
-//         res.json({"errors": errors});
-//         return;
-//     }
-//     Invite.findByIdAndUpdate(req., {
-//         alertTimeStamp: new Date().toISOString()
-//     }, (err, user: InviteDocument) => {
-//         if(err){
-//             res.json({error: err});
-//         }else{
-//             res.json({success: true,user:user});
-//         }
-//     });
-    
-// };
-
