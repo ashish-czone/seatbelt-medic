@@ -142,6 +142,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                 ),
                                                               ),
                                                               Container(
+                                                                margin: EdgeInsets.only(top: 10.0),
                                                                 child: RawMaterialButton(
                                                                   onPressed: () {
                                                                     Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,)));
