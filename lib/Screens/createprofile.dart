@@ -1807,7 +1807,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                   )),
                                             ),
                                           ),
-                                          Expanded(
+                                          Container(
+                                            width: 195.0,
                                             child: Downloader(
                                               title: 'Export PDF',
                                               platform:
