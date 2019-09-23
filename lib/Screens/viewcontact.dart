@@ -34,7 +34,7 @@ class _ViewContactState extends State<ViewContact > {
   void initState() {
     // TODO: implement initState
     super.initState();
-    getAge(widget.invite.user.dob);
+    getAge(widget.invite.user.dob == null ? "" : widget.invite.user.dob);
   }
 
   @override
@@ -77,18 +77,6 @@ class _ViewContactState extends State<ViewContact > {
                   margin: EdgeInsets.only(top: 30.0),
                   child: Column(
                     children: <Widget>[
-//                      Container(
-//                          width: 120.0,
-//                          height: 120.0,
-//                          decoration: BoxDecoration(
-//                            shape: BoxShape.circle,
-//                            image: DecorationImage(
-//                              image: AssetImage("assets/sally.png"),
-//                              fit: BoxFit.cover,
-//                            ),
-//                          ),
-//                          child: null
-//                      ),
                       Avatar(url: widget.invite.contact?.avatar, width: 120.0, height: 120.0,),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                       Text(widget.invite.firstName, style: TextStyle(fontSize: 30.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),)
@@ -131,7 +119,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Age:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(age, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(age == null ? "" : age, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
