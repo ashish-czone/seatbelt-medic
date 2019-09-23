@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/models/Invite.dart';
+import 'package:alert_app/ui/Avatar.dart';
+
 
 class ViewContact extends StatefulWidget {
 
@@ -75,18 +77,19 @@ class _ViewContactState extends State<ViewContact > {
                   margin: EdgeInsets.only(top: 30.0),
                   child: Column(
                     children: <Widget>[
-                      Container(
-                          width: 120.0,
-                          height: 120.0,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            image: DecorationImage(
-                              image: AssetImage("assets/sally.png"),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          child: null
-                      ),
+//                      Container(
+//                          width: 120.0,
+//                          height: 120.0,
+//                          decoration: BoxDecoration(
+//                            shape: BoxShape.circle,
+//                            image: DecorationImage(
+//                              image: AssetImage("assets/sally.png"),
+//                              fit: BoxFit.cover,
+//                            ),
+//                          ),
+//                          child: null
+//                      ),
+                      Avatar(url: widget.invite.contact?.avatar, width: 120.0, height: 120.0,),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                       Text(widget.invite.firstName, style: TextStyle(fontSize: 30.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),)
                     ],

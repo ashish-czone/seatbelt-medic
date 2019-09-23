@@ -184,37 +184,37 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   child: SvgPicture.asset("assets/sad_smiley.svg", fit: BoxFit.cover,),
                                                 ),
                                               ),
-                                              Container(
-                                                margin: EdgeInsets.symmetric(horizontal: 25.0, vertical: 20.0),
-                                                child: RawMaterialButton(
-                                                  onPressed: () {
-                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => InviteContact()));
-                                                  },
-                                                  child: Container(
-                                                      width: double.infinity,
-                                                      decoration: BoxDecoration(
-                                                          borderRadius: BorderRadius.circular(4.0),
-                                                          color: Colors.white,
-                                                          border: Border.all(color: Color(0xb3000000))
-                                                      ),
-                                                      padding: EdgeInsets.symmetric(
-                                                          vertical: 15.0),
-                                                      child: Row(
-                                                        mainAxisAlignment: MainAxisAlignment.center,
-                                                        children: <Widget>[
-                                                          Icon(Icons.add, color: Colors.black, size: 25.0,),
-                                                          Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
-                                                          Text(
-                                                            "Invite Emergency Contact",
-                                                            textAlign: TextAlign.center,
-                                                            style:
-                                                            TextStyle(color: Colors.black, fontSize: 20.0),
-                                                          ),
-                                                        ],
-                                                      )
-                                                  ),
-                                                ),
-                                              ),
+//                                              Container(
+//                                                margin: EdgeInsets.symmetric(horizontal: 25.0, vertical: 20.0),
+//                                                child: RawMaterialButton(
+//                                                  onPressed: () {
+//                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => InviteContact()));
+//                                                  },
+//                                                  child: Container(
+//                                                      width: double.infinity,
+//                                                      decoration: BoxDecoration(
+//                                                          borderRadius: BorderRadius.circular(4.0),
+//                                                          color: Colors.white,
+//                                                          border: Border.all(color: Color(0xb3000000))
+//                                                      ),
+//                                                      padding: EdgeInsets.symmetric(
+//                                                          vertical: 15.0),
+//                                                      child: Row(
+//                                                        mainAxisAlignment: MainAxisAlignment.center,
+//                                                        children: <Widget>[
+//                                                          Icon(Icons.add, color: Colors.black, size: 25.0,),
+//                                                          Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
+//                                                          Text(
+//                                                            "Invite Emergency Contact",
+//                                                            textAlign: TextAlign.center,
+//                                                            style:
+//                                                            TextStyle(color: Colors.black, fontSize: 20.0),
+//                                                          ),
+//                                                        ],
+//                                                      )
+//                                                  ),
+//                                                ),
+//                                              ),
                                             ],
                                           ),
                                         );
@@ -304,11 +304,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                         }).toList();
                                         return Column(
                                           children: pendingInvites.map((Invite invite) {
-
-//                                            if(invite.userId == user.id){
-//
-//                                            }
-
                                             return GestureDetector(
                                                 onTap: (){
                                                   invite.userId != null ?
@@ -326,19 +321,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 },
                                               child: Row(
                                                 children: <Widget>[
-                                                  Container(
-                                                      width: 80.0,
-                                                      height: 80.0,
-                                                      decoration: BoxDecoration(
-                                                        shape: BoxShape.circle,
-                                                        image: DecorationImage(
-//                                                          image: AssetImage("assets/sally.png"),
-                                                          image: NetworkImage(Config.apiUrl+invite.user.avatar),
-                                                          fit: BoxFit.cover,
-                                                        ),
-                                                      ),
-                                                      child: null
-                                                  ),
+                                                  Avatar(url: invite.contact?.avatar,),
                                                   Expanded(
                                                       child: Container(
                                                         padding: EdgeInsets
@@ -519,19 +502,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 return Row(
                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                   children: <Widget>[
-                                                    Container(
-                                                        width: 80.0,
-                                                        height: 80.0,
-                                                        decoration: BoxDecoration(
-                                                          shape: BoxShape.circle,
-                                                          image: DecorationImage(
-//                                                            image: AssetImage("assets/sally.png"),
-                                                            image:NetworkImage(Config.apiUrl+invite.user.avatar),
-                                                            fit: BoxFit.cover,
-                                                          ),
-                                                        ),
-                                                        child: null
-                                                    ),
+                                                    Avatar(url: invite.user?.avatar,),
                                                     Expanded(
                                                         child: Container(
                                                           padding: EdgeInsets.symmetric(horizontal: 20.0),
