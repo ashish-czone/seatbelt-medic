@@ -12,14 +12,16 @@ SocialAccount _$SocialAccountFromJson(Map<String, dynamic> json) {
       token: json['token'] as String,
       expiry: json['expiry'] == null
           ? null
-          : DateTime.parse(json['expiry'] as String));
+          : DateTime.parse(json['expiry'] as String),
+      type: json['type'] as String);
 }
 
 Map<String, dynamic> _$SocialAccountToJson(SocialAccount instance) =>
     <String, dynamic>{
       'accountId': instance.accountId,
       'token': instance.token,
-      'expiry': instance.expiry?.toIso8601String()
+      'expiry': instance.expiry?.toIso8601String(),
+      'type': instance.type
     };
 
 User _$UserFromJson(Map<String, dynamic> json) {
@@ -48,9 +50,10 @@ User _$UserFromJson(Map<String, dynamic> json) {
       medications:
           (json['medications'] as List)?.map((e) => e as String)?.toList(),
       additionalInfo: json['additionalInfo'] as String,
-      fbAccount: json['fbAccount'] == null
+      socialAccount: json['socialAccount'] == null
           ? null
-          : SocialAccount.fromJson(json['fbAccount'] as Map<String, dynamic>),
+          : SocialAccount.fromJson(
+              json['socialAccount'] as Map<String, dynamic>),
       profileAdded: json['profileAdded'] == null
           ? null
           : DateTime.parse(json['profileAdded'] as String),
@@ -100,7 +103,7 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
       'medications': instance.medications,
       'additionalInfo': instance.additionalInfo,
       'avatar': instance.avatar,
-      'fbAccount': instance.fbAccount?.toJson(),
+      'socialAccount': instance.socialAccount?.toJson(),
       'receiveNotificationSetting': instance.receiveNotificationSetting,
       'country': instance.country,
       'purchaseCodeValidated':

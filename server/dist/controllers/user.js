@@ -96,6 +96,23 @@ exports.postLogin = (req, res, next) => {
         });
     })(req, res, next);
 };
+exports.socialSignup = (req, res) => __awaiter(this, void 0, void 0, function* () {
+    let user = yield User_1.User.findOne({
+        'socialAccount.accountId': req.body.socialAccount.accountId,
+        'socialAccount.type': req.body.socialAccount.type
+    })
+        .exec();
+    if (user) {
+        const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope: req.body.scope }, secrets_1.JWT_SECRET);
+        res.status(200).send({ user: user, token: token });
+    }
+    else {
+        const user = new User_1.User(req.body);
+        yield user.save();
+        const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope: req.body.scope }, secrets_1.JWT_SECRET);
+        res.status(200).send({ user: user, token: token });
+    }
+});
 /**
  * GET /logout
  * Log out.

@@ -35,6 +35,17 @@ class UserProvider {
     return response;
   }
 
+  static Future<Map<String, dynamic>> socialSignUp(User user) async {
+    final response = await ApiProvider.post("socialsignup", user.toJson());
+    if (response != null && response["user"] != null) {
+      user = User.fromJson(response["user"]);
+      authBloc.user = user;
+      authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
+
+    }
+    return response;
+  }
+
   static Future<Map<String, dynamic>> login(User user) async {
     final response = await ApiProvider.post("login", user.toJson());
     if (response != null && response["user"] != null) {

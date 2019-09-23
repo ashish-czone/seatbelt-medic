@@ -128,6 +128,7 @@ app.post("/account/password", passport_1.default.authenticate("jwt", { session: 
 app.get("/account/downloadPDF", passport_1.default.authenticate("jwt", { session: false }), userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
+app.post("/socialsignup", userController.socialSignup);
 app.post('/addDevice', passport_1.default.authenticate("jwt", { session: false }), userController.addDevice);
 app.get("/sendnotification", passport_1.default.authenticate("jwt", { session: false }), userController.sendNotification);
 // app.post("/invite", userController.inviteEmergencyContact);
