@@ -1423,10 +1423,12 @@ class _CreateprofileState extends State<Createprofile> {
                                 margin: EdgeInsets.only(bottom: 10.0),
                                 padding: EdgeInsets.symmetric(horizontal: 25.0),
                                 child: RawMaterialButton(
-                                  onPressed: _requestState ==
+                                  onPressed:
+                                  _requestState ==
                                           RequestState.WAITING
                                       ? null
                                       : () async {
+                                        FocusScope.of(context).unfocus();
                                         buttonClick = "save";
                                           if (_formKey.currentState.validate()) {
 
@@ -1478,35 +1480,6 @@ class _CreateprofileState extends State<Createprofile> {
                                               "avatar": base64Encode(
                                                   _image.readAsBytesSync())
                                             };
-//                                            user.firstName =
-//                                                _firstNameController.text;
-//                                            user.surName =
-//                                                _surNameController.text;
-//                                            user.email = _emailController.text;
-//                                            user.mobileNumber =
-//                                                _mobileNumberController.text;
-//                                            user.identityNumber =
-//                                                _identityNumberController.text;
-//                                            user.gender = gender;
-//                                            user.height = height;
-//                                            user.weight = weight;
-//                                            user.dob = profileDob;
-//                                            user.bloodType = bloodType;
-//                                            user.isOrganDonor = isOrganDonor;
-//                                            user.religion =
-//                                                _religionController.text;
-//                                            user.hasHealthInsurance =
-//                                                hasHealthInsurance;
-//                                            user.medicalAidName =
-//                                                _medicalAidNameController.text;
-//                                            user.medicalAidNumber =
-//                                                _medicalAidNumberController
-//                                                    .text;
-//                                            user.diabetes = diabetes;
-//                                            user.additionalInfo =
-//                                                _additionalInfoController.text;
-//                                            user.avatar = base64Encode(
-//                                                _image.readAsBytesSync());
                                             this.setState(() {
                                               _requestState =
                                                   RequestState.WAITING;
