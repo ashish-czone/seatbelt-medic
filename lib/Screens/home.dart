@@ -27,142 +27,144 @@ class _HomeState extends State<Home> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Container(
-          child: Column(
-            children: <Widget>[
-              Stack(
-                overflow: Overflow.visible,
-                children: <Widget>[
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      decoration: BoxDecoration(
-                          border: Border(bottom: BorderSide(color: Colors.black, width:
-                          3.0))
+        child: SingleChildScrollView(
+          child: Container(
+            child: Column(
+              children: <Widget>[
+                Stack(
+                  overflow: Overflow.visible,
+                  children: <Widget>[
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: Container(
+                        decoration: BoxDecoration(
+                            border: Border(bottom: BorderSide(color: Colors.black, width:
+                            3.0))
+                        ),
                       ),
                     ),
-                  ),
-                  Container(
-                    width: double.infinity,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Container(
+                      width: double.infinity,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Container(
+                            padding: EdgeInsets.all(20.0),
+                            decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(color: Color(0xffD82B2B), width: 3.0),
+                                  left: BorderSide(color: Color(0xffD82B2B), width: 0.5),
+                                  right: BorderSide(color: Color(0xffD82B2B), width: 0.5),
+                                )
+                            ),
+                            child: Text("Prevention",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xffd82b2b),
+                                fontSize: 30.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          )
+                        ],
+
+                      ),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: Center(
+                    child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Container(
-                          padding: EdgeInsets.all(20.0),
-                          decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(color: Color(0xffD82B2B), width: 3.0),
-                                left: BorderSide(color: Color(0xffD82B2B), width: 0.5),
-                                right: BorderSide(color: Color(0xffD82B2B), width: 0.5),
-                              )
-                          ),
-                          child: Text("Prevention",
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Color(0xffd82b2b),
-                              fontSize: 30.0,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        )
-                      ],
+                        GestureDetector(
+                          onLongPress: ()async{
 
-                    ),
-                  ),
-                ],
-              ),
-              Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      GestureDetector(
-                        onLongPress: ()async{
-
-                          this.setState((){
-                            _requestState = RequestState.WAITING;
-                          });
-                          var response = await ContactProvider.checkCurrentContact();
-                          if (response["error"] == null) {
-                            this.setState(() {
-                              _requestState = RequestState.SUCCESS;
+                            this.setState((){
+                              _requestState = RequestState.WAITING;
                             });
-                            Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
-                          }
-                          else {
-                            this.setState(() {
-                              _requestState = RequestState.ERROR;
-                            });
-                            Fluttertoast.showToast(msg: response["error"]);
-                          }
+                            var response = await ContactProvider.checkCurrentContact();
+                            if (response["error"] == null) {
+                              this.setState(() {
+                                _requestState = RequestState.SUCCESS;
+                              });
+                              Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
+                            }
+                            else {
+                              this.setState(() {
+                                _requestState = RequestState.ERROR;
+                              });
+                              Fluttertoast.showToast(msg: response["error"]);
+                            }
 
-                        },
-                        child: Center(
-                          child: Stack(
-                            children: <Widget>[
-                              Container(
-                                width: 250.0,
-                                height: 250.0,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    stops: [0.1, 0.9],
-                                    colors: [
-                                      Color(0xffeb3939),
-                                      Color(0xffab0909)
-                                    ],
-                                  ),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: null,
-                              ),
-                              Positioned(
-                                top: 15.0,
-                                left: 15.0,
-                                child: Container(
-                                  width: 220.0,
-                                  height: 220.0,
-                                  padding: EdgeInsets.all(50.0),
+                          },
+                          child: Center(
+                            child: Stack(
+                              children: <Widget>[
+                                Container(
+                                  width: 250.0,
+                                  height: 250.0,
                                   decoration: BoxDecoration(
                                     gradient: LinearGradient(
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
-                                      stops: [0.05,0.21, 0.56],
+                                      stops: [0.1, 0.9],
                                       colors: [
-                                        Color(0xffffc1c1),
                                         Color(0xffeb3939),
-                                        Color(0xff6d0b0b)
+                                        Color(0xffab0909)
                                       ],
                                     ),
                                     shape: BoxShape.circle,
                                   ),
-                                  child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.contain,),
+                                  child: null,
                                 ),
-                              ),
-                            ],
+                                Positioned(
+                                  top: 15.0,
+                                  left: 15.0,
+                                  child: Container(
+                                    width: 220.0,
+                                    height: 220.0,
+                                    padding: EdgeInsets.all(50.0),
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        stops: [0.05,0.21, 0.56],
+                                        colors: [
+                                          Color(0xffffc1c1),
+                                          Color(0xffeb3939),
+                                          Color(0xff6d0b0b)
+                                        ],
+                                      ),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.contain,),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(vertical: 10.0),
-                      ),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 20.0),
-                        child: Text(
-                          "PRESS AND HOLD BUTTON TO ACTIVATE EMERGENCY ALERT",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 20.0, color: Color(0xb3373a3c)),
+                        Padding(
+                          padding: EdgeInsets.symmetric(vertical: 10.0),
                         ),
-                      )
-                    ],
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 20.0),
+                          child: Text(
+                            "PRESS AND HOLD BUTTON TO ACTIVATE EMERGENCY ALERT",
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 20.0, color: Color(0xb3373a3c)),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         )
       ),
