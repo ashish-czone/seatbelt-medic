@@ -7,6 +7,9 @@ import 'alertcancelled.dart';
 import 'startpage.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:alert_app/models/Invite.dart';
+import 'package:location/location.dart';
+
+var location = new Location();
 
 enum RequestState{
   WAITING,
@@ -53,7 +56,11 @@ class _AlertSentState extends State<AlertSent > {
       _requestState = RequestState.WAITING;
     });
 
-    var response = await  UserProvider.sendNotification();
+    var currentLocation = await location.getLocation();
+    var response = await  UserProvider.sendNotification({
+      "latitude": currentLocation.latitude,
+      "longitude": currentLocation.longitude
+    });
     if (response["error"] == null) {
       this.setState(() {
         _requestState = RequestState.SUCCESS;

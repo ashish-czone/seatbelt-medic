@@ -4,6 +4,9 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'sendingalert.dart';
 import 'package:alert_app/config.dart';
 import 'package:alert_app/resources/ContactProvider.dart';
+import 'package:location/location.dart';
+
+var location = new Location();
 
 enum RequestState{
   WAITING,
@@ -21,6 +24,18 @@ class _HomeState extends State<Home> {
   int selectedIndex = 0;
   RequestState _requestState;
 
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    checkPermission();
+  }
+
+  void checkPermission() async{
+    if(!await location.hasPermission()){
+        location.requestPermission();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
