@@ -613,11 +613,4 @@ exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, functi
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
     res.send(pdf);
 });
-// const calculateAge = (birthday:any) => { 
-//     console.log(birthday)
-//     var ageDifMs = Date.now() - birthday.getTime();
-//     var ageDate = new Date(ageDifMs); 
-//     var age= Math.abs(ageDate.getUTCFullYear() - 1970);
-//     return age;
-// }
 //# sourceMappingURL=user.js.map
