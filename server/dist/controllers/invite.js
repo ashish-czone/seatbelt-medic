@@ -112,6 +112,15 @@ class InviteController extends crud_1.Crud {
                 res.json({ success: true, invite: invite });
             }));
         });
+        this.router.get("/checkcurrentcontact", (req, res) => __awaiter(this, void 0, void 0, function* () {
+            try {
+                const checkContact = yield this._model.find({ status: 'accepted' });
+                return res.json({ checkContact });
+            }
+            catch (err) {
+                res.json({ error: err });
+            }
+        }));
         this.router.get("/invite", passport_1.default.authenticate("jwt", { session: false }), (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
                 const invites1 = yield this._model.find({
@@ -142,33 +151,6 @@ class InviteController extends crud_1.Crud {
                 res.json({ error: err });
             }
         }));
-        // this.router.get("/emergencysendalert", async (req: Request, res: Response) => {
-        //     var admin = require('firebase-admin');
-        //     var serviceAccount = require('./google-services.json');
-        //     admin.initializeApp({
-        //         credential: admin.credential.cert(serviceAccount),
-        //         databaseURL: 'https://nimnim-6f18d.firebaseio.com'
-        //     });
-        //     // Create a list containing up to 100 registration tokens.
-        //     // These registration tokens come from the client FCM SDKs.
-        //     const registrationTokens = [
-        //         'YOUR_REGISTRATION_TOKEN_1',
-        //         // …
-        //         'YOUR_REGISTRATION_TOKEN_N',
-        //     ];
-        //     const message = {
-        //         notification: {
-        //             title: 'Notification',
-        //             body: req.body
-        //         },
-        //         tokens: registrationTokens,
-        //     }
-        //     admin.messaging().sendMulticast(message)
-        //         .then((res:any) => {
-        //             res.send({ "notification": "messages were sent successfully" });
-        //         });
-        //     // res.send('messages were sent successfully')
-        // });
         this.router.delete("/invite/:inviteId", (req, res) => __awaiter(this, void 0, void 0, function* () {
             Invite_1.Invite.findOne({
                 _id: req.params.inviteId
@@ -193,21 +175,4 @@ class InviteController extends crud_1.Crud {
     }
 }
 exports.default = InviteController;
-//alertTimeStamp
-// export const alertSentTimeStamp = async(req: Request, res: Response, next: NextFunction) => {
-//     const errors = validationResult(req);
-//     if (!errors.isEmpty()) {
-//         res.json({"errors": errors});
-//         return;
-//     }
-//     Invite.findByIdAndUpdate(req., {
-//         alertTimeStamp: new Date().toISOString()
-//     }, (err, user: InviteDocument) => {
-//         if(err){
-//             res.json({error: err});
-//         }else{
-//             res.json({success: true,user:user});
-//         }
-//     });
-// };
 //# sourceMappingURL=invite.js.map

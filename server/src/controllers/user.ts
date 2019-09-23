@@ -184,10 +184,8 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
             
         }
     })
-    
-    // return res.json(tokens)
 
-    
+    // return res.json(tokens)
     // Create a list containing up to 100 registration tokens.
     // These registration tokens come from the client FCM SDKs.
     //const registrationTokens = 
@@ -259,7 +257,7 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
             extension = "jpg";
         var name = (new Date()).toISOString()+"."+extension;
         req.body.avatar = "images/"+name;
-        await fs.writeFile("./src/public/images/"+name, realFile, function(err: any) {
+        await fs.writeFile("./dist/public/images/"+name, realFile, function(err: any) {
             if(!err){
                 req.body.avatar = name;
             }
@@ -617,10 +615,10 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
 
 export const viewProfile = async (req: Request, res: Response, next: NextFunction) => {
     var user = await User.findById(req.query.user_id).exec();
-    // var obj = user.toJSON();
-    // obj.age = calculateAge(moment(obj.dob))
+     var obj = user.toJSON();
+     obj.age = moment().diff(obj.dob, 'years')
     res.render("account/pdf", {
-        user: user.toJSON()
+        user: obj
     });
 };
 
