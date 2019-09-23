@@ -159,8 +159,6 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       navigatorKey: Config.navigatorKey,
       debugShowCheckedModeBanner: false,
-      showSemanticsDebugger: false,
-      debugShowMaterialGrid: false,
       title: 'Alert App',
       theme: ThemeData(
         primarySwatch: Colors.red,
