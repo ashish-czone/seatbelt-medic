@@ -114,8 +114,9 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       }).toList();
                                           return Column(
                                             children: acceptedInvites.map((Invite invite) {
-                                                return MediaQuery.of(context).size.width < 411
+                                                return MediaQuery.of(context).size.width < 375
                                                     ? Container(
+                                                  color: Colors.red,
                                                   margin: EdgeInsets.only(bottom: 20.0),
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,6 +171,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   ),
                                                 )
                                                     : Container(
+                                                  color: Colors.blue,
                                                   margin: EdgeInsets.only(bottom: 20.0),
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.center,
