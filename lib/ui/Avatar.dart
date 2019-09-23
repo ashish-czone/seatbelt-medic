@@ -4,15 +4,17 @@ import 'package:alert_app/config.dart';
 class Avatar extends StatelessWidget{
 
   final String url;
+  double width;
+  double height;
 
-  Avatar({this.url});
+  Avatar({this.url, this.width = 80.0, this.height = 80.0});
 
   @override
   Widget build(BuildContext context) {
     // TODO: implement build
     return Container(
-        width: 80.0,
-        height: 80.0,
+        width: width,
+        height: height,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           image: DecorationImage(

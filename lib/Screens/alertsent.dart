@@ -157,42 +157,40 @@ class _AlertSentState extends State<AlertSent > {
                                       }).toList();
                                       return Column(
                                         children: invitesReceived.map((Invite invite) {
-                                          return Container(
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              children: <Widget>[
-                                                Container(
-                                                    width: 80.0,
-                                                    height: 80.0,
-                                                    decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(color: Colors.white, width: 2.0),
-                                                      image: DecorationImage(
-                                                        image: AssetImage("assets/sally.png"),
-                                                        fit: BoxFit.cover,
-                                                      ),
+                                          return Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: <Widget>[
+                                              Container(
+                                                  width: 80.0,
+                                                  height: 80.0,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    border: Border.all(color: Colors.white, width: 2.0),
+                                                    image: DecorationImage(
+                                                      image: AssetImage("assets/sally.png"),
+                                                      fit: BoxFit.cover,
                                                     ),
-                                                    child: null
-                                                ),
-                                                Container(
-                                                  width: MediaQuery.of(context).size.width*0.5,
-                                                  padding: EdgeInsets.only(left: 20.0),
-                                                  child: Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: <Widget>[
-                                                      Text(invite.firstName+' '+invite.surName,
-                                                        style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
-                                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                      Text(invite.mobileNumber,
-                                                        style: TextStyle(fontSize: 14.0, color: Colors.white),),
-                                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                      Text(invite.email,
-                                                        style: TextStyle(fontSize: 14.0, color: Colors.white),),
-                                                    ],
                                                   ),
+                                                  child: null
+                                              ),
+                                              Container(
+                                                width:MediaQuery.of(context).size.width*0.5 ,
+                                                padding: EdgeInsets.only(left: 20.0),
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: <Widget>[
+                                                    Text(invite.firstName+' '+invite.surName,
+                                                      style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                                                    Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                    Text(invite.mobileNumber,
+                                                      style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                                                    Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                    Text(invite.email,
+                                                      style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                                                  ],
                                                 ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           );
                                         }).toList(),);
                                     }
