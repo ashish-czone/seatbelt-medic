@@ -7,7 +7,7 @@ const bcrypt_nodejs_1 = __importDefault(require("bcrypt-nodejs"));
 const crypto_1 = __importDefault(require("crypto"));
 const mongoose_1 = __importDefault(require("mongoose"));
 const userSchema = new mongoose_1.default.Schema({
-    email: { type: String, unique: true },
+    email: { type: String },
     password: String,
     firstName: String,
     surName: String,

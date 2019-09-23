@@ -39,7 +39,7 @@ export interface AuthToken {
 }
 
 const userSchema = new mongoose.Schema({
-    email: { type: String, unique: true },
+    email: { type: String},
     password: String,
     firstName: String,
     surName:String,

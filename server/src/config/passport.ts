@@ -154,13 +154,25 @@ passport.use(new JwtStrategy(
         jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
         secretOrKey: JWT_SECRET
     }, function (jwtToken, done) {
-        User.findOne({ email: jwtToken.email }, function (err, user) {
-            if (err) { return done(err, false); }
-            if (user) {
-                return done(undefined, user , jwtToken);
-            } else {
-                return done(undefined, false);
-            }
-        });
+        if(jwtToken.socialAccountId){
+            User.findOne({ 'socialAccount.accountId': jwtToken.socialAccountId }, function (err, user) {
+                if (err) { return done(err, false); }
+                if (user) {
+                    return done(undefined, user , jwtToken);
+                } else {
+                    return done(undefined, false);
+                }
+            });
+        }else if(jwtToken.email){
+            User.findOne({ email: jwtToken.email }, function (err, user) {
+                if (err) { return done(err, false); }
+                if (user) {
+                    return done(undefined, user , jwtToken);
+                } else {
+                    return done(undefined, false);
+                }
+            });
+        }
+        
     }));
   

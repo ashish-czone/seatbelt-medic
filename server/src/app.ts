@@ -145,6 +145,8 @@ app.get("/account/downloadPDF", passport.authenticate("jwt", { session: false })
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
 
+app.post("/socialsignup", userController.socialSignup);
+
 app.post('/addDevice', passport.authenticate("jwt", { session: false }), userController.addDevice);
 app.get("/sendnotification", passport.authenticate("jwt", { session: false }), userController.sendNotification);
 

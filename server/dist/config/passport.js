@@ -154,16 +154,31 @@ passport_1.default.use(new JwtStrategy({
     jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
     secretOrKey: secrets_1.JWT_SECRET
 }, function (jwtToken, done) {
-    User_1.User.findOne({ email: jwtToken.email }, function (err, user) {
-        if (err) {
-            return done(err, false);
-        }
-        if (user) {
-            return done(undefined, user, jwtToken);
-        }
-        else {
-            return done(undefined, false);
-        }
-    });
+    if (jwtToken.socialAccountId) {
+        User_1.User.findOne({ 'socialAccount.accountId': jwtToken.socialAccountId }, function (err, user) {
+            if (err) {
+                return done(err, false);
+            }
+            if (user) {
+                return done(undefined, user, jwtToken);
+            }
+            else {
+                return done(undefined, false);
+            }
+        });
+    }
+    else if (jwtToken.email) {
+        User_1.User.findOne({ email: jwtToken.email }, function (err, user) {
+            if (err) {
+                return done(err, false);
+            }
+            if (user) {
+                return done(undefined, user, jwtToken);
+            }
+            else {
+                return done(undefined, false);
+            }
+        });
+    }
 }));
 //# sourceMappingURL=passport.js.map
