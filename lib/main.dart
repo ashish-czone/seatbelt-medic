@@ -139,8 +139,7 @@ class _MyAppState extends State<MyApp> {
 
   void checkToken() async{
     CustomerAccessToken accessToken = await authBloc.getToken();
-    setState(() {
-    });
+    setState(() {});
   }
 
 
