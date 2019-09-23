@@ -28,6 +28,8 @@ class _EmergencyContactState extends State<EmergencyContact > {
   Future<Map<String, dynamic>> future;
 
 
+  List<String> invite2Buttons = [];
+
   @override
   void initState() {
     // TODO: implement initState
@@ -365,11 +367,11 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                     Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact,)))
                                                         :
                                                     Fluttertoast.showToast(
-                                                        msg: "You are not Registered",
+                                                        msg: "User is not Registered",
                                                         toastLength: Toast.LENGTH_SHORT,
                                                         gravity: ToastGravity.CENTER,
                                                         timeInSecForIos: 1,
-                                                        backgroundColor: Colors.green,
+                                                        backgroundColor: Colors.red,
                                                         textColor: Colors.white,
                                                         fontSize: 16.0
                                                     );
@@ -383,11 +385,11 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                         Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact,)))
                                                             :
                                                         Fluttertoast.showToast(
-                                                            msg: "You are not Registered",
+                                                            msg: "User is not Registered",
                                                             toastLength: Toast.LENGTH_SHORT,
                                                             gravity: ToastGravity.CENTER,
                                                             timeInSecForIos: 1,
-                                                            backgroundColor: Colors.green,
+                                                            backgroundColor: Colors.red,
                                                             textColor: Colors.white,
                                                             fontSize: 16.0
                                                         );
@@ -430,60 +432,68 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                     )
                                                 ),
                                                 Container(
-                                                  child: RawMaterialButton(
-                                                    onPressed:  _requestState == RequestState.WAITING? null: () async {
-                                                      this.setState((){
-                                                        _requestState = RequestState.WAITING;
-                                                      });
-                                                      Map response = await ContactProvider.rejectInviteContact(invite.id);
+                                                  child:
+                                                    invite2Buttons.indexOf(invite.id) == -1
+                                                        ? RawMaterialButton(
+                                                      onPressed:  _requestState == RequestState.WAITING? null: () async {
+                                                        this.setState((){
+                                                          _requestState = RequestState.WAITING;
+                                                        });
+                                                        Map response = await ContactProvider.rejectInviteContact(invite.id);
 
-                                                      if(response != null){
-                                                        if(response["error"] == null){
-                                                          //success
-                                                          Fluttertoast.showToast(
-                                                              msg: "Invite Cancelled",
-                                                              toastLength: Toast.LENGTH_SHORT,
-                                                              gravity: ToastGravity.CENTER,
-                                                              timeInSecForIos: 1,
-                                                              backgroundColor: Colors.green,
-                                                              textColor: Colors.white,
-                                                              fontSize: 16.0
-                                                          );
-                                                          this.setState((){
-                                                            _requestState = RequestState.SUCCESS;
-                                                          });
+                                                        if(response != null){
+                                                          if(response["error"] == null){
+                                                            //success
+                                                            Fluttertoast.showToast(
+                                                                msg: "Invite Cancelled",
+                                                                toastLength: Toast.LENGTH_SHORT,
+                                                                gravity: ToastGravity.CENTER,
+                                                                timeInSecForIos: 1,
+                                                                backgroundColor: Colors.green,
+                                                                textColor: Colors.white,
+                                                                fontSize: 16.0
+                                                            );
+                                                            this.setState((){
+                                                              _requestState = RequestState.SUCCESS;
+                                                            });
+                                                          }else{
+                                                            Fluttertoast.showToast(
+                                                                msg: response["error"],
+                                                                toastLength: Toast.LENGTH_SHORT,
+                                                                gravity: ToastGravity.CENTER,
+                                                                timeInSecForIos: 1,
+                                                                backgroundColor: Colors.red,
+                                                                textColor: Colors.white,
+                                                                fontSize: 16.0
+                                                            );
+                                                            this.setState((){
+                                                              _requestState = RequestState.ERROR;
+                                                            });
+                                                          }
                                                         }else{
-                                                          Fluttertoast.showToast(
-                                                              msg: response["error"],
-                                                              toastLength: Toast.LENGTH_SHORT,
-                                                              gravity: ToastGravity.CENTER,
-                                                              timeInSecForIos: 1,
-                                                              backgroundColor: Colors.red,
-                                                              textColor: Colors.white,
-                                                              fontSize: 16.0
-                                                          );
                                                           this.setState((){
                                                             _requestState = RequestState.ERROR;
                                                           });
                                                         }
-                                                      }else{
                                                         this.setState((){
-                                                          _requestState = RequestState.ERROR;
+                                                          this.invite2Buttons.add(invite.id);
                                                         });
-                                                      }
-                                                    },
-                                                    child: Container(
-                                                      decoration: BoxDecoration(
-                                                          borderRadius: BorderRadius.circular(4.0),
-                                                          color: Colors.white,
-                                                          border: Border.all(color: Color(0xb3000000))),
-                                                      padding: EdgeInsets.all(15.0),
-                                                      child: Text("Cancel",
-                                                        textAlign: TextAlign.center,
-                                                        style:TextStyle(color: Color(0xb3373a3c),fontSize: 20.0),
+
+                                                      },
+                                                      child: Container(
+                                                        decoration: BoxDecoration(
+                                                            borderRadius: BorderRadius.circular(4.0),
+                                                            color: Colors.white,
+                                                            border: Border.all(color: Color(0xb3000000))),
+                                                        padding: EdgeInsets.all(15.0),
+                                                        child: Text("Cancel",
+                                                          textAlign: TextAlign.center,
+                                                          style:TextStyle(color: Color(0xb3373a3c),fontSize: 20.0),
+                                                        ),
                                                       ),
-                                                    ),
-                                                  ),
+                                                    )
+                                                        : Container()
+
                                                 ),
                                               ],
                                             );
