@@ -9,7 +9,6 @@ part 'Alert.g.dart';
 @JsonSerializable(explicitToJson: true)
 class Alert {
 
-  String _id;
 
   @JsonKey(name: '_id')
   String id;

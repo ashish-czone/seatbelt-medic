@@ -1,7 +1,6 @@
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'ApiProvider.dart';
-import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 

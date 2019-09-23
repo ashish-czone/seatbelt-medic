@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'sendingalert.dart';
 import 'package:alert_app/config.dart';
+import 'package:alert_app/resources/ContactProvider.dart';
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
 
 class Home extends StatefulWidget {
   @override
@@ -11,6 +19,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
 
   int selectedIndex = 0;
+  RequestState _requestState;
 
 
   @override
@@ -71,8 +80,25 @@ class _HomeState extends State<Home> {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       GestureDetector(
-                        onLongPress: (){
-                          Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
+                        onLongPress: ()async{
+
+                          this.setState((){
+                            _requestState = RequestState.WAITING;
+                          });
+                          var response = await ContactProvider.checkCurrentContact();
+                          if (response["error"] == null) {
+                            this.setState(() {
+                              _requestState = RequestState.SUCCESS;
+                            });
+                            Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
+                          }
+                          else {
+                            this.setState(() {
+                              _requestState = RequestState.ERROR;
+                            });
+                            Fluttertoast.showToast(msg: response["error"]);
+                          }
+
                         },
                         child: Center(
                           child: Stack(

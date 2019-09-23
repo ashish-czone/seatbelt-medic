@@ -49,7 +49,7 @@ class _AlertsState extends State<Alerts > {
                   ),
                 ),
                 Container(
-                  margin: EdgeInsets.only(bottom: 30.0),
+                  margin: EdgeInsets.only(bottom: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -62,7 +62,7 @@ class _AlertsState extends State<Alerts > {
                         height: 1.0,
                       ),
                       Container(
-                          padding: EdgeInsets.all(25.0),
+                          padding: EdgeInsets.only(left: 25.0, right: 25.0, top: 25.0),
                           child:  FutureBuilder<Map<String, dynamic>>(
                               future: AlertProvider.getAlerts(),
                               builder: (BuildContext context,
@@ -90,38 +90,41 @@ class _AlertsState extends State<Alerts > {
                                         }).toList();
                                         return Column(
                                           children: alertsReceived.map((Alert alert) {
-                                            return Row(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: <Widget>[
-                                                Container(
-                                                  width: 75.0,
-                                                  height: 75.0,
-                                                  padding: EdgeInsets.all(15.0),
-                                                  decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      color: Color(0xffF14545)
+                                            return Container(
+                                              margin: EdgeInsets.only(bottom: 20.0),
+                                              child: Row(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: <Widget>[
+                                                  Container(
+                                                    width: 75.0,
+                                                    height: 75.0,
+                                                    padding: EdgeInsets.all(15.0),
+                                                    decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        color: Color(0xffF14545)
+                                                    ),
+                                                    child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
                                                   ),
-                                                  child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
-                                                ),
-                                                Expanded(
-                                                    child: Container(
-                                                      padding: EdgeInsets.only(left: 20.0),
-                                                      child: Column(
-                                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                                        children: <Widget>[
+                                                  Expanded(
+                                                      child: Container(
+                                                        padding: EdgeInsets.only(left: 20.0),
+                                                        child: Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: <Widget>[
 //                                                        Activated Friday 20 June 2019 at 20:30
-                                                          Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
-                                                            style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b)),),
-                                                          Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                          Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
-                                                            style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
-                                                          Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
-                                                          Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
-                                                        ],
-                                                      ),
-                                                    )
-                                                ),
-                                              ],
+                                                            Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                              style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b)),),
+                                                            Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                            Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
+                                                              style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
+                                                            Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
+                                                            Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
+                                                          ],
+                                                        ),
+                                                      )
+                                                  ),
+                                                ],
+                                              ),
                                             );
                                           }).toList(),);
                                       }
@@ -136,12 +139,12 @@ class _AlertsState extends State<Alerts > {
                   ),
                 ),
                 Container(
-                  margin: EdgeInsets.only(bottom: 30.0),
+                  margin: EdgeInsets.only(bottom: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Container(
-                        padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
+                        padding: EdgeInsets.only(left: 25.0, right: 25.0, bottom: 20.0),
                         child: Text("Your Alert History",
                           style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
@@ -188,11 +191,12 @@ class _AlertsState extends State<Alerts > {
                   ),
                 ),
                 Container(
+                  margin: EdgeInsets.only(bottom: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Container(
-                        padding: EdgeInsets.fromLTRB(25.0, 25.0, 25.0, 20.0),
+                        padding: EdgeInsets.only(left: 25.0, right: 25.0, bottom: 20.0),
                         child: Text("Notifications",
                           style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),

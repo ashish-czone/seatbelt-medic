@@ -174,6 +174,7 @@ class _AlertSentState extends State<AlertSent > {
                                                   child: null
                                               ),
                                               Container(
+                                                width:MediaQuery.of(context).size.width*0.5 ,
                                                 padding: EdgeInsets.only(left: 20.0),
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,9 +185,8 @@ class _AlertSentState extends State<AlertSent > {
                                                     Text(invite.mobileNumber,
                                                       style: TextStyle(fontSize: 14.0, color: Colors.white),),
                                                     Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                    Text(invite.email.toString(),
-                                                      overflow: TextOverflow.ellipsis,
-                                                      style: TextStyle(fontSize: 11.6, color: Colors.white),),
+                                                    Text(invite.email,
+                                                      style: TextStyle(fontSize: 14.0, color: Colors.white),),
                                                   ],
                                                 ),
                                               ),

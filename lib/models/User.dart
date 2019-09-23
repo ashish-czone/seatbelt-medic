@@ -10,7 +10,6 @@ part 'User.g.dart';
 @JsonSerializable(explicitToJson: true)
 class SocialAccount{
 
-  String _id;
   String accountId;
   String token;
   DateTime expiry;
@@ -31,7 +30,6 @@ class SocialAccount{
 @JsonSerializable(explicitToJson: true)
 class User {
 
-  String _id;
   @JsonKey(name: '_id')
   String id;
   String email;
@@ -62,7 +60,6 @@ class User {
   String additionalInfo;
   String avatar;
   SocialAccount fbAccount;
-  //Map<String, dynamic> settings = Map();
   String receiveNotificationSetting;
 
   String country;

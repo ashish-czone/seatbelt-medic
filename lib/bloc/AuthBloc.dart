@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/ApiProvider.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+
 
 enum FutureState{
   pending, error, success
