@@ -88,9 +88,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                         height: 1.0,
                       ),
                       Container(
-                        padding: EdgeInsets.all(25.0),
-                      ),
-                      Container(
                           padding: EdgeInsets.all(25.0),
                           child:  FutureBuilder<Map<String, dynamic>>(
                               future: future,
@@ -120,47 +117,53 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                           return Column(
                                             children: acceptedInvites.map((Invite invite) {
                                                 return Row(
-                                                crossAxisAlignment: CrossAxisAlignment.center,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: <Widget>[
                                                   Avatar(url: invite.contact?.avatar,),
                                                   Expanded(
-                                                      child: Container(
-                                                        padding: EdgeInsets.symmetric(horizontal: 20.0),
-                                                        child: Column(
-                                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                                          children: <Widget>[
-                                                            Text(invite.firstName+' '+invite.surName,
-                                                              style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
-                                                            Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                            Text(invite.mobileNumber,
-                                                              style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
-                                                            Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                            Text(invite.email,
-                                                              style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
-                                                          ],
-                                                        ),
+                                                      child: Wrap(
+                                                        runSpacing: 10.0,
+                                                        children: <Widget>[
+                                                          Container(
+                                                            padding: EdgeInsets.only(left: 10.0),
+                                                            child: Column(
+                                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                                              children: <Widget>[
+                                                                Text(invite.firstName+' '+invite.surName,
+                                                                  style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
+                                                                Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                                Text(invite.mobileNumber,
+                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
+                                                                Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                                Text(invite.email,
+                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                          Container(
+                                                            child: RawMaterialButton(
+                                                              onPressed: () {
+                                                                Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,)));
+                                                              },
+                                                              child: Container(
+                                                                decoration: BoxDecoration(
+                                                                    borderRadius: BorderRadius.circular(4.0),
+                                                                    color: Colors.white,
+                                                                    border: Border.all(color: Color(0xb3000000))
+                                                                ),
+                                                                padding: EdgeInsets.all(15.0),
+                                                                child: Text(
+                                                                  "View",
+                                                                  textAlign: TextAlign.center,
+                                                                  style:
+                                                                  TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+
+                                                        ],
                                                       )
-                                                  ),
-                                                  Container(
-                                                    child: RawMaterialButton(
-                                                      onPressed: () {
-                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(invite: invite,)));
-                                                      },
-                                                      child: Container(
-                                                        decoration: BoxDecoration(
-                                                            borderRadius: BorderRadius.circular(4.0),
-                                                            color: Colors.white,
-                                                            border: Border.all(color: Color(0xb3000000))
-                                                        ),
-                                                        padding: EdgeInsets.all(15.0),
-                                                        child: Text(
-                                                          "View",
-                                                          textAlign: TextAlign.center,
-                                                          style:
-                                                          TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
-                                                        ),
-                                                      ),
-                                                    ),
                                                   ),
                                                 ],
                                               );
