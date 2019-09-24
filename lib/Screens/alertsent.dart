@@ -1,12 +1,16 @@
 import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'alertcancelled.dart';
 import 'startpage.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:alert_app/models/Invite.dart';
+import 'package:location/location.dart';
+import 'package:alert_app/ui/Avatar.dart';
+import 'package:alert_app/models/Invite.dart';
+
+var location = new Location();
 
 enum RequestState{
   WAITING,
@@ -53,13 +57,17 @@ class _AlertSentState extends State<AlertSent > {
       _requestState = RequestState.WAITING;
     });
 
-    var response = await  UserProvider.sendNotification();
+    var currentLocation = await location.getLocation();
+    var response = await  UserProvider.sendNotification({
+      "latitude": currentLocation.latitude,
+      "longitude": currentLocation.longitude
+    });
     if (response["error"] == null) {
       this.setState(() {
         _requestState = RequestState.SUCCESS;
       });
       Fluttertoast.showToast(
-          msg: "Alert Sending",
+          msg: "Alert Sent",
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.CENTER,
           timeInSecForIos: 1,
@@ -157,22 +165,23 @@ class _AlertSentState extends State<AlertSent > {
                                       }).toList();
                                       return Column(
                                         children: invitesReceived.map((Invite invite) {
-                                          return Row(
+                                          return _requestState == RequestState.SUCCESS ? Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: <Widget>[
-                                              Container(
-                                                  width: 80.0,
-                                                  height: 80.0,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    border: Border.all(color: Colors.white, width: 2.0),
-                                                    image: DecorationImage(
-                                                      image: AssetImage("assets/sally.png"),
-                                                      fit: BoxFit.cover,
-                                                    ),
-                                                  ),
-                                                  child: null
-                                              ),
+//                                              Container(
+//                                                  width: 80.0,
+//                                                  height: 80.0,
+//                                                  decoration: BoxDecoration(
+//                                                    shape: BoxShape.circle,
+//                                                    border: Border.all(color: Colors.white, width: 2.0),
+//                                                    image: DecorationImage(
+//                                                      image: AssetImage("assets/sally.png"),
+//                                                      fit: BoxFit.cover,
+//                                                    ),
+//                                                  ),
+//                                                  child: null
+//                                              ),
+                                              Avatar(url: invite.contact?.avatar,),
                                               Container(
                                                 width:MediaQuery.of(context).size.width*0.5 ,
                                                 padding: EdgeInsets.only(left: 20.0),
@@ -191,7 +200,7 @@ class _AlertSentState extends State<AlertSent > {
                                                 ),
                                               ),
                                             ],
-                                          );
+                                          ) : Center( child: new CircularProgressIndicator());
                                         }).toList(),);
                                     }
                                   }

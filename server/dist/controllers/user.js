@@ -213,8 +213,8 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     var alert = new Alert_1.Alert({
         userId: req.user._id,
         location: {
-            lat: 34.45,
-            long: 45.33
+            lat: req.body.latitude,
+            long: req.body.longitude
         },
         contacts: contacts
     });
@@ -239,6 +239,29 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         console.log('Error sending message:', error);
     });
     res.json({ success: true });
+});
+exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
+    try {
+        const alert = yield Alert_1.Alert.find({
+            userId: req.user._id
+        }).exec();
+        const message = {
+            notification: {
+                title: 'PREVENTION SEATBELT MEDIC',
+                body: "Previously Alert "
+            },
+        };
+        admin.messaging().sendMulticast(message)
+            .then((response) => {
+            console.log('Successfully sent message:', response);
+        }).catch((error) => {
+            console.log('Error sending message:', error);
+        });
+        res.json({ success: true });
+    }
+    catch (err) {
+        res.json({ error: err });
+    }
 });
 /**
  * POST /account/profile
