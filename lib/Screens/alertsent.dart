@@ -59,30 +59,30 @@ class _AlertSentState extends State<AlertSent > {
     });
 
     var currentLocation = await location.getLocation();
-    var response = await UserProvider.sendNotification({
+    return UserProvider.sendNotification({
       "latitude": currentLocation.latitude,
       "longitude": currentLocation.longitude
     });
-    if (response["error"] == null) {
-      this.setState(() {
-        _requestState = RequestState.SUCCESS;
-      });
-      Fluttertoast.showToast(
-          msg: "Alert Sent",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.CENTER,
-          timeInSecForIos: 1,
-          backgroundColor: Colors.green,
-          textColor: Colors.white,
-          fontSize: 16.0
-      );
-    }
-    else {
-      this.setState(() {
-        _requestState = RequestState.ERROR;
-      });
-      Fluttertoast.showToast(msg: response["error"]);
-    }
+//    if (response["error"] == null) {
+//      this.setState(() {
+//        _requestState = RequestState.SUCCESS;
+//      });
+//      Fluttertoast.showToast(
+//          msg: "Alert Sent",
+//          toastLength: Toast.LENGTH_SHORT,
+//          gravity: ToastGravity.CENTER,
+//          timeInSecForIos: 1,
+//          backgroundColor: Colors.green,
+//          textColor: Colors.white,
+//          fontSize: 16.0
+//      );
+//    }
+//    else {
+//      this.setState(() {
+//        _requestState = RequestState.ERROR;
+//      });
+//      Fluttertoast.showToast(msg: response["error"]);
+//    }
   }
 
   @override
@@ -167,7 +167,7 @@ class _AlertSentState extends State<AlertSent > {
                                       }).toList();
                                       return Column(
                                         children: invitesReceived.map((Invite invite) {
-                                          return _requestState == RequestState.SUCCESS ? Row(
+                                          return Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: <Widget>[
                                               Avatar(url: invite.contact?.avatar,),
@@ -189,7 +189,7 @@ class _AlertSentState extends State<AlertSent > {
                                                 ),
                                               ),
                                             ],
-                                          ) : Center(child: new CircularProgressIndicator(),);
+                                          );
                                         }).toList(),);
                                     }
                                   }
