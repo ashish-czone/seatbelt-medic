@@ -4,6 +4,7 @@ import 'package:alert_app/models/Alert.dart';
 import 'package:intl/intl.dart';
 import 'package:alert_app/config.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:share/share.dart';
 
 class AlertShare extends StatefulWidget {
 
@@ -403,7 +404,21 @@ class _AlertShareState extends State<AlertShare> {
                       Container(
                         padding: EdgeInsets.only(top: 20.0),
                         child: RawMaterialButton(
-                          onPressed: () { },
+                          onPressed: () {
+                            Share.share(
+                                "Image: ${Config.apiUrl+widget.alert.user.avatar}\n"
+                                    "First Name: ${widget.alert.user.firstName}\n"
+                                    "Sur Name: ${widget.alert.user.surName}\n"
+                                    "Gender: ${widget.alert.user.gender}\n"
+                                    "Height: ${widget.alert.user.height}\n"
+                                    "Weight: ${widget.alert.user.weight}\n"
+                                    "Social Security/Passport No: ${widget.alert.user.identityNumber}\n"
+                                    "Medical Aid Name: ${widget.alert.user.medicalAidName}\n"
+                                    "Allergies: ${widget.alert.user.allergies}\n"
+                                    "Medical Condition/s: ${widget.alert.user.medicalConditions}\n"
+                                    "Your Medication: ${widget.alert.user.medications}\n"
+                            );
+                          },
                           child: Container(
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(4.0),
