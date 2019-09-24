@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/models/Alert.dart';
 import 'package:intl/intl.dart';
 import 'package:alert_app/config.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AlertShare extends StatefulWidget {
 
@@ -36,6 +37,16 @@ class _AlertShareState extends State<AlertShare> {
     super.initState();
     getAge(widget.alert.user.dob);
   }
+
+  launchURL() async {
+    String phoneNumber = 'tel:${widget.alert.user.mobileNumber}';
+    if (await canLaunch(phoneNumber)) {
+      await launch(phoneNumber);
+    } else {
+      throw 'Could not launch $phoneNumber';
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +135,7 @@ class _AlertShareState extends State<AlertShare> {
                       ),
                     ),
                     Positioned(
-                      top: 140.0,
+                      top: 130.0,
                       left: 0.0,
                       right: 0.0,
                       child: Container(
@@ -138,6 +149,7 @@ class _AlertShareState extends State<AlertShare> {
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.white, width: 5.0),
                                 shape: BoxShape.circle,
+                                color: Color(0xffd80000),
                                 image: DecorationImage(
                                   image: NetworkImage(Config.apiUrl+widget.alert.user.avatar),
                                   fit: BoxFit.cover,
@@ -149,9 +161,11 @@ class _AlertShareState extends State<AlertShare> {
                               child: Column(
                                 children: <Widget>[
                                   Container(
-                                    margin: EdgeInsets.only(top: 10.0),
+                                    margin: EdgeInsets.only(top: 25.0),
                                     child: RawMaterialButton(
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        launchURL();
+                                      },
                                       child: Container(
                                         decoration: BoxDecoration(
                                           borderRadius:
