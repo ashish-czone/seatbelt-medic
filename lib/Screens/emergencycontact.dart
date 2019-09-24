@@ -122,7 +122,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: <Widget>[
-                                                      Avatar(url: invite.contact?.avatar,),
+                                                      Container(
+                                                        decoration: BoxDecoration(
+                                                            color: Colors.red,
+                                                            shape: BoxShape.circle
+                                                        ),
+                                                        child: Avatar(url: invite.contact?.avatar,),
+                                                      ),
                                                       Expanded(
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,14 +182,20 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: <Widget>[
-                                                      Avatar(url: invite.contact?.avatar,),
+                                                      Container(
+                                                        decoration: BoxDecoration(
+                                                          color: Colors.red,
+                                                          shape: BoxShape.circle
+                                                        ),
+                                                        child: Avatar(url: invite.contact?.avatar,),
+                                                      ),
                                                       Expanded(
                                                           child: Container(
                                                             padding: EdgeInsets.only(left: 10.0),
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: <Widget>[
-                                                                Text(invite.firstName+' '+invite.surName,
+                                                                Text(invite.firstName+''+invite.surName,
                                                                   style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                 Text(invite.mobileNumber,

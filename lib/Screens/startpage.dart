@@ -26,6 +26,10 @@ class _StartPageState extends State<StartPage > {
       backgroundColor: Colors.teal,
       body: MaterialApp(
         debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+            primarySwatch: Colors.red,
+            fontFamily: 'Helvetica'
+        ),
         navigatorKey: _navigatorKey,
         home: screens[selectedIndex],
       ),
