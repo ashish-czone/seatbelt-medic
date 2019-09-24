@@ -225,13 +225,12 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     var alertData = await Alert.findById(
         alert._id
     ).populate('user')
-    .populate('contact')
     .exec()
 
     const message = {
       notification: {
         title: 'PREVENTION SEATBELT MEDIC',
-        body: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok"
+        body: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat "
       },
       data: {
         type: 'alert',  
@@ -254,15 +253,38 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     res.json({success: true});
 }
 
-
+//cancel notification
 export const cancelNotification = async(req: Request, res: Response, next: NextFunction) => {
 
     try{
+        await Alert.findByIdAndUpdate(req.body.id, {
+            status: 'cancelled'
+        }).exec();
+        
         const alert:any = await Alert.findOne({
             _id: req.body.id
         })
         .populate('user')
         .exec();
+
+        
+
+        let tokens:any[] = [];
+
+        for(var i = 0; i < alert.contacts.length; i++){
+            var contact:any = alert.contacts[i];
+            var user = await User.findOne({
+                email: contact.email
+            }).exec();
+            if(user && user.devices){
+                for(var i = 0; i < user.devices.length;i++){
+                    tokens.push(user.devices[i].fcm_token);
+                }
+                
+            }
+        }
+            
+        
 
         const message = {
             notification: {
@@ -274,11 +296,11 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             },
             data: {
               type: 'Cancel alert',                             
-              id: alert.id,
+              alert: JSON.stringify(alert.toJSON()),
               message: "",
               click_action: 'FLUTTER_NOTIFICATION_CLICK' 
             },
-            //  tokens: tokens,
+              tokens: tokens,
           }
       
           admin.messaging().sendMulticast(message)
