@@ -268,13 +268,11 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             status: 'cancelled'
         }).exec();
         
-        const alert:any = await Alert.findOne({
+        const alert:any = await Alert.find({
             _id: req.body.id
         })
         .populate('user')
         .exec();
-
-        
 
         let tokens:any[] = [];
 
@@ -291,8 +289,6 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             }
         }
             
-        
-
         const message = {
             notification: {
               title: 'PREVENTION SEATBELT MEDIC',

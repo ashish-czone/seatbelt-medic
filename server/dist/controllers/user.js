@@ -255,7 +255,7 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
         yield Alert_1.Alert.findByIdAndUpdate(req.body.id, {
             status: 'cancelled'
         }).exec();
-        const alert = yield Alert_1.Alert.findOne({
+        const alert = yield Alert_1.Alert.find({
             _id: req.body.id
         })
             .populate('user')
