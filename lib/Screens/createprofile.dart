@@ -1775,17 +1775,22 @@ class _CreateprofileState extends State<Createprofile> {
                                                 "Sur Name: ${authBloc.user.surName}\n"
                                                 "Email: ${authBloc.user.email}\n"
                                                 "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                "Image: ${Config.apiUrl + user.avatar}\n"
                                                 "Date of Birth: ${authBloc.user.dob}\n"
-                                                "Social Security/Passport No: ${authBloc.user.socialAccount}\n"
+                                                "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
                                                 "Gender: ${authBloc.user.gender}\n"
-                                                    "Height: ${authBloc.user.height}\n"
-                                                    "Weight: ${authBloc.user.weight}\n"
-                                                    "Blood Type: ${authBloc.user.bloodType}\n"
-                                                    "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
-                                                    "Religion: ${authBloc.user.religion}\n"
-                                                    "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
-
-
+                                                "Height: ${authBloc.user.height}\n"
+                                                "Weight: ${authBloc.user.weight}\n"
+                                                "Blood Type: ${authBloc.user.bloodType}\n"
+                                                "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                "Religion: ${authBloc.user.religion}\n"
+                                                "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+                                                "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
+                                                "Diabetes: ${authBloc.user.diabetes}\n"
+                                                "Allergies: ${authBloc.user.allergies}\n"
+                                                "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                                "Your Medication: ${authBloc.user.medications}\n"
+                                                "Additional Information: ${authBloc.user.additionalInfo}\n"
                                                 );
 
 

@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/models/Alert.dart';
 import 'package:intl/intl.dart';
 import 'package:alert_app/config.dart';
+import 'package:share/share.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 class AlertShare extends StatefulWidget {
 
@@ -387,7 +389,21 @@ class _AlertShareState extends State<AlertShare> {
                         Container(
                           padding: EdgeInsets.only(top: 20.0),
                           child: RawMaterialButton(
-                            onPressed: () { },
+                            onPressed: () {
+                              Share.share(
+                                  "image: ${Config.apiUrl+widget.alert.user.avatar}\n"
+                                  "First Name: ${authBloc.user.firstName}\n"
+                                  "Sur Name: ${authBloc.user.surName}\n"
+                                  "Gender: ${authBloc.user.gender}\n"
+                                  "Height: ${authBloc.user.height}\n"
+                                  "Weight: ${authBloc.user.weight}\n"
+                                  "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
+                                  "Medical Aid Name: ${authBloc.user.medicalAidName}\n"
+                                  "Allergies: ${authBloc.user.allergies}\n"
+                                  "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                  "Your Medication: ${authBloc.user.medications}\n"
+                              );
+                                 },
                             child: Container(
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(4.0),
