@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:alert_app/config.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share/share.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class AlertShare extends StatefulWidget {
 
@@ -39,12 +40,12 @@ class _AlertShareState extends State<AlertShare> {
     getAge(widget.alert.user.dob);
   }
 
-  launchURL() async {
-    String phoneNumber = 'tel:${widget.alert.user.mobileNumber}';
-    if (await canLaunch(phoneNumber)) {
-      await launch(phoneNumber);
+  launchURL(String url) async {
+
+    if (await canLaunch(url)) {
+      await launch(url);
     } else {
-      throw 'Could not launch $phoneNumber';
+      Fluttertoast.showToast(msg: 'Could not launch $url');
     }
   }
 
@@ -119,22 +120,40 @@ class _AlertShareState extends State<AlertShare> {
                 Stack(
                   overflow: Overflow.visible,
                   children: <Widget>[
-                    Container(
-                      width: double.infinity,
-                      height: 200.0,
-                      child: Image.asset(
-                        'assets/map.png',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    Positioned(
+                    GestureDetector(
+                      onTap: (){
+                        /// Google Maps app on an iOS mobile device : "comgooglemaps://?q=<lat>,<lng>"
+                        /// Google Maps app on Android : "geo:<lat>,<lng>?z=<zoom>"
+                        /// You can also use "google.navigation:q=latitude,longitude"
+
+                        //launchURL("google.navigation:q=${widget.alert.location["latitude"]},${widget.alert.location["longitude"]}");
+                        launchURL("https://www.google.com/maps/search/?api=1&query=${widget.alert.location["latitude"]},${widget.alert.location["longitude"]}");
+                      },
                       child: Container(
-                        margin: EdgeInsets.only(top: 50.0),
-                        child: Center(
-                          child: SvgPicture.asset('assets/location_pin.svg'),
+                        width: double.infinity,
+                        height: 200.0,
+                        child: Image.network(
+                          'https://maps.googleapis.com/maps/api/staticmap?'
+                              'zoom=13&'
+                              'size=600x300&'
+                              'maptype=roadmap&'
+                              'markers=color:blue'
+                              '%7Clabel:S%7C'
+                              '${widget.alert.location["latitude"]},'
+                              '${widget.alert.location["longitude"]}'
+                              '&key=AIzaSyAQSwstt7bLrTd_-L-YPyaELQhR2X2qYN0',
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ),
+//                    Positioned(
+//                      child: Container(
+//                        margin: EdgeInsets.only(top: 50.0),
+//                        child: Center(
+//                          child: SvgPicture.asset('assets/location_pin.svg'),
+//                        ),
+//                      ),
+//                    ),
                     Positioned(
                       top: 130.0,
                       left: 0.0,
@@ -148,7 +167,7 @@ class _AlertShareState extends State<AlertShare> {
                               height: 140.0,
                               width: 140.0,
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.white, width: 5.0),
+                                border: Border.all(color: Colors.white, width: 3.0),
                                 shape: BoxShape.circle,
                                 color: Color(0xffd80000),
                                 image: DecorationImage(
@@ -165,7 +184,7 @@ class _AlertShareState extends State<AlertShare> {
                                     margin: EdgeInsets.only(top: 25.0),
                                     child: RawMaterialButton(
                                       onPressed: () {
-                                        launchURL();
+                                        launchURL('tel:${widget.alert.user.mobileNumber}');
                                       },
                                       child: Container(
                                         decoration: BoxDecoration(
