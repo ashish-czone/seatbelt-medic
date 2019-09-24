@@ -30,6 +30,10 @@ class _EmergencyContactState extends State<EmergencyContact > {
 
   List<String> invite2Buttons = [];
 
+  List<String> invite3Buttons = [];
+
+
+
   @override
   void initState() {
     // TODO: implement initState
@@ -73,8 +77,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     ],
                   ),
                 ),
-
-
                 Container(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,7 +203,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                 Text(invite.mobileNumber,
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text("invite.email",
+                                                                Text(invite.email,
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
                                                               ],
                                                             ),
@@ -547,13 +549,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: <Widget>[
                                                                 Text(invite.firstName+' '+invite.surName,
-                                                                  style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
+                                                                  style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                 Text(invite.mobileNumber,
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                 Text(invite.email,
-                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
+                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
                                                               ],
                                                             ),
                                                           )
@@ -563,8 +565,8 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                     Container(
                                                       child: Row(
                                                         children: <Widget>[
-                                                          IconButton(
-
+                                                          invite3Buttons.indexOf(invite.id) == -1
+                                                              ? IconButton(
                                                             onPressed:  _requestState == RequestState.WAITING? null: () async {
                                                               this.setState((){
                                                                 _requestState = RequestState.WAITING;
@@ -605,57 +607,66 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                   _requestState = RequestState.ERROR;
                                                                 });
                                                               }
+                                                              this.setState((){
+                                                                this.invite3Buttons.add(invite.id);
+                                                              });
                                                             },
 
                                                             icon: Icon(Icons.clear),
                                                             color: Color(0xffD80303),
-                                                            iconSize: 40.0,),
-                                                          IconButton(
-                                                            onPressed: _requestState == RequestState.WAITING? null: () async {
-                                                              this.setState((){
-                                                                _requestState = RequestState.WAITING;
-                                                              });
-                                                              Map response = await ContactProvider.acceptInviteContact(invite.id);
-
-                                                              if(response != null){
-                                                                if(response["error"] == null){
-                                                                  //success
-                                                                  Fluttertoast.showToast(
-                                                                      msg: "Successfully saved",
-                                                                      toastLength: Toast.LENGTH_SHORT,
-                                                                      gravity: ToastGravity.CENTER,
-                                                                      timeInSecForIos: 1,
-                                                                      backgroundColor: Colors.green,
-                                                                      textColor: Colors.white,
-                                                                      fontSize: 16.0
-                                                                  );
+                                                            iconSize: 40.0,)
+                                                              : Container(),
+                                                          invite3Buttons.indexOf(invite.id) == -1
+                                                              ? IconButton(
+                                                                onPressed: _requestState == RequestState.WAITING? null: () async {
                                                                   this.setState((){
-                                                                    _requestState = RequestState.SUCCESS;
+                                                                    _requestState = RequestState.WAITING;
                                                                   });
+                                                                  Map response = await ContactProvider.acceptInviteContact(invite.id);
 
-                                                                }else{
-                                                                  Fluttertoast.showToast(
-                                                                      msg: response["error"],
-                                                                      toastLength: Toast.LENGTH_SHORT,
-                                                                      gravity: ToastGravity.CENTER,
-                                                                      timeInSecForIos: 1,
-                                                                      backgroundColor: Colors.red,
-                                                                      textColor: Colors.white,
-                                                                      fontSize: 16.0
-                                                                  );
+                                                                  if(response != null){
+                                                                    if(response["error"] == null){
+                                                                      //success
+                                                                      Fluttertoast.showToast(
+                                                                          msg: "Successfully saved",
+                                                                          toastLength: Toast.LENGTH_SHORT,
+                                                                          gravity: ToastGravity.CENTER,
+                                                                          timeInSecForIos: 1,
+                                                                          backgroundColor: Colors.green,
+                                                                          textColor: Colors.white,
+                                                                          fontSize: 16.0
+                                                                      );
+                                                                      this.setState((){
+                                                                        _requestState = RequestState.SUCCESS;
+                                                                      });
+
+                                                                    }else{
+                                                                      Fluttertoast.showToast(
+                                                                          msg: response["error"],
+                                                                          toastLength: Toast.LENGTH_SHORT,
+                                                                          gravity: ToastGravity.CENTER,
+                                                                          timeInSecForIos: 1,
+                                                                          backgroundColor: Colors.red,
+                                                                          textColor: Colors.white,
+                                                                          fontSize: 16.0
+                                                                      );
+                                                                      this.setState((){
+                                                                        _requestState = RequestState.ERROR;
+                                                                      });
+                                                                    }
+                                                                  }else{
+                                                                    this.setState((){
+                                                                      _requestState = RequestState.ERROR;
+                                                                    });
+                                                                  }
                                                                   this.setState((){
-                                                                    _requestState = RequestState.ERROR;
+                                                                    this.invite3Buttons.add(invite.id);
                                                                   });
-                                                                }
-                                                              }else{
-                                                                this.setState((){
-                                                                  _requestState = RequestState.ERROR;
-                                                                });
-                                                              }
-                                                            },
-                                                            icon: Icon(Icons.check),
-                                                            color: Color(0xff6DD400),
-                                                            iconSize: 40.0,),
+                                                                },
+                                                                icon: Icon(Icons.check),
+                                                                color: Color(0xff6DD400),
+                                                                iconSize: 40.0,)
+                                                              : Container(),
                                                         ],
                                                       ),
                                                     ),
