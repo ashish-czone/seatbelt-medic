@@ -220,12 +220,11 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     });
     yield alert.save();
     var alertData = yield Alert_1.Alert.findById(alert._id).populate('user')
-        .populate('contact')
         .exec();
     const message = {
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
-            body: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok"
+            body: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat "
         },
         data: {
             type: 'alert',
@@ -243,13 +242,29 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     });
     res.json({ success: true });
 });
+//cancel notification
 exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     try {
+        yield Alert_1.Alert.findByIdAndUpdate(req.body.id, {
+            status: 'cancelled'
+        }).exec();
         const alert = yield Alert_1.Alert.findOne({
             _id: req.body.id
         })
             .populate('user')
             .exec();
+        let tokens = [];
+        for (var i = 0; i < alert.contacts.length; i++) {
+            var contact = alert.contacts[i];
+            var user = yield User_1.User.findOne({
+                email: contact.email
+            }).exec();
+            if (user && user.devices) {
+                for (var i = 0; i < user.devices.length; i++) {
+                    tokens.push(user.devices[i].fcm_token);
+                }
+            }
+        }
         const message = {
             notification: {
                 title: 'PREVENTION SEATBELT MEDIC',
@@ -260,10 +275,11 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
             },
             data: {
                 type: 'Cancel alert',
-                id: alert.id,
+                alert: JSON.stringify(alert.toJSON()),
                 message: "",
                 click_action: 'FLUTTER_NOTIFICATION_CLICK'
             },
+            tokens: tokens,
         };
         admin.messaging().sendMulticast(message)
             .then((response) => {

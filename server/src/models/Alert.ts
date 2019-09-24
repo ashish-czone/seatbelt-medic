@@ -17,12 +17,7 @@ AlertSchema.virtual('user',{
     justOne: true
 });
 
-AlertSchema.virtual('contact',{
-    ref: 'User',
-    localField: 'email',
-    foreignField: 'email',
-    justOne: true
-});
+
 
 
 export const Alert = mongoose.model<AlertDocument>("Alert", AlertSchema);
