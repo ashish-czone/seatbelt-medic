@@ -112,7 +112,7 @@ class UserProvider {
   }
 
   static Future<Map> cancelNotification(String id) async {
-    Map response = await ApiProvider.post("cancelnotification", {id: id});
+    Map response = await ApiProvider.post("cancelnotification", {"id": id});
     return response;
   }
 

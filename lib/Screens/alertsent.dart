@@ -59,30 +59,30 @@ class _AlertSentState extends State<AlertSent > {
     });
 
     var currentLocation = await location.getLocation();
-    return UserProvider.sendNotification({
+    var response = await UserProvider.sendNotification({
       "latitude": currentLocation.latitude,
       "longitude": currentLocation.longitude
     });
-//    if (response["error"] == null) {
-//      this.setState(() {
-//        _requestState = RequestState.SUCCESS;
-//      });
-//      Fluttertoast.showToast(
-//          msg: "Alert Sent",
-//          toastLength: Toast.LENGTH_SHORT,
-//          gravity: ToastGravity.CENTER,
-//          timeInSecForIos: 1,
-//          backgroundColor: Colors.green,
-//          textColor: Colors.white,
-//          fontSize: 16.0
-//      );
-//    }
-//    else {
-//      this.setState(() {
-//        _requestState = RequestState.ERROR;
-//      });
-//      Fluttertoast.showToast(msg: response["error"]);
-//    }
+    if (response["error"] == null) {
+      this.setState(() {
+        _requestState = RequestState.SUCCESS;
+      });
+      Fluttertoast.showToast(
+          msg: "Alert Sent",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.CENTER,
+          timeInSecForIos: 1,
+          backgroundColor: Colors.green,
+          textColor: Colors.white,
+          fontSize: 16.0
+      );
+    }
+    else {
+      this.setState(() {
+        _requestState = RequestState.ERROR;
+      });
+      Fluttertoast.showToast(msg: response["error"]);
+    }
   }
 
   @override
@@ -189,7 +189,7 @@ class _AlertSentState extends State<AlertSent > {
                                                 ),
                                               ),
                                             ],
-                                          ) : Center( child: new CircularProgressIndicator());
+                                          ) : Center(child: new CircularProgressIndicator(),);
                                         }).toList(),);
                                     }
                                   }
