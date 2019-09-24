@@ -439,6 +439,9 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                             this.setState((){
                                                               _requestState = RequestState.SUCCESS;
                                                             });
+                                                            this.setState((){
+                                                              this.invite2Buttons.add(invite.id);
+                                                            });
                                                           }else{
                                                             Fluttertoast.showToast(
                                                                 msg: response["error"],
@@ -458,9 +461,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                             _requestState = RequestState.ERROR;
                                                           });
                                                         }
-                                                        this.setState((){
-                                                          this.invite2Buttons.add(invite.id);
-                                                        });
+
 
                                                       },
                                                       child: Container(
@@ -532,7 +533,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       }).toList();
                                           return Column(
                                             children: invitesReceived.map((Invite invite) {
-
                                                 return Row(
                                                   crossAxisAlignment: CrossAxisAlignment.center,
                                                   children: <Widget>[
@@ -562,11 +562,11 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                       ),
 
 
+                                                    invite3Buttons.indexOf(invite.id) == -1?
                                                     Container(
                                                       child: Row(
                                                         children: <Widget>[
-                                                          invite3Buttons.indexOf(invite.id) == -1
-                                                              ? IconButton(
+                                                          IconButton(
                                                             onPressed:  _requestState == RequestState.WAITING? null: () async {
                                                               this.setState((){
                                                                 _requestState = RequestState.WAITING;
@@ -588,6 +588,9 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                   this.setState((){
                                                                     _requestState = RequestState.SUCCESS;
                                                                   });
+                                                                  this.setState((){
+                                                                    this.invite3Buttons.add(invite.id);
+                                                                  });
                                                                 }else{
                                                                   Fluttertoast.showToast(
                                                                       msg: response["error"],
@@ -607,17 +610,14 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                   _requestState = RequestState.ERROR;
                                                                 });
                                                               }
-                                                              this.setState((){
-                                                                this.invite3Buttons.add(invite.id);
-                                                              });
+
                                                             },
 
                                                             icon: Icon(Icons.clear),
                                                             color: Color(0xffD80303),
                                                             iconSize: 40.0,)
-                                                              : Container(),
-                                                          invite3Buttons.indexOf(invite.id) == -1
-                                                              ? IconButton(
+                                                              ,
+                                                          IconButton(
                                                                 onPressed: _requestState == RequestState.WAITING? null: () async {
                                                                   this.setState((){
                                                                     _requestState = RequestState.WAITING;
@@ -639,7 +639,9 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                       this.setState((){
                                                                         _requestState = RequestState.SUCCESS;
                                                                       });
-
+                                                                      this.setState((){
+                                                                        this.invite3Buttons.add(invite.id);
+                                                                      });
                                                                     }else{
                                                                       Fluttertoast.showToast(
                                                                           msg: response["error"],
@@ -659,21 +661,19 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                       _requestState = RequestState.ERROR;
                                                                     });
                                                                   }
-                                                                  this.setState((){
-                                                                    this.invite3Buttons.add(invite.id);
-                                                                  });
+
                                                                 },
                                                                 icon: Icon(Icons.check),
                                                                 color: Color(0xff6DD400),
                                                                 iconSize: 40.0,)
-                                                              : Container(),
+                                                              ,
                                                         ],
                                                       ),
-                                                    ),
+                                                    ): Container(),
                                                   ],
                                                 );
                                             }).toList(),);
-                                      }
+                                        }
                                     }
                                 }
                                 return Container();

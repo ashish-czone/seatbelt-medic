@@ -1,3 +1,4 @@
+import 'package:alert_app/Screens/alertshare.dart';
 import 'package:flutter/material.dart';
 import 'home.dart';
 import 'package:alert_app/models/Alert.dart';
@@ -90,40 +91,44 @@ class _AlertsState extends State<Alerts > {
                                         }).toList();
                                         return Column(
                                           children: alertsReceived.map((Alert alert) {
-                                            return Container(
-                                              margin: EdgeInsets.only(bottom: 20.0),
-                                              child: Row(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: <Widget>[
-                                                  Container(
-                                                    width: 75.0,
-                                                    height: 75.0,
-                                                    padding: EdgeInsets.all(15.0),
-                                                    decoration: BoxDecoration(
-                                                        shape: BoxShape.circle,
-                                                        color: Color(0xffF14545)
+                                            return GestureDetector(
+                                              onTap: (){
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => AlertShare(alert: alert,)));
+                                              },
+                                              child: Container(
+                                                margin: EdgeInsets.only(bottom: 20.0),
+                                                child: Row(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: <Widget>[
+                                                    Container(
+                                                      width: 75.0,
+                                                      height: 75.0,
+                                                      padding: EdgeInsets.all(15.0),
+                                                      decoration: BoxDecoration(
+                                                          shape: BoxShape.circle,
+                                                          color: Color(0xffF14545)
+                                                      ),
+                                                      child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
                                                     ),
-                                                    child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
-                                                  ),
-                                                  Expanded(
-                                                      child: Container(
-                                                        padding: EdgeInsets.only(left: 20.0),
-                                                        child: Column(
-                                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                                          children: <Widget>[
-//                                                        Activated Friday 20 June 2019 at 20:30
-                                                            Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
-                                                              style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b)),),
-                                                            Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                            Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
-                                                              style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
-                                                            Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
-                                                            Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
-                                                          ],
-                                                        ),
-                                                      )
-                                                  ),
-                                                ],
+                                                    Expanded(
+                                                        child: Container(
+                                                          padding: EdgeInsets.only(left: 20.0),
+                                                          child: Column(
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                            children: <Widget>[
+                                                              Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                                style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b), fontWeight: FontWeight.bold),),
+                                                              Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                              Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
+                                                                style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
+                                                              Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
+                                                              Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
+                                                            ],
+                                                          ),
+                                                        )
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                             );
                                           }).toList(),);
@@ -174,7 +179,7 @@ class _AlertsState extends State<Alerts > {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text("Activated Wednesday 15 June 2019 at 23:52",
-                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484)),),
+                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                       Text("25 Main Road, Pauls Pub, Johannesburg, South Africa",
                                         style: TextStyle(fontSize: 16.0, color: Color(0xff848484)),),
