@@ -195,7 +195,7 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     let contacts = [];
     invites.map((invite) => {
         contacts.push({
-            email: invite.email
+            email: invite.email,
         });
         if (invite.contact && invite.contact.devices) {
             for (var i = 0; i < invite.contact.devices.length; i++) {
@@ -219,6 +219,9 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         contacts: contacts
     });
     yield alert.save();
+    var alertData = yield Alert_1.Alert.findById(alert._id).populate('user')
+        .populate('contact')
+        .exec();
     const message = {
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
@@ -226,7 +229,7 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         },
         data: {
             type: 'alert',
-            id: alert.id,
+            alert: JSON.stringify(alertData.toJSON()),
             message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
             click_action: 'FLUTTER_NOTIFICATION_CLICK'
         },
@@ -261,7 +264,6 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
                 message: "",
                 click_action: 'FLUTTER_NOTIFICATION_CLICK'
             },
-            tokens: tokens,
         };
         admin.messaging().sendMulticast(message)
             .then((response) => {

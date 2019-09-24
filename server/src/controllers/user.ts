@@ -193,7 +193,7 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
 
     invites.map((invite) => {
         contacts.push({
-            email: invite.email
+            email: invite.email,
         })
         if(invite.contact && invite.contact.devices){
             for(var i = 0; i < invite.contact.devices.length;i++){
@@ -222,6 +222,12 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
 
     await alert.save();
 
+    var alertData = await Alert.findById(
+        alert._id
+    ).populate('user')
+    .populate('contact')
+    .exec()
+
     const message = {
       notification: {
         title: 'PREVENTION SEATBELT MEDIC',
@@ -230,7 +236,7 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
       data: {
         type: 'alert',  
              
-        id: alert.id,
+        alert: JSON.stringify(alertData.toJSON()),
         message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
         click_action: 'FLUTTER_NOTIFICATION_CLICK' 
       },
@@ -272,7 +278,7 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
               message: "",
               click_action: 'FLUTTER_NOTIFICATION_CLICK' 
             },
-             tokens: tokens,
+            //  tokens: tokens,
           }
       
           admin.messaging().sendMulticast(message)
