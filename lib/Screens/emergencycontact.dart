@@ -197,7 +197,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: <Widget>[
-                                                                Text(invite.firstName+''+invite.surName,
+                                                                Text(invite.firstName+' '+invite.surName,
                                                                   style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                 Text(invite.mobileNumber,
