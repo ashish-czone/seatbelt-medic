@@ -189,7 +189,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                 Text(invite.mobileNumber,
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text(invite.email,
+                                                                Text("invite.email",
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
                                                               ],
                                                             ),
