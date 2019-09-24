@@ -130,7 +130,8 @@ app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
 app.post("/socialsignup", userController.socialSignup);
 app.post('/addDevice', passport_1.default.authenticate("jwt", { session: false }), userController.addDevice);
-app.get("/sendnotification", passport_1.default.authenticate("jwt", { session: false }), userController.sendNotification);
+app.post("/sendnotification", passport_1.default.authenticate("jwt", { session: false }), userController.sendNotification);
+app.post("/cancelnotification", passport_1.default.authenticate("jwt", { session: false }), userController.cancelNotification);
 // app.post("/invite", userController.inviteEmergencyContact);
 //fileupload
 var storage = multer.diskStorage({

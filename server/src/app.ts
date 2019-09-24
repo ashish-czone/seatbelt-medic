@@ -148,8 +148,8 @@ app.post("/account/termAndConditionValue", userController.termAndCondition);
 app.post("/socialsignup", userController.socialSignup);
 
 app.post('/addDevice', passport.authenticate("jwt", { session: false }), userController.addDevice);
-app.get("/sendnotification", passport.authenticate("jwt", { session: false }), userController.sendNotification);
-
+app.post("/sendnotification", passport.authenticate("jwt", { session: false }), userController.sendNotification);
+app.post("/cancelnotification", passport.authenticate("jwt", { session: false }), userController.cancelNotification);
 
 // app.post("/invite", userController.inviteEmergencyContact);
 

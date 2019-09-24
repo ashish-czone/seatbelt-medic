@@ -214,8 +214,8 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     var alert = new Alert({
         userId: req.user._id,
         location: {
-            lat: 34.45,
-            long: 45.33
+            lat: req.body.latitude,
+            long: req.body.longitude
         },
         contacts: contacts
     })
@@ -248,6 +248,42 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     res.json({success: true});
 }
 
+
+export const cancelNotification = async(req: Request, res: Response, next: NextFunction) => {
+
+    try{
+        const alert = await Alert.find({
+            userId: req.user._id
+        }).exec();
+
+        const message = {
+            notification: {
+              title: 'PREVENTION SEATBELT MEDIC',
+              body: "Previously Alert "
+            },
+            // data: {
+            //   type: 'Cancel alert',                             
+            //   id: alert.id,
+            //   message: "",
+            //   click_action: 'FLUTTER_NOTIFICATION_CLICK' 
+            // },
+            //  tokens: tokens,
+          }
+      
+          admin.messaging().sendMulticast(message)
+          .then((response:any) => {
+              
+              console.log('Successfully sent message:', response);
+          }).catch((error:any) => {
+              console.log('Error sending message:', error);
+          });
+
+        res.json({success: true});
+        
+    } catch(err) {
+        res.json({error: err});
+    }
+}
 
 /**
  * POST /account/profile
