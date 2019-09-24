@@ -83,6 +83,24 @@ export const postLogin = (req: Request, res: Response, next: NextFunction) => {
     })(req, res, next);
 };
 
+export const socialSignup = async (req: Request, res: Response) => {
+    let user = await User.findOne({
+        'socialAccount.accountId': req.body.socialAccount.accountId,
+        'socialAccount.type': req.body.socialAccount.type
+    })
+    .exec()
+    ;
+    if(user){
+        const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope : req.body.scope }, JWT_SECRET);
+            res.status(200).send({ user: user, token: token });
+    }else{
+        const user = new User(req.body);
+        await user.save();
+        const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope : req.body.scope }, JWT_SECRET);
+            res.status(200).send({ user: user, token: token });
+    }
+}
+
 /**
  * GET /logout
  * Log out.

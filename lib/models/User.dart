@@ -13,8 +13,9 @@ class SocialAccount{
   String accountId;
   String token;
   DateTime expiry;
+  String type;
 
-  SocialAccount({this.accountId, this.token, this.expiry});
+  SocialAccount({this.accountId, this.token, this.expiry, this.type});
 
   /// A necessary factory constructor for creating a new User instance
   /// from a map. Pass the map to the generated `_$UserFromJson()` constructor.
@@ -59,7 +60,7 @@ class User {
   List<String> medications = List();
   String additionalInfo;
   String avatar;
-  SocialAccount fbAccount;
+  SocialAccount socialAccount;
   String receiveNotificationSetting;
 
   String country;
@@ -89,7 +90,7 @@ class User {
   this.medicalConditions,
   this.medications,
   this.additionalInfo,
-  this.fbAccount,
+  this.socialAccount,
   this.profileAdded,
   this.termsAccepted,
   this.purchaseCodeValidated,
