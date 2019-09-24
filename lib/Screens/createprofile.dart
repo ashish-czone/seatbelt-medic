@@ -1770,7 +1770,25 @@ class _CreateprofileState extends State<Createprofile> {
                                           Container(
                                             child: RawMaterialButton(
                                               onPressed: () {
-                                                Share.share('Share');
+                                                Share.share(
+                                                "First Name: ${authBloc.user.firstName}\n"
+                                                "Sur Name: ${authBloc.user.surName}\n"
+                                                "Email: ${authBloc.user.email}\n"
+                                                "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                "Date of Birth: ${authBloc.user.dob}\n"
+                                                "Social Security/Passport No: ${authBloc.user.socialAccount}\n"
+                                                "Gender: ${authBloc.user.gender}\n"
+                                                    "Height: ${authBloc.user.height}\n"
+                                                    "Weight: ${authBloc.user.weight}\n"
+                                                    "Blood Type: ${authBloc.user.bloodType}\n"
+                                                    "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                    "Religion: ${authBloc.user.religion}\n"
+                                                    "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+
+
+                                                );
+
+
                                               },
                                               child: Container(
                                                   decoration: BoxDecoration(

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/models/Invite.dart';
 import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/models/User.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 
 class ViewContact extends StatefulWidget {
@@ -17,7 +19,9 @@ class ViewContact extends StatefulWidget {
 }
 
 class _ViewContactState extends State<ViewContact > {
-  
+
+  final key = new GlobalKey<ScaffoldState>();
+
   String dropdownValue = '5 Seconds';
 
 
@@ -207,7 +211,26 @@ class _ViewContactState extends State<ViewContact > {
                       Container(
                         padding: EdgeInsets.only(top: 20.0),
                         child: RawMaterialButton(
-                          onPressed: () { },
+                          onPressed: () {
+                            Clipboard.setData(new ClipboardData(text:
+                                "Name: ${widget.user.firstName}\n"
+                                "Surname: ${widget.user.surName}\n"
+                                "Age: ${getAge(widget.user.dob)}\n"
+                                "Gender: ${widget.user.gender}\n"
+                                "Height: ${widget.user.height}\n"
+                                "weight: ${widget.user.weight}\n"
+                                "Id No: ${widget.user.identityNumber}\n"
+                                "Medical Aid: ${widget.user.medicalAidName}\n"
+                                "Medical Aid No: ${widget.user.identityNumber}\n"
+                                "Allergies: ${widget.user.allergies }\n"
+                                "Medical Condition: ${widget.user.medicalConditions}\n"
+                                "Medicine: ${widget.user.medications}\n"
+
+                            ));
+
+                            Fluttertoast.showToast(msg: "Copied to Clipboard");
+
+                          },
                           child: Container(
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(4.0),
