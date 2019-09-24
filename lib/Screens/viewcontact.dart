@@ -213,7 +213,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: RawMaterialButton(
                           onPressed: () {
                             Clipboard.setData(new ClipboardData(text:
-                                "image: ${ widget.user.avatar}\n"
+                                "Image: ${ widget.user.avatar}\n"
                                 "Name: ${widget.user.firstName}\n"
                                 "Surname: ${widget.user.surName}\n"
                                 "Age: ${getAge(widget.user.dob)}\n"

@@ -391,17 +391,17 @@ class _AlertShareState extends State<AlertShare> {
                           child: RawMaterialButton(
                             onPressed: () {
                               Share.share(
-                                  "image: ${Config.apiUrl+widget.alert.user.avatar}\n"
-                                  "First Name: ${authBloc.user.firstName}\n"
-                                  "Sur Name: ${authBloc.user.surName}\n"
-                                  "Gender: ${authBloc.user.gender}\n"
-                                  "Height: ${authBloc.user.height}\n"
-                                  "Weight: ${authBloc.user.weight}\n"
-                                  "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
-                                  "Medical Aid Name: ${authBloc.user.medicalAidName}\n"
-                                  "Allergies: ${authBloc.user.allergies}\n"
-                                  "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
-                                  "Your Medication: ${authBloc.user.medications}\n"
+                                  "Image: ${Config.apiUrl+widget.alert.user.avatar}\n"
+                                  "First Name: ${widget.alert.user.firstName}\n"
+                                  "Sur Name: ${widget.alert.user.surName}\n"
+                                  "Gender: ${widget.alert.user.gender}\n"
+                                  "Height: ${widget.alert.user.height}\n"
+                                  "Weight: ${widget.alert.user.weight}\n"
+                                  "Social Security/Passport No: ${widget.alert.user.identityNumber}\n"
+                                  "Medical Aid Name: ${widget.alert.user.medicalAidName}\n"
+                                  "Allergies: ${widget.alert.user.allergies}\n"
+                                  "Medical Condition/s: ${widget.alert.user.medicalConditions}\n"
+                                  "Your Medication: ${widget.alert.user.medications}\n"
                               );
                                  },
                             child: Container(
