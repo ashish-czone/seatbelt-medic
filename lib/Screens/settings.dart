@@ -150,7 +150,7 @@ class _SettingsState extends State<Settings > {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text("Recieving Alerts",
-                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494)),),
+                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                       Text("Recieve push notifcations when an Alert is sent by an emergency contact.",
                                         style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
@@ -185,7 +185,7 @@ class _SettingsState extends State<Settings > {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text("Sending Alerts",
-                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494)),),
+                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                       Text("Enable push notifcations when an Alert has been sent or cancelled.",
                                         style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
@@ -236,7 +236,7 @@ class _SettingsState extends State<Settings > {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text("Impact Detection",
-                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494)),),
+                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                       Text("Send out an alert automatically to your emergency contacts"
                                           " when the app detects an impact while driving",
@@ -266,7 +266,7 @@ class _SettingsState extends State<Settings > {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text("Alert Timer",
-                              style: TextStyle(fontSize: 16.0, color: Color(0xff949494)),),
+                              style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                             Text("How long the timer will be once the Alert has been activated.",
                               style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
@@ -341,7 +341,7 @@ class _SettingsState extends State<Settings > {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
                                       Text("Vibration",
-                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494)),),
+                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                       Text("Vibrate when an alert has been sent or recieved",
                                         style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
