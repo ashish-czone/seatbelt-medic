@@ -252,22 +252,27 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
 export const cancelNotification = async(req: Request, res: Response, next: NextFunction) => {
 
     try{
-        const alert = await Alert.find({
-            userId: req.user._id
-        }).exec();
+        const alert:any = await Alert.findOne({
+            _id: req.body.id
+        })
+        .populate('user')
+        .exec();
 
         const message = {
             notification: {
               title: 'PREVENTION SEATBELT MEDIC',
-              body: "Previously Alert "
+              body: "An alert sent to you at "+alert.createdAt+" by "+
+              alert.user.firstName+" "+alert.user.surName+" from "+
+              alert.location.latitude+
+              "was sent by mistake. Please ignore it."
             },
-            // data: {
-            //   type: 'Cancel alert',                             
-            //   id: alert.id,
-            //   message: "",
-            //   click_action: 'FLUTTER_NOTIFICATION_CLICK' 
-            // },
-            //  tokens: tokens,
+            data: {
+              type: 'Cancel alert',                             
+              id: alert.id,
+              message: "",
+              click_action: 'FLUTTER_NOTIFICATION_CLICK' 
+            },
+             tokens: tokens,
           }
       
           admin.messaging().sendMulticast(message)

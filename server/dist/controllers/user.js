@@ -242,14 +242,26 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
 });
 exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     try {
-        const alert = yield Alert_1.Alert.find({
-            userId: req.user._id
-        }).exec();
+        const alert = yield Alert_1.Alert.findOne({
+            _id: req.body.id
+        })
+            .populate('user')
+            .exec();
         const message = {
             notification: {
                 title: 'PREVENTION SEATBELT MEDIC',
-                body: "Previously Alert "
+                body: "An alert sent to you at " + alert.createdAt + " by " +
+                    alert.user.firstName + " " + alert.user.surName + " from " +
+                    alert.location.latitude +
+                    "was sent by mistake. Please ignore it."
             },
+            data: {
+                type: 'Cancel alert',
+                id: alert.id,
+                message: "",
+                click_action: 'FLUTTER_NOTIFICATION_CLICK'
+            },
+            tokens: tokens,
         };
         admin.messaging().sendMulticast(message)
             .then((response) => {
