@@ -237,10 +237,17 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     admin.messaging().sendMulticast(message)
         .then((response) => {
         console.log('Successfully sent message:', response);
+        res.json({
+            alert: alert,
+            invites: invites
+        });
     }).catch((error) => {
         console.log('Error sending message:', error);
+        res.json({
+            error: error
+        });
     });
-    res.json({ success: true });
+    //res.json({success: true});
 });
 //cancel notification
 exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0, function* () {

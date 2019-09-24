@@ -1,15 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'dart:async';
 import 'alertsent.dart';
 import 'alertcancelled.dart';
-import 'package:alert_app/resources/UserProvider.dart';
 
-enum RequestState{
-  WAITING,
-  SUCCESS,
-  ERROR
-}
+
 
 class SendingAlert extends StatefulWidget {
   @override
@@ -23,7 +17,6 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
   Timer timer;
 
   AnimationController _controller;
-  RequestState _requestState;
 
   @override
   void initState() {
@@ -128,32 +121,10 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
               ),
               Container(
                 child: RawMaterialButton(
-//                  onPressed: () {
-//                    timer.cancel();
-//                    Navigator.push(context, MaterialPageRoute(builder: (context) => AlertCancelled()));
-//                  },
-
-                    onPressed: ()async{
-                      timer.cancel();
-                      this.setState((){
-                        _requestState = RequestState.WAITING;
-                      });
-                      var response = await UserProvider.cancelNotification();
-                      if (response["error"] == null) {
-                        this.setState(() {
-                          _requestState = RequestState.SUCCESS;
-                        });
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => AlertCancelled()));
-                      }
-                      else {
-                        this.setState(() {
-                          _requestState = RequestState.ERROR;
-                        });
-                        Fluttertoast.showToast(msg: response["error"]);
-                      }
-
-                    },
-
+                  onPressed: () {
+                    timer.cancel();
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => AlertCancelled()));
+                  },
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4.0),

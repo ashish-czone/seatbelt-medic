@@ -8,7 +8,6 @@ import 'package:alert_app/resources/UserProvider.dart';
 import 'package:alert_app/models/Invite.dart';
 import 'package:location/location.dart';
 import 'package:alert_app/ui/Avatar.dart';
-import 'package:alert_app/models/Invite.dart';
 
 var location = new Location();
 
@@ -25,9 +24,11 @@ class AlertSent extends StatefulWidget {
 
 class _AlertSentState extends State<AlertSent > {
 
-  Future<Map<String, dynamic>> future;
+  Future<Map> future;
 
   RequestState _requestState;
+
+  String alertId;
 
   Future timeStamp() async {
 
@@ -51,44 +52,43 @@ class _AlertSentState extends State<AlertSent > {
     }
   }
 
-  Future sendNotification() async {
+  Future<Map> sendNotification() async {
 
     this.setState((){
       _requestState = RequestState.WAITING;
     });
 
     var currentLocation = await location.getLocation();
-    var response = await  UserProvider.sendNotification({
+    return UserProvider.sendNotification({
       "latitude": currentLocation.latitude,
       "longitude": currentLocation.longitude
     });
-    if (response["error"] == null) {
-      this.setState(() {
-        _requestState = RequestState.SUCCESS;
-      });
-      Fluttertoast.showToast(
-          msg: "Alert Sent",
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.CENTER,
-          timeInSecForIos: 1,
-          backgroundColor: Colors.green,
-          textColor: Colors.white,
-          fontSize: 16.0
-      );
-    }
-    else {
-      this.setState(() {
-        _requestState = RequestState.ERROR;
-      });
-      Fluttertoast.showToast(msg: response["error"]);
-    }
+//    if (response["error"] == null) {
+//      this.setState(() {
+//        _requestState = RequestState.SUCCESS;
+//      });
+//      Fluttertoast.showToast(
+//          msg: "Alert Sent",
+//          toastLength: Toast.LENGTH_SHORT,
+//          gravity: ToastGravity.CENTER,
+//          timeInSecForIos: 1,
+//          backgroundColor: Colors.green,
+//          textColor: Colors.white,
+//          fontSize: 16.0
+//      );
+//    }
+//    else {
+//      this.setState(() {
+//        _requestState = RequestState.ERROR;
+//      });
+//      Fluttertoast.showToast(msg: response["error"]);
+//    }
   }
 
   @override
   void initState() {
     super.initState();
-    this.sendNotification();
-    future = ContactProvider.getInviteContact();
+    future = this.sendNotification();
   }
 
 
@@ -138,10 +138,10 @@ class _AlertSentState extends State<AlertSent > {
                   children: <Widget>[
                     Container(
                         padding: EdgeInsets.all(25.0),
-                        child:  FutureBuilder<Map<String, dynamic>>(
+                        child:  FutureBuilder<Map>(
                             future: future,
                             builder: (BuildContext context,
-                                AsyncSnapshot<Map<String, dynamic>> snapshot) {
+                                AsyncSnapshot<Map> snapshot) {
                               switch (snapshot.connectionState) {
                                 case ConnectionState.none:
                                   return new Text('Input a URL to start');
@@ -157,10 +157,12 @@ class _AlertSentState extends State<AlertSent > {
                                     );
                                   } else {
                                     if(snapshot.hasData){
-                                      if(snapshot.data["invites1"] == null){
+                                      if(snapshot.data["error"] != null){
+                                        Fluttertoast.showToast(msg: "Sending failed");
                                         return Container();
                                       }
-                                      List<Invite> invitesReceived = (snapshot.data["invites1"] as List).map((item){
+                                      this.alertId = snapshot.data["alert"]["_id"];
+                                      List<Invite> invitesReceived = (snapshot.data["invites"] as List).map((item){
                                         return Invite.fromJson(item);
                                       }).toList();
                                       return Column(
@@ -168,19 +170,6 @@ class _AlertSentState extends State<AlertSent > {
                                           return _requestState == RequestState.SUCCESS ? Row(
                                             mainAxisAlignment: MainAxisAlignment.center,
                                             children: <Widget>[
-//                                              Container(
-//                                                  width: 80.0,
-//                                                  height: 80.0,
-//                                                  decoration: BoxDecoration(
-//                                                    shape: BoxShape.circle,
-//                                                    border: Border.all(color: Colors.white, width: 2.0),
-//                                                    image: DecorationImage(
-//                                                      image: AssetImage("assets/sally.png"),
-//                                                      fit: BoxFit.cover,
-//                                                    ),
-//                                                  ),
-//                                                  child: null
-//                                              ),
                                               Avatar(url: invite.contact?.avatar,),
                                               Container(
                                                 width:MediaQuery.of(context).size.width*0.5 ,
@@ -217,8 +206,25 @@ class _AlertSentState extends State<AlertSent > {
                   children: <Widget>[
                     Container(
                       child: RawMaterialButton(
-                        onPressed: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => AlertCancelled()));
+                        onPressed: () async{
+
+                          this.setState((){
+                            _requestState = RequestState.WAITING;
+                          });
+                          var response = await UserProvider.cancelNotification(this.alertId);
+                          if (response["error"] == null) {
+                            this.setState(() {
+                              _requestState = RequestState.SUCCESS;
+                            });
+                            Navigator.push(context, MaterialPageRoute(
+                                builder: (context) => AlertCancelled()));
+                          } else {
+                            this.setState(() {
+                              _requestState = RequestState.ERROR;
+                            });
+                            Fluttertoast.showToast(msg: response["error"]);
+                          }
+
                         },
                         child: Container(
                           width: 140.0,
