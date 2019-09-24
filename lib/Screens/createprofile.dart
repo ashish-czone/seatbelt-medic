@@ -523,7 +523,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       child: RawMaterialButton(
                                         onPressed: () {
                                           this.setState(() {
-                                            _image = null;
+                                            user.avatar = null;
                                           });
                                         },
                                         child: Container(
