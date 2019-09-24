@@ -246,11 +246,18 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     .then((response:any) => {
         
         console.log('Successfully sent message:', response);
+        res.json({
+            alert: alert,
+            invites: invites 
+        })
     }).catch((error:any) => {
         console.log('Error sending message:', error);
+        res.json({
+            error: error
+        })
     });
 
-    res.json({success: true});
+    //res.json({success: true});
 }
 
 //cancel notification

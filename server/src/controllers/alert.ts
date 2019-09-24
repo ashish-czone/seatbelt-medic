@@ -33,6 +33,8 @@ export default class AlertController extends Crud<AlertDocument>{
                 const alerts = await this._model.find({
                     userId: req.user._id
                 })
+                .populate('user')
+                .populate('contact')
                 .sort({
                     createdAt: -1
                 })
