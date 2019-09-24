@@ -255,11 +255,12 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
         yield Alert_1.Alert.findByIdAndUpdate(req.body.id, {
             status: 'cancelled'
         }).exec();
-        const alert = yield Alert_1.Alert.find({
+        var alert = yield Alert_1.Alert.findOne({
             _id: req.body.id
         })
             .populate('user')
             .exec();
+        alert = alert.toJSON();
         let tokens = [];
         for (var i = 0; i < alert.contacts.length; i++) {
             var contact = alert.contacts[i];
@@ -282,7 +283,7 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
             },
             data: {
                 type: 'Cancel alert',
-                alert: JSON.stringify(alert.toJSON()),
+                alert: JSON.stringify(alert),
                 message: "",
                 click_action: 'FLUTTER_NOTIFICATION_CLICK'
             },

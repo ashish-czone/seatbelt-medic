@@ -268,11 +268,12 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             status: 'cancelled'
         }).exec();
         
-        const alert:any = await Alert.find({
+        var alert:any = await Alert.findOne({
             _id: req.body.id
         })
         .populate('user')
         .exec();
+        alert = alert.toJSON();
 
         let tokens:any[] = [];
 
@@ -299,7 +300,7 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             },
             data: {
               type: 'Cancel alert',                             
-              alert: JSON.stringify(alert.toJSON()),
+              alert: JSON.stringify(alert),
               message: "",
               click_action: 'FLUTTER_NOTIFICATION_CLICK' 
             },

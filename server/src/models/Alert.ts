@@ -6,8 +6,7 @@ export type AlertDocument = mongoose.Document & {
 };
 
 const AlertSchema = new mongoose.Schema({
-    userId: String,
-    contacts: Array
+    userId: String
 }, { timestamps: true , strict: false, toJSON: { virtuals: true }});
 
 AlertSchema.virtual('user',{
