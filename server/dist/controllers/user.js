@@ -195,7 +195,7 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     let contacts = [];
     invites.map((invite) => {
         contacts.push({
-            email: invite.email
+            email: invite.email,
         });
         if (invite.contact && invite.contact.devices) {
             for (var i = 0; i < invite.contact.devices.length; i++) {
@@ -213,12 +213,15 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     var alert = new Alert_1.Alert({
         userId: req.user._id,
         location: {
-            lat: 34.45,
-            long: 45.33
+            lat: req.body.latitude,
+            long: req.body.longitude
         },
         contacts: contacts
     });
     yield alert.save();
+    var alertData = yield Alert_1.Alert.findById(alert._id).populate('user')
+        .populate('contact')
+        .exec();
     const message = {
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
@@ -226,7 +229,7 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         },
         data: {
             type: 'alert',
-            id: alert.id,
+            alert: JSON.stringify(alertData.toJSON()),
             message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
             click_action: 'FLUTTER_NOTIFICATION_CLICK'
         },
@@ -239,6 +242,40 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         console.log('Error sending message:', error);
     });
     res.json({ success: true });
+});
+exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
+    try {
+        const alert = yield Alert_1.Alert.findOne({
+            _id: req.body.id
+        })
+            .populate('user')
+            .exec();
+        const message = {
+            notification: {
+                title: 'PREVENTION SEATBELT MEDIC',
+                body: "An alert sent to you at " + alert.createdAt + " by " +
+                    alert.user.firstName + " " + alert.user.surName + " from " +
+                    alert.location.latitude +
+                    "was sent by mistake. Please ignore it."
+            },
+            data: {
+                type: 'Cancel alert',
+                id: alert.id,
+                message: "",
+                click_action: 'FLUTTER_NOTIFICATION_CLICK'
+            },
+        };
+        admin.messaging().sendMulticast(message)
+            .then((response) => {
+            console.log('Successfully sent message:', response);
+        }).catch((error) => {
+            console.log('Error sending message:', error);
+        });
+        res.json({ success: true });
+    }
+    catch (err) {
+        res.json({ error: err });
+    }
 });
 /**
  * POST /account/profile

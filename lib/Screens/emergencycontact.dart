@@ -122,7 +122,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: <Widget>[
-                                                      Avatar(url: invite.contact?.avatar,),
+                                                      Container(
+                                                        decoration: BoxDecoration(
+                                                            color: Colors.red,
+                                                            shape: BoxShape.circle
+                                                        ),
+                                                        child: Avatar(url: invite.contact?.avatar,),
+                                                      ),
                                                       Expanded(
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,13 +139,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                                   children: <Widget>[
                                                                     Text(invite.firstName+' '+invite.surName,
-                                                                      style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
+                                                                      style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                     Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                     Text(invite.mobileNumber,
                                                                       style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                     Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                     Text(invite.email,
-                                                                      style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
+                                                                      style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
                                                                   ],
                                                                 ),
                                                               ),
@@ -176,21 +182,27 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   child: Row(
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: <Widget>[
-                                                      Avatar(url: invite.contact?.avatar,),
+                                                      Container(
+                                                        decoration: BoxDecoration(
+                                                          color: Colors.red,
+                                                          shape: BoxShape.circle
+                                                        ),
+                                                        child: Avatar(url: invite.contact?.avatar,),
+                                                      ),
                                                       Expanded(
                                                           child: Container(
                                                             padding: EdgeInsets.only(left: 10.0),
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: <Widget>[
-                                                                Text(invite.firstName+' '+invite.surName,
-                                                                  style: TextStyle(fontSize: 18.0, color: Color(0xb3000000)),),
+                                                                Text(invite.firstName+''+invite.surName,
+                                                                  style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                 Text(invite.mobileNumber,
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text(invite.email,
-                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xffd80000)),),
+                                                                Text("invite.email",
+                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
                                                               ],
                                                             ),
                                                           ),
@@ -239,37 +251,6 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                   child: SvgPicture.asset("assets/sad_smiley.svg", fit: BoxFit.cover,),
                                                 ),
                                               ),
-//                                              Container(
-//                                                margin: EdgeInsets.symmetric(horizontal: 25.0, vertical: 20.0),
-//                                                child: RawMaterialButton(
-//                                                  onPressed: () {
-//                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => InviteContact()));
-//                                                  },
-//                                                  child: Container(
-//                                                      width: double.infinity,
-//                                                      decoration: BoxDecoration(
-//                                                          borderRadius: BorderRadius.circular(4.0),
-//                                                          color: Colors.white,
-//                                                          border: Border.all(color: Color(0xb3000000))
-//                                                      ),
-//                                                      padding: EdgeInsets.symmetric(
-//                                                          vertical: 15.0),
-//                                                      child: Row(
-//                                                        mainAxisAlignment: MainAxisAlignment.center,
-//                                                        children: <Widget>[
-//                                                          Icon(Icons.add, color: Colors.black, size: 25.0,),
-//                                                          Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
-//                                                          Text(
-//                                                            "Invite Emergency Contact",
-//                                                            textAlign: TextAlign.center,
-//                                                            style:
-//                                                            TextStyle(color: Colors.black, fontSize: 20.0),
-//                                                          ),
-//                                                        ],
-//                                                      )
-//                                                  ),
-//                                                ),
-//                                              ),
                                             ],
                                           ),
                                         );
