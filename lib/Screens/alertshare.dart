@@ -66,7 +66,9 @@ class _AlertShareState extends State<AlertShare> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
                       GestureDetector(
-                        onTap: () { },
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
                         child: Container(
                             width: 75.0,
                             color: Color(0xff55B2BF),
