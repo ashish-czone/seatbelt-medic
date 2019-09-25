@@ -224,12 +224,13 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     const message = {
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
-            body: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat "
+            body: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat " + alertData.location.lat + " and long:" + alertData.location.long
         },
         data: {
             type: 'alert',
+            id: alertData.id,
             alert: JSON.stringify(alertData.toJSON()),
-            message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
+            message: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat " + alertData.location.lat + " and long:" + alertData.location.long,
             click_action: 'FLUTTER_NOTIFICATION_CLICK'
         },
         tokens: tokens,
@@ -277,14 +278,18 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
             notification: {
                 title: 'PREVENTION SEATBELT MEDIC',
                 body: "An alert sent to you at " + alert.createdAt + " by " +
-                    alert.user.firstName + " " + alert.user.surName + " from " +
-                    alert.location.latitude +
-                    "was sent by mistake. Please ignore it."
+                    alert.user.firstName + " " + alert.user.surName + " from Location lat:" +
+                    alert.location.lat +
+                    " was sent by mistake. Please ignore it."
             },
             data: {
                 type: 'Cancel alert',
+                id: alert.id + "_cancelled",
                 alert: JSON.stringify(alert),
-                message: "",
+                message: "An alert sent to you at " + alert.createdAt + " by " +
+                    alert.user.firstName + " " + alert.user.surName + " from Location lat:" +
+                    alert.location.lat +
+                    " was sent by mistake. Please ignore it.",
                 click_action: 'FLUTTER_NOTIFICATION_CLICK'
             },
             tokens: tokens,
@@ -451,14 +456,14 @@ exports.validateToken = (req, res, next) => {
         //.where("passwordResetExpires").gt(Date.now())
         .exec((err, user) => {
         if (err) {
-            res.json({
+            return res.json({
                 error: "An error ocurred"
             });
         }
         if (!user) {
-            res.json({ error: "Password reset token is invalid or has expired." });
+            return res.json({ error: "Password reset token is invalid or has expired." });
         }
-        res.json({ success: true, user: user });
+        return res.json({ success: true, user: user });
     });
 };
 /**
