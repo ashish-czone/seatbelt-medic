@@ -95,7 +95,8 @@ class _HomeState extends State<Home> {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       GestureDetector(
-                        onLongPress: ()async{
+                        onLongPress:()async{
+                          checkPermission();
 
                           this.setState((){
                             _requestState = RequestState.WAITING;

@@ -129,20 +129,20 @@ class _AlertShareState extends State<AlertShare> {
                         /// You can also use "google.navigation:q=latitude,longitude"
 
                         //launchURL("google.navigation:q=${widget.alert.location["latitude"]},${widget.alert.location["longitude"]}");
-                        launchURL("https://www.google.com/maps/search/?api=1&query=${widget.alert.location["latitude"]},${widget.alert.location["longitude"]}");
+                        launchURL("https://www.google.com/maps/search/?api=1&query=${widget.alert.location["lat"]},${widget.alert.location["long"]}");
                       },
                       child: Container(
                         width: double.infinity,
                         height: 200.0,
                         child: Image.network(
-                          'https://maps.googleapis.com/maps/api/staticmap?'
+                              'https://maps.googleapis.com/maps/api/staticmap?'
                               'zoom=13&'
                               'size=600x300&'
                               'maptype=roadmap&'
                               'markers=color:blue'
                               '%7Clabel:S%7C'
-                              '${widget.alert.location["latitude"]},'
-                              '${widget.alert.location["longitude"]}'
+                              '${widget.alert.location["lat"]},'
+                              '${widget.alert.location["long"]}'
                               '&key=AIzaSyAQSwstt7bLrTd_-L-YPyaELQhR2X2qYN0',
                           fit: BoxFit.cover,
                         ),
