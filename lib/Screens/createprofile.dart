@@ -97,6 +97,138 @@ class _CreateprofileState extends State<Createprofile> {
     diabetes = user.diabetes;
   }
 
+  Function onSubmitPressed(){
+    return _requestState ==
+        RequestState.WAITING
+        ? null
+        : () async {
+      FocusScope.of(context)
+          .unfocus();
+      buttonClick = "save";
+      if (_formKey.currentState
+          .validate()) {
+        this.setState(() {
+          isFormValid = true;
+        });
+
+        Map<String, dynamic>
+        formData = {
+          "firstName":
+          _firstNameController
+              .text,
+          "surName":
+          _surNameController.text,
+          "email":
+          _emailController.text,
+          "mobileNumber":
+          _mobileNumberController
+              .text,
+          "identityNumber":
+          _identityNumberController
+              .text,
+          "gender": gender,
+          "height": height,
+          "weight": weight,
+          "dob": profileDob
+              ?.toIso8601String(),
+          "bloodType": bloodType,
+          "isOrganDonor":
+          isOrganDonor,
+          "religion":
+          _religionController
+              .text,
+          "medicalConditions":
+          user.medicalConditions,
+          "allergies": user.allergies,
+          "medications":
+          user.medications,
+          "hasHealthInsurance":
+          hasHealthInsurance,
+          "medicalAidName":
+          _medicalAidNameController
+              .text,
+          "medicalAidNumber":
+          _medicalAidNumberController
+              .text,
+          "diabetes": diabetes,
+
+          "additionalInfo":
+          _additionalInfoController
+              .text
+
+        };
+        if(_image != null){
+          formData["avatar"] = base64Encode(_image.readAsBytesSync());
+        }else{
+          formData["avatar"] = user.avatar;
+        }
+
+        this.setState(() {
+          _requestState =
+              RequestState.WAITING;
+        });
+        Map response =
+        await UserProvider
+            .updateProfile(
+            formData);
+
+        if (response != null) {
+          if (response["error"] ==
+              null) {
+            //success
+            Fluttertoast.showToast(
+                msg:
+                "Successfully saved",
+                toastLength: Toast
+                    .LENGTH_SHORT,
+                gravity: ToastGravity
+                    .CENTER,
+                timeInSecForIos: 1,
+                backgroundColor:
+                Colors.green,
+                textColor:
+                Colors.white,
+                fontSize: 16.0);
+            this.setState(() {
+              _requestState =
+                  RequestState
+                      .SUCCESS;
+            });
+            authBloc.user = User.fromJson(response["user"]);
+            this.user = authBloc.user;
+          } else {
+            Fluttertoast.showToast(
+                msg:
+                response["error"],
+                toastLength: Toast
+                    .LENGTH_SHORT,
+                gravity: ToastGravity
+                    .CENTER,
+                timeInSecForIos: 1,
+                backgroundColor:
+                Colors.red,
+                textColor:
+                Colors.white,
+                fontSize: 16.0);
+            this.setState(() {
+              _requestState =
+                  RequestState.ERROR;
+            });
+          }
+        } else {
+          this.setState(() {
+            _requestState =
+                RequestState.ERROR;
+          });
+        }
+      } else {
+        this.setState(() {
+          isFormValid = false;
+        });
+      }
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -523,6 +655,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       child: RawMaterialButton(
                                         onPressed: () {
                                           this.setState(() {
+                                            _image = null;
                                             user.avatar = null;
                                           });
                                         },
@@ -1376,12 +1509,14 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 200,
                                               controller:
                                                   _additionalInfoController,
                                               keyboardType:
                                                   TextInputType.multiline,
                                               maxLines: 5,
                                               decoration: InputDecoration(
+                                                counterText: "",
                                                 filled: true,
                                                 fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
@@ -1437,136 +1572,7 @@ class _CreateprofileState extends State<Createprofile> {
                                         padding: EdgeInsets.symmetric(
                                             horizontal: 25.0),
                                         child: RawMaterialButton(
-                                          onPressed: _requestState ==
-                                                  RequestState.WAITING
-                                              ? null
-                                              : () async {
-                                                  FocusScope.of(context)
-                                                      .unfocus();
-                                                  buttonClick = "save";
-                                                  if (_formKey.currentState
-                                                      .validate()) {
-                                                    this.setState(() {
-                                                      isFormValid = true;
-                                                    });
-
-                                                    Map<String, dynamic>
-                                                        formData = {
-                                                      "firstName":
-                                                          _firstNameController
-                                                              .text,
-                                                      "surName":
-                                                          _surNameController.text,
-                                                      "email":
-                                                          _emailController.text,
-                                                      "mobileNumber":
-                                                          _mobileNumberController
-                                                              .text,
-                                                      "identityNumber":
-                                                          _identityNumberController
-                                                              .text,
-                                                      "gender": gender,
-                                                      "height": height,
-                                                      "weight": weight,
-                                                      "dob": profileDob
-                                                          ?.toIso8601String(),
-                                                      "bloodType": bloodType,
-                                                      "isOrganDonor":
-                                                          isOrganDonor,
-                                                      "religion":
-                                                          _religionController
-                                                              .text,
-                                                      "medicalConditions":
-                                                          user.medicalConditions,
-                                                      "allergies": user.allergies,
-                                                      "medications":
-                                                          user.medications,
-                                                      "hasHealthInsurance":
-                                                          hasHealthInsurance,
-                                                      "medicalAidName":
-                                                          _medicalAidNameController
-                                                              .text,
-                                                      "medicalAidNumber":
-                                                          _medicalAidNumberController
-                                                              .text,
-                                                      "diabetes": diabetes,
-                                                      "isReceivingAlertEnabled":
-                                                          true,
-                                                      "isSendingAlertEnabled":
-                                                          true,
-                                                      "isImpactDetectionEnabled":
-                                                          true,
-                                                      "isVibrationEnabled": true,
-                                                      "alertTimer": "5 Seconds",
-                                                      "additionalInfo":
-                                                          _additionalInfoController
-                                                              .text,
-                                                      "avatar": base64Encode(
-                                                          _image
-                                                              .readAsBytesSync())
-                                                    };
-                                                    this.setState(() {
-                                                      _requestState =
-                                                          RequestState.WAITING;
-                                                    });
-                                                    Map response =
-                                                        await UserProvider
-                                                            .updateProfile(
-                                                                formData);
-
-                                                    if (response != null) {
-                                                      if (response["error"] ==
-                                                          null) {
-                                                        //success
-                                                        Fluttertoast.showToast(
-                                                            msg:
-                                                                "Successfully saved",
-                                                            toastLength: Toast
-                                                                .LENGTH_SHORT,
-                                                            gravity: ToastGravity
-                                                                .CENTER,
-                                                            timeInSecForIos: 1,
-                                                            backgroundColor:
-                                                                Colors.green,
-                                                            textColor:
-                                                                Colors.white,
-                                                            fontSize: 16.0);
-                                                        this.setState(() {
-                                                          _requestState =
-                                                              RequestState
-                                                                  .SUCCESS;
-                                                        });
-                                                      } else {
-                                                        Fluttertoast.showToast(
-                                                            msg:
-                                                                response["error"],
-                                                            toastLength: Toast
-                                                                .LENGTH_SHORT,
-                                                            gravity: ToastGravity
-                                                                .CENTER,
-                                                            timeInSecForIos: 1,
-                                                            backgroundColor:
-                                                                Colors.red,
-                                                            textColor:
-                                                                Colors.white,
-                                                            fontSize: 16.0);
-                                                        this.setState(() {
-                                                          _requestState =
-                                                              RequestState.ERROR;
-                                                        });
-                                                      }
-                                                    } else {
-                                                      this.setState(() {
-                                                        _requestState =
-                                                            RequestState.ERROR;
-                                                      });
-                                                    }
-                                                  } else {
-                                                    this.setState(() {
-                                                      isFormValid = false;
-                                                    });
-                                                  }
-                                                },
+                                          onPressed: onSubmitPressed(),
                                           child: Container(
                                             width: double.infinity,
                                             decoration: BoxDecoration(
@@ -1740,7 +1746,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
                                       child: RawMaterialButton(
-                                        onPressed: () {},
+                                        onPressed: onSubmitPressed(),
                                         child: Container(
                                           width: double.infinity,
                                           decoration: BoxDecoration(
@@ -1763,34 +1769,116 @@ class _CreateprofileState extends State<Createprofile> {
                                     Container(
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
-                                      child: Row(
+                                      child: MediaQuery.of(context).size.width < 360
+                                      ? Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                          children: <Widget>[
+                                            Container(
+                                              width: double.infinity,
+                                              child: RawMaterialButton(
+                                                onPressed: () {
+                                                  Share.share(
+                                                      "First Name: ${authBloc.user.firstName}\n"
+                                                          "Sur Name: ${authBloc.user.surName}\n"
+                                                          "Email: ${authBloc.user.email}\n"
+                                                          "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                          "Image: ${Config.apiUrl + user.avatar}\n"
+                                                          "Date of Birth: ${authBloc.user.dob}\n"
+                                                          "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
+                                                          "Gender: ${authBloc.user.gender}\n"
+                                                          "Height: ${authBloc.user.height}\n"
+                                                          "Weight: ${authBloc.user.weight}\n"
+                                                          "Blood Type: ${authBloc.user.bloodType}\n"
+                                                          "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                          "Religion: ${authBloc.user.religion}\n"
+                                                          "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+                                                          "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
+                                                          "Diabetes: ${authBloc.user.diabetes}\n"
+                                                          "Allergies: ${authBloc.user.allergies}\n"
+                                                          "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                                          "Your Medication: ${authBloc.user.medications}\n"
+                                                          "Additional Information: ${authBloc.user.additionalInfo}\n"
+                                                  );
+
+
+                                                },
+                                                child: Container(
+                                                    decoration: BoxDecoration(
+                                                        borderRadius:
+                                                        BorderRadius.circular(
+                                                            4.0),
+                                                        color: Colors.white,
+                                                        border: Border.all(
+                                                            color: Color(
+                                                                0xb3000000))),
+                                                    padding: EdgeInsets.symmetric(
+                                                        vertical: 15.0,
+                                                        horizontal: 20.0),
+                                                    child: Row(
+                                                      children: <Widget>[
+                                                        Icon(
+                                                          FontAwesomeIcons
+                                                              .shareAlt,
+                                                          size: 14.0,
+                                                        ),
+                                                        Padding(
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                              horizontal:
+                                                              5.0),
+                                                        ),
+                                                        Text(
+                                                          "Share",
+                                                          textAlign:
+                                                          TextAlign.center,
+                                                          style: TextStyle(
+                                                              color: Color(
+                                                                  0xb3373a3c),
+                                                              fontSize: 20.0),
+                                                        ),
+                                                      ],
+                                                    )),
+                                              ),
+                                            ),
+                                            Container(
+                                              margin: EdgeInsets.only(top: 20.0),
+                                              width: double.infinity,
+                                              child: Downloader(
+                                                title: 'Export PDF',
+                                                platform:
+                                                Theme.of(context).platform,
+                                              ),
+                                            )
+                                          ],
+                                      )
+                                      : Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         children: <Widget>[
                                           Container(
                                             child: RawMaterialButton(
                                               onPressed: () {
                                                 Share.share(
-                                                "First Name: ${authBloc.user.firstName}\n"
-                                                "Sur Name: ${authBloc.user.surName}\n"
-                                                "Email: ${authBloc.user.email}\n"
-                                                "Mobile Number: ${authBloc.user.mobileNumber}\n"
-                                                "Image: ${Config.apiUrl + user.avatar}\n"
-                                                "Date of Birth: ${authBloc.user.dob}\n"
-                                                "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
-                                                "Gender: ${authBloc.user.gender}\n"
-                                                "Height: ${authBloc.user.height}\n"
-                                                "Weight: ${authBloc.user.weight}\n"
-                                                "Blood Type: ${authBloc.user.bloodType}\n"
-                                                "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
-                                                "Religion: ${authBloc.user.religion}\n"
-                                                "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
-                                                "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
-                                                "Diabetes: ${authBloc.user.diabetes}\n"
-                                                "Allergies: ${authBloc.user.allergies}\n"
-                                                "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
-                                                "Your Medication: ${authBloc.user.medications}\n"
-                                                "Additional Information: ${authBloc.user.additionalInfo}\n"
+                                                    "First Name: ${authBloc.user.firstName}\n"
+                                                        "Sur Name: ${authBloc.user.surName}\n"
+                                                        "Email: ${authBloc.user.email}\n"
+                                                        "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                        "Image: ${Config.apiUrl + user.avatar}\n"
+                                                        "Date of Birth: ${authBloc.user.dob}\n"
+                                                        "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
+                                                        "Gender: ${authBloc.user.gender}\n"
+                                                        "Height: ${authBloc.user.height}\n"
+                                                        "Weight: ${authBloc.user.weight}\n"
+                                                        "Blood Type: ${authBloc.user.bloodType}\n"
+                                                        "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                        "Religion: ${authBloc.user.religion}\n"
+                                                        "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+                                                        "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
+                                                        "Diabetes: ${authBloc.user.diabetes}\n"
+                                                        "Allergies: ${authBloc.user.allergies}\n"
+                                                        "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                                        "Your Medication: ${authBloc.user.medications}\n"
+                                                        "Additional Information: ${authBloc.user.additionalInfo}\n"
                                                 );
 
 
@@ -1798,8 +1886,8 @@ class _CreateprofileState extends State<Createprofile> {
                                               child: Container(
                                                   decoration: BoxDecoration(
                                                       borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.0),
+                                                      BorderRadius.circular(
+                                                          4.0),
                                                       color: Colors.white,
                                                       border: Border.all(
                                                           color: Color(
@@ -1817,13 +1905,13 @@ class _CreateprofileState extends State<Createprofile> {
                                                       Padding(
                                                         padding: EdgeInsets
                                                             .symmetric(
-                                                                horizontal:
-                                                                    5.0),
+                                                            horizontal:
+                                                            5.0),
                                                       ),
                                                       Text(
                                                         "Share",
                                                         textAlign:
-                                                            TextAlign.center,
+                                                        TextAlign.center,
                                                         style: TextStyle(
                                                             color: Color(
                                                                 0xb3373a3c),
@@ -1833,12 +1921,14 @@ class _CreateprofileState extends State<Createprofile> {
                                                   )),
                                             ),
                                           ),
-                                          Container(
-                                            width: 195.0,
+                                          ConstrainedBox(
+                                            constraints: BoxConstraints(
+                                                maxWidth: 200.0
+                                            ),
                                             child: Downloader(
                                               title: 'Export PDF',
                                               platform:
-                                                  Theme.of(context).platform,
+                                              Theme.of(context).platform,
                                             ),
                                           )
                                         ],
@@ -1957,7 +2047,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                         entries = List();
                       }
                       setState(() {
-                        entries.add(_textEditingController.text);
+                        //entries.add(_textEditingController.text);
                         widget.onAdded(_textEditingController.text);
                         _textEditingController.text = "";
                       });
@@ -2001,7 +2091,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                         label: Text(allergy),
                         onDeleted: () {
                           setState(() {
-                            entries.remove(allergy);
+                            //entries.remove(allergy);
                             widget.onRemoved(allergy);
                           });
                         },
