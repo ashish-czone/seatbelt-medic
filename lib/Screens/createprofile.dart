@@ -97,6 +97,138 @@ class _CreateprofileState extends State<Createprofile> {
     diabetes = user.diabetes;
   }
 
+  Function onSubmitPressed(){
+    return _requestState ==
+        RequestState.WAITING
+        ? null
+        : () async {
+      FocusScope.of(context)
+          .unfocus();
+      buttonClick = "save";
+      if (_formKey.currentState
+          .validate()) {
+        this.setState(() {
+          isFormValid = true;
+        });
+
+        Map<String, dynamic>
+        formData = {
+          "firstName":
+          _firstNameController
+              .text,
+          "surName":
+          _surNameController.text,
+          "email":
+          _emailController.text,
+          "mobileNumber":
+          _mobileNumberController
+              .text,
+          "identityNumber":
+          _identityNumberController
+              .text,
+          "gender": gender,
+          "height": height,
+          "weight": weight,
+          "dob": profileDob
+              ?.toIso8601String(),
+          "bloodType": bloodType,
+          "isOrganDonor":
+          isOrganDonor,
+          "religion":
+          _religionController
+              .text,
+          "medicalConditions":
+          user.medicalConditions,
+          "allergies": user.allergies,
+          "medications":
+          user.medications,
+          "hasHealthInsurance":
+          hasHealthInsurance,
+          "medicalAidName":
+          _medicalAidNameController
+              .text,
+          "medicalAidNumber":
+          _medicalAidNumberController
+              .text,
+          "diabetes": diabetes,
+
+          "additionalInfo":
+          _additionalInfoController
+              .text
+
+        };
+        if(_image != null){
+          formData["avatar"] = base64Encode(_image.readAsBytesSync());
+        }else{
+          formData["avatar"] = user.avatar;
+        }
+
+        this.setState(() {
+          _requestState =
+              RequestState.WAITING;
+        });
+        Map response =
+        await UserProvider
+            .updateProfile(
+            formData);
+
+        if (response != null) {
+          if (response["error"] ==
+              null) {
+            //success
+            Fluttertoast.showToast(
+                msg:
+                "Successfully saved",
+                toastLength: Toast
+                    .LENGTH_SHORT,
+                gravity: ToastGravity
+                    .CENTER,
+                timeInSecForIos: 1,
+                backgroundColor:
+                Colors.green,
+                textColor:
+                Colors.white,
+                fontSize: 16.0);
+            this.setState(() {
+              _requestState =
+                  RequestState
+                      .SUCCESS;
+            });
+            authBloc.user = User.fromJson(response["user"]);
+            this.user = authBloc.user;
+          } else {
+            Fluttertoast.showToast(
+                msg:
+                response["error"],
+                toastLength: Toast
+                    .LENGTH_SHORT,
+                gravity: ToastGravity
+                    .CENTER,
+                timeInSecForIos: 1,
+                backgroundColor:
+                Colors.red,
+                textColor:
+                Colors.white,
+                fontSize: 16.0);
+            this.setState(() {
+              _requestState =
+                  RequestState.ERROR;
+            });
+          }
+        } else {
+          this.setState(() {
+            _requestState =
+                RequestState.ERROR;
+          });
+        }
+      } else {
+        this.setState(() {
+          isFormValid = false;
+        });
+      }
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -523,6 +655,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       child: RawMaterialButton(
                                         onPressed: () {
                                           this.setState(() {
+                                            _image = null;
                                             user.avatar = null;
                                           });
                                         },
@@ -1437,136 +1570,7 @@ class _CreateprofileState extends State<Createprofile> {
                                         padding: EdgeInsets.symmetric(
                                             horizontal: 25.0),
                                         child: RawMaterialButton(
-                                          onPressed: _requestState ==
-                                                  RequestState.WAITING
-                                              ? null
-                                              : () async {
-                                                  FocusScope.of(context)
-                                                      .unfocus();
-                                                  buttonClick = "save";
-                                                  if (_formKey.currentState
-                                                      .validate()) {
-                                                    this.setState(() {
-                                                      isFormValid = true;
-                                                    });
-
-                                                    Map<String, dynamic>
-                                                        formData = {
-                                                      "firstName":
-                                                          _firstNameController
-                                                              .text,
-                                                      "surName":
-                                                          _surNameController.text,
-                                                      "email":
-                                                          _emailController.text,
-                                                      "mobileNumber":
-                                                          _mobileNumberController
-                                                              .text,
-                                                      "identityNumber":
-                                                          _identityNumberController
-                                                              .text,
-                                                      "gender": gender,
-                                                      "height": height,
-                                                      "weight": weight,
-                                                      "dob": profileDob
-                                                          ?.toIso8601String(),
-                                                      "bloodType": bloodType,
-                                                      "isOrganDonor":
-                                                          isOrganDonor,
-                                                      "religion":
-                                                          _religionController
-                                                              .text,
-                                                      "medicalConditions":
-                                                          user.medicalConditions,
-                                                      "allergies": user.allergies,
-                                                      "medications":
-                                                          user.medications,
-                                                      "hasHealthInsurance":
-                                                          hasHealthInsurance,
-                                                      "medicalAidName":
-                                                          _medicalAidNameController
-                                                              .text,
-                                                      "medicalAidNumber":
-                                                          _medicalAidNumberController
-                                                              .text,
-                                                      "diabetes": diabetes,
-                                                      "isReceivingAlertEnabled":
-                                                          true,
-                                                      "isSendingAlertEnabled":
-                                                          true,
-                                                      "isImpactDetectionEnabled":
-                                                          true,
-                                                      "isVibrationEnabled": true,
-                                                      "alertTimer": "5 Seconds",
-                                                      "additionalInfo":
-                                                          _additionalInfoController
-                                                              .text,
-                                                      "avatar": base64Encode(
-                                                          _image
-                                                              .readAsBytesSync())
-                                                    };
-                                                    this.setState(() {
-                                                      _requestState =
-                                                          RequestState.WAITING;
-                                                    });
-                                                    Map response =
-                                                        await UserProvider
-                                                            .updateProfile(
-                                                                formData);
-
-                                                    if (response != null) {
-                                                      if (response["error"] ==
-                                                          null) {
-                                                        //success
-                                                        Fluttertoast.showToast(
-                                                            msg:
-                                                                "Successfully saved",
-                                                            toastLength: Toast
-                                                                .LENGTH_SHORT,
-                                                            gravity: ToastGravity
-                                                                .CENTER,
-                                                            timeInSecForIos: 1,
-                                                            backgroundColor:
-                                                                Colors.green,
-                                                            textColor:
-                                                                Colors.white,
-                                                            fontSize: 16.0);
-                                                        this.setState(() {
-                                                          _requestState =
-                                                              RequestState
-                                                                  .SUCCESS;
-                                                        });
-                                                      } else {
-                                                        Fluttertoast.showToast(
-                                                            msg:
-                                                                response["error"],
-                                                            toastLength: Toast
-                                                                .LENGTH_SHORT,
-                                                            gravity: ToastGravity
-                                                                .CENTER,
-                                                            timeInSecForIos: 1,
-                                                            backgroundColor:
-                                                                Colors.red,
-                                                            textColor:
-                                                                Colors.white,
-                                                            fontSize: 16.0);
-                                                        this.setState(() {
-                                                          _requestState =
-                                                              RequestState.ERROR;
-                                                        });
-                                                      }
-                                                    } else {
-                                                      this.setState(() {
-                                                        _requestState =
-                                                            RequestState.ERROR;
-                                                      });
-                                                    }
-                                                  } else {
-                                                    this.setState(() {
-                                                      isFormValid = false;
-                                                    });
-                                                  }
-                                                },
+                                          onPressed: onSubmitPressed(),
                                           child: Container(
                                             width: double.infinity,
                                             decoration: BoxDecoration(
@@ -1740,7 +1744,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
                                       child: RawMaterialButton(
-                                        onPressed: () {},
+                                        onPressed: onSubmitPressed(),
                                         child: Container(
                                           width: double.infinity,
                                           decoration: BoxDecoration(
@@ -1957,7 +1961,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                         entries = List();
                       }
                       setState(() {
-                        entries.add(_textEditingController.text);
+                        //entries.add(_textEditingController.text);
                         widget.onAdded(_textEditingController.text);
                         _textEditingController.text = "";
                       });
@@ -2001,7 +2005,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                         label: Text(allergy),
                         onDeleted: () {
                           setState(() {
-                            entries.remove(allergy);
+                            //entries.remove(allergy);
                             widget.onRemoved(allergy);
                           });
                         },

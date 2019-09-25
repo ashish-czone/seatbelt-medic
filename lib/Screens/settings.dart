@@ -8,7 +8,7 @@ import 'home.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
-
+import 'package:alert_app/models/User.dart';
 
 
 enum RequestState{
@@ -67,6 +67,7 @@ class _SettingsState extends State<Settings > {
         this.setState((){
           _requestState = RequestState.SUCCESS;
         });
+        authBloc.user = User.fromJson(response["user"]);
         //authBloc.user = value;
       }else{
         Fluttertoast.showToast(
