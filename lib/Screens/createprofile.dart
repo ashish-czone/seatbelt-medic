@@ -1509,12 +1509,14 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 200,
                                               controller:
                                                   _additionalInfoController,
                                               keyboardType:
                                                   TextInputType.multiline,
                                               maxLines: 5,
                                               decoration: InputDecoration(
+                                                counterText: "",
                                                 filled: true,
                                                 fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
