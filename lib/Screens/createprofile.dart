@@ -1769,7 +1769,7 @@ class _CreateprofileState extends State<Createprofile> {
                                     Container(
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
-                                      child: MediaQuery.of(context).size.width < 360
+                                      child: MediaQuery.of(context).size.width < 370
                                       ? Column(
                                         mainAxisSize: MainAxisSize.min,
                                           children: <Widget>[
@@ -1815,6 +1815,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                         vertical: 15.0,
                                                         horizontal: 20.0),
                                                     child: Row(
+                                                      mainAxisAlignment: MainAxisAlignment.center,
                                                       children: <Widget>[
                                                         Icon(
                                                           FontAwesomeIcons
