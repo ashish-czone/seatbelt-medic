@@ -2,11 +2,18 @@ import mongoose from "mongoose";
 
 export type AlertDocument = mongoose.Document & {
     userId: String;
-    contacts: [];
+    location:{
+        lat: String,
+        long: String
+    }
 };
 
 const AlertSchema = new mongoose.Schema({
-    userId: String
+    userId: String,
+    location:{
+        lat: String,
+        long: String
+    }
 }, { timestamps: true , strict: false, toJSON: { virtuals: true }});
 
 AlertSchema.virtual('user',{

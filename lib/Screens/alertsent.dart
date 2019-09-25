@@ -63,6 +63,9 @@ class _AlertSentState extends State<AlertSent > {
       "latitude": currentLocation.latitude,
       "longitude": currentLocation.longitude
     });
+
+
+
 //    if (response["error"] == null) {
 //      this.setState(() {
 //        _requestState = RequestState.SUCCESS;
