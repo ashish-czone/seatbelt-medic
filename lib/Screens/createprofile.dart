@@ -1509,12 +1509,14 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 200,
                                               controller:
                                                   _additionalInfoController,
                                               keyboardType:
                                                   TextInputType.multiline,
                                               maxLines: 5,
                                               decoration: InputDecoration(
+                                                counterText: "",
                                                 filled: true,
                                                 fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
@@ -1767,34 +1769,116 @@ class _CreateprofileState extends State<Createprofile> {
                                     Container(
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
-                                      child: Row(
+                                      child: MediaQuery.of(context).size.width < 360
+                                      ? Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                          children: <Widget>[
+                                            Container(
+                                              width: double.infinity,
+                                              child: RawMaterialButton(
+                                                onPressed: () {
+                                                  Share.share(
+                                                      "First Name: ${authBloc.user.firstName}\n"
+                                                          "Sur Name: ${authBloc.user.surName}\n"
+                                                          "Email: ${authBloc.user.email}\n"
+                                                          "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                          "Image: ${Config.apiUrl + user.avatar}\n"
+                                                          "Date of Birth: ${authBloc.user.dob}\n"
+                                                          "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
+                                                          "Gender: ${authBloc.user.gender}\n"
+                                                          "Height: ${authBloc.user.height}\n"
+                                                          "Weight: ${authBloc.user.weight}\n"
+                                                          "Blood Type: ${authBloc.user.bloodType}\n"
+                                                          "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                          "Religion: ${authBloc.user.religion}\n"
+                                                          "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+                                                          "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
+                                                          "Diabetes: ${authBloc.user.diabetes}\n"
+                                                          "Allergies: ${authBloc.user.allergies}\n"
+                                                          "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                                          "Your Medication: ${authBloc.user.medications}\n"
+                                                          "Additional Information: ${authBloc.user.additionalInfo}\n"
+                                                  );
+
+
+                                                },
+                                                child: Container(
+                                                    decoration: BoxDecoration(
+                                                        borderRadius:
+                                                        BorderRadius.circular(
+                                                            4.0),
+                                                        color: Colors.white,
+                                                        border: Border.all(
+                                                            color: Color(
+                                                                0xb3000000))),
+                                                    padding: EdgeInsets.symmetric(
+                                                        vertical: 15.0,
+                                                        horizontal: 20.0),
+                                                    child: Row(
+                                                      children: <Widget>[
+                                                        Icon(
+                                                          FontAwesomeIcons
+                                                              .shareAlt,
+                                                          size: 14.0,
+                                                        ),
+                                                        Padding(
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                              horizontal:
+                                                              5.0),
+                                                        ),
+                                                        Text(
+                                                          "Share",
+                                                          textAlign:
+                                                          TextAlign.center,
+                                                          style: TextStyle(
+                                                              color: Color(
+                                                                  0xb3373a3c),
+                                                              fontSize: 20.0),
+                                                        ),
+                                                      ],
+                                                    )),
+                                              ),
+                                            ),
+                                            Container(
+                                              margin: EdgeInsets.only(top: 20.0),
+                                              width: double.infinity,
+                                              child: Downloader(
+                                                title: 'Export PDF',
+                                                platform:
+                                                Theme.of(context).platform,
+                                              ),
+                                            )
+                                          ],
+                                      )
+                                      : Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         children: <Widget>[
                                           Container(
                                             child: RawMaterialButton(
                                               onPressed: () {
                                                 Share.share(
-                                                "First Name: ${authBloc.user.firstName}\n"
-                                                "Sur Name: ${authBloc.user.surName}\n"
-                                                "Email: ${authBloc.user.email}\n"
-                                                "Mobile Number: ${authBloc.user.mobileNumber}\n"
-                                                "Image: ${Config.apiUrl + user.avatar}\n"
-                                                "Date of Birth: ${authBloc.user.dob}\n"
-                                                "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
-                                                "Gender: ${authBloc.user.gender}\n"
-                                                "Height: ${authBloc.user.height}\n"
-                                                "Weight: ${authBloc.user.weight}\n"
-                                                "Blood Type: ${authBloc.user.bloodType}\n"
-                                                "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
-                                                "Religion: ${authBloc.user.religion}\n"
-                                                "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
-                                                "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
-                                                "Diabetes: ${authBloc.user.diabetes}\n"
-                                                "Allergies: ${authBloc.user.allergies}\n"
-                                                "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
-                                                "Your Medication: ${authBloc.user.medications}\n"
-                                                "Additional Information: ${authBloc.user.additionalInfo}\n"
+                                                    "First Name: ${authBloc.user.firstName}\n"
+                                                        "Sur Name: ${authBloc.user.surName}\n"
+                                                        "Email: ${authBloc.user.email}\n"
+                                                        "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                        "Image: ${Config.apiUrl + user.avatar}\n"
+                                                        "Date of Birth: ${authBloc.user.dob}\n"
+                                                        "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
+                                                        "Gender: ${authBloc.user.gender}\n"
+                                                        "Height: ${authBloc.user.height}\n"
+                                                        "Weight: ${authBloc.user.weight}\n"
+                                                        "Blood Type: ${authBloc.user.bloodType}\n"
+                                                        "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                        "Religion: ${authBloc.user.religion}\n"
+                                                        "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+                                                        "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
+                                                        "Diabetes: ${authBloc.user.diabetes}\n"
+                                                        "Allergies: ${authBloc.user.allergies}\n"
+                                                        "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                                        "Your Medication: ${authBloc.user.medications}\n"
+                                                        "Additional Information: ${authBloc.user.additionalInfo}\n"
                                                 );
 
 
@@ -1802,8 +1886,8 @@ class _CreateprofileState extends State<Createprofile> {
                                               child: Container(
                                                   decoration: BoxDecoration(
                                                       borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.0),
+                                                      BorderRadius.circular(
+                                                          4.0),
                                                       color: Colors.white,
                                                       border: Border.all(
                                                           color: Color(
@@ -1821,13 +1905,13 @@ class _CreateprofileState extends State<Createprofile> {
                                                       Padding(
                                                         padding: EdgeInsets
                                                             .symmetric(
-                                                                horizontal:
-                                                                    5.0),
+                                                            horizontal:
+                                                            5.0),
                                                       ),
                                                       Text(
                                                         "Share",
                                                         textAlign:
-                                                            TextAlign.center,
+                                                        TextAlign.center,
                                                         style: TextStyle(
                                                             color: Color(
                                                                 0xb3373a3c),
@@ -1837,12 +1921,14 @@ class _CreateprofileState extends State<Createprofile> {
                                                   )),
                                             ),
                                           ),
-                                          Container(
-                                            width: 195.0,
+                                          ConstrainedBox(
+                                            constraints: BoxConstraints(
+                                                maxWidth: 200.0
+                                            ),
                                             child: Downloader(
                                               title: 'Export PDF',
                                               platform:
-                                                  Theme.of(context).platform,
+                                              Theme.of(context).platform,
                                             ),
                                           )
                                         ],
