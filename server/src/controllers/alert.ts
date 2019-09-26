@@ -37,11 +37,11 @@ export default class AlertController extends Crud<AlertDocument>{
                 var olderDate = moment().subtract(5, 'minutes').toDate();
                 var alerts:any = await this._model.find({
                     userId: req.user._id,
-                    $gt: {
-                        createdAt: olderDate
+                    createdAt: {
+                        $gt: olderDate
                     },
-                    $ne: {
-                        status: 'cancelled'
+                    status: {
+                        $ne: 'cancelled'
                     }
                 })
                 .populate('user')
@@ -66,14 +66,18 @@ export default class AlertController extends Crud<AlertDocument>{
                 var olderDate = moment().subtract(5, 'minutes').toDate();
                 var alerts:any = await this._model.find({
                     userId: req.user._id,
-                    $or: {
-                        $lt: {
-                            createdAt: olderDate
+                    $or: [
+                        {
+                            createdAt: {
+                                $lt: olderDate
+                            }
                         },
-                        $eq:{
-                            status: 'cancelled'
+                        {
+                            status:{
+                                $eq: 'cancelled'
+                            }
                         }
-                    }
+                    ]
                     
                 })
                 .populate('user')
