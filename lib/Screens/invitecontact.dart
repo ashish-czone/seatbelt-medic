@@ -92,7 +92,7 @@ class _InviteContactState extends State<InviteContact > {
                         Expanded(
                             child: Container(
                               padding: EdgeInsets.all(10.0),
-                              child: Text("INVITE CONTACT", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                              child: Text("INVITE CONTACTvkuygv", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                             )
                         ),
                       ],
