@@ -1199,6 +1199,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textCapitalization: TextCapitalization.words,
                                               controller: _religionController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -1346,6 +1347,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textCapitalization: TextCapitalization.words,
                                               controller:
                                                   _medicalAidNameController,
                                               decoration: InputDecoration(
@@ -1389,6 +1391,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              keyboardType: TextInputType.number,
                                               controller:
                                                   _medicalAidNumberController,
                                               decoration: InputDecoration(
@@ -1589,181 +1592,179 @@ class _CreateprofileState extends State<Createprofile> {
                       ],
                     ),
                   ),
-                  Center(
-                    child: widget.isEditMode == true
-                        ? Container()
-                        : Container(
-                            margin: EdgeInsets.only(bottom: 100.0),
-                            child: Column(
-                              children: <Widget>[
-                                Container(
-                                  margin: EdgeInsets.only(bottom: 15.0),
-                                  child: Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.only(bottom: 10.0),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 25.0),
-                                        child: RawMaterialButton(
-                                          onPressed: onSubmitPressed(),
-                                          child: Container(
-                                            width: double.infinity,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xffE60000),
-                                            ),
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 15.0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: <Widget>[
-                                                Text(
-                                                  "Save",
-                                                  textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontSize: 20.0),
-                                                ),
-                                                Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                      horizontal: 5.0),
-                                                ),
-                                                _requestState ==
-                                                        RequestState.WAITING
-                                                    ? Container(
-                                                        width: 15.0,
-                                                        height: 15.0,
-                                                        child:
-                                                            CircularProgressIndicator(
-                                                          backgroundColor:
-                                                              Colors.red,
-                                                          strokeWidth: 2.0,
-                                                          valueColor:
-                                                              AlwaysStoppedAnimation<
-                                                                      Color>(
-                                                                  Colors.white),
-                                                        ),
-                                                      )
-                                                    : Container()
-                                              ],
-                                            ),
-                                          ),
+                  widget.isEditMode == true
+                      ? Container()
+                      : Container(
+                    margin: EdgeInsets.only(bottom: 100.0),
+                    child: Column(
+                      children: <Widget>[
+                        Container(
+                          margin: EdgeInsets.only(bottom: 15.0),
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.only(bottom: 10.0),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25.0),
+                                child: RawMaterialButton(
+                                  onPressed: onSubmitPressed(),
+                                  child: Container(
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      borderRadius:
+                                      BorderRadius.circular(4.0),
+                                      color: Color(0xffE60000),
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.center,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Text(
+                                          "Save",
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 20.0),
                                         ),
-                                      ),
-                                      _requestState == RequestState.SUCCESS
-                                          ? Container(
-                                              child: Text(
-                                                "*Information saved succesfully",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xff6bbb17)),
-                                              ),
-                                            )
-                                          : Container(),
-                                      (buttonClick == "save" && !isFormValid)
-                                          ? Container(
-                                              child: Text(
-                                                "*Please fill in required fields",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xffe60000)),
-                                              ),
-                                            )
-                                          : Container(),
-                                    ],
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 5.0),
+                                        ),
+                                        _requestState ==
+                                            RequestState.WAITING
+                                            ? Container(
+                                          width: 15.0,
+                                          height: 15.0,
+                                          child:
+                                          CircularProgressIndicator(
+                                            backgroundColor:
+                                            Colors.red,
+                                            strokeWidth: 2.0,
+                                            valueColor:
+                                            AlwaysStoppedAnimation<
+                                                Color>(
+                                                Colors.white),
+                                          ),
+                                        )
+                                            : Container()
+                                      ],
+                                    ),
                                   ),
                                 ),
-                                Container(
-                                  margin: EdgeInsets.only(bottom: 15.0),
-                                  child: Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.only(bottom: 10.0),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 25.0),
-                                        child: RawMaterialButton(
-                                          onPressed: () {
-                                            buttonClick = "continue";
-                                            if (_formKey.currentState
-                                                .validate()) {
-                                              this.setState(() {
-                                                isFormValid = true;
-                                              });
-                                              Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          StartPage()));
-                                            } else {
-                                              this.setState(() {
-                                                isFormValid = false;
-                                              });
-                                            }
-                                          },
-                                          child: Container(
-                                            width: double.infinity,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xffE60000),
-                                            ),
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 15.0, horizontal: 30.0),
-                                            child: Text(
-                                              "Continue",
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 20.0),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      (buttonClick == 'continue' &&
-                                              isFormValid == false)
-                                          ? Container(
-                                              child: Text(
-                                                "*Save your profile information before continuing.",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xffe60000)),
-                                              ),
-                                            )
-                                          : Container(),
-                                    ],
-                                  ),
+                              ),
+                              _requestState == RequestState.SUCCESS
+                                  ? Container(
+                                child: Text(
+                                  "*Information saved succesfully",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xff6bbb17)),
                                 ),
-                                Container(
-                                  child: Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.only(bottom: 10.0),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 25.0),
-                                        child: Downloader(
-                                          title: 'Export PDF',
-                                          platform: Theme.of(context).platform,
-                                        ),
-                                      ),
-                                      buttonClick == ''
-                                          ? Container(
-                                              child: Text(
-                                                "*Save your profile information before export",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xffe60000)),
-                                              ),
-                                            )
-                                          : Container(),
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
+                              )
+                                  : Container(),
+                              (buttonClick == "save" && !isFormValid)
+                                  ? Container(
+                                child: Text(
+                                  "*Please fill in required fields",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xffe60000)),
+                                ),
+                              )
+                                  : Container(),
+                            ],
                           ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(bottom: 15.0),
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.only(bottom: 10.0),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25.0),
+                                child: RawMaterialButton(
+                                  onPressed: () {
+                                    buttonClick = "continue";
+                                    if (_formKey.currentState
+                                        .validate()) {
+                                      this.setState(() {
+                                        isFormValid = true;
+                                      });
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  StartPage()));
+                                    } else {
+                                      this.setState(() {
+                                        isFormValid = false;
+                                      });
+                                    }
+                                  },
+                                  child: Container(
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      borderRadius:
+                                      BorderRadius.circular(4.0),
+                                      color: Color(0xffE60000),
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0, horizontal: 30.0),
+                                    child: Text(
+                                      "Continue",
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 20.0),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              (buttonClick == 'continue' &&
+                                  isFormValid == false)
+                                  ? Container(
+                                child: Text(
+                                  "*Save your profile information before continuing.",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xffe60000)),
+                                ),
+                              )
+                                  : Container(),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.only(bottom: 10.0),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25.0),
+                                child: Downloader(
+                                  title: 'Export PDF',
+                                  platform: Theme.of(context).platform,
+                                ),
+                              ),
+                              buttonClick == ''
+                                  ? Container(
+                                child: Text(
+                                  "*Save your profile information before export",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xffe60000)),
+                                ),
+                              )
+                                  : Container(),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                   widget.isEditMode == true
                       ? Container(
@@ -2051,6 +2052,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                   Expanded(
                     child: Container(
                       child: TextFormField(
+                        textCapitalization: TextCapitalization.words,
                         controller: _textEditingController,
                         decoration: InputDecoration(
                           filled: true,
