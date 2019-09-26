@@ -183,7 +183,14 @@ class _SignInEmailState extends State<SignInEmail> {
                                   this.setState((){
                                     _requestState = RequestState.SUCCESS;
                                   });
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => this.getNextScreen()));
+
+                                  Navigator.pushAndRemoveUntil(
+                                      context,
+                                      MaterialPageRoute(builder: (context) => this.getNextScreen()),
+                                          (Route route) => false
+                                  );
+
+//                                  Navigator.push(context, MaterialPageRoute(builder: (context) => this.getNextScreen()));
                                 }else{
                                   Fluttertoast.showToast(
                                       msg: response["error"],
