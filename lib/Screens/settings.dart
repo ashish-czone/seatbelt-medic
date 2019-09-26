@@ -299,7 +299,6 @@ class _SettingsState extends State<Settings > {
                               ),
                               child: DropdownButtonHideUnderline(
                                   child: DropdownButton<int>(
-                                    hint: Text('DropdownButton Hint'),
                                     isExpanded: false,
                                     value: alertTimer,
 
@@ -310,11 +309,6 @@ class _SettingsState extends State<Settings > {
                                       });
                                       changeSetting('alertTimer', alertTimer);
                                     },
-                                    //onChanged: (String newValue) {
-                                    //setState(() {
-                                    //alertTimer = newValue;
-                                    //});
-                                    //},
                                     items: alertOptions.keys.map((String value) {
                                           return DropdownMenuItem<int>(
                                             value: alertOptions[value],
