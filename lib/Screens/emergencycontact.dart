@@ -386,7 +386,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                               .start,
                                                           children: <Widget>[
                                                             Text(
-                                                              invite.firstName +'' +invite.surName,
+                                                              invite.firstName +' '+invite.surName,
                                                               style: TextStyle(
                                                                   fontSize: 18.0,
                                                                   color: Color(

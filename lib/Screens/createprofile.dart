@@ -644,7 +644,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             )
                                                 : Image.file(
                                               _image,
-                                              fit: BoxFit.cover,
+                                              fit: BoxFit.fill,
                                             )
                                         ),
                                       ),
@@ -839,6 +839,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 12,
                                               keyboardType:
                                                   TextInputType.number,
                                               validator: (value) {
@@ -865,6 +866,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                  counterText: ""
                                               ),
                                             ),
                                           ),
@@ -1391,6 +1393,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 20,
                                               keyboardType: TextInputType.number,
                                               controller:
                                                   _medicalAidNumberController,
@@ -1409,6 +1412,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
+
                                               ),
                                             ),
                                           ),

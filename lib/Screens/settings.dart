@@ -31,9 +31,16 @@ class _SettingsState extends State<Settings > {
   bool sendingAlerts = true;
   bool impactDetection = true;
   bool vibration = true;
-  String alertTimer = '5 Seconds';
+  int alertTimer;
 
-
+  Map<String, int> alertOptions =
+    {
+      "5 seconds": 5,
+      "10 seconds": 10,
+      "15 seconds": 15,
+      "20 seconds": 20
+    }
+  ;
 
   @override
   void initState() {
@@ -291,27 +298,20 @@ class _SettingsState extends State<Settings > {
                                 ),
                               ),
                               child: DropdownButtonHideUnderline(
-                                  child: DropdownButton<String>(
-                                    hint: Text('DropdownButton Hint'),
+                                  child: DropdownButton<int>(
                                     isExpanded: false,
                                     value: alertTimer,
 
-                                    onChanged: _requestState == RequestState.WAITING ? null : (value) async {
+                                    onChanged: _requestState == RequestState.WAITING ? null : (int value) async {
                                       this.setState((){
+
                                         alertTimer = value;
                                       });
-                                      changeSetting('alertTimer', value);
+                                      changeSetting('alertTimer', alertTimer);
                                     },
-                                    //onChanged: (String newValue) {
-                                    //setState(() {
-                                    //alertTimer = newValue;
-                                    //});
-                                    //},
-                                    items: <String>['5 Seconds', '10 Seconds', '15 Seconds', '20 Seconds']
-                                        .map<DropdownMenuItem<String>>(
-                                            (String value) {
-                                          return DropdownMenuItem<String>(
-                                            value: value,
+                                    items: alertOptions.keys.map((String value) {
+                                          return DropdownMenuItem<int>(
+                                            value: alertOptions[value],
                                             child: Text(value),
                                           );
                                         }).toList(),
