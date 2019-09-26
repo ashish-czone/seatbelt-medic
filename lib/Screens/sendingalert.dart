@@ -22,7 +22,7 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
   void initState() {
     // TODO: implement initState
     super.initState();
-    counter = authBloc.user.alertTimer;
+    counter = authBloc.user.alertTimer != null? authBloc.user.alertTimer: 5;
     _controller = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
