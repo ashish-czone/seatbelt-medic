@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'alertsent.dart';
 import 'alertcancelled.dart';
-
+import 'alertSending.dart';
 
 
 class SendingAlert extends StatefulWidget {
@@ -36,7 +36,7 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
     timer = Timer.periodic(Duration(seconds: 1), (timer){
       if(counter <= 1){
         timer.cancel();
-        Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent()));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSending()));
       }else{
         setState(() {
           counter--;

@@ -8,4 +8,10 @@ class AlertProvider {
   }
 
 
+  static Future<Map<String, dynamic>> getAlertsHistory() async {
+    final response = await ApiProvider.get("alerts/history");
+    return response;
+  }
+
+
 }
