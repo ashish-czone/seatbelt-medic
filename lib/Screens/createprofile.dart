@@ -50,13 +50,18 @@ class _CreateprofileState extends State<Createprofile> {
     });
   }
 
-  String gender = 'Select Option';
+  String gender;
   String height = 'Select Option';
   String weight = 'Select Option';
   String bloodType = 'Select Option';
   String isOrganDonor = 'Select Option';
   String hasHealthInsurance = 'Select Option';
   String diabetes = 'Select Option';
+
+  Map<String, String> heightOptions;
+  Map<String, String> weightOptions;
+  Map<String, String> bloodGroupOptions;
+  Map<String, String> basicOptions;
 
   String buttonClick;
   bool isFormValid;
@@ -78,6 +83,7 @@ class _CreateprofileState extends State<Createprofile> {
   void initState() {
     // TODO: implement initState
     super.initState();
+
     this.user = authBloc.user;
     _firstNameController.text = user.firstName;
     _surNameController.text = user.surName;
@@ -95,6 +101,59 @@ class _CreateprofileState extends State<Createprofile> {
     isOrganDonor = user.isOrganDonor;
     hasHealthInsurance = user.hasHealthInsurance;
     diabetes = user.diabetes;
+    heightOptions = {
+      "Select Height": ""
+    };
+    weightOptions = {
+      "Select Weight": ""
+    };
+    bloodGroupOptions = {
+      "Select Option" : "",
+      "A+":"A+",
+      "A-":"A-",
+      "B+":"B+",
+      "B-":"B-",
+      "AB+":"AB+",
+      "AB-":"AB-",
+      "O+":"O+",
+      "O-":"O-",
+    };
+    basicOptions = {
+      "Select Option": "",
+      "Yes": "Yes",
+      "No": "No"
+    };
+
+    if(authBloc.user.country == "North America"){
+      for(int i = 3; i < 7; i++){
+        heightOptions[i.toString()+".1 ft"] = i.toString()+".1 ft";
+        heightOptions[i.toString()+".2 ft"] = i.toString()+".2 ft";
+        heightOptions[i.toString()+".3 ft"] = i.toString()+".3 ft";
+        heightOptions[i.toString()+".4 ft"] = i.toString()+".4 ft";
+        heightOptions[i.toString()+".5 ft"] = i.toString()+".5 ft";
+        heightOptions[i.toString()+".6 ft"] = i.toString()+".6 ft";
+        heightOptions[i.toString()+".7 ft"] = i.toString()+".7 ft";
+        heightOptions[i.toString()+".8 ft"] = i.toString()+".8 ft";
+        heightOptions[i.toString()+".9 ft"] = i.toString()+".9 ft";
+        heightOptions[i.toString()+".10 ft"] = i.toString()+".10 ft";
+        heightOptions[i.toString()+".11 ft"] = i.toString()+".11 ft";
+      }
+
+    }else{
+      for(int i = 100; i <= 200; i = i+ 5){
+        heightOptions[i.toString()+" cm"] = i.toString()+" cm";
+      }
+    }
+    if(authBloc.user.country == "North America"){
+
+      for(int i = 80; i <= 450; i = i+ 1){
+        weightOptions[i.toString()+" lb"] = i.toString()+" lb";
+      }
+    }else{
+      for(int i = 40; i < 200; i = i+ 1){
+        weightOptions[i.toString()+" kg"] = i.toString()+" kg";
+      }
+    }
   }
 
   Function onSubmitPressed(){
@@ -234,6 +293,77 @@ class _CreateprofileState extends State<Createprofile> {
   final email = FocusNode();
   final phone = FocusNode();
   final dob = FocusNode();
+
+  _genderField() {
+    return FormField<String>(
+      validator: (value) {
+        if (value == null) {
+          return "Please select Gender";
+        }
+        return null;
+      },
+      builder: (
+          FormFieldState<String> state,
+          ) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Container(
+              width: double.infinity,
+              margin:
+              EdgeInsets.only(bottom: 10.0),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 15.0),
+              decoration: BoxDecoration(
+                borderRadius:
+                BorderRadius.circular(4.0),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.0, 1.0],
+                  colors: [
+                    Color(0xffffffff),
+                    Color(0xffc9c9c9),
+                  ],
+                ),
+              ),
+              child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    hint: Text("Select Gender"),
+                    isExpanded: false,
+                    value: gender,
+                    onChanged: (String newValue) {
+                      state.didChange(newValue);
+                      setState(() {
+                        gender = newValue;
+                      });
+                    },
+                    items: <String>[
+                      //'Select Option',
+                      'Male',
+                      'Female'
+                    ].map<DropdownMenuItem<String>>(
+                            (String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value),
+                          );
+                        }).toList(),
+                  )),
+            ),
+            state.errorText == null?
+            Container():
+            Padding(
+              padding: EdgeInsets.only(left: 15.0, bottom: 10.0),
+              child: Text(state.errorText ?? "",
+                style: TextStyle(color: Color(0xffd80000), fontSize: 11.0, ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -889,47 +1019,8 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                           ),
                                           Container(
-                                            width: double.infinity,
-                                            margin:
-                                                EdgeInsets.only(bottom: 10.0),
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 15.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              gradient: LinearGradient(
-                                                begin: Alignment.topCenter,
-                                                end: Alignment.bottomCenter,
-                                                stops: [0.0, 1.0],
-                                                colors: [
-                                                  Color(0xffffffff),
-                                                  Color(0xffc9c9c9),
-                                                ],
-                                              ),
-                                            ),
-                                            child: DropdownButtonHideUnderline(
-                                                child: DropdownButton<String>(
-                                              hint: Text("Select Gender"),
-                                              isExpanded: false,
-                                              value: gender,
-                                              onChanged: (String newValue) {
-                                                setState(() {
-                                                  gender = newValue;
-                                                });
-                                              },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Male',
-                                                'Female'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
-                                                );
-                                              }).toList(),
-                                            )),
-                                          ),
+                                              child: _genderField()
+                                          )
                                         ],
                                       ),
                                     ),
@@ -977,14 +1068,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   height = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                '160cm'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: heightOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: heightOptions[key],
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
@@ -1036,14 +1124,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                   weight = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                '60kg',
-                                                '70kg'
-                                              ].map<DropdownMenuItem<String>>(
+                                              items: weightOptions.keys.map<DropdownMenuItem<String>>(
                                                   (String value) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
+                                                  value: weightOptions[value],
                                                   child: Text(value),
                                                 );
                                               }).toList(),
@@ -1096,11 +1180,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                   bloodType = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'O+',
-                                                'AB+'
-                                              ].map<DropdownMenuItem<String>>(
+                                              items: bloodGroupOptions.keys.map<DropdownMenuItem<String>>(
                                                   (String value) {
                                                 return DropdownMenuItem<String>(
                                                   value: value,
@@ -1166,15 +1246,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   isOrganDonor = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Yes',
-                                                'No'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: basicOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: key,
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
@@ -1314,15 +1390,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   hasHealthInsurance = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Yes',
-                                                'No'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: basicOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: key,
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
@@ -1464,15 +1536,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   diabetes = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Yes',
-                                                'No'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: basicOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: key,
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
