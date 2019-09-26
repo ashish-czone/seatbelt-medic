@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:alert_app/models/User.dart';
+import 'package:intl/intl.dart';
 
 class TermsNConditions extends StatefulWidget {
   @override
@@ -97,7 +98,7 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                           ],
                         ),
                       ),
-                      Text(user.termsAccepted.toString(), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                      Text(DateFormat.yMMMd().format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
                     ],
                   ),
                 ),
