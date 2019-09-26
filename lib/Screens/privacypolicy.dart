@@ -52,7 +52,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("Privacy Policy", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                            child: Text("PRIVACY POLICY", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -68,7 +68,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       Text("Effective date: July 19, 2019"
                      , style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                     // Text("" ),
+                      Text("Prevention Seatbelt Medic (\"us\", \"we\", or \"our\") operates the Prevention Seatbelt Medic mobile"),
                       Container(
                         child: Row(
                           children: <Widget>[
