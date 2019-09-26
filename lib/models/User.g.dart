@@ -70,7 +70,7 @@ User _$UserFromJson(Map<String, dynamic> json) {
       isSendingAlertEnabled: json['isSendingAlertEnabled'] as bool,
       isVibrationEnabled: json['isVibrationEnabled'] as bool,
       isImpactDetectionEnabled: json['isImpactDetectionEnabled'] as bool,
-      alertTimer: json['alertTimer'] as String)
+      alertTimer: json['alertTimer'] as int)
     ..id = json['_id'] as String;
 }
 

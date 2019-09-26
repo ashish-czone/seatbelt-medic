@@ -52,7 +52,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("PRIVACY POLICY", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                            child: Text("Privacy Policy", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -63,20 +63,12 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text("Our Privacy Policy", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                      Text("Privacy Policy", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
-                      Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
-                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
-                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
-                          "reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
-                          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt"
-                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
-                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
-                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
-                          "reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
-                          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt"
-                          " mollit anim id est laborum.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Text("Effective date: July 19, 2019"
+                     , style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+                     // Text("" ),
                       Container(
                         child: Row(
                           children: <Widget>[
