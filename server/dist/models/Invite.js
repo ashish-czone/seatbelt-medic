@@ -8,7 +8,7 @@ const InviteSchema = new mongoose_1.default.Schema({
     firstName: String,
     surName: String,
     email: String,
-    phone: Number,
+    mobileNumber: String,
     userId: String,
 }, { timestamps: true, strict: false, toJSON: { virtuals: true } });
 InviteSchema.virtual('user', {

@@ -381,11 +381,13 @@ class _InviteContactState extends State<InviteContact > {
                                       });
                                       Map response = await ContactProvider.invite(invite);
 
+
+
                                       if(response != null){
-                                        if(response["error"] == null){
-                                          //success
+
+                                        if(response["success"] == true){
                                           Fluttertoast.showToast(
-                                              msg: "Successfully saved",
+                                              msg: "You have already invite this person",
                                               toastLength: Toast.LENGTH_SHORT,
                                               gravity: ToastGravity.CENTER,
                                               timeInSecForIos: 1,
@@ -394,23 +396,41 @@ class _InviteContactState extends State<InviteContact > {
                                               fontSize: 16.0
                                           );
                                           this.setState((){
-                                            _requestState = RequestState.SUCCESS;
-                                          });
-                                          Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
-                                        }else{
-                                          Fluttertoast.showToast(
-                                              msg: response["error"],
-                                              toastLength: Toast.LENGTH_SHORT,
-                                              gravity: ToastGravity.CENTER,
-                                              timeInSecForIos: 1,
-                                              backgroundColor: Colors.red,
-                                              textColor: Colors.white,
-                                              fontSize: 16.0
-                                          );
-                                          this.setState((){
                                             _requestState = RequestState.ERROR;
                                           });
+                                        } else {
+                                          if(response["error"] == null){
+                                            //success
+                                            Fluttertoast.showToast(
+                                                msg: "Successfully saved",
+                                                toastLength: Toast.LENGTH_SHORT,
+                                                gravity: ToastGravity.CENTER,
+                                                timeInSecForIos: 1,
+                                                backgroundColor: Colors.green,
+                                                textColor: Colors.white,
+                                                fontSize: 16.0
+                                            );
+                                            this.setState((){
+                                              _requestState = RequestState.SUCCESS;
+                                            });
+                                            Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
+                                          }else{
+                                            Fluttertoast.showToast(
+                                                msg: response["error"],
+                                                toastLength: Toast.LENGTH_SHORT,
+                                                gravity: ToastGravity.CENTER,
+                                                timeInSecForIos: 1,
+                                                backgroundColor: Colors.red,
+                                                textColor: Colors.white,
+                                                fontSize: 16.0
+                                            );
+                                            this.setState((){
+                                              _requestState = RequestState.ERROR;
+                                            });
+                                          }
                                         }
+
+
                                       }else{
                                         this.setState((){
                                           _requestState = RequestState.ERROR;

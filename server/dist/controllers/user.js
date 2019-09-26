@@ -194,8 +194,13 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     let tokens = [];
     let contacts = [];
     invites.map((invite) => {
+        var invite = invite.toJSON();
         contacts.push({
             email: invite.email,
+            firstName: invite.firstName,
+            surName: invite.surName,
+            avatar: invite.contact.avatar,
+            mobileNumber: invite.contact.mobileNumber
         });
         if (invite.contact && invite.contact.devices) {
             for (var i = 0; i < invite.contact.devices.length; i++) {
@@ -239,8 +244,7 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         .then((response) => {
         console.log('Successfully sent message:', response);
         res.json({
-            alert: alert,
-            invites: invites
+            alert: alert
         });
     }).catch((error) => {
         console.log('Error sending message:', error);

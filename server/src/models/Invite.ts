@@ -4,7 +4,7 @@ export type InviteDocument = mongoose.Document & {
     firstName: String;
     surName: String;
     email:String;
-    phone:Number;
+    mobileNumber:String;
     userId: String;
 };
 
@@ -12,7 +12,7 @@ const InviteSchema = new mongoose.Schema({
     firstName: String,
     surName: String,
     email:String,
-    phone:Number,
+    mobileNumber:String,
     userId: String,
 }, { timestamps: true , strict: false, toJSON: { virtuals: true }});
 
