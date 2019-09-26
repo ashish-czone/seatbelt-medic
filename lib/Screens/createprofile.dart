@@ -1814,25 +1814,59 @@ class _CreateprofileState extends State<Createprofile> {
                         Container(
                           child: Column(
                             children: <Widget>[
-                              Container(
-                                margin: EdgeInsets.only(bottom: 10.0),
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 25.0),
-                                child: Downloader(
-                                  title: 'Export PDF',
-                                  platform: Theme.of(context).platform,
+
+                              GestureDetector(
+                                onTap: (){
+                                  buttonClick = "exportpdf";
+                                  if (_formKey.currentState
+                                      .validate()) {
+                                    this.setState(() {
+                                      isFormValid = true;
+                                    });
+                                  } else {
+                                    this.setState(() {
+                                      isFormValid = false;
+                                    });
+                                  }
+                                },
+                                child: Container(
+                                  margin: EdgeInsets.only(bottom: 10.0),
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 25.0),
+                                  child: Downloader(
+                                    title: 'Export PDF',
+                                    platform: Theme.of(context).platform,
+                                  ),
                                 ),
+
+
+//                              buttonClick == ''
+//                                  ? Container(
+//                                child: Text(
+//                                  "*Save your profile information before export",
+//                                  style: TextStyle(
+//                                      fontSize: 14.0,
+//                                      color: Color(0xffe60000)),
+//                                ),
+//                              )
+//                                  : Container(),
+
+
                               ),
-                              buttonClick == ''
+
+                              (buttonClick == 'exportpdf' &&
+                                  isFormValid == false)
                                   ? Container(
                                 child: Text(
-                                  "*Save your profile information before export",
+                                  "*Save your profile information before continuing.",
                                   style: TextStyle(
                                       fontSize: 14.0,
                                       color: Color(0xffe60000)),
                                 ),
                               )
                                   : Container(),
+
+
                             ],
                           ),
                         )
