@@ -81,14 +81,24 @@ class InviteController extends crud_1.Crud {
                 return res.json(errors);
             }
             req.body.status = 'pending';
-            const Invite = new this._model(req.body);
-            try {
-                const inviteResponse = yield Invite.save();
-                this.sendEmail(req, res);
-                res.json({ invite: inviteResponse });
+            const invite = yield this._model.findOne({
+                email: req.body.email,
+                userId: req.user._id
+            })
+                .exec();
+            if (!invite) {
+                try {
+                    const Invite = new this._model(req.body);
+                    const inviteResponse = yield Invite.save();
+                    this.sendEmail(req, res);
+                    res.json({ invite: inviteResponse });
+                }
+                catch (err) {
+                    return res.json({ error: err });
+                }
             }
-            catch (err) {
-                res.json({ error: err });
+            else {
+                return res.json({ success: true });
             }
         }));
         this.router.get("/inviteaccept/:inviteId", (req, res) => {

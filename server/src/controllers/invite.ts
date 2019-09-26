@@ -81,15 +81,24 @@ export default class InviteController extends Crud<InviteDocument>{
         }
 
         req.body.status = 'pending';
-        const Invite = new this._model(req.body);
+        const invite = await this._model.findOne({
+            email: req.body.email,
+            userId: req.user._id
+        })
+        .exec()
 
+        if(!invite){
             try{
+                const Invite = new this._model(req.body);
                 const inviteResponse = await Invite.save();
                 this.sendEmail(req, res);
                 res.json({invite: inviteResponse});
             } catch(err) {
-                res.json({error: err});
-            }    
+               return res.json({error: err});
+            }
+        }else {
+            return res.json({success: true})
+        }
         });
 
         this.router.get("/inviteaccept/:inviteId", (req: Request, res: Response) => {
