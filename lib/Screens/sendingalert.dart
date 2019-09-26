@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'alertsent.dart';
 import 'alertcancelled.dart';
-
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 
 class SendingAlert extends StatefulWidget {
@@ -12,7 +12,7 @@ class SendingAlert extends StatefulWidget {
 
 class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMixin{
 
-  int counter = 5;
+  int counter;
 
   Timer timer;
 
@@ -22,6 +22,7 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
   void initState() {
     // TODO: implement initState
     super.initState();
+    counter = authBloc.user.alertTimer;
     _controller = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
