@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'alertsent.dart';
 import 'alertcancelled.dart';
+import 'alertSending.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 
 
@@ -22,7 +23,7 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
   void initState() {
     // TODO: implement initState
     super.initState();
-    counter = authBloc.user.alertTimer;
+    counter = authBloc.user.alertTimer != null? authBloc.user.alertTimer: 5;
     _controller = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
@@ -37,7 +38,7 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
     timer = Timer.periodic(Duration(seconds: 1), (timer){
       if(counter <= 1){
         timer.cancel();
-        Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent()));
+        Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSending()));
       }else{
         setState(() {
           counter--;

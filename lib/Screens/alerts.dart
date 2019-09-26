@@ -5,6 +5,7 @@ import 'package:alert_app/models/Alert.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/resources/AlertProvider.dart';
 import 'package:intl/intl.dart';
+import 'package:alert_app/Screens/alertsent.dart';
 
 
 class Alerts extends StatefulWidget {
@@ -93,7 +94,7 @@ class _AlertsState extends State<Alerts > {
                                           children: alertsReceived.map((Alert alert) {
                                             return GestureDetector(
                                               onTap: (){
-                                                Navigator.push(context, MaterialPageRoute(builder: (context) => AlertShare(alert: alert,)));
+                                                Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
                                               },
                                               child: Container(
                                                 margin: EdgeInsets.only(bottom: 20.0),
@@ -119,7 +120,10 @@ class _AlertsState extends State<Alerts > {
                                                               Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b), fontWeight: FontWeight.bold),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                              Text("25 Daisy Avenue, Parktown North, Johannesburg, South Africa",
+
+//                                                      25 Daisy Avenue, Parktown North, Johannesburg, South Africa
+
+                                                              Text("location lat: "+alert.location['lat']+" and long: "+alert.location["long"],
                                                                 style: TextStyle(fontSize: 16.0, color: Color(0x99000000)),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
                                                               Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
@@ -158,40 +162,118 @@ class _AlertsState extends State<Alerts > {
                         height: 1.0,
                       ),
                       Container(
-                        padding: EdgeInsets.all(25.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Container(
-                              width: 75.0,
-                              height: 75.0,
-                              padding: EdgeInsets.all(15.0),
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Colors.black
-                              ),
-                              child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
-                            ),
-                            Expanded(
-                                child: Container(
-                                  padding: EdgeInsets.only(left: 20.0),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Text("Activated Wednesday 15 June 2019 at 23:52",
-                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
-                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                      Text("25 Main Road, Pauls Pub, Johannesburg, South Africa",
-                                        style: TextStyle(fontSize: 16.0, color: Color(0xff848484)),),
-                                      Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
-                                      Text("3 Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
-                                    ],
-                                  ),
-                                )
-                            ),
-                          ],
-                        ),
+                          padding: EdgeInsets.only(left: 25.0, right: 25.0, top: 25.0),
+                          child:  FutureBuilder<Map<String, dynamic>>(
+                              future: AlertProvider.getAlertsHistory(),
+                              builder: (BuildContext context,
+                                  AsyncSnapshot<Map<String, dynamic>> snapshot) {
+                                switch (snapshot.connectionState) {
+                                  case ConnectionState.none:
+                                    return new Text('Input a URL to start');
+                                  case ConnectionState.waiting:
+                                    return new Center(child: new CircularProgressIndicator());
+                                  case ConnectionState.active:
+                                    return new Text('');
+                                  case ConnectionState.done:
+                                    if (snapshot.hasError) {
+                                      return new Text(
+                                        '${snapshot.error}',
+                                        style: TextStyle(color: Colors.red),
+                                      );
+                                    } else {
+                                      if(snapshot.hasData){
+                                        if(snapshot.data["data"] == null){
+                                          return Container();
+                                        }
+                                        List<Alert> alertsReceived = (snapshot.data["data"] as List).map((item){
+                                          return Alert.fromJson(item);
+                                        }).toList();
+                                        return Column(
+                                          children: alertsReceived.map((Alert alert) {
+                                            return GestureDetector(
+                                              onTap: (){
+//                                                Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                              },
+                                              child: Container(
+                                                margin: EdgeInsets.only(bottom: 20.0),
+                                                child: Row(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: <Widget>[
+                                                    Container(
+                                                      width: 75.0,
+                                                      height: 75.0,
+                                                      padding: EdgeInsets.all(15.0),
+                                                      decoration: BoxDecoration(
+                                                          shape: BoxShape.circle,
+                                                          color: Colors.black
+                                                      ),
+                                                      child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
+                                                    ),
+                                                    Expanded(
+                                                        child: Container(
+                                                          padding: EdgeInsets.only(left: 20.0),
+                                                          child: Column(
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                            children: <Widget>[
+                                                          Text("Activated"+DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
+                                                              Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                              Text("location lat: "+alert.location['lat']+" and long: "+alert.location["long"],
+                                                                style: TextStyle(fontSize: 16.0, color: Color(0xff848484)),),
+                                                              Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
+                                                              Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
+                                                            ],
+                                                          ),
+                                                        )
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            );
+                                          }).toList(),);
+                                      }
+
+                                    }
+                                }
+                                return Container();
+                              })
+
                       ),
+//                      Container(
+//                        padding: EdgeInsets.all(25.0),
+//                        child: Row(
+//                          crossAxisAlignment: CrossAxisAlignment.start,
+//                          children: <Widget>[
+//                            Container(
+//                              width: 75.0,
+//                              height: 75.0,
+//                              padding: EdgeInsets.all(15.0),
+//                              decoration: BoxDecoration(
+//                                  shape: BoxShape.circle,
+//                                  color: Colors.black
+//                              ),
+//                              child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
+//                            ),
+//                            Expanded(
+//                                child: Container(
+//                                  padding: EdgeInsets.only(left: 20.0),
+//                                  child: Column(
+//                                    crossAxisAlignment: CrossAxisAlignment.start,
+//                                    children: <Widget>[
+//                                      Text("Activated Wednesday 15 June 2019 at 23:52",
+//                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
+//                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+//                                      Text("25 Main Road, Pauls Pub, Johannesburg, South Africa",
+//                                        style: TextStyle(fontSize: 16.0, color: Color(0xff848484)),),
+//                                      Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
+//                                      Text("3 Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
+//                                    ],
+//                                  ),
+//                                )
+//                            ),
+//                          ],
+//                        ),
+//                      ),
                     ],
                   ),
                 ),

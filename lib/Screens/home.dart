@@ -109,6 +109,9 @@ class _HomeState extends State<Home> {
                             Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
                           } else if (response["contacts"] < 1) {
                             Fluttertoast.showToast(msg: 'You have no emergency contacts');
+                            this.setState(() {
+                              _requestState = RequestState.ERROR;
+                            });
                           }
                           else {
                             this.setState(() {
