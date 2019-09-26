@@ -839,6 +839,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 12,
                                               keyboardType:
                                                   TextInputType.number,
                                               validator: (value) {
@@ -865,6 +866,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                  counterText: ""
                                               ),
                                             ),
                                           ),

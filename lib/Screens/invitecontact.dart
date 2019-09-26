@@ -55,6 +55,11 @@ class _InviteContactState extends State<InviteContact > {
       return null;
   }
 
+  final surName = FocusNode();
+  final email = FocusNode();
+  final phone = FocusNode();
+  final mobile = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -135,6 +140,13 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        autofocus: true,
+                                        textCapitalization: TextCapitalization.words,
+                                        textInputAction: TextInputAction.next,
+                                        maxLength: 35,
+                                        onFieldSubmitted: (v){
+                                          FocusScope.of(context).requestFocus(surName);
+                                        },
                                         controller: _firstNameController,
                                         validator: (value) {
                                           if (value == "") {
@@ -154,6 +166,7 @@ class _InviteContactState extends State<InviteContact > {
                                             borderRadius: BorderRadius.all(Radius.circular(4.0),
                                             ),
                                           ),
+                                          counterText: ""
                                         ),
                                       ),
                                     ),
@@ -177,6 +190,13 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        textCapitalization: TextCapitalization.words,
+                                        textInputAction: TextInputAction.next,
+                                        maxLength: 35,
+                                        onFieldSubmitted: (v){
+                                          FocusScope.of(context).requestFocus(email);
+                                        },
+                                        focusNode: surName,
                                         controller: _surNameController,
                                         validator: (value) {
                                           if (value == "") {
@@ -197,6 +217,7 @@ class _InviteContactState extends State<InviteContact > {
                                             borderRadius: BorderRadius.all(Radius.circular(4.0),
                                             ),
                                           ),
+                                          counterText: ""
                                         ),
                                       ),
                                     ),
@@ -220,6 +241,11 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        textInputAction: TextInputAction.next,
+                                        onFieldSubmitted: (v){
+                                          FocusScope.of(context).requestFocus(phone);
+                                        },
+                                        focusNode: email,
                                         keyboardType: TextInputType.emailAddress,
                                         validator: validateEmail,
                                         controller: _emailController,
@@ -259,6 +285,9 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        maxLength: 10,
+                                        textInputAction: TextInputAction.next,
+                                        focusNode: phone,
                                         keyboardType: TextInputType.phone,
                                         controller: _mobileNumberController,
                                         decoration: InputDecoration(
@@ -274,6 +303,7 @@ class _InviteContactState extends State<InviteContact > {
                                             borderRadius: BorderRadius.all(Radius.circular(4.0),
                                             ),
                                           ),
+                                          counterText: ""
                                         ),
                                       ),
                                     ),
