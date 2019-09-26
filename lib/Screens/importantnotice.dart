@@ -52,7 +52,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                 children: <Widget>[
                   Text(
                     "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                        "case of a emergency. We can not be held laible for any deaths to occur.",
+                        "case of a emergency. We can not be held liable for any deaths to occur.",
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 18.0, color: Colors.white),
                   ),
