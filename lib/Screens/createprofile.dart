@@ -1393,6 +1393,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 20,
                                               keyboardType: TextInputType.number,
                                               controller:
                                                   _medicalAidNumberController,
@@ -1411,6 +1412,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
+
                                               ),
                                             ),
                                           ),
