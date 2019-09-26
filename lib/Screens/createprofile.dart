@@ -229,6 +229,12 @@ class _CreateprofileState extends State<Createprofile> {
     };
   }
 
+
+  final surName = FocusNode();
+  final email = FocusNode();
+  final phone = FocusNode();
+  final dob = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -348,12 +354,18 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              autofocus: true,
+                                              textCapitalization: TextCapitalization.words,
+                                              textInputAction: TextInputAction.next,
                                               maxLength: 35,
                                               validator: (value) {
                                                 if (value == "") {
                                                   return "Please enter First Name";
                                                 }
                                                 return null;
+                                              },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(surName);
                                               },
                                               controller: _firstNameController,
                                               decoration: InputDecoration(
@@ -397,6 +409,8 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textInputAction: TextInputAction.next,
+                                              textCapitalization: TextCapitalization.words,
                                               maxLength: 35,
                                               validator: (value) {
                                                 if (value == "") {
@@ -404,6 +418,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(email);
+                                              },
+                                              focusNode: surName,
                                               controller: _surNameController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -446,6 +464,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textInputAction: TextInputAction.next,
                                               keyboardType:
                                                   TextInputType.emailAddress,
                                               validator: (value) {
@@ -454,6 +473,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(phone);
+                                              },
+                                              focusNode: email,
                                               controller: _emailController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -495,6 +518,8 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 10,
+                                              textInputAction: TextInputAction.next,
                                               keyboardType: TextInputType.phone,
                                               validator: (value) {
                                                 if (value == "") {
@@ -502,6 +527,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(dob);
+                                              },
+                                              focusNode: phone,
                                               controller:
                                                   _mobileNumberController,
                                               decoration: InputDecoration(
@@ -519,6 +548,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
                                               ),
                                             ),
                                           ),
@@ -745,6 +775,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: DateTimeField(
+                                              focusNode: dob,
                                               initialValue: user.dob,
                                               validator: (date) => date == null
                                                   ? 'Please enter Date of Birth'
