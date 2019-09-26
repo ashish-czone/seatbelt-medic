@@ -1889,7 +1889,6 @@ class _CreateprofileState extends State<Createprofile> {
                                                           "Sur Name: ${authBloc.user.surName}\n"
                                                           "Email: ${authBloc.user.email}\n"
                                                           "Mobile Number: ${authBloc.user.mobileNumber}\n"
-                                                          "Image: ${Config.apiUrl + user.avatar}\n"
                                                           "Date of Birth: ${authBloc.user.dob}\n"
                                                           "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
                                                           "Gender: ${authBloc.user.gender}\n"

@@ -347,6 +347,104 @@ class _AlertsState extends State<Alerts > {
                                     ],
                                   ),
                                 ),
+                                Container(
+                                  margin: EdgeInsets.only(top: 20.0),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Container(
+                                        width: 75.0,
+                                        height: 75.0,
+                                        padding: EdgeInsets.all(15.0),
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: Colors.red
+                                        ),
+                                        child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
+                                      ),
+                                      Expanded(
+                                        child: Container(
+                                          padding: EdgeInsets.only(left: 20.0),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: <Widget>[
+                                              Row(
+                                                children: <Widget>[
+                                                  Text("Hannes Roos",
+                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  Text(" cancelled alert",
+                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Text("20 June 2019 at 17:37",
+                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                ),
+                                              ),
+                                              Text("25 Daisy Avenue, Parktown Area, Hamilton",
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  margin: EdgeInsets.only(top: 20.0),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Container(
+                                        width: 75.0,
+                                        height: 75.0,
+                                        padding: EdgeInsets.all(15.0),
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: Colors.red
+                                        ),
+                                        child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
+                                      ),
+                                      Expanded(
+                                        child: Container(
+                                          padding: EdgeInsets.only(left: 20.0),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: <Widget>[
+                                              Row(
+                                                children: <Widget>[
+                                                  Text("Hannes Roos",
+                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  Text(" cancelled alert",
+                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Text("20 June 2019 at 17:37",
+                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                ),
+                                              ),
+                                              Text("25 Daisy Avenue, Parktown Area, Hamilton",
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ],
                             ),
                           )

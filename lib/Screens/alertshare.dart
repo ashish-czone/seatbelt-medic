@@ -427,7 +427,6 @@ class _AlertShareState extends State<AlertShare> {
                         child: RawMaterialButton(
                           onPressed: () {
                             Share.share(
-                                "Image: ${Config.apiUrl+widget.alert.user.avatar}\n"
                                     "First Name: ${widget.alert.user.firstName}\n"
                                     "Sur Name: ${widget.alert.user.surName}\n"
                                     "Gender: ${widget.alert.user.gender}\n"
