@@ -348,6 +348,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 35,
                                               validator: (value) {
                                                 if (value == "") {
                                                   return "Please enter First Name";
@@ -370,6 +371,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
                                               ),
                                             ),
                                           ),
@@ -395,6 +397,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 35,
                                               validator: (value) {
                                                 if (value == "") {
                                                   return "Please enter Surname";
@@ -417,6 +420,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
                                               ),
                                             ),
                                           ),
@@ -565,57 +569,55 @@ class _CreateprofileState extends State<Createprofile> {
                               Container(
                                 width: MediaQuery.of(context).size.width / 2,
                                 child: Center(
-                                  child: Container(
-                                    width: 150.0,
-                                    height: 150.0,
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                        stops: [0.41, 0.98],
-                                        colors: [
-                                          Color(0xffe60000),
-                                          Color(0xffae2525),
-                                        ],
-                                      ),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: ClipOval(
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          getImage();
-                                        },
-                                        child: _image == null
-                                            ? user.avatar != null
+                                  child: GestureDetector(
+                                        onTap: (){getImage();},
+                                      child: Container(
+                                        width: 150.0,
+                                        height: 150.0,
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.topCenter,
+                                            end: Alignment.bottomCenter,
+                                            stops: [0.41, 0.98],
+                                            colors: [
+                                              Color(0xffe60000),
+                                              Color(0xffae2525),
+                                            ],
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: ClipOval(
+                                            child: _image == null
+                                                ? user.avatar != null
                                                 ? Image.network(
-                                                    Config.apiUrl + user.avatar)
+                                                Config.apiUrl + user.avatar)
                                                 : Column(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: <Widget>[
-                                                      Icon(Icons.add,
-                                                          color: Colors.white,
-                                                          size: 30.0),
-                                                      Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  vertical:
-                                                                      4.0)),
-                                                      Text(
-                                                        "Add Image",
-                                                        style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 18.0),
-                                                      ),
-                                                    ],
-                                                  )
-                                            : Image.file(
-                                                _image,
-                                                fit: BoxFit.cover,
-                                              ),
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: <Widget>[
+                                                Icon(Icons.add,
+                                                    color: Colors.white,
+                                                    size: 30.0),
+                                                Padding(
+                                                    padding: EdgeInsets
+                                                        .symmetric(
+                                                        vertical:
+                                                        4.0)),
+                                                Text(
+                                                  "Add Image",
+                                                  style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 18.0),
+                                                ),
+                                              ],
+                                            )
+                                                : Image.file(
+                                              _image,
+                                              fit: BoxFit.cover,
+                                            )
+                                        ),
                                       ),
-                                    ),
                                   ),
                                 ),
                               ),
