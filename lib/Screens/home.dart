@@ -95,7 +95,8 @@ class _HomeState extends State<Home> {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       GestureDetector(
-                        onLongPress: ()async{
+                        onLongPress:()async{
+                          checkPermission();
 
                           this.setState((){
                             _requestState = RequestState.WAITING;
@@ -108,6 +109,9 @@ class _HomeState extends State<Home> {
                             Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
                           } else if (response["contacts"] < 1) {
                             Fluttertoast.showToast(msg: 'You have no emergency contacts');
+                            this.setState(() {
+                              _requestState = RequestState.ERROR;
+                            });
                           }
                           else {
                             this.setState(() {

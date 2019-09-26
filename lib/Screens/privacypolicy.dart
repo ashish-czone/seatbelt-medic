@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'package:alert_app/models/User.dart';
+
 
 class PrivacyPolicy extends StatefulWidget {
   @override
@@ -9,6 +12,16 @@ class PrivacyPolicy extends StatefulWidget {
 class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
   bool _value1 = true;
+
+  User user;
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    this.user = authBloc.user;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,13 +87,15 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                                   fontWeight: FontWeight.bold),),
                             Checkbox(
                                 activeColor: Color(0xffd30000),
-                                value: _value1,
-                                onChanged: (bool value) {setState(() => _value1 = value);}
+                                value: true,
+                                onChanged: (value){
+
+                                },
                                 )
                           ],
                         ),
                       ),
-                      Text("12-07-2019", style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                      Text(user.termsAccepted.toString(), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
                     ],
                   ),
                 ),

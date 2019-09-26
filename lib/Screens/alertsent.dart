@@ -108,8 +108,6 @@ class _AlertSentState extends State<AlertSent > {
                         children: <Widget>[
                           Container(
                               padding: EdgeInsets.all(25.0),
-
-//                              child: this.alertId = widget.alertId,
                               child: Column(
                                 children: widget.alert.contacts.map((contact){
                                   return Row(
@@ -137,67 +135,6 @@ class _AlertSentState extends State<AlertSent > {
                                   );
                                 }).toList(),
                               )
-
-//                              child:  FutureBuilder<Map>(
-//                                  future: future,
-//                                  builder: (BuildContext context,
-//                                      AsyncSnapshot<Map> snapshot) {
-//                                    switch (snapshot.connectionState) {
-//                                      case ConnectionState.none:
-//                                        return new Text('Input a URL to start');
-//                                      case ConnectionState.waiting:
-//                                        return new Center(child: new CircularProgressIndicator());
-//                                      case ConnectionState.active:
-//                                        return new Text('');
-//                                      case ConnectionState.done:
-//                                        if (snapshot.hasError) {
-//                                          return new Text(
-//                                            '${snapshot.error}',
-//                                            style: TextStyle(color: Colors.red),
-//                                          );
-//                                        } else {
-//                                          if(snapshot.hasData){
-//                                            if(snapshot.data["error"] != null){
-//                                              Fluttertoast.showToast(msg: "Sending failed");
-//                                              return Container();
-//                                            }
-//                                            this.alertId = snapshot.data["alert"]["_id"];
-//                                            List<Invite> invitesReceived = (snapshot.data["invites"] as List).map((item){
-//                                              return Invite.fromJson(item);
-//                                            }).toList();
-//                                            return Column(
-//                                              children: invitesReceived.map((Invite invite) {
-//                                                return Row(
-//                                                  mainAxisAlignment: MainAxisAlignment.center,
-//                                                  children: <Widget>[
-//                                                    Avatar(url: invite.contact?.avatar,),
-//                                                    Container(
-//                                                      width:MediaQuery.of(context).size.width*0.5 ,
-//                                                      padding: EdgeInsets.only(left: 20.0),
-//                                                      child: Column(
-//                                                        crossAxisAlignment: CrossAxisAlignment.start,
-//                                                        children: <Widget>[
-//                                                          Text(invite.firstName+' '+invite.surName,
-//                                                            style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
-//                                                          Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-//                                                          Text(invite.mobileNumber,
-//                                                            style: TextStyle(fontSize: 14.0, color: Colors.white),),
-//                                                          Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-//                                                          Text(invite.email,
-//                                                            style: TextStyle(fontSize: 14.0, color: Colors.white),),
-//                                                        ],
-//                                                      ),
-//                                                    ),
-//                                                  ],
-//                                                );
-//                                              }).toList(),);
-//                                          }
-//                                        }
-//                                    }
-//                                    return Container();
-//                                  })
-
-
                           ),
                         ],
                       ),
