@@ -353,16 +353,19 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
         return;
     }
 
-    var existingUser = await User.findOne({
-        email: req.body.email,
-        _id: {
-            $ne: req.user
+    if(req.body.email){
+        var existingUser = await User.findOne({
+            email: req.body.email,
+            _id: {
+                $ne: req.user
+            }
+        });
+        if (existingUser) {
+            res.json({ error: "Account with that email already exists." });
+            return;
         }
-    });
-    if (existingUser) {
-        res.json({ error: "Account with that email already exists." });
-        return;
     }
+    
 
     if(req.body.avatar){
         var img = req.body.avatar;
@@ -381,7 +384,7 @@ export const postUpdateProfile = async(req: Request, res: Response, next: NextFu
         });
     }
     
-    User.findByIdAndUpdate(req.user._id, req.body, (err, user: UserDocument) => {
+    User.findByIdAndUpdate(req.user._id, req.body, {new: true}, (err, user: UserDocument) => {
         if(err){
             res.json({error: err});
         }else{
