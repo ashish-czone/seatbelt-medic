@@ -486,7 +486,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
-                                              autofocus: true,
+                                              autofocus: widget.isEditMode == false ? true : false,
                                               textCapitalization: TextCapitalization.words,
                                               textInputAction: TextInputAction.next,
                                               maxLength: 35,
