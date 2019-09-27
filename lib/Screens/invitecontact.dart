@@ -92,7 +92,7 @@ class _InviteContactState extends State<InviteContact > {
                         Expanded(
                             child: Container(
                               padding: EdgeInsets.all(10.0),
-                              child: Text("INVITE CONTACTvkuygv", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                              child: Text("INVITE CONTACT", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                             )
                         ),
                       ],
@@ -290,6 +290,12 @@ class _InviteContactState extends State<InviteContact > {
                                         focusNode: phone,
                                         keyboardType: TextInputType.phone,
                                         controller: _mobileNumberController,
+                                        validator: (value) {
+                                          if (value == "") {
+                                            return "Please enter Mobile Number";
+                                          }
+                                          return null;
+                                        },
                                         decoration: InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xfff6f6f6),
