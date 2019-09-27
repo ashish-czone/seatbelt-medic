@@ -11,6 +11,9 @@ class TermsNConditions extends StatefulWidget {
 
 class _TermsNConditionsState extends State<TermsNConditions > {
 
+
+  final f = new DateFormat('dd-MM-yyyy');
+
   bool _value1 = true;
 
   User user;
@@ -81,9 +84,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Accounts", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Accounts", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("---------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("---------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -96,9 +99,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Links To Other Web Sites", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Links To Other Web Sites", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("--------------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -110,9 +113,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Termination", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("----------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("----------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -126,9 +129,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Governing Law", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Governing Law", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("----------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("----------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -143,9 +146,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Changes", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Changes", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("--------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -159,9 +162,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Contact Us: info@seatbeltmedic.com", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Contact Us: info@seatbeltmedic.com", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("--------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -176,11 +179,11 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("EULA", style: TextStyle(fontSize: 22.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("EULA", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("End-User License Agreement (\"Agreement\")", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("End-User License Agreement (\"Agreement\")", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("===============", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("===============", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -193,9 +196,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("License", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("License", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -209,9 +212,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Third-Party Services", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Third-Party Services", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -227,9 +230,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Term and Termination", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Term and Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("------------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("------------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -243,9 +246,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Amendments to this Agreement", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Amendments to this Agreement", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("------------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("------------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -259,9 +262,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Governing Law", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Governing Law", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("----------", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("----------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -275,22 +278,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Contact Information ", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Contact Information ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("----------\n\nIf you have any questions about this Agreement, please contact us.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Entire Agreement", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("----------\n\nThe Agreement constitutes the entire agreement between you and Prevention Seatbelt Medic regarding your use of the Application and supersedes all prior and contemporaneous written or oral agreements between you and Prevention Seatbelt Medic.\n\nYou may be subject to additional terms and conditions that apply when you use or purchase other Prevention Seatbelt Medic's services, which Prevention Seatbelt Medic will provide to you at the time of such use or purchase.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("----------\n\nIf you have any questions about this Agreement, please contact us.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -301,56 +291,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Terms of Service", style: TextStyle(fontSize: 22.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Entire Agreement", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("Terms of Service (\"Terms\")", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("===============\n\nLast updated: July 19, 2019\n\nPlease read these Terms of Service (\"Terms\", \"Terms of Service\") carefully before using the https://seatbeltmedic.com website or the Application, (the \"Service\") developed by Prevention Seatbelt Medic (\"us\", \"we\", or \"our\").\n\nYour access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.\n\nBy accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Accounts", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.\n\nYou are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.\n\nYou agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Links To Other Web Sites", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("------------------\n\nOur Service may contain links to third-party web sites or services that are not owned or controlled by Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Prevention Seatbelt Medic shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise you to read the terms and conditions and privacy policies of any third-party web sites or services that you visit.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Termination", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("------------\n\nWe may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\n All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.\n\nWe may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nUpon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Governing Law", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("------------\n\nThese Terms shall be governed and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.\n\nOur failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("----------\n\nThe Agreement constitutes the entire agreement between you and Prevention Seatbelt Medic regarding your use of the Application and supersedes all prior and contemporaneous written or oral agreements between you and Prevention Seatbelt Medic.\n\nYou may be subject to additional terms and conditions that apply when you use or purchase other Prevention Seatbelt Medic's services, which Prevention Seatbelt Medic will provide to you at the time of such use or purchase.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -361,9 +304,22 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Changes", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Terms of Service", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------\n\nWe reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service. ", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Terms of Service (\"Terms\")", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("===============\n\nLast updated: July 19, 2019\n\nPlease read these Terms of Service (\"Terms\", \"Terms of Service\") carefully before using the https://seatbeltmedic.com website or the Application, (the \"Service\") developed by Prevention Seatbelt Medic (\"us\", \"we\", or \"our\").\n\nYour access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.\n\nBy accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("Accounts", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.\n\nYou are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.\n\nYou agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -373,64 +329,31 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Contact Us", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Links To Other Web Sites", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------\n\nIf you have any questions about these Terms, please contact us.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Terms of Use", style: TextStyle(fontSize: 22.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("Terms of Use (\"Terms\")  ", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("====================", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("------------------\n\nOur Service may contain links to third-party web sites or services that are not owned or controlled by Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Prevention Seatbelt Medic shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise you to read the terms and conditions and privacy policies of any third-party web sites or services that you visit.",style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("Last updated: July 19, 2019\n\nPlease read these Terms of Use (\"Terms\", \"Terms of Use\") carefully before using the https://seatbeltmedic.com website or the Application (the \"Service\") developed by Prevention Seatbelt Medic (\"us\", \"we\", or \"our\").\n\nYour access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.\n\nBy accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Accounts", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------\n\nWhen you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.\n\nYou are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.\n\nYou agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("------------\n\nWe may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\n All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.\n\nWe may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nUpon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-
-
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Links To Other Web Sites ", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Governing Law", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("-------------\n\nOur Service may contain links to third-party web sites or services that are not owned or controlled by Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Prevention Seatbelt Medic shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise you to read the terms and conditions and privacy policiesof any third-party web sites or services that you visit.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Termination", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("--------\n\nWe may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nUpon termination, your right to use the Service will immediately cease. If youwish to terminate your account, you may simply discontinue using the Service.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("------------\n\nThese Terms shall be governed and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.\n\nOur failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -441,9 +364,51 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Governing Law ", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Changes", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------\n\nThese Terms shall be governed and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.\n\nOur failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("--------\n\nWe reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service. ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("Contact Us", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("--------\n\nIf you have any questions about these Terms, please contact us.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("Terms of Use", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("Terms of Use (\"Terms\")  ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("====================", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+                      Text("Last updated: July 19, 2019\n\nPlease read these Terms of Use (\"Terms\", \"Terms of Use\") carefully before using the https://seatbeltmedic.com website or the Application (the \"Service\") developed by Prevention Seatbelt Medic (\"us\", \"we\", or \"our\").\n\nYour access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.\n\nBy accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("Accounts", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("--------\n\nWhen you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.\n\nYou are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.\n\nYou agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -454,9 +419,47 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Changes", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Links To Other Web Sites ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------\n\nWe reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("-------------\n\nOur Service may contain links to third-party web sites or services that are not owned or controlled by Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Prevention Seatbelt Medic shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise you to read the terms and conditions and privacy policiesof any third-party web sites or services that you visit.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("--------\n\nWe may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nUpon termination, your right to use the Service will immediately cease. If youwish to terminate your account, you may simply discontinue using the Service.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("Governing Law ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("--------\n\nThese Terms shall be governed and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.\n\nOur failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("Changes", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("--------\n\nWe reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -465,9 +468,9 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Contact Us", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("Contact Us", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("--------\n\nIf you have any questions about these Terms, please contact us.",style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                          Text("--------\n\nIf you have any questions about these Terms, please contact us.",style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -476,7 +479,7 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Container(
                         child: Row(
                           children: <Widget>[
-                            Text("Agreed", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                            Text("Agreed", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                             Checkbox(
                                 activeColor: Color(0xffd30000),
                               value: true,
@@ -487,7 +490,7 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                           ],
                         ),
                       ),
-                      Text(DateFormat.yMMMd().format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                      Text(f.format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
                     ],
                   ),
                 ),
