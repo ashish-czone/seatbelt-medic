@@ -27,6 +27,12 @@ export type UserDocument = mongoose.Document & {
         picture: string;
     };
 
+    alertTimer: {type: Number, default:5},
+    isReceivingAlertEnabled: {type: Boolean, default: true},
+    isSendingAlertEnabled: {type: Boolean, default:true},
+    isImpactDetectionEnabled: {type: Boolean, default:5},
+    isVibrationEnabled: {type:Boolean, default: true}
+
     comparePassword: comparePasswordFunction;
     gravatar: (size: number) => string;
 };
@@ -51,6 +57,11 @@ const userSchema = new mongoose.Schema({
     ],
     passwordResetToken: String,
     passwordResetExpires: Date,
+    alertTimer: {type: Number, default:5},
+    isReceivingAlertEnabled: {type: Boolean, default: true},
+    isSendingAlertEnabled: {type: Boolean, default:true},
+    isImpactDetectionEnabled: {type: Boolean, default:5},
+    isVibrationEnabled: {type:Boolean, default: true}
     
 }, { timestamps: true, strict: false});
 
