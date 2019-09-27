@@ -12,10 +12,11 @@ class SocialAccount{
 
   String accountId;
   String token;
+  String secret;
   DateTime expiry;
   String type;
 
-  SocialAccount({this.accountId, this.token, this.expiry, this.type});
+  SocialAccount({this.accountId, this.token, this.secret, this.expiry, this.type});
 
   /// A necessary factory constructor for creating a new User instance
   /// from a map. Pass the map to the generated `_$UserFromJson()` constructor.
