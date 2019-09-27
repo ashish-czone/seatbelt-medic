@@ -216,7 +216,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: RawMaterialButton(
                           onPressed: () {
                             Clipboard.setData(new ClipboardData(text:
-                                "Name: ${widget.user.firstName}\n"
+                               "Firstname: ${widget.user.firstName}\n"
                                 "Surname: ${widget.user.surName}\n"
                                 "Age: ${getAge(widget.user.dob)}\n"
                                 "Gender: ${widget.user.gender}\n"
@@ -225,7 +225,7 @@ class _ViewContactState extends State<ViewContact > {
                                 "Id No: ${widget.user.identityNumber}\n"
                                 "Medical Aid: ${widget.user.medicalAidName}\n"
                                 "Medical Aid No: ${widget.user.identityNumber}\n"
-                                "Allergies: ${widget.user.allergies }\n"
+                                "Allergies: ${widget.user.allergies}\n"
                                 "Medical Condition: ${widget.user.medicalConditions}\n"
                                 "Medicine: ${widget.user.medications}\n"
 

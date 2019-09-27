@@ -314,7 +314,6 @@ class _AlertsState extends State<Alerts > {
                                   ),
                                 ),
                                 Container(
-                                    padding: EdgeInsets.only(left: 25.0, right: 25.0, top: 25.0),
                                     child:  FutureBuilder<Map<String, dynamic>>(
                                         future: ContactProvider.incomingAlerts(),
                                         builder: (BuildContext context,
@@ -340,63 +339,66 @@ class _AlertsState extends State<Alerts > {
                                                   List<Alert> alertsReceived = (snapshot.data["data"] as List).map((item){
                                                     return Alert.fromJson(item);
                                                   }).toList();
-                                                  return Column(
-                                                    children: alertsReceived.map((Alert alert) {
-                                                      return GestureDetector(
-                                                        onTap: (){
-                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
-                                                        },
-                                                        child: Container(
-                                                          margin: EdgeInsets.only(bottom: 20.0),
-                                                          child: Row(
-                                                            children: <Widget>[
-                                                              Container(
-                                                                width: 75.0,
-                                                                height: 75.0,
-                                                                padding: EdgeInsets.all(15.0),
-                                                                decoration: BoxDecoration(
-                                                                    shape: BoxShape.circle,
-                                                                    color: Colors.red
-                                                                ),
-                                                                child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
-                                                              ),
-                                                              Expanded(
-                                                                child: Container(
-                                                                  padding: EdgeInsets.only(left: 20.0),
-                                                                  child: Column(
-                                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                                    children: <Widget>[
-                                                                      Row(
+                                                  return Container(
+                                                    margin: EdgeInsets.only(top: 20.0),
+                                                    child: Column(
+                                                      children: alertsReceived.map((Alert alert) {
+                                                        return GestureDetector(
+                                                          onTap: (){
+                                                            Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                          },
+                                                          child: Container(
+                                                              margin: EdgeInsets.only(bottom: 20.0),
+                                                              child: Row(
+                                                                children: <Widget>[
+                                                                  Container(
+                                                                    width: 75.0,
+                                                                    height: 75.0,
+                                                                    padding: EdgeInsets.all(15.0),
+                                                                    decoration: BoxDecoration(
+                                                                        shape: BoxShape.circle,
+                                                                        color: Colors.red
+                                                                    ),
+                                                                    child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
+                                                                  ),
+                                                                  Expanded(
+                                                                    child: Container(
+                                                                      padding: EdgeInsets.only(left: 20.0),
+                                                                      child: Column(
+                                                                        crossAxisAlignment: CrossAxisAlignment.start,
                                                                         children: <Widget>[
-                                                                          Text(alert.user.firstName+" "+alert.user.surName,
-                                                                            style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
-                                                                            ),
+                                                                          Row(
+                                                                            children: <Widget>[
+                                                                              Text(alert.user.firstName+" "+alert.user.surName,
+                                                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
+                                                                                ),
+                                                                              ),
+                                                                              Text(" cancelled alert",
+                                                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                                                ),
+                                                                              ),
+                                                                            ],
                                                                           ),
-                                                                          Text(" cancelled alert",
+                                                                          Text(DateFormat.yMEd().add_jms().format(alert.createdAt),
                                                                             style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
                                                                             ),
                                                                           ),
+                                                                          Text("Latitude: "+alert.location['lat']+" and Longitude: "+alert.location["long"],
+                                                                            maxLines: 1,
+                                                                            overflow: TextOverflow.ellipsis,
+                                                                            style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                                            ),
+                                                                          )
                                                                         ],
                                                                       ),
-                                                                      Text(DateFormat.yMEd().add_jms().format(alert.createdAt),
-                                                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                                        ),
-                                                                      ),
-                                                                      Text("Latitude: "+alert.location['lat']+" and Longitude: "+alert.location["long"],
-                                                                        maxLines: 1,
-                                                                        overflow: TextOverflow.ellipsis,
-                                                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                                        ),
-                                                                      )
-                                                                    ],
+                                                                    ),
                                                                   ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          )
-                                                        ),
-                                                      );
-                                                    }).toList(),);
+                                                                ],
+                                                              )
+                                                          ),
+                                                        );
+                                                      }).toList(),),
+                                                  );
                                                 }
 
                                               }
