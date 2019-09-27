@@ -8,6 +8,9 @@ import { Application } from "express-serve-static-core";
 import { check, sanitize, validationResult } from "express-validator";
 import nodemailer from "nodemailer";
 import Email from 'email-templates';
+var moment = require('moment');
+import mongoose from 'mongoose'
+
 //Status-> user1 sends invitation to user2
 //userId (senderID), status (pending)
 
@@ -30,15 +33,25 @@ export default class AlertController extends Crud<AlertDocument>{
 
         this.router.get("/alerts", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
             try{
-                const alerts = await this._model.find({
-                    userId: req.user._id
+                mongoose.set('debug', true);
+                var olderDate = moment().subtract(5, 'minutes').toDate();
+                var alerts:any = await this._model.find({
+                    userId: req.user._id,
+                    createdAt: {
+                        $gt: olderDate
+                    },
+                    status: {
+                        $ne: 'cancelled'
+                    }
                 })
+                .populate('user')
+                .populate('contact')
                 .sort({
                     createdAt: -1
                 })
                 .exec();
 
-                res.json({
+                return res.json({
                     data: alerts
                 });
 
@@ -46,6 +59,44 @@ export default class AlertController extends Crud<AlertDocument>{
                 res.json({error: err});
             }
         });
+
+        this.router.get("/alerts/history", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
+            try{
+                mongoose.set('debug', true);
+                var olderDate = moment().subtract(5, 'minutes').toDate();
+                var alerts:any = await this._model.find({
+                    userId: req.user._id,
+                    $or: [
+                        {
+                            createdAt: {
+                                $lt: olderDate
+                            }
+                        },
+                        {
+                            status:{
+                                $eq: 'cancelled'
+                            }
+                        }
+                    ]
+                    
+                })
+                .populate('user')
+                .populate('contact')
+                .sort({
+                    createdAt: -1
+                })
+                .exec();
+
+                return res.json({
+                    data: alerts
+                });
+
+            } catch(err) {
+                res.json({error: err});
+            }
+        });
+
+        
 
         // this.router.get("/emergencysendalert", async (req: Request, res: Response) => {
         //     var admin = require('firebase-admin');

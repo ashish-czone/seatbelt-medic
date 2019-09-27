@@ -50,13 +50,18 @@ class _CreateprofileState extends State<Createprofile> {
     });
   }
 
-  String gender = 'Select Option';
+  String gender;
   String height = 'Select Option';
   String weight = 'Select Option';
   String bloodType = 'Select Option';
   String isOrganDonor = 'Select Option';
   String hasHealthInsurance = 'Select Option';
   String diabetes = 'Select Option';
+
+  Map<String, String> heightOptions;
+  Map<String, String> weightOptions;
+  Map<String, String> bloodGroupOptions;
+  Map<String, String> basicOptions;
 
   String buttonClick;
   bool isFormValid;
@@ -78,6 +83,7 @@ class _CreateprofileState extends State<Createprofile> {
   void initState() {
     // TODO: implement initState
     super.initState();
+
     this.user = authBloc.user;
     _firstNameController.text = user.firstName;
     _surNameController.text = user.surName;
@@ -95,6 +101,268 @@ class _CreateprofileState extends State<Createprofile> {
     isOrganDonor = user.isOrganDonor;
     hasHealthInsurance = user.hasHealthInsurance;
     diabetes = user.diabetes;
+    heightOptions = {
+      "Select Height": ""
+    };
+    weightOptions = {
+      "Select Weight": ""
+    };
+    bloodGroupOptions = {
+      "Select Option" : "",
+      "A+":"A+",
+      "A-":"A-",
+      "B+":"B+",
+      "B-":"B-",
+      "AB+":"AB+",
+      "AB-":"AB-",
+      "O+":"O+",
+      "O-":"O-",
+    };
+    basicOptions = {
+      "Select Option": "",
+      "Yes": "Yes",
+      "No": "No"
+    };
+
+    if(authBloc.user.country == "North America"){
+      for(int i = 3; i < 7; i++){
+        heightOptions[i.toString()+".1 ft"] = i.toString()+".1 ft";
+        heightOptions[i.toString()+".2 ft"] = i.toString()+".2 ft";
+        heightOptions[i.toString()+".3 ft"] = i.toString()+".3 ft";
+        heightOptions[i.toString()+".4 ft"] = i.toString()+".4 ft";
+        heightOptions[i.toString()+".5 ft"] = i.toString()+".5 ft";
+        heightOptions[i.toString()+".6 ft"] = i.toString()+".6 ft";
+        heightOptions[i.toString()+".7 ft"] = i.toString()+".7 ft";
+        heightOptions[i.toString()+".8 ft"] = i.toString()+".8 ft";
+        heightOptions[i.toString()+".9 ft"] = i.toString()+".9 ft";
+        heightOptions[i.toString()+".10 ft"] = i.toString()+".10 ft";
+        heightOptions[i.toString()+".11 ft"] = i.toString()+".11 ft";
+      }
+
+    }else{
+      for(int i = 100; i <= 200; i = i+ 5){
+        heightOptions[i.toString()+" cm"] = i.toString()+" cm";
+      }
+    }
+    if(authBloc.user.country == "North America"){
+
+      for(int i = 80; i <= 450; i = i+ 1){
+        weightOptions[i.toString()+" lb"] = i.toString()+" lb";
+      }
+    }else{
+      for(int i = 40; i < 200; i = i+ 1){
+        weightOptions[i.toString()+" kg"] = i.toString()+" kg";
+      }
+    }
+  }
+
+  Function onSubmitPressed(){
+    return _requestState ==
+        RequestState.WAITING
+        ? null
+        : () async {
+      FocusScope.of(context)
+          .unfocus();
+      buttonClick = "save";
+      if (_formKey.currentState
+          .validate()) {
+        this.setState(() {
+          isFormValid = true;
+        });
+
+        Map<String, dynamic>
+        formData = {
+          "firstName":
+          _firstNameController
+              .text,
+          "surName":
+          _surNameController.text,
+          "email":
+          _emailController.text,
+          "mobileNumber":
+          _mobileNumberController
+              .text,
+          "identityNumber":
+          _identityNumberController
+              .text,
+          "gender": gender,
+          "height": height,
+          "weight": weight,
+          "dob": profileDob
+              ?.toIso8601String(),
+          "bloodType": bloodType,
+          "isOrganDonor":
+          isOrganDonor,
+          "religion":
+          _religionController
+              .text,
+          "medicalConditions":
+          user.medicalConditions,
+          "allergies": user.allergies,
+          "medications":
+          user.medications,
+          "hasHealthInsurance":
+          hasHealthInsurance,
+          "medicalAidName":
+          _medicalAidNameController
+              .text,
+          "medicalAidNumber":
+          _medicalAidNumberController
+              .text,
+          "diabetes": diabetes,
+
+          "additionalInfo":
+          _additionalInfoController
+              .text
+
+        };
+        if(_image != null){
+          formData["avatar"] = base64Encode(_image.readAsBytesSync());
+        }else{
+          formData["avatar"] = user.avatar;
+        }
+
+        this.setState(() {
+          _requestState =
+              RequestState.WAITING;
+        });
+        Map response =
+        await UserProvider
+            .updateProfile(
+            formData);
+
+        if (response != null) {
+          if (response["error"] ==
+              null) {
+            //success
+            Fluttertoast.showToast(
+                msg:
+                "Successfully saved",
+                toastLength: Toast
+                    .LENGTH_SHORT,
+                gravity: ToastGravity
+                    .CENTER,
+                timeInSecForIos: 1,
+                backgroundColor:
+                Colors.green,
+                textColor:
+                Colors.white,
+                fontSize: 16.0);
+            this.setState(() {
+              _requestState =
+                  RequestState
+                      .SUCCESS;
+            });
+            authBloc.user = User.fromJson(response["user"]);
+            this.user = authBloc.user;
+          } else {
+            Fluttertoast.showToast(
+                msg:
+                response["error"],
+                toastLength: Toast
+                    .LENGTH_SHORT,
+                gravity: ToastGravity
+                    .CENTER,
+                timeInSecForIos: 1,
+                backgroundColor:
+                Colors.red,
+                textColor:
+                Colors.white,
+                fontSize: 16.0);
+            this.setState(() {
+              _requestState =
+                  RequestState.ERROR;
+            });
+          }
+        } else {
+          this.setState(() {
+            _requestState =
+                RequestState.ERROR;
+          });
+        }
+      } else {
+        this.setState(() {
+          isFormValid = false;
+        });
+      }
+    };
+  }
+
+
+  final surName = FocusNode();
+  final email = FocusNode();
+  final phone = FocusNode();
+  final dob = FocusNode();
+
+  _genderField() {
+    return FormField<String>(
+      validator: (value) {
+        if (value == null) {
+          return "Please select Gender";
+        }
+        return null;
+      },
+      builder: (
+          FormFieldState<String> state,
+          ) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Container(
+              width: double.infinity,
+              margin:
+              EdgeInsets.only(bottom: 10.0),
+              padding: EdgeInsets.symmetric(
+                  horizontal: 15.0),
+              decoration: BoxDecoration(
+                borderRadius:
+                BorderRadius.circular(4.0),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.0, 1.0],
+                  colors: [
+                    Color(0xffffffff),
+                    Color(0xffc9c9c9),
+                  ],
+                ),
+              ),
+              child: DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    hint: Text("Select Gender"),
+                    isExpanded: false,
+                    value: gender,
+                    onChanged: (String newValue) {
+                      state.didChange(newValue);
+                      setState(() {
+                        gender = newValue;
+                      });
+                    },
+                    items: <String>[
+                      //'Select Option',
+                      'Male',
+                      'Female'
+                    ].map<DropdownMenuItem<String>>(
+                            (String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value),
+                          );
+                        }).toList(),
+                  )),
+            ),
+            state.errorText == null?
+            Container():
+            Padding(
+              padding: EdgeInsets.only(left: 15.0, bottom: 10.0),
+              child: Text(state.errorText ?? "",
+                style: TextStyle(color: Color(0xffd80000), fontSize: 11.0, ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -216,11 +484,18 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              autofocus: true,
+                                              textCapitalization: TextCapitalization.words,
+                                              textInputAction: TextInputAction.next,
+                                              maxLength: 35,
                                               validator: (value) {
                                                 if (value == "") {
                                                   return "Please enter First Name";
                                                 }
                                                 return null;
+                                              },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(surName);
                                               },
                                               controller: _firstNameController,
                                               decoration: InputDecoration(
@@ -238,6 +513,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
                                               ),
                                             ),
                                           ),
@@ -263,12 +539,19 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textInputAction: TextInputAction.next,
+                                              textCapitalization: TextCapitalization.words,
+                                              maxLength: 35,
                                               validator: (value) {
                                                 if (value == "") {
                                                   return "Please enter Surname";
                                                 }
                                                 return null;
                                               },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(email);
+                                              },
+                                              focusNode: surName,
                                               controller: _surNameController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -285,6 +568,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
                                               ),
                                             ),
                                           ),
@@ -310,6 +594,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textInputAction: TextInputAction.next,
                                               keyboardType:
                                                   TextInputType.emailAddress,
                                               validator: (value) {
@@ -318,6 +603,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(phone);
+                                              },
+                                              focusNode: email,
                                               controller: _emailController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -359,6 +648,8 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 10,
+                                              textInputAction: TextInputAction.next,
                                               keyboardType: TextInputType.phone,
                                               validator: (value) {
                                                 if (value == "") {
@@ -366,6 +657,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
+                                              onFieldSubmitted: (v){
+                                                FocusScope.of(context).requestFocus(dob);
+                                              },
+                                              focusNode: phone,
                                               controller:
                                                   _mobileNumberController,
                                               decoration: InputDecoration(
@@ -383,6 +678,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
                                               ),
                                             ),
                                           ),
@@ -433,57 +729,55 @@ class _CreateprofileState extends State<Createprofile> {
                               Container(
                                 width: MediaQuery.of(context).size.width / 2,
                                 child: Center(
-                                  child: Container(
-                                    width: 150.0,
-                                    height: 150.0,
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                        stops: [0.41, 0.98],
-                                        colors: [
-                                          Color(0xffe60000),
-                                          Color(0xffae2525),
-                                        ],
-                                      ),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: ClipOval(
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          getImage();
-                                        },
-                                        child: _image == null
-                                            ? user.avatar != null
+                                  child: GestureDetector(
+                                        onTap: (){getImage();},
+                                      child: Container(
+                                        width: 150.0,
+                                        height: 150.0,
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.topCenter,
+                                            end: Alignment.bottomCenter,
+                                            stops: [0.41, 0.98],
+                                            colors: [
+                                              Color(0xffe60000),
+                                              Color(0xffae2525),
+                                            ],
+                                          ),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: ClipOval(
+                                            child: _image == null
+                                                ? user.avatar != null
                                                 ? Image.network(
-                                                    Config.apiUrl + user.avatar)
+                                                Config.apiUrl + user.avatar)
                                                 : Column(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: <Widget>[
-                                                      Icon(Icons.add,
-                                                          color: Colors.white,
-                                                          size: 30.0),
-                                                      Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  vertical:
-                                                                      4.0)),
-                                                      Text(
-                                                        "Add Image",
-                                                        style: TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 18.0),
-                                                      ),
-                                                    ],
-                                                  )
-                                            : Image.file(
-                                                _image,
-                                                fit: BoxFit.cover,
-                                              ),
+                                              mainAxisAlignment:
+                                              MainAxisAlignment
+                                                  .center,
+                                              children: <Widget>[
+                                                Icon(Icons.add,
+                                                    color: Colors.white,
+                                                    size: 30.0),
+                                                Padding(
+                                                    padding: EdgeInsets
+                                                        .symmetric(
+                                                        vertical:
+                                                        4.0)),
+                                                Text(
+                                                  "Add Image",
+                                                  style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 18.0),
+                                                ),
+                                              ],
+                                            )
+                                                : Image.file(
+                                              _image,
+                                              fit: BoxFit.fill,
+                                            )
+                                        ),
                                       ),
-                                    ),
                                   ),
                                 ),
                               ),
@@ -524,6 +818,7 @@ class _CreateprofileState extends State<Createprofile> {
                                         onPressed: () {
                                           this.setState(() {
                                             _image = null;
+                                            user.avatar = null;
                                           });
                                         },
                                         child: Container(
@@ -610,6 +905,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: DateTimeField(
+                                              focusNode: dob,
                                               initialValue: user.dob,
                                               validator: (date) => date == null
                                                   ? 'Please enter Date of Birth'
@@ -673,6 +969,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 12,
                                               keyboardType:
                                                   TextInputType.number,
                                               validator: (value) {
@@ -699,6 +996,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                  counterText: ""
                                               ),
                                             ),
                                           ),
@@ -721,47 +1019,8 @@ class _CreateprofileState extends State<Createprofile> {
                                             ),
                                           ),
                                           Container(
-                                            width: double.infinity,
-                                            margin:
-                                                EdgeInsets.only(bottom: 10.0),
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 15.0),
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              gradient: LinearGradient(
-                                                begin: Alignment.topCenter,
-                                                end: Alignment.bottomCenter,
-                                                stops: [0.0, 1.0],
-                                                colors: [
-                                                  Color(0xffffffff),
-                                                  Color(0xffc9c9c9),
-                                                ],
-                                              ),
-                                            ),
-                                            child: DropdownButtonHideUnderline(
-                                                child: DropdownButton<String>(
-                                              hint: Text("Select Gender"),
-                                              isExpanded: false,
-                                              value: gender,
-                                              onChanged: (String newValue) {
-                                                setState(() {
-                                                  gender = newValue;
-                                                });
-                                              },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Male',
-                                                'Female'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
-                                                );
-                                              }).toList(),
-                                            )),
-                                          ),
+                                              child: _genderField()
+                                          )
                                         ],
                                       ),
                                     ),
@@ -809,14 +1068,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   height = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                '160cm'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: heightOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: heightOptions[key],
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
@@ -868,14 +1124,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                   weight = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                '60kg',
-                                                '70kg'
-                                              ].map<DropdownMenuItem<String>>(
+                                              items: weightOptions.keys.map<DropdownMenuItem<String>>(
                                                   (String value) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
+                                                  value: weightOptions[value],
                                                   child: Text(value),
                                                 );
                                               }).toList(),
@@ -928,11 +1180,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                   bloodType = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'O+',
-                                                'AB+'
-                                              ].map<DropdownMenuItem<String>>(
+                                              items: bloodGroupOptions.keys.map<DropdownMenuItem<String>>(
                                                   (String value) {
                                                 return DropdownMenuItem<String>(
                                                   value: value,
@@ -998,15 +1246,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   isOrganDonor = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Yes',
-                                                'No'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: basicOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: key,
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
@@ -1033,6 +1277,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textCapitalization: TextCapitalization.words,
                                               controller: _religionController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -1145,15 +1390,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   hasHealthInsurance = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Yes',
-                                                'No'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: basicOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: key,
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
@@ -1180,6 +1421,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              textCapitalization: TextCapitalization.words,
                                               controller:
                                                   _medicalAidNameController,
                                               decoration: InputDecoration(
@@ -1223,6 +1465,8 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 20,
+                                              keyboardType: TextInputType.number,
                                               controller:
                                                   _medicalAidNumberController,
                                               decoration: InputDecoration(
@@ -1240,6 +1484,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                     Radius.circular(4.0),
                                                   ),
                                                 ),
+                                                counterText: ""
+
                                               ),
                                             ),
                                           ),
@@ -1290,15 +1536,11 @@ class _CreateprofileState extends State<Createprofile> {
                                                   diabetes = newValue;
                                                 });
                                               },
-                                              items: <String>[
-                                                'Select Option',
-                                                'Yes',
-                                                'No'
-                                              ].map<DropdownMenuItem<String>>(
-                                                  (String value) {
+                                              items: basicOptions.keys.map<DropdownMenuItem<String>>(
+                                                  (String key) {
                                                 return DropdownMenuItem<String>(
-                                                  value: value,
-                                                  child: Text(value),
+                                                  value: key,
+                                                  child: Text(key),
                                                 );
                                               }).toList(),
                                             )),
@@ -1376,12 +1618,14 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
+                                              maxLength: 200,
                                               controller:
                                                   _additionalInfoController,
                                               keyboardType:
                                                   TextInputType.multiline,
                                               maxLines: 5,
                                               decoration: InputDecoration(
+                                                counterText: "",
                                                 filled: true,
                                                 fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
@@ -1421,310 +1665,179 @@ class _CreateprofileState extends State<Createprofile> {
                       ],
                     ),
                   ),
-                  Center(
-                    child: widget.isEditMode == true
-                        ? Container()
-                        : Container(
-                            margin: EdgeInsets.only(bottom: 100.0),
-                            child: Column(
-                              children: <Widget>[
-                                Container(
-                                  margin: EdgeInsets.only(bottom: 15.0),
-                                  child: Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.only(bottom: 10.0),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 25.0),
-                                        child: RawMaterialButton(
-                                          onPressed: _requestState ==
-                                                  RequestState.WAITING
-                                              ? null
-                                              : () async {
-                                                  FocusScope.of(context)
-                                                      .unfocus();
-                                                  buttonClick = "save";
-                                                  if (_formKey.currentState
-                                                      .validate()) {
-                                                    this.setState(() {
-                                                      isFormValid = true;
-                                                    });
-
-                                                    Map<String, dynamic>
-                                                        formData = {
-                                                      "firstName":
-                                                          _firstNameController
-                                                              .text,
-                                                      "surName":
-                                                          _surNameController.text,
-                                                      "email":
-                                                          _emailController.text,
-                                                      "mobileNumber":
-                                                          _mobileNumberController
-                                                              .text,
-                                                      "identityNumber":
-                                                          _identityNumberController
-                                                              .text,
-                                                      "gender": gender,
-                                                      "height": height,
-                                                      "weight": weight,
-                                                      "dob": profileDob
-                                                          ?.toIso8601String(),
-                                                      "bloodType": bloodType,
-                                                      "isOrganDonor":
-                                                          isOrganDonor,
-                                                      "religion":
-                                                          _religionController
-                                                              .text,
-                                                      "medicalConditions":
-                                                          user.medicalConditions,
-                                                      "allergies": user.allergies,
-                                                      "medications":
-                                                          user.medications,
-                                                      "hasHealthInsurance":
-                                                          hasHealthInsurance,
-                                                      "medicalAidName":
-                                                          _medicalAidNameController
-                                                              .text,
-                                                      "medicalAidNumber":
-                                                          _medicalAidNumberController
-                                                              .text,
-                                                      "diabetes": diabetes,
-                                                      "isReceivingAlertEnabled":
-                                                          true,
-                                                      "isSendingAlertEnabled":
-                                                          true,
-                                                      "isImpactDetectionEnabled":
-                                                          true,
-                                                      "isVibrationEnabled": true,
-                                                      "alertTimer": "5 Seconds",
-                                                      "additionalInfo":
-                                                          _additionalInfoController
-                                                              .text,
-                                                      "avatar": base64Encode(
-                                                          _image
-                                                              .readAsBytesSync())
-                                                    };
-                                                    this.setState(() {
-                                                      _requestState =
-                                                          RequestState.WAITING;
-                                                    });
-                                                    Map response =
-                                                        await UserProvider
-                                                            .updateProfile(
-                                                                formData);
-
-                                                    if (response != null) {
-                                                      if (response["error"] ==
-                                                          null) {
-                                                        //success
-                                                        Fluttertoast.showToast(
-                                                            msg:
-                                                                "Successfully saved",
-                                                            toastLength: Toast
-                                                                .LENGTH_SHORT,
-                                                            gravity: ToastGravity
-                                                                .CENTER,
-                                                            timeInSecForIos: 1,
-                                                            backgroundColor:
-                                                                Colors.green,
-                                                            textColor:
-                                                                Colors.white,
-                                                            fontSize: 16.0);
-                                                        this.setState(() {
-                                                          _requestState =
-                                                              RequestState
-                                                                  .SUCCESS;
-                                                        });
-                                                      } else {
-                                                        Fluttertoast.showToast(
-                                                            msg:
-                                                                response["error"],
-                                                            toastLength: Toast
-                                                                .LENGTH_SHORT,
-                                                            gravity: ToastGravity
-                                                                .CENTER,
-                                                            timeInSecForIos: 1,
-                                                            backgroundColor:
-                                                                Colors.red,
-                                                            textColor:
-                                                                Colors.white,
-                                                            fontSize: 16.0);
-                                                        this.setState(() {
-                                                          _requestState =
-                                                              RequestState.ERROR;
-                                                        });
-                                                      }
-                                                    } else {
-                                                      this.setState(() {
-                                                        _requestState =
-                                                            RequestState.ERROR;
-                                                      });
-                                                    }
-                                                  } else {
-                                                    this.setState(() {
-                                                      isFormValid = false;
-                                                    });
-                                                  }
-                                                },
-                                          child: Container(
-                                            width: double.infinity,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xffE60000),
-                                            ),
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 15.0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: <Widget>[
-                                                Text(
-                                                  "Save",
-                                                  textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                      color: Colors.white,
-                                                      fontSize: 20.0),
-                                                ),
-                                                Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                      horizontal: 5.0),
-                                                ),
-                                                _requestState ==
-                                                        RequestState.WAITING
-                                                    ? Container(
-                                                        width: 15.0,
-                                                        height: 15.0,
-                                                        child:
-                                                            CircularProgressIndicator(
-                                                          backgroundColor:
-                                                              Colors.red,
-                                                          strokeWidth: 2.0,
-                                                          valueColor:
-                                                              AlwaysStoppedAnimation<
-                                                                      Color>(
-                                                                  Colors.white),
-                                                        ),
-                                                      )
-                                                    : Container()
-                                              ],
-                                            ),
-                                          ),
+                  widget.isEditMode == true
+                      ? Container()
+                      : Container(
+                    margin: EdgeInsets.only(bottom: 100.0),
+                    child: Column(
+                      children: <Widget>[
+                        Container(
+                          margin: EdgeInsets.only(bottom: 15.0),
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.only(bottom: 10.0),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25.0),
+                                child: RawMaterialButton(
+                                  onPressed: onSubmitPressed(),
+                                  child: Container(
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      borderRadius:
+                                      BorderRadius.circular(4.0),
+                                      color: Color(0xffE60000),
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.center,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Text(
+                                          "Save",
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 20.0),
                                         ),
-                                      ),
-                                      _requestState == RequestState.SUCCESS
-                                          ? Container(
-                                              child: Text(
-                                                "*Information saved succesfully",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xff6bbb17)),
-                                              ),
-                                            )
-                                          : Container(),
-                                      (buttonClick == "save" && !isFormValid)
-                                          ? Container(
-                                              child: Text(
-                                                "*Please fill in required fields",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xffe60000)),
-                                              ),
-                                            )
-                                          : Container(),
-                                    ],
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 5.0),
+                                        ),
+                                        _requestState ==
+                                            RequestState.WAITING
+                                            ? Container(
+                                          width: 15.0,
+                                          height: 15.0,
+                                          child:
+                                          CircularProgressIndicator(
+                                            backgroundColor:
+                                            Colors.red,
+                                            strokeWidth: 2.0,
+                                            valueColor:
+                                            AlwaysStoppedAnimation<
+                                                Color>(
+                                                Colors.white),
+                                          ),
+                                        )
+                                            : Container()
+                                      ],
+                                    ),
                                   ),
                                 ),
-                                Container(
-                                  margin: EdgeInsets.only(bottom: 15.0),
-                                  child: Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.only(bottom: 10.0),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 25.0),
-                                        child: RawMaterialButton(
-                                          onPressed: () {
-                                            buttonClick = "continue";
-                                            if (_formKey.currentState
-                                                .validate()) {
-                                              this.setState(() {
-                                                isFormValid = true;
-                                              });
-                                              Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          StartPage()));
-                                            } else {
-                                              this.setState(() {
-                                                isFormValid = false;
-                                              });
-                                            }
-                                          },
-                                          child: Container(
-                                            width: double.infinity,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(4.0),
-                                              color: Color(0xffE60000),
-                                            ),
-                                            padding: EdgeInsets.symmetric(
-                                                vertical: 15.0, horizontal: 30.0),
-                                            child: Text(
-                                              "Continue",
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 20.0),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      (buttonClick == 'continue' &&
-                                              isFormValid == false)
-                                          ? Container(
-                                              child: Text(
-                                                "*Save your profile information before continuing.",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xffe60000)),
-                                              ),
-                                            )
-                                          : Container(),
-                                    ],
-                                  ),
+                              ),
+                              _requestState == RequestState.SUCCESS
+                                  ? Container(
+                                child: Text(
+                                  "*Information saved succesfully",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xff6bbb17)),
                                 ),
-                                Container(
-                                  child: Column(
-                                    children: <Widget>[
-                                      Container(
-                                        margin: EdgeInsets.only(bottom: 10.0),
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 25.0),
-                                        child: Downloader(
-                                          title: 'Export PDF',
-                                          platform: Theme.of(context).platform,
-                                        ),
-                                      ),
-                                      buttonClick == ''
-                                          ? Container(
-                                              child: Text(
-                                                "*Save your profile information before export",
-                                                style: TextStyle(
-                                                    fontSize: 14.0,
-                                                    color: Color(0xffe60000)),
-                                              ),
-                                            )
-                                          : Container(),
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
+                              )
+                                  : Container(),
+                              (buttonClick == "save" && !isFormValid)
+                                  ? Container(
+                                child: Text(
+                                  "*Please fill in required fields",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xffe60000)),
+                                ),
+                              )
+                                  : Container(),
+                            ],
                           ),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(bottom: 15.0),
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.only(bottom: 10.0),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25.0),
+                                child: RawMaterialButton(
+                                  onPressed: () {
+                                    buttonClick = "continue";
+                                    if (_formKey.currentState
+                                        .validate()) {
+                                      this.setState(() {
+                                        isFormValid = true;
+                                      });
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  StartPage()));
+                                    } else {
+                                      this.setState(() {
+                                        isFormValid = false;
+                                      });
+                                    }
+                                  },
+                                  child: Container(
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      borderRadius:
+                                      BorderRadius.circular(4.0),
+                                      color: Color(0xffE60000),
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0, horizontal: 30.0),
+                                    child: Text(
+                                      "Continue",
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 20.0),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              (buttonClick == 'continue' &&
+                                  isFormValid == false)
+                                  ? Container(
+                                child: Text(
+                                  "*Save your profile information before continuing.",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xffe60000)),
+                                ),
+                              )
+                                  : Container(),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.only(bottom: 10.0),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25.0),
+                                child: Downloader(
+                                  title: 'Export PDF',
+                                  platform: Theme.of(context).platform,
+                                ),
+                              ),
+                              buttonClick == ''
+                                  ? Container(
+                                child: Text(
+                                  "*Save your profile information before export",
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Color(0xffe60000)),
+                                ),
+                              )
+                                  : Container(),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                   widget.isEditMode == true
                       ? Container(
@@ -1740,7 +1853,7 @@ class _CreateprofileState extends State<Createprofile> {
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
                                       child: RawMaterialButton(
-                                        onPressed: () {},
+                                        onPressed: onSubmitPressed(),
                                         child: Container(
                                           width: double.infinity,
                                           decoration: BoxDecoration(
@@ -1763,20 +1876,125 @@ class _CreateprofileState extends State<Createprofile> {
                                     Container(
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
-                                      child: Row(
+                                      child: MediaQuery.of(context).size.width < 370
+                                      ? Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                          children: <Widget>[
+                                            Container(
+                                              width: double.infinity,
+                                              child: RawMaterialButton(
+                                                onPressed: () {
+                                                  Share.share(
+                                                      "First Name: ${authBloc.user.firstName}\n"
+                                                          "Sur Name: ${authBloc.user.surName}\n"
+                                                          "Email: ${authBloc.user.email}\n"
+                                                          "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                          "Date of Birth: ${authBloc.user.dob}\n"
+                                                          "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
+                                                          "Gender: ${authBloc.user.gender}\n"
+                                                          "Height: ${authBloc.user.height}\n"
+                                                          "Weight: ${authBloc.user.weight}\n"
+                                                          "Blood Type: ${authBloc.user.bloodType}\n"
+                                                          "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                          "Religion: ${authBloc.user.religion}\n"
+                                                          "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+                                                          "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
+                                                          "Diabetes: ${authBloc.user.diabetes}\n"
+                                                          "Allergies: ${authBloc.user.allergies}\n"
+                                                          "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                                          "Your Medication: ${authBloc.user.medications}\n"
+                                                          "Additional Information: ${authBloc.user.additionalInfo}\n"
+                                                  );
+
+
+                                                },
+                                                child: Container(
+                                                    decoration: BoxDecoration(
+                                                        borderRadius:
+                                                        BorderRadius.circular(
+                                                            4.0),
+                                                        color: Colors.white,
+                                                        border: Border.all(
+                                                            color: Color(
+                                                                0xb3000000))),
+                                                    padding: EdgeInsets.symmetric(
+                                                        vertical: 15.0,
+                                                        horizontal: 20.0),
+                                                    child: Row(
+                                                      mainAxisAlignment: MainAxisAlignment.center,
+                                                      children: <Widget>[
+                                                        Icon(
+                                                          FontAwesomeIcons
+                                                              .shareAlt,
+                                                          size: 14.0,
+                                                        ),
+                                                        Padding(
+                                                          padding: EdgeInsets
+                                                              .symmetric(
+                                                              horizontal:
+                                                              5.0),
+                                                        ),
+                                                        Text(
+                                                          "Share",
+                                                          textAlign:
+                                                          TextAlign.center,
+                                                          style: TextStyle(
+                                                              color: Color(
+                                                                  0xb3373a3c),
+                                                              fontSize: 20.0),
+                                                        ),
+                                                      ],
+                                                    )),
+                                              ),
+                                            ),
+                                            Container(
+                                              margin: EdgeInsets.only(top: 20.0),
+                                              width: double.infinity,
+                                              child: Downloader(
+                                                title: 'Export PDF',
+                                                platform:
+                                                Theme.of(context).platform,
+                                              ),
+                                            )
+                                          ],
+                                      )
+                                      : Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         children: <Widget>[
                                           Container(
                                             child: RawMaterialButton(
                                               onPressed: () {
-                                                Share.share('Share');
+                                                Share.share(
+                                                    "First Name: ${authBloc.user.firstName}\n"
+                                                        "Sur Name: ${authBloc.user.surName}\n"
+                                                        "Email: ${authBloc.user.email}\n"
+                                                        "Mobile Number: ${authBloc.user.mobileNumber}\n"
+                                                        "Image: ${Config.apiUrl + user.avatar}\n"
+                                                        "Date of Birth: ${authBloc.user.dob}\n"
+                                                        "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
+                                                        "Gender: ${authBloc.user.gender}\n"
+                                                        "Height: ${authBloc.user.height}\n"
+                                                        "Weight: ${authBloc.user.weight}\n"
+                                                        "Blood Type: ${authBloc.user.bloodType}\n"
+                                                        "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
+                                                        "Religion: ${authBloc.user.religion}\n"
+                                                        "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
+                                                        "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
+                                                        "Diabetes: ${authBloc.user.diabetes}\n"
+                                                        "Allergies: ${authBloc.user.allergies}\n"
+                                                        "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
+                                                        "Your Medication: ${authBloc.user.medications}\n"
+                                                        "Additional Information: ${authBloc.user.additionalInfo}\n"
+                                                );
+
+
                                               },
                                               child: Container(
                                                   decoration: BoxDecoration(
                                                       borderRadius:
-                                                          BorderRadius.circular(
-                                                              4.0),
+                                                      BorderRadius.circular(
+                                                          4.0),
                                                       color: Colors.white,
                                                       border: Border.all(
                                                           color: Color(
@@ -1794,13 +2012,13 @@ class _CreateprofileState extends State<Createprofile> {
                                                       Padding(
                                                         padding: EdgeInsets
                                                             .symmetric(
-                                                                horizontal:
-                                                                    5.0),
+                                                            horizontal:
+                                                            5.0),
                                                       ),
                                                       Text(
                                                         "Share",
                                                         textAlign:
-                                                            TextAlign.center,
+                                                        TextAlign.center,
                                                         style: TextStyle(
                                                             color: Color(
                                                                 0xb3373a3c),
@@ -1810,12 +2028,14 @@ class _CreateprofileState extends State<Createprofile> {
                                                   )),
                                             ),
                                           ),
-                                          Container(
-                                            width: 195.0,
+                                          ConstrainedBox(
+                                            constraints: BoxConstraints(
+                                                maxWidth: 200.0
+                                            ),
                                             child: Downloader(
                                               title: 'Export PDF',
                                               platform:
-                                                  Theme.of(context).platform,
+                                              Theme.of(context).platform,
                                             ),
                                           )
                                         ],
@@ -1904,6 +2124,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                   Expanded(
                     child: Container(
                       child: TextFormField(
+                        textCapitalization: TextCapitalization.words,
                         controller: _textEditingController,
                         decoration: InputDecoration(
                           filled: true,
@@ -1934,7 +2155,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                         entries = List();
                       }
                       setState(() {
-                        entries.add(_textEditingController.text);
+                        //entries.add(_textEditingController.text);
                         widget.onAdded(_textEditingController.text);
                         _textEditingController.text = "";
                       });
@@ -1978,7 +2199,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                         label: Text(allergy),
                         onDeleted: () {
                           setState(() {
-                            entries.remove(allergy);
+                            //entries.remove(allergy);
                             widget.onRemoved(allergy);
                           });
                         },

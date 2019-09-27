@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'package:alert_app/models/User.dart';
+import 'package:intl/intl.dart';
 
 class TermsNConditions extends StatefulWidget {
   @override
@@ -9,6 +12,16 @@ class TermsNConditions extends StatefulWidget {
 class _TermsNConditionsState extends State<TermsNConditions > {
 
   bool _value1 = true;
+
+  User user;
+
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    this.user = authBloc.user;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,13 +90,15 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                             Text("Agreed", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
                             Checkbox(
                                 activeColor: Color(0xffd30000),
-                                value: _value1,
-                                onChanged: (bool value) {setState(() => _value1 = value);}
-                                )
+                              value: true,
+                              onChanged: (value){
+
+                              },
+                            )
                           ],
                         ),
                       ),
-                      Text("12-07-2019", style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                      Text(DateFormat.yMMMd().format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
                     ],
                   ),
                 ),

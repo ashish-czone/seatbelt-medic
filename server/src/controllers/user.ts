@@ -192,8 +192,13 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     let contacts: any[] = [];
 
     invites.map((invite) => {
+        var invite = invite.toJSON()
         contacts.push({
-            email: invite.email
+            email: invite.email,
+            firstName: invite.firstName,
+            surName: invite.surName,
+            avatar: invite.contact.avatar,
+            mobileNumber: invite.contact.mobileNumber
         })
         if(invite.contact && invite.contact.devices){
             for(var i = 0; i < invite.contact.devices.length;i++){
@@ -214,24 +219,29 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     var alert = new Alert({
         userId: req.user._id,
         location: {
-            lat: 34.45,
-            long: 45.33
+            lat: req.body.latitude,
+            long: req.body.longitude
         },
         contacts: contacts
     })
 
     await alert.save();
 
+    var alertData:any = await Alert.findById(
+        alert._id
+    ).populate('user')
+    .exec()
+
     const message = {
       notification: {
         title: 'PREVENTION SEATBELT MEDIC',
-        body: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok"
+        body: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat "+alertData.location.lat+" and long:"+alertData.location.long
       },
       data: {
         type: 'alert',  
-             
-        id: alert.id,
-        message: "Alert Sent! You have activated an Alert on 2017-07-01 from inderlok",
+        id: alertData.id,     
+        alert: JSON.stringify(alertData.toJSON()),
+        message: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat "+alertData.location.lat+" and long:"+alertData.location.long,
         click_action: 'FLUTTER_NOTIFICATION_CLICK' 
       },
        tokens: tokens,
@@ -241,13 +251,84 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     .then((response:any) => {
         
         console.log('Successfully sent message:', response);
+        res.json({
+            alert: alert
+        })
     }).catch((error:any) => {
         console.log('Error sending message:', error);
+        res.json({
+            error: error
+        })
     });
 
-    res.json({success: true});
+    //res.json({success: true});
 }
 
+//cancel notification
+export const cancelNotification = async(req: Request, res: Response, next: NextFunction) => {
+
+    try{
+        await Alert.findByIdAndUpdate(req.body.id, {
+            status: 'cancelled'
+        }).exec();
+        
+        var alert:any = await Alert.findOne({
+            _id: req.body.id
+        })
+        .populate('user')
+        .exec();
+        alert = alert.toJSON();
+
+        let tokens:any[] = [];
+
+        for(var i = 0; i < alert.contacts.length; i++){
+            var contact:any = alert.contacts[i];
+            var user = await User.findOne({
+                email: contact.email
+            }).exec();
+            if(user && user.devices){
+                for(var i = 0; i < user.devices.length;i++){
+                    tokens.push(user.devices[i].fcm_token);
+                }
+                
+            }
+        }
+            
+        const message = {
+            notification: {
+              title: 'PREVENTION SEATBELT MEDIC',
+              body: "An alert sent to you at "+alert.createdAt+" by "+
+              alert.user.firstName+" "+alert.user.surName+" from Location lat:"+
+              alert.location.lat+
+              " was sent by mistake. Please ignore it."
+            },
+            data: {
+              type: 'Cancel alert',     
+              id: alert.id+"_cancelled",                         
+              alert: JSON.stringify(alert),
+              message: "An alert sent to you at "+alert.createdAt+" by "+
+              alert.user.firstName+" "+alert.user.surName+" from Location lat:"+
+              alert.location.lat+
+              " was sent by mistake. Please ignore it.",
+              click_action: 'FLUTTER_NOTIFICATION_CLICK' 
+            },
+              tokens: tokens,
+          }
+      
+          admin.messaging().sendMulticast(message)
+          .then((response:any) => {
+              
+              console.log('Successfully sent message:', response);
+          }).catch((error:any) => {
+              console.log('Error sending message:', error);
+          });
+
+        res.json({success: true});
+        
+    } catch(err) {
+        res.json({error: err});
+    }
+}
 
 /**
  * POST /account/profile
@@ -408,14 +489,14 @@ export const validateToken = (req: Request, res: Response, next: NextFunction) =
         //.where("passwordResetExpires").gt(Date.now())
         .exec((err, user) => {
             if (err) { 
-                res.json({
+                return res.json({
                     error: "An error ocurred"
                 });
             }
             if (!user) {
-                res.json({ error: "Password reset token is invalid or has expired." });
+                return res.json({ error: "Password reset token is invalid or has expired." });
             }
-            res.json({success: true, user: user});
+            return res.json({success: true, user: user});
         });
 };
 

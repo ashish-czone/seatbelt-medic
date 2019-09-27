@@ -3,6 +3,9 @@ import 'termsandconditions.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'onboarding.dart';
+import 'package:flutter/gestures.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class ImportantNotice extends StatefulWidget {
   @override
@@ -10,6 +13,17 @@ class ImportantNotice extends StatefulWidget {
 }
 
 class _ImportantNoticeState extends State<ImportantNotice > {
+
+  launchURL(String url) async {
+    const url = 'https://seatbeltmedic.com/index.php/terms/';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      Fluttertoast.showToast(msg: 'Could not launch $url');
+    }
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,16 +52,23 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                 children: <Widget>[
                   Text(
                     "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                        "case of a emergency. We can not be held laible for any deaths to occur.",
+                        "case of a emergency. We can not be held liable for any deaths to occur.",
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 18.0, color: Colors.white),
                   ),
                   Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                  Text(
-                    "Please read our Terms and Conditions before use.",
+                  RichText(
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18.0, color: Colors.white),
-                  ),
+                    text: TextSpan(
+                      children: <TextSpan>[
+                        TextSpan(text: 'Please read our ', style: TextStyle(fontSize: 18.0, color: Colors.white)),
+                        TextSpan(text: 'Terms and Conditions' ,
+                            recognizer:TapGestureRecognizer()..onTap = (){launchURL('https://seatbeltmedic.com/index.php/terms/');},
+                            style: TextStyle(fontSize: 18.0, color: Colors.white,decoration: TextDecoration.underline)),
+                        TextSpan(text: ' before use.',style: TextStyle(fontSize: 18.0, color: Colors.white)),
+                      ],
+                    ),
+                  )
                 ],
               ),
             ),

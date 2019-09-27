@@ -52,7 +52,7 @@ class User {
   bool isSendingAlertEnabled;
   bool isImpactDetectionEnabled;
   bool isVibrationEnabled;
-  String alertTimer;
+  int alertTimer;
   String medicalAidNumber;
   String diabetes;
   List<String> allergies = List();

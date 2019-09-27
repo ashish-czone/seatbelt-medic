@@ -4,6 +4,9 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'sendingalert.dart';
 import 'package:alert_app/config.dart';
 import 'package:alert_app/resources/ContactProvider.dart';
+import 'package:location/location.dart';
+
+var location = new Location();
 
 enum RequestState{
   WAITING,
@@ -21,6 +24,18 @@ class _HomeState extends State<Home> {
   int selectedIndex = 0;
   RequestState _requestState;
 
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    checkPermission();
+  }
+
+  void checkPermission() async{
+    if(!await location.hasPermission()){
+        location.requestPermission();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,17 +95,23 @@ class _HomeState extends State<Home> {
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       GestureDetector(
-                        onLongPress: ()async{
+                        onLongPress:()async{
+                          checkPermission();
 
                           this.setState((){
                             _requestState = RequestState.WAITING;
                           });
                           var response = await ContactProvider.checkCurrentContact();
-                          if (response["error"] == null) {
+                          if (response["contacts"] >= 1) {
                             this.setState(() {
                               _requestState = RequestState.SUCCESS;
                             });
                             Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SendingAlert()));
+                          } else if (response["contacts"] < 1) {
+                            Fluttertoast.showToast(msg: 'You have no emergency contacts');
+                            this.setState(() {
+                              _requestState = RequestState.ERROR;
+                            });
                           }
                           else {
                             this.setState(() {
@@ -150,7 +171,7 @@ class _HomeState extends State<Home> {
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 10.0),
                       ),
-                      Container(
+                  _requestState == RequestState.WAITING ? Center(child: new CircularProgressIndicator(),) : Container(
                         padding: EdgeInsets.symmetric(horizontal: 20.0),
                         child: Text(
                           "PRESS AND HOLD BUTTON TO ACTIVATE EMERGENCY ALERT",

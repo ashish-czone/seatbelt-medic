@@ -55,6 +55,11 @@ class _InviteContactState extends State<InviteContact > {
       return null;
   }
 
+  final surName = FocusNode();
+  final email = FocusNode();
+  final phone = FocusNode();
+  final mobile = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -135,6 +140,13 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        autofocus: true,
+                                        textCapitalization: TextCapitalization.words,
+                                        textInputAction: TextInputAction.next,
+                                        maxLength: 35,
+                                        onFieldSubmitted: (v){
+                                          FocusScope.of(context).requestFocus(surName);
+                                        },
                                         controller: _firstNameController,
                                         validator: (value) {
                                           if (value == "") {
@@ -154,6 +166,7 @@ class _InviteContactState extends State<InviteContact > {
                                             borderRadius: BorderRadius.all(Radius.circular(4.0),
                                             ),
                                           ),
+                                          counterText: ""
                                         ),
                                       ),
                                     ),
@@ -177,6 +190,13 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        textCapitalization: TextCapitalization.words,
+                                        textInputAction: TextInputAction.next,
+                                        maxLength: 35,
+                                        onFieldSubmitted: (v){
+                                          FocusScope.of(context).requestFocus(email);
+                                        },
+                                        focusNode: surName,
                                         controller: _surNameController,
                                         validator: (value) {
                                           if (value == "") {
@@ -197,6 +217,7 @@ class _InviteContactState extends State<InviteContact > {
                                             borderRadius: BorderRadius.all(Radius.circular(4.0),
                                             ),
                                           ),
+                                          counterText: ""
                                         ),
                                       ),
                                     ),
@@ -220,6 +241,11 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        textInputAction: TextInputAction.next,
+                                        onFieldSubmitted: (v){
+                                          FocusScope.of(context).requestFocus(phone);
+                                        },
+                                        focusNode: email,
                                         keyboardType: TextInputType.emailAddress,
                                         validator: validateEmail,
                                         controller: _emailController,
@@ -259,14 +285,11 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       margin: EdgeInsets.only(bottom: 10.0),
                                       child: TextFormField(
+                                        maxLength: 10,
+                                        textInputAction: TextInputAction.next,
+                                        focusNode: phone,
                                         keyboardType: TextInputType.phone,
                                         controller: _mobileNumberController,
-                                        validator: (value) {
-                                          if (value == "") {
-                                            return "Please enter Mobile Number";
-                                          }
-                                          return null;
-                                        },
                                         decoration: InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xfff6f6f6),
@@ -280,6 +303,7 @@ class _InviteContactState extends State<InviteContact > {
                                             borderRadius: BorderRadius.all(Radius.circular(4.0),
                                             ),
                                           ),
+                                          counterText: ""
                                         ),
                                       ),
                                     ),
@@ -357,11 +381,13 @@ class _InviteContactState extends State<InviteContact > {
                                       });
                                       Map response = await ContactProvider.invite(invite);
 
+
+
                                       if(response != null){
-                                        if(response["error"] == null){
-                                          //success
+
+                                        if(response["success"] == true){
                                           Fluttertoast.showToast(
-                                              msg: "Successfully saved",
+                                              msg: "You have already invite this person",
                                               toastLength: Toast.LENGTH_SHORT,
                                               gravity: ToastGravity.CENTER,
                                               timeInSecForIos: 1,
@@ -370,23 +396,41 @@ class _InviteContactState extends State<InviteContact > {
                                               fontSize: 16.0
                                           );
                                           this.setState((){
-                                            _requestState = RequestState.SUCCESS;
-                                          });
-                                          Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
-                                        }else{
-                                          Fluttertoast.showToast(
-                                              msg: response["error"],
-                                              toastLength: Toast.LENGTH_SHORT,
-                                              gravity: ToastGravity.CENTER,
-                                              timeInSecForIos: 1,
-                                              backgroundColor: Colors.red,
-                                              textColor: Colors.white,
-                                              fontSize: 16.0
-                                          );
-                                          this.setState((){
                                             _requestState = RequestState.ERROR;
                                           });
+                                        } else {
+                                          if(response["error"] == null){
+                                            //success
+                                            Fluttertoast.showToast(
+                                                msg: "Successfully saved",
+                                                toastLength: Toast.LENGTH_SHORT,
+                                                gravity: ToastGravity.CENTER,
+                                                timeInSecForIos: 1,
+                                                backgroundColor: Colors.green,
+                                                textColor: Colors.white,
+                                                fontSize: 16.0
+                                            );
+                                            this.setState((){
+                                              _requestState = RequestState.SUCCESS;
+                                            });
+                                            Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
+                                          }else{
+                                            Fluttertoast.showToast(
+                                                msg: response["error"],
+                                                toastLength: Toast.LENGTH_SHORT,
+                                                gravity: ToastGravity.CENTER,
+                                                timeInSecForIos: 1,
+                                                backgroundColor: Colors.red,
+                                                textColor: Colors.white,
+                                                fontSize: 16.0
+                                            );
+                                            this.setState((){
+                                              _requestState = RequestState.ERROR;
+                                            });
+                                          }
                                         }
+
+
                                       }else{
                                         this.setState((){
                                           _requestState = RequestState.ERROR;

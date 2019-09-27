@@ -62,6 +62,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
     super.dispose();
   }
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -116,20 +117,25 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                             color: Color(0x10000000),
                                           ),
                                           child: TextField(
+                                            autofocus: true,
                                             textInputAction: TextInputAction.next,
                                             controller: _textEditingController1,
                                             textAlign: TextAlign.center,
                                             inputFormatters: [
-                                              LengthLimitingTextInputFormatter(1)
+                                              LengthLimitingTextInputFormatter(1),
                                             ],
                                             focusNode: focusNode1,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: TextInputType.numberWithOptions(),
                                             decoration: InputDecoration(
                                               contentPadding: EdgeInsets.all(10.0),
                                               border: InputBorder.none,
                                             ),
                                             onChanged: (String str) {
-                                              FocusScope.of(context).requestFocus(focusNode2);
+                                              if(str.isEmpty){
+                                                FocusScope.of(context).requestFocus(focusNode1);
+                                              }else{
+                                                FocusScope.of(context).requestFocus(focusNode2);
+                                              }
                                             },
                                           ),
                                         ),
@@ -149,13 +155,17 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                               LengthLimitingTextInputFormatter(1)
                                             ],
                                             focusNode: focusNode2,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: TextInputType.numberWithOptions(),
                                             decoration: InputDecoration(
                                               contentPadding: EdgeInsets.all(10.0),
                                               border: InputBorder.none,
                                             ),
                                             onChanged: (String str) {
-                                              FocusScope.of(context).requestFocus(focusNode3);
+                                              if(str.isEmpty){
+                                                FocusScope.of(context).requestFocus(focusNode1);
+                                              }else{
+                                                FocusScope.of(context).requestFocus(focusNode3);
+                                              }
                                             },
                                           ),
                                         ),
@@ -174,13 +184,17 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                               LengthLimitingTextInputFormatter(1)
                                             ],
                                             focusNode: focusNode3,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: TextInputType.numberWithOptions(),
                                             decoration: InputDecoration(
                                               contentPadding: EdgeInsets.all(10.0),
                                               border: InputBorder.none,
                                             ),
                                             onChanged: (String str) {
-                                              FocusScope.of(context).requestFocus(focusNode4);
+                                              if(str.isEmpty){
+                                                FocusScope.of(context).requestFocus(focusNode2);
+                                              }else{
+                                                FocusScope.of(context).requestFocus(focusNode4);
+                                              }
                                             },
                                           ),
 
@@ -207,13 +221,17 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                               LengthLimitingTextInputFormatter(1)
                                             ],
                                             focusNode: focusNode4,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: TextInputType.numberWithOptions(),
                                             decoration: InputDecoration(
                                               contentPadding: EdgeInsets.all(10.0),
                                               border: InputBorder.none,
                                             ),
                                             onChanged: (String str) {
-                                              FocusScope.of(context).requestFocus(focusNode5);
+                                              if(str.isEmpty){
+                                                FocusScope.of(context).requestFocus(focusNode3);
+                                              }else{
+                                                FocusScope.of(context).requestFocus(focusNode5);
+                                              }
                                             },
                                           ),
                                         ),
@@ -233,13 +251,17 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                               LengthLimitingTextInputFormatter(1)
                                             ],
                                             focusNode: focusNode5,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: TextInputType.numberWithOptions(),
                                             decoration: InputDecoration(
                                               contentPadding: EdgeInsets.all(10.0),
                                               border: InputBorder.none,
                                             ),
                                             onChanged: (String str) {
-                                              FocusScope.of(context).requestFocus(focusNode6);
+                                              if(str.isEmpty){
+                                                FocusScope.of(context).requestFocus(focusNode4);
+                                              }else{
+                                                FocusScope.of(context).requestFocus(focusNode6);
+                                              }
                                             },
                                           ),
                                         ),
@@ -259,11 +281,16 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                               LengthLimitingTextInputFormatter(1)
                                             ],
                                             focusNode: focusNode6,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: TextInputType.numberWithOptions(),
                                             decoration: InputDecoration(
                                               contentPadding: EdgeInsets.all(10.0),
                                               border: InputBorder.none,
                                             ),
+                                            onChanged: (String str) {
+                                              if(str.isEmpty){
+                                                FocusScope.of(context).requestFocus(focusNode5);
+                                              }
+                                            },
                                           ),
                                         ),
                                       ],

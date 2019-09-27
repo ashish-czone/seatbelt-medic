@@ -106,10 +106,16 @@ class UserProvider {
     return response;
   }
 
-  static Future<Map> sendNotification() async {
-    Map response = await ApiProvider.get("sendnotification");
+  static Future<Map> sendNotification(Map<String, dynamic> location) async {
+    Map response = await ApiProvider.post("sendnotification", location);
     return response;
   }
+
+  static Future<Map> cancelNotification(String id) async {
+    Map response = await ApiProvider.post("cancelnotification", {"id": id});
+    return response;
+  }
+
 
 
 }
