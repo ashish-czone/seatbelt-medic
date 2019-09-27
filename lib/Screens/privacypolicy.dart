@@ -15,6 +15,7 @@ class PrivacyPolicy extends StatefulWidget {
 
 class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
+  final f = new DateFormat('dd-MM-yyyy');
   bool _value1 = true;
 
   User user;
@@ -436,7 +437,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                         ),
                       ),
                       Text(
-                          DateFormat.yMMMd().format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                          f.format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
                     ],
                   ),
                 ),
