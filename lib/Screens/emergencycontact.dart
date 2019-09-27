@@ -548,13 +548,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: <Widget>[
-                                                                Text(invite.firstName+' '+invite.surName,
+                                                                Text(invite.user.firstName+' '+invite.user.surName,
                                                                   style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text(invite.mobileNumber,
+                                                                Text(invite.user.mobileNumber,
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text(invite.email,
+                                                                Text(invite.user.email,
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
                                                               ],
                                                             ),
