@@ -247,28 +247,33 @@ class _AlertShareState extends State<AlertShare> {
                     ],
                   ),
                 ),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 20.0),
-                  padding:
-                      EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
-                  decoration: BoxDecoration(
-                    color: Color(0xff55b2bf),
-                    borderRadius: BorderRadius.all(Radius.circular(4.0)),
-                  ),
-                  child: Row(
-                    children: <Widget>[
-                      SvgPicture.asset('assets/location_icon.svg'),
-                      Expanded(
-                        child: Container(
-                          padding: EdgeInsets.only(left: 20.0),
-                          child: Text(
-                            "Latitude: ${widget.alert.location["lat"]}, Longitude: ${widget.alert.location["long"]}",
-                            style:
-                                TextStyle(fontSize: 16.0, color: Colors.white),
+                GestureDetector(
+                  onTap: (){
+                    launchURL("https://www.google.com/maps/search/?api=1&query=${widget.alert.location["lat"]},${widget.alert.location["long"]}");
+                  },
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 20.0),
+                    padding:
+                    EdgeInsets.symmetric(vertical: 10.0, horizontal: 20.0),
+                    decoration: BoxDecoration(
+                      color: Color(0xff55b2bf),
+                      borderRadius: BorderRadius.all(Radius.circular(4.0)),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        SvgPicture.asset('assets/location_icon.svg'),
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.only(left: 20.0),
+                            child: Text(
+                              "Latitude: ${widget.alert.location["lat"]}, Longitude: ${widget.alert.location["long"]}",
+                              style:
+                              TextStyle(fontSize: 16.0, color: Colors.white),
+                            ),
                           ),
-                        ),
-                      )
-                    ],
+                        )
+                      ],
+                    ),
                   ),
                 ),
                 isShowMoreEnabled ? Container(): Container(
