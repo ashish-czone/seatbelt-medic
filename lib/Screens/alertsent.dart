@@ -122,9 +122,13 @@ class _AlertSentState extends State<AlertSent > {
                                           children: <Widget>[
                                             Text(contact['firstName']+' '+contact['surName'],
                                               style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
-                                            Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                            Text(contact['mobileNumber'],
-                                              style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                                            contact['mobileNumber'] != null
+                                                ? Container(
+                                                    padding: EdgeInsets.only(top: 4.0),
+                                                    child: Text(contact['mobileNumber'],
+                                                style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                                                  )
+                                                : Container(),
                                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                             Text(contact['email'],
                                               style: TextStyle(fontSize: 14.0, color: Colors.white),),

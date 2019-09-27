@@ -969,7 +969,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: TextFormField(
-                                              maxLength: 12,
+                                              maxLength: 13,
                                               keyboardType:
                                                   TextInputType.number,
                                               validator: (value) {
