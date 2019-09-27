@@ -183,7 +183,7 @@ class _ViewContactState extends State<ViewContact > {
                       ),
                       Container(
                         margin: EdgeInsets.only(top: 5.0),
-                        child: Row(
+                        child: Wrap(
                           children: <Widget>[
                             Text("Allergies:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.allergies == null ? '' :widget.user.allergies.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
@@ -195,7 +195,7 @@ class _ViewContactState extends State<ViewContact > {
                       ),
                       Container(
                         margin: EdgeInsets.only(top: 5.0),
-                        child: Row(
+                        child: Wrap(
                           children: <Widget>[
                             Text("Medical Condition:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medicalConditions == null ? '' :widget.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
@@ -204,7 +204,7 @@ class _ViewContactState extends State<ViewContact > {
                       ),
                       Container(
                         margin: EdgeInsets.only(top: 5.0),
-                        child: Row(
+                        child: Wrap(
                           children: <Widget>[
                             Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medications == null ? '' : widget.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
