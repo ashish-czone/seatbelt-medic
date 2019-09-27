@@ -302,9 +302,11 @@ class _CreateprofileState extends State<Createprofile> {
         }
         return null;
       },
+      initialValue: gender,
       builder: (
           FormFieldState<String> state,
           ) {
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -2154,9 +2156,9 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                       if (entries == null) {
                         entries = List();
                       }
+                      widget.onAdded(_textEditingController.text);
                       setState(() {
-                        //entries.add(_textEditingController.text);
-                        widget.onAdded(_textEditingController.text);
+                        entries.add(_textEditingController.text);
                         _textEditingController.text = "";
                       });
                     },
@@ -2198,9 +2200,9 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                       child: Chip(
                         label: Text(allergy),
                         onDeleted: () {
+                          widget.onRemoved(allergy);
                           setState(() {
-                            //entries.remove(allergy);
-                            widget.onRemoved(allergy);
+                            entries.remove(allergy);
                           });
                         },
                       ),
