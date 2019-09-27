@@ -107,35 +107,38 @@ class _AlertSentState extends State<AlertSent > {
                       child: Column(
                         children: <Widget>[
                           Container(
-                              padding: EdgeInsets.all(25.0),
+
                               child: Column(
                                 children: widget.alert.contacts.map((contact){
-                                  return Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: <Widget>[
-                                      Avatar(url: contact['avatar'],),
-                                      Container(
-                                        width:MediaQuery.of(context).size.width*0.5 ,
-                                        padding: EdgeInsets.only(left: 20.0),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: <Widget>[
-                                            Text(contact['firstName']+' '+contact['surName'],
-                                              style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
-                                            contact['mobileNumber'] != null
-                                                ? Container(
-                                                    padding: EdgeInsets.only(top: 4.0),
-                                                    child: Text(contact['mobileNumber'],
+                                  return Container(
+                                    margin: EdgeInsets.only(top: 20.0),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: <Widget>[
+                                        Avatar(url: contact['avatar'],),
+                                        Container(
+                                          width:MediaQuery.of(context).size.width*0.5 ,
+                                          padding: EdgeInsets.only(left: 20.0),
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: <Widget>[
+                                              Text(contact['firstName']+' '+contact['surName'],
+                                                style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                                              contact['mobileNumber'] != null
+                                                  ? Container(
+                                                padding: EdgeInsets.only(top: 4.0),
+                                                child: Text(contact['mobileNumber'],
+                                                  style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                                              )
+                                                  : Container(),
+                                              Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                              Text(contact['email'],
                                                 style: TextStyle(fontSize: 14.0, color: Colors.white),),
-                                                  )
-                                                : Container(),
-                                            Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                            Text(contact['email'],
-                                              style: TextStyle(fontSize: 14.0, color: Colors.white),),
-                                          ],
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   );
                                 }).toList(),
                               )
