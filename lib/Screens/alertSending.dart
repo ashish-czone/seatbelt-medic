@@ -97,7 +97,7 @@ class _AlertSendingState extends State<AlertSending> {
                                 padding: EdgeInsets.symmetric(vertical: 5.0),
                               ),
                               Text(
-                                "Your alert sending to:",
+                                "Your alert is being sent to:",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(fontSize: 16.0, color: Colors.white),
                               ),
