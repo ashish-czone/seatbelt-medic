@@ -118,7 +118,10 @@ class _AlertSendingState extends State<AlertSending> {
                                           case ConnectionState.none:
                                             return new Text('Input a URL to start');
                                           case ConnectionState.waiting:
-                                            return new Center(child: new CircularProgressIndicator());
+                                            return new Center(child: CircularProgressIndicator(
+                                              backgroundColor: Colors.white,
+                                              valueColor: AlwaysStoppedAnimation<Color>(Colors.red),
+                                            ));
                                           case ConnectionState.active:
                                             return new Text('');
                                           case ConnectionState.done:
