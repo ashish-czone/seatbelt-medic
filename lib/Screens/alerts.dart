@@ -239,41 +239,6 @@ class _AlertsState extends State<Alerts > {
                               })
 
                       ),
-//                      Container(
-//                        padding: EdgeInsets.all(25.0),
-//                        child: Row(
-//                          crossAxisAlignment: CrossAxisAlignment.start,
-//                          children: <Widget>[
-//                            Container(
-//                              width: 75.0,
-//                              height: 75.0,
-//                              padding: EdgeInsets.all(15.0),
-//                              decoration: BoxDecoration(
-//                                  shape: BoxShape.circle,
-//                                  color: Colors.black
-//                              ),
-//                              child: SvgPicture.asset("assets/alert.svg", fit: BoxFit.cover,),
-//                            ),
-//                            Expanded(
-//                                child: Container(
-//                                  padding: EdgeInsets.only(left: 20.0),
-//                                  child: Column(
-//                                    crossAxisAlignment: CrossAxisAlignment.start,
-//                                    children: <Widget>[
-//                                      Text("Activated Wednesday 15 June 2019 at 23:52",
-//                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
-//                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-//                                      Text("25 Main Road, Pauls Pub, Johannesburg, South Africa",
-//                                        style: TextStyle(fontSize: 16.0, color: Color(0xff848484)),),
-//                                      Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
-//                                      Text("3 Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
-//                                    ],
-//                                  ),
-//                                )
-//                            ),
-//                          ],
-//                        ),
-//                      ),
                     ],
                   ),
                 ),
