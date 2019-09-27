@@ -28,4 +28,9 @@ class ContactProvider {
     return response;
   }
 
+  static Future<Map<String, dynamic>> incomingAlerts() async {
+    final response = await ApiProvider.get("alerts/incoming");
+    return response;
+  }
+
 }

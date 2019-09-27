@@ -1,4 +1,5 @@
 import 'package:alert_app/Screens/alertshare.dart';
+import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'home.dart';
 import 'package:alert_app/models/Alert.dart';
@@ -218,7 +219,7 @@ class _AlertsState extends State<Alerts > {
                                                           Text("Activated"+DateFormat.yMEd().add_jms().format(alert.createdAt),
                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                              Text("location lat: "+alert.location['lat']+" and long: "+alert.location["long"],
+                                                              Text("Latitude: "+alert.location['lat']+" and Longitude: "+alert.location["long"],
                                                                 style: TextStyle(fontSize: 16.0, color: Color(0xff848484)),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 3.0),),
                                                               Text(alert.contacts.length.toString()+" Friends Alerted", style: TextStyle(fontSize: 16.0, color: Color(0xfff14545)),),
@@ -313,102 +314,96 @@ class _AlertsState extends State<Alerts > {
                                   ),
                                 ),
                                 Container(
-                                  margin: EdgeInsets.only(top: 20.0),
-                                  child: Row(
-                                    children: <Widget>[
-                                      Container(
-                                        width: 75.0,
-                                        height: 75.0,
-                                        padding: EdgeInsets.all(15.0),
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Colors.red
-                                        ),
-                                        child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          padding: EdgeInsets.only(left: 20.0),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: <Widget>[
-                                              Row(
-                                                children: <Widget>[
-                                                  Text("Hannes Roos",
-                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
-                                                    ),
-                                                  ),
-                                                  Text(" cancelled alert",
-                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Text("20 June 2019 at 17:37",
-                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                ),
-                                              ),
-                                              Text("25 Daisy Avenue, Parktown Area, Hamilton",
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  margin: EdgeInsets.only(top: 20.0),
-                                  child: Row(
-                                    children: <Widget>[
-                                      Container(
-                                        width: 75.0,
-                                        height: 75.0,
-                                        padding: EdgeInsets.all(15.0),
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Colors.red
-                                        ),
-                                        child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          padding: EdgeInsets.only(left: 20.0),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: <Widget>[
-                                              Row(
-                                                children: <Widget>[
-                                                  Text("Hannes Roos",
-                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
-                                                    ),
-                                                  ),
-                                                  Text(" cancelled alert",
-                                                    style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Text("20 June 2019 at 17:37",
-                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                ),
-                                              ),
-                                              Text("25 Daisy Avenue, Parktown Area, Hamilton",
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                    padding: EdgeInsets.only(left: 25.0, right: 25.0, top: 25.0),
+                                    child:  FutureBuilder<Map<String, dynamic>>(
+                                        future: ContactProvider.incomingAlerts(),
+                                        builder: (BuildContext context,
+                                            AsyncSnapshot<Map<String, dynamic>> snapshot) {
+                                          switch (snapshot.connectionState) {
+                                            case ConnectionState.none:
+                                              return new Text('Input a URL to start');
+                                            case ConnectionState.waiting:
+                                              return new Center(child: new CircularProgressIndicator());
+                                            case ConnectionState.active:
+                                              return new Text('');
+                                            case ConnectionState.done:
+                                              if (snapshot.hasError) {
+                                                return new Text(
+                                                  '${snapshot.error}',
+                                                  style: TextStyle(color: Colors.red),
+                                                );
+                                              } else {
+                                                if(snapshot.hasData){
+                                                  if(snapshot.data["data"] == null){
+                                                    return Container();
+                                                  }
+                                                  List<Alert> alertsReceived = (snapshot.data["data"] as List).map((item){
+                                                    return Alert.fromJson(item);
+                                                  }).toList();
+                                                  return Column(
+                                                    children: alertsReceived.map((Alert alert) {
+                                                      return GestureDetector(
+                                                        onTap: (){
+                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                        },
+                                                        child: Container(
+                                                          margin: EdgeInsets.only(bottom: 20.0),
+                                                          child: Row(
+                                                            children: <Widget>[
+                                                              Container(
+                                                                width: 75.0,
+                                                                height: 75.0,
+                                                                padding: EdgeInsets.all(15.0),
+                                                                decoration: BoxDecoration(
+                                                                    shape: BoxShape.circle,
+                                                                    color: Colors.red
+                                                                ),
+                                                                child: SvgPicture.asset("assets/exclamation_icon.svg", fit: BoxFit.contain,),
+                                                              ),
+                                                              Expanded(
+                                                                child: Container(
+                                                                  padding: EdgeInsets.only(left: 20.0),
+                                                                  child: Column(
+                                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                                    children: <Widget>[
+                                                                      Row(
+                                                                        children: <Widget>[
+                                                                          Text(alert.user.firstName+" "+alert.user.surName,
+                                                                            style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
+                                                                            ),
+                                                                          ),
+                                                                          Text(" cancelled alert",
+                                                                            style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                                            ),
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                      Text(DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                                        ),
+                                                                      ),
+                                                                      Text("Latitude: "+alert.location['lat']+" and Longitude: "+alert.location["long"],
+                                                                        maxLines: 1,
+                                                                        overflow: TextOverflow.ellipsis,
+                                                                        style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
+                                                                        ),
+                                                                      )
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          )
+                                                        ),
+                                                      );
+                                                    }).toList(),);
+                                                }
+
+                                              }
+                                          }
+                                          return Container();
+                                        })
+
                                 ),
                               ],
                             ),
