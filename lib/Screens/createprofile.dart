@@ -126,6 +126,7 @@ class _CreateprofileState extends State<Createprofile> {
 
     if(authBloc.user.country == "North America"){
       for(int i = 3; i < 7; i++){
+        heightOptions[i.toString()+" ft"] = i.toString()+" ft";
         heightOptions[i.toString()+".1 ft"] = i.toString()+".1 ft";
         heightOptions[i.toString()+".2 ft"] = i.toString()+".2 ft";
         heightOptions[i.toString()+".3 ft"] = i.toString()+".3 ft";
