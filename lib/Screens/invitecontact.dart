@@ -397,8 +397,8 @@ class _InviteContactState extends State<InviteContact > {
                                               toastLength: Toast.LENGTH_SHORT,
                                               gravity: ToastGravity.CENTER,
                                               timeInSecForIos: 1,
-                                              backgroundColor: Colors.green,
-                                              textColor: Colors.white,
+                                              backgroundColor: Colors.yellowAccent,
+                                              textColor: Colors.black54,
                                               fontSize: 16.0
                                           );
                                           this.setState((){
