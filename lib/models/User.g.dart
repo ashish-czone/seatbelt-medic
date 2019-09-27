@@ -10,6 +10,7 @@ SocialAccount _$SocialAccountFromJson(Map<String, dynamic> json) {
   return SocialAccount(
       accountId: json['accountId'] as String,
       token: json['token'] as String,
+      secret: json['secret'] as String,
       expiry: json['expiry'] == null
           ? null
           : DateTime.parse(json['expiry'] as String),
@@ -20,6 +21,7 @@ Map<String, dynamic> _$SocialAccountToJson(SocialAccount instance) =>
     <String, dynamic>{
       'accountId': instance.accountId,
       'token': instance.token,
+      'secret': instance.secret,
       'expiry': instance.expiry?.toIso8601String(),
       'type': instance.type
     };

@@ -9,6 +9,7 @@ import 'purchasecode.dart';
 import 'package:flutter_facebook_login/flutter_facebook_login.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:flutter_twitter/flutter_twitter.dart';
 
 enum RequestState{
   WAITING,
@@ -59,6 +60,37 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
         Fluttertoast.showToast(msg: "You have cancelled Facebook signup");
         break;
       case FacebookLoginStatus.error:
+        Fluttertoast.showToast(msg: result.errorMessage);
+        break;
+    }
+  }
+
+  void twitterLogin() async{
+    var twitterLogin = new TwitterLogin(
+      consumerKey: 'voJNb0K87cyzwJ419t8roU8D9',
+      consumerSecret: 'JrAgyLOCtnCRgb0z2yrar2mrrciNXhjHWd9cCIvy4PCD9B6TLY',
+    );
+
+    final TwitterLoginResult result = await twitterLogin.authorize();
+
+    switch (result.status) {
+      case TwitterLoginStatus.loggedIn:
+        var session = result.session;
+        //_sendTokenAndSecretToServer(session.token, session.secret);
+
+        user.socialAccount = SocialAccount(accountId: session.userId, token: session.token, secret: session.secret, type: 'twitter');
+        var response = await UserProvider.socialSignUp(user);
+        if(response["error"] == null){
+          Fluttertoast.showToast(msg: "You have signed in via Twitter");
+          Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+        }else{
+          Fluttertoast.showToast(msg: response["error"]);
+        }
+        break;
+      case TwitterLoginStatus.cancelledByUser:
+        Fluttertoast.showToast(msg: "You have cancelled Twitter signup");
+        break;
+      case TwitterLoginStatus.error:
         Fluttertoast.showToast(msg: result.errorMessage);
         break;
     }
@@ -201,7 +233,9 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                             ),
                             Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                             RawMaterialButton(
-                              onPressed: (){},
+                              onPressed: (){
+                                this.twitterLogin();
+                              },
                               child: Container(
                                   width: 250.0,
                                   decoration: BoxDecoration(
