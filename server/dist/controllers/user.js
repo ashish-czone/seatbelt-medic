@@ -107,6 +107,7 @@ exports.socialSignup = (req, res) => __awaiter(this, void 0, void 0, function* (
         res.status(200).send({ user: user, token: token });
     }
     else {
+        req.body.purchaseCode = exports.getRandomInt(100000, 999999);
         const user = new User_1.User(req.body);
         yield user.save();
         const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope: req.body.scope }, secrets_1.JWT_SECRET);
@@ -230,13 +231,15 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
     const message = {
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
-            body: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat " + alertData.location.lat + " and long:" + alertData.location.long
+            body: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert ' + '\n' +
+                ' on ' + alertData.user.createdAt + ' from Location lat: ' + '\n' + alertData.location.lat + " and long: " + alertData.location.long,
         },
         data: {
             type: 'alert',
             id: alertData.id,
             alert: JSON.stringify(alertData.toJSON()),
-            message: "Alert Sent! You have activated an Alert on 2017-07-01 from Location: Lat " + alertData.location.lat + " and long:" + alertData.location.long,
+            message: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert ' + '\n' +
+                ' on ' + alertData.user.createdAt + ' from Location lat: ' + '\n' + alertData.location.lat + " and long: " + alertData.location.long,
             click_action: 'FLUTTER_NOTIFICATION_CLICK'
         },
         tokens: tokens,
@@ -322,6 +325,16 @@ exports.postUpdateProfile = (req, res, next) => __awaiter(this, void 0, void 0, 
     const errors = express_validator_1.validationResult(req);
     if (!errors.isEmpty()) {
         res.json({ "errors": errors });
+        return;
+    }
+    var existingUser = yield User_1.User.findOne({
+        email: req.body.email,
+        _id: {
+            $ne: req.user
+        }
+    });
+    if (existingUser) {
+        res.json({ error: "Account with that email already exists." });
         return;
     }
     if (req.body.avatar) {
