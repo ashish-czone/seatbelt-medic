@@ -327,15 +327,17 @@ exports.postUpdateProfile = (req, res, next) => __awaiter(this, void 0, void 0, 
         res.json({ "errors": errors });
         return;
     }
-    var existingUser = yield User_1.User.findOne({
-        email: req.body.email,
-        _id: {
-            $ne: req.user
+    if (req.body.email) {
+        var existingUser = yield User_1.User.findOne({
+            email: req.body.email,
+            _id: {
+                $ne: req.user
+            }
+        });
+        if (existingUser) {
+            res.json({ error: "Account with that email already exists." });
+            return;
         }
-    });
-    if (existingUser) {
-        res.json({ error: "Account with that email already exists." });
-        return;
     }
     if (req.body.avatar) {
         var img = req.body.avatar;
@@ -354,7 +356,7 @@ exports.postUpdateProfile = (req, res, next) => __awaiter(this, void 0, void 0, 
             }
         });
     }
-    User_1.User.findByIdAndUpdate(req.user._id, req.body, (err, user) => {
+    User_1.User.findByIdAndUpdate(req.user._id, req.body, { new: true }, (err, user) => {
         if (err) {
             res.json({ error: err });
         }

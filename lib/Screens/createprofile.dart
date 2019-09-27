@@ -1885,8 +1885,9 @@ class _CreateprofileState extends State<Createprofile> {
                                               child: RawMaterialButton(
                                                 onPressed: () {
                                                   Share.share(
-                                                      "First Name: ${authBloc.user.firstName}\n"
-                                                          "Sur Name: ${authBloc.user.surName}\n"
+
+                                                           "Firstname: ${authBloc.user.firstName}\n"
+                                                          "Surname: ${authBloc.user.surName}\n"
                                                           "Email: ${authBloc.user.email}\n"
                                                           "Mobile Number: ${authBloc.user.mobileNumber}\n"
                                                           "Date of Birth: ${authBloc.user.dob}\n"

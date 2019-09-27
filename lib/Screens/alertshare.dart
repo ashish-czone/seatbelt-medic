@@ -6,6 +6,8 @@ import 'package:alert_app/config.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share/share.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:alert_app/ui/Avatar.dart';
+
 
 class AlertShare extends StatefulWidget {
 
@@ -165,19 +167,20 @@ class _AlertShareState extends State<AlertShare> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: <Widget>[
-                            Container(
-                              height: 140.0,
-                              width: 140.0,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.white, width: 3.0),
-                                shape: BoxShape.circle,
-                                color: Color(0xffd80000),
-                                image: DecorationImage(
-                                  image: NetworkImage(Config.apiUrl+widget.alert.user.avatar),
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
+//                            Container(
+//                              height: 140.0,
+//                              width: 140.0,
+//                              decoration: BoxDecoration(
+//                                border: Border.all(color: Colors.white, width: 3.0),
+//                                shape: BoxShape.circle,
+//                                color: Color(0xffd80000),
+//                                image: DecorationImage(
+//                                  image: NetworkImage(Config.apiUrl+widget.alert.user.avatar),
+//                                  fit: BoxFit.cover,
+//                                ),
+//                              ),
+//                            ),
+                            Avatar(url: widget.alert.user?.avatar,),
                             Container(
                               margin: EdgeInsets.only(left: 15.0),
                               child: Column(
