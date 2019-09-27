@@ -200,7 +200,8 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
             firstName: invite.firstName,
             surName: invite.surName,
             avatar: invite.contact.avatar,
-            mobileNumber: invite.contact.mobileNumber
+            mobileNumber: invite.contact.mobileNumber,
+            userId: invite.contact._id
         });
         if (invite.contact && invite.contact.devices) {
             for (var i = 0; i < invite.contact.devices.length; i++) {
