@@ -148,8 +148,8 @@
     <section class="block block_1">
       <h3 class="heading">MEDICAL INFORMATION</h3>
       <p>Name: <span class="details"><%=user.firstName%></span></p>
-      <p>Medical Insurance: <span class="details"><%=user.medicalAidName%></span></p>
-      <p>Medical Ins. Mem. No: <span class="details"><%=user.medicalAidNumber%></span></p>
+      <p>Medical <%=user.country=='North America'?'Insurance':'Aid'%>: <span class="details"><%=user.medicalAidName%></span></p>
+      <p>Medical <%=user.country=='North America'?'Ins.':'Aid'%> Mem. No: <span class="details"><%=user.medicalAidNumber%></span></p>
       <div class="blood_diabetes">
         <p>Blood Type: <span class="details"><%=user.bloodType%></span></p>
         <p>Diabetes: Yes <span class="chkbox <%=user.diabetes=='Yes'?'checked':'unchecked'%>"></span></span> No <span class="chkbox <%=user.diabetes!='Yes'?'checked':'unchecked'%>"></span></p>
