@@ -64,7 +64,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                         TextSpan(text: 'Please read our ', style: TextStyle(fontSize: 18.0, color: Colors.white)),
                         TextSpan(text: 'Terms and Conditions' ,
                             recognizer:TapGestureRecognizer()..onTap = (){launchURL('https://seatbeltmedic.com/index.php/terms/');},
-                            style: TextStyle(fontSize: 18.0, color: Colors.red, backgroundColor: Colors.white,)),
+                            style: TextStyle(fontSize: 18.0, color: Colors.white, decoration: TextDecoration.underline, decorationThickness: 2.0)),
                         TextSpan(text: ' before use.',style: TextStyle(fontSize: 18.0, color: Colors.white)),
                       ],
                     ),
