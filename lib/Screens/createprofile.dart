@@ -139,6 +139,7 @@ class _CreateprofileState extends State<Createprofile> {
         heightOptions[i.toString()+".10 ft"] = i.toString()+".10 ft";
         heightOptions[i.toString()+".11 ft"] = i.toString()+".11 ft";
       }
+      heightOptions["7".toString()+" ft"] = "7".toString()+" ft";
 
     }else{
       for(int i = 100; i <= 200; i = i+ 5){
