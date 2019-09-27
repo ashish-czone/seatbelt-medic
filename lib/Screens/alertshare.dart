@@ -262,7 +262,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Container(
                           padding: EdgeInsets.only(left: 20.0),
                           child: Text(
-                            "25 Daisy Avenue, Parktown North Johanneshburg, South Africa",
+                            "Latitude: ${widget.alert.location["lat"]}, Longitude: ${widget.alert.location["long"]}",
                             style:
                                 TextStyle(fontSize: 16.0, color: Colors.white),
                           ),

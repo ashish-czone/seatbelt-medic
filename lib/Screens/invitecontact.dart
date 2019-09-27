@@ -290,6 +290,12 @@ class _InviteContactState extends State<InviteContact > {
                                         focusNode: phone,
                                         keyboardType: TextInputType.phone,
                                         controller: _mobileNumberController,
+                                        validator: (value) {
+                                          if (value == "") {
+                                            return "Please enter Mobile Number";
+                                          }
+                                          return null;
+                                        },
                                         decoration: InputDecoration(
                                           filled: true,
                                           fillColor: Color(0xfff6f6f6),
