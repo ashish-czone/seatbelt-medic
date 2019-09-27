@@ -96,6 +96,33 @@ export default class AlertController extends Crud<AlertDocument>{
             }
         });
 
+        this.router.get("/alerts/incoming", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
+            try{
+                mongoose.set('debug', true);
+                var olderDate = moment().subtract(5, 'minutes').toDate();
+                var alerts:any = await this._model.find({
+                    "contacts.userId": req.user._id,
+                    status:{
+                        $ne: 'cancelled'
+                    }
+                    
+                })
+                .populate('user')
+                .populate('contact')
+                .sort({
+                    createdAt: -1
+                })
+                .exec();
+
+                return res.json({
+                    data: alerts
+                });
+
+            } catch(err) {
+                res.json({error: err});
+            }
+        });
+
         
 
         // this.router.get("/emergencysendalert", async (req: Request, res: Response) => {
