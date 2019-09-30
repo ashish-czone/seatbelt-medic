@@ -243,7 +243,7 @@ class _SettingsState extends State<Settings > {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
-                                      Text("Impact Detection",
+                                      Text("Impact Detection (Beta)",
                                         style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                       Text("Send out an alert automatically to your emergency contacts"

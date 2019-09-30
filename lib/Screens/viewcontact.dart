@@ -212,50 +212,85 @@ class _ViewContactState extends State<ViewContact > {
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.only(top: 20.0),
-                        child: RawMaterialButton(
-                          onPressed: () {
-                            Clipboard.setData(new ClipboardData(text:
-                               "Firstname: ${widget.user.firstName}\n"
-                                "Surname: ${widget.user.surName}\n"
-                                "Age: ${getAge(widget.user.dob)}\n"
-                                "Gender: ${widget.user.gender}\n"
-                                "Height: ${widget.user.height}\n"
-                                "weight: ${widget.user.weight}\n"
-                                "Id No: ${widget.user.identityNumber}\n"
-                                "Medical Aid: ${widget.user.medicalAidName}\n"
-                                "Medical Aid No: ${widget.user.identityNumber}\n"
-                                "Allergies: ${widget.user.allergies}\n"
-                                "Medical Condition: ${widget.user.medicalConditions}\n"
-                                "Medicine: ${widget.user.medications}\n"
+                        child: Row(
+                          children: <Widget>[
+                            Container(
+                              padding: EdgeInsets.only(top: 20.0),
+                              child: RawMaterialButton(
+                                onPressed: () {
+                                  Clipboard.setData(new ClipboardData(text:
+                                  "Firstname: ${widget.user.firstName}\n"
+                                      "Surname: ${widget.user.surName}\n"
+                                      "Age: ${getAge(widget.user.dob)}\n"
+                                      "Gender: ${widget.user.gender}\n"
+                                      "Height: ${widget.user.height}\n"
+                                      "weight: ${widget.user.weight}\n"
+                                      "Id No: ${widget.user.identityNumber}\n"
+                                      "Medical Aid: ${widget.user.medicalAidName}\n"
+                                      "Medical Aid No: ${widget.user.identityNumber}\n"
+                                      "Allergies: ${widget.user.allergies}\n"
+                                      "Medical Condition: ${widget.user.medicalConditions}\n"
+                                      "Medicine: ${widget.user.medications}\n"
 
-                            ));
+                                  ));
 
-                            Fluttertoast.showToast(msg: "Copied to Clipboard");
+                                  Fluttertoast.showToast(msg: "Copied to Clipboard");
 
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4.0),
-                                color: Colors.white,
-                                border: Border.all(color: Color(0xb3000000))
-                            ),
-                            padding: EdgeInsets.symmetric(
-                                vertical: 15.0, horizontal: 15.0),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Icon(Icons.content_copy),
-                                Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
-                                Text(
-                                  "Copy",
-                                  textAlign: TextAlign.center,
-                                  style:
-                                  TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                },
+                                child: Container(
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(4.0),
+                                        color: Colors.white,
+                                        border: Border.all(color: Color(0xb3000000))
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0, horizontal: 15.0),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Icon(Icons.content_copy, color: Color(0xb3373a3c),size: 20.0,),
+                                        Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
+                                        Text(
+                                          "Copy",
+                                          textAlign: TextAlign.center,
+                                          style:
+                                          TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                        ),
+                                      ],
+                                    )
                                 ),
-                              ],
-                            )
-                          ),
+                              ),
+                            ),
+                            Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
+                            Container(
+                              padding: EdgeInsets.only(top: 20.0),
+                              child: RawMaterialButton(
+                                onPressed: () {},
+                                child: Container(
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(4.0),
+                                        color: Colors.white,
+                                        border: Border.all(color: Color(0xb3000000))
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0, horizontal: 15.0),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Icon(Icons.delete_outline, color: Color(0xb3373a3c), size: 24.0,),
+                                        Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
+                                        Text(
+                                          "Delete",
+                                          textAlign: TextAlign.center,
+                                          style:
+                                          TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                        ),
+                                      ],
+                                    )
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
