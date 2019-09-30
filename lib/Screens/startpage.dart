@@ -72,27 +72,30 @@ class _StartPageState extends State<StartPage > {
                      StreamBuilder(
                          stream: authBloc.getNotificationsStream(),
                          builder: (context, snapshot){
-                       return Stack(
-                         children: <Widget>[
-                           Container(
-                             child: SvgPicture.asset("assets/alert_icon.svg", fit: BoxFit.contain,),
-                           ),
-                           snapshot.data > 0? Positioned(
-                             top: 7.0,
-                             right: -1.0,
-                             child: Container(
-                               width: 15.0,
-                               height: 15.0,
-                               decoration: BoxDecoration(
-                                   shape: BoxShape.circle,
-                                   color: Colors.red,
-                                   border: Border.all(color: Colors.white, width: 1.5)
+                           return Stack(
+                             children: <Widget>[
+                               Container(
+                                 child: SvgPicture.asset("assets/alert_icon.svg", fit: BoxFit.contain,),
                                ),
-                             ),
-                           ): Container(),
-                         ],
-                       );
-                     }),
+                               Positioned(
+                                 top: 7.0,
+                                 right: -1.0,
+                                 child:
+                                 snapshot.data > 0
+                                     ? Container(
+                                   width: 15.0,
+                                   height: 15.0,
+                                   decoration: BoxDecoration(
+                                       shape: BoxShape.circle,
+                                       color: Colors.red,
+                                       border: Border.all(color: Colors.white, width: 1.5)
+                                   ),
+                                 )
+                                     : Container(),
+                               )
+                             ],
+                           );
+                         }),
                      Text("ALERTS", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
                    ],
                  ),

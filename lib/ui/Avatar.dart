@@ -18,7 +18,6 @@ class Avatar extends StatelessWidget{
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           image: DecorationImage(
-//                                                            "assets/sally.png"
             image: (this.url == "" || this.url == null)? AssetImage('assets/icon.png'): NetworkImage(Config.apiUrl+this.url),
             fit: BoxFit.cover,
           ),

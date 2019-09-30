@@ -366,9 +366,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                             ),
                             Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                             RawMaterialButton(
-                              onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
-                              },
+
                               child: Container(
                                 width: 150.0,
                                 decoration: BoxDecoration(

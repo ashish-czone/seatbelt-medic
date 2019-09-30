@@ -344,7 +344,7 @@ class _ViewContactState extends State<ViewContact > {
                                         Container(
                                           width: 15.0,
                                           height: 15.0,
-                                          padding: EdgeInsets.only(left: 5.0),
+                                          margin: EdgeInsets.only(left: 10.0),
                                           child: CircularProgressIndicator(
                                             backgroundColor: Colors.red,
                                             strokeWidth: 2.0,

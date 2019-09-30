@@ -396,6 +396,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                               invite.firstName +' '+invite.surName,
                                                               style: TextStyle(
                                                                   fontSize: 18.0,
+                                                                  fontWeight: FontWeight.bold,
                                                                   color: Color(
                                                                       0xb3000000)),),
                                                             Padding(
