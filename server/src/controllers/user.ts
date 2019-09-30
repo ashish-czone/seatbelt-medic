@@ -289,12 +289,20 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             status: 'cancelled'
         }).exec();
         
+        
         var alert:any = await Alert.findOne({
             _id: req.body.id
         })
         .populate('user')
         .exec();
         alert = alert.toJSON();
+
+        var cancelledAlert = new Alert({
+            ...alert,
+            type: 'cancelled'
+        })
+    
+        await cancelledAlert.save();
 
         let tokens:any[] = [];
 
