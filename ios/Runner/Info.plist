@@ -23,14 +23,14 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb504754190324189</string>
+				<string>fb2452349644995834</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FacebookAppID</key>
-	<string>504754190324189</string>
+	<string>2452349644995834</string>
 	<key>FacebookDisplayName</key>
 	<string>Seatbelt Medic</string>
 	<key>LSApplicationQueriesSchemes</key>
