@@ -1,3 +1,4 @@
+import 'package:alert_app/Screens/emergencycontact.dart';
 import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -7,9 +8,16 @@ import 'package:alert_app/models/Invite.dart';
 import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:intl/intl.dart';
-import 'package:alert_app/bloc/AuthBloc.dart';
+import 'signinemail.dart';
+import 'purchasecode.dart';
+import 'selectcountry.dart';
 
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
 
 class ViewContact extends StatefulWidget {
 
@@ -27,6 +35,7 @@ class _ViewContactState extends State<ViewContact > {
 
   final key = new GlobalKey<ScaffoldState>();
 
+  RequestState _requestState;
 
   String dropdownValue = '5 Seconds';
 
@@ -268,12 +277,49 @@ class _ViewContactState extends State<ViewContact > {
                             Container(
                               padding: EdgeInsets.only(top: 20.0),
                               child: RawMaterialButton(
-                                onPressed: () async {
-                                  Map<String, dynamic> response = await ContactProvider.deleteContact(widget.invite.id);
-                                  if(response['error'] == null){
-                                    //success
-                                    authBloc.setContactsCount(response['contactsCount']);
-                                  }
+                                onPressed: _requestState == RequestState.WAITING? null : () async {
+                                    this.setState((){
+                                      _requestState = RequestState.WAITING;
+                                    });
+                                    Map<String, dynamic> response = await ContactProvider.deleteContact(widget.invite.id);
+
+                                    if(response != null){
+                                      if(response["error"] == null){
+                                        //success
+                                        Fluttertoast.showToast(
+                                            msg: "Contact has been deleted",
+                                            toastLength: Toast.LENGTH_SHORT,
+                                            gravity: ToastGravity.CENTER,
+                                            timeInSecForIos: 1,
+                                            backgroundColor: Colors.green,
+                                            textColor: Colors.white,
+                                            fontSize: 16.0
+                                        );
+                                        this.setState((){
+                                          _requestState = RequestState.SUCCESS;
+                                        });
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
+                                      }else{
+                                        Fluttertoast.showToast(
+                                            msg: response["error"],
+                                            toastLength: Toast.LENGTH_SHORT,
+                                            gravity: ToastGravity.CENTER,
+                                            timeInSecForIos: 1,
+                                            backgroundColor: Colors.red,
+                                            textColor: Colors.white,
+                                            fontSize: 16.0
+                                        );
+                                        this.setState((){
+                                          _requestState = RequestState.ERROR;
+                                        });
+
+                                      }
+                                    }else{
+                                      this.setState((){
+                                        _requestState = RequestState.ERROR;
+                                      });
+                                    }
+
                                 },
                                 child: Container(
                                     decoration: BoxDecoration(
@@ -294,6 +340,18 @@ class _ViewContactState extends State<ViewContact > {
                                           style:
                                           TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
                                         ),
+                                        _requestState == RequestState.WAITING ?
+                                        Container(
+                                          width: 15.0,
+                                          height: 15.0,
+                                          padding: EdgeInsets.only(left: 5.0),
+                                          child: CircularProgressIndicator(
+                                            backgroundColor: Colors.red,
+                                            strokeWidth: 2.0,
+                                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                          ),
+                                        ) :
+                                        Container()
                                       ],
                                     )
                                 ),

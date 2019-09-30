@@ -362,11 +362,11 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                                     "Submit",
                                     style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                                   ),
-                                  Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
                                   _requestState == RequestState.WAITING ?
                                   Container(
                                     width: 15.0,
                                     height: 15.0,
+                                    padding: EdgeInsets.only(left: 5.0),
                                     child: CircularProgressIndicator(
                                       backgroundColor: Colors.red,
                                       strokeWidth: 2.0,
