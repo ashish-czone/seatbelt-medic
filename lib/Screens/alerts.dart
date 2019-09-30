@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/resources/AlertProvider.dart';
 import 'package:intl/intl.dart';
 import 'package:alert_app/Screens/alertsent.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 
 class Alerts extends StatefulWidget {
@@ -262,7 +263,7 @@ class _AlertsState extends State<Alerts > {
                           child: Container(
                             child: Column(
                               children: <Widget>[
-                                Container(
+                                authBloc.contactsCount == 0? Container(
                                   child: Row(
                                     children: <Widget>[
                                       Container(
@@ -286,8 +287,8 @@ class _AlertsState extends State<Alerts > {
                                       ),
                                     ],
                                   ),
-                                ),
-                                Container(
+                                ): Container(),
+                                !authBloc.user.isImpactDetectionEnabled? Container(
                                   margin: EdgeInsets.only(top: 20.0),
                                   child: Row(
                                     children: <Widget>[
@@ -312,7 +313,7 @@ class _AlertsState extends State<Alerts > {
                                       ),
                                     ],
                                   ),
-                                ),
+                                ): Container(),
                                 Container(
                                     child:  FutureBuilder<Map<String, dynamic>>(
                                         future: ContactProvider.incomingAlerts(),

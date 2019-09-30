@@ -62,6 +62,7 @@ class _SettingsState extends State<Settings > {
     if(response != null){
       if(response["error"] == null){
         //success
+
         Fluttertoast.showToast(
             msg: "Setting saved",
             toastLength: Toast.LENGTH_SHORT,
@@ -75,6 +76,9 @@ class _SettingsState extends State<Settings > {
           _requestState = RequestState.SUCCESS;
         });
         authBloc.user = User.fromJson(response["user"]);
+        if(key == 'isImpactDetectionEnabled'){
+          authBloc.updateNotificationsCount();
+        }
         //authBloc.user = value;
       }else{
         Fluttertoast.showToast(

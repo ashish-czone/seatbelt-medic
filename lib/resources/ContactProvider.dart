@@ -23,6 +23,11 @@ class ContactProvider {
     return response;
   }
 
+  static Future<Map<String, dynamic>> deleteContact(String inviteId) async {
+    final response = await ApiProvider.delete("invite/$inviteId");
+    return response;
+  }
+
   static Future<Map<String, dynamic>> acceptInviteContact(String inviteId) async {
     final response = await ApiProvider.get("inviteaccept/$inviteId");
     return response;

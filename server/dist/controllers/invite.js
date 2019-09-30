@@ -183,7 +183,12 @@ class InviteController extends crud_1.Crud {
                     return;
                 }
                 yield Invite_1.Invite.findByIdAndDelete(invite._id).exec();
-                res.json({ success: true });
+                const contactsCount = yield Invite_1.Invite.countDocuments({
+                    userId: req.user._id,
+                    status: 'accepted'
+                })
+                    .exec();
+                return res.json({ success: true, contactsCount: contactsCount });
             }));
         }));
         super.intializeRoutes();

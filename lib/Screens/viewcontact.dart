@@ -1,3 +1,4 @@
+import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
@@ -7,13 +8,15 @@ import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 
 class ViewContact extends StatefulWidget {
 
   final User user;
+  final Invite invite;
 
-  ViewContact({this.user});
+  ViewContact({this.user, this.invite});
 
   @override
   _ViewContactState createState() => _ViewContactState();
@@ -141,7 +144,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Height: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.height, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.user.height == null? "": widget.user.height, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -150,7 +153,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Weight: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.weight, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.user.weight == null? "": widget.user.weight, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -159,7 +162,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("ID No: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.user.identityNumber == null? "": widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -168,7 +171,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Medical Aid: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.medicalAidName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.user.medicalAidName == null ? "": widget.user.medicalAidName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -177,7 +180,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Med Aid No: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.user.identityNumber == null? "": widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -265,7 +268,13 @@ class _ViewContactState extends State<ViewContact > {
                             Container(
                               padding: EdgeInsets.only(top: 20.0),
                               child: RawMaterialButton(
-                                onPressed: () {},
+                                onPressed: () async {
+                                  Map<String, dynamic> response = await ContactProvider.deleteContact(widget.invite.id);
+                                  if(response['error'] == null){
+                                    //success
+                                    authBloc.setContactsCount(response['contactsCount']);
+                                  }
+                                },
                                 child: Container(
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(4.0),

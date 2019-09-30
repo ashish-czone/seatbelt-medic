@@ -73,12 +73,18 @@ export const postLogin = (req: Request, res: Response, next: NextFunction) => {
             // return res.redirect("/login");
             return res.json({error: info.message});
         }
-        req.logIn(user, (err) => {
+        req.logIn(user, async (err) => {
             if (err) { return next(err); }
             //req.flash("success", { msg: "Success! You are logged in." });
             //res.redirect(req.session.returnTo || "/");
+            const contactsCount = await Invite.countDocuments({
+                userId: user._id,
+                status:'accepted'
+            })
+            
+            .exec();
             const token = jwt.sign({ email: req.body.email, scope : req.body.scope }, JWT_SECRET);
-            res.status(200).send({ user: user, token: token });
+            res.status(200).send({ user: user, contactsCount:contactsCount, token: token });
         });
     })(req, res, next);
 };
@@ -91,8 +97,14 @@ export const socialSignup = async (req: Request, res: Response) => {
     .exec()
     ;
     if(user){
+        const contactsCount = await Invite.countDocuments({
+            userId: user._id,
+            status:'accepted'
+        })
+        
+        .exec();
         const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope : req.body.scope }, JWT_SECRET);
-            res.status(200).send({ user: user, token: token });
+            res.status(200).send({ user: user, contactsCount:contactsCount, token: token });
     }else{
         req.body.purchaseCode = getRandomInt(100000, 999999);
         const user = new User(req.body);

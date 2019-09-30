@@ -85,15 +85,20 @@ exports.postLogin = (req, res, next) => {
             // return res.redirect("/login");
             return res.json({ error: info.message });
         }
-        req.logIn(user, (err) => {
+        req.logIn(user, (err) => __awaiter(this, void 0, void 0, function* () {
             if (err) {
                 return next(err);
             }
             //req.flash("success", { msg: "Success! You are logged in." });
             //res.redirect(req.session.returnTo || "/");
+            const contactsCount = yield Invite_1.Invite.countDocuments({
+                userId: user._id,
+                status: 'accepted'
+            })
+                .exec();
             const token = jwt.sign({ email: req.body.email, scope: req.body.scope }, secrets_1.JWT_SECRET);
-            res.status(200).send({ user: user, token: token });
-        });
+            res.status(200).send({ user: user, contactsCount: contactsCount, token: token });
+        }));
     })(req, res, next);
 };
 exports.socialSignup = (req, res) => __awaiter(this, void 0, void 0, function* () {
@@ -103,8 +108,13 @@ exports.socialSignup = (req, res) => __awaiter(this, void 0, void 0, function* (
     })
         .exec();
     if (user) {
+        const contactsCount = yield Invite_1.Invite.countDocuments({
+            userId: user._id,
+            status: 'accepted'
+        })
+            .exec();
         const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope: req.body.scope }, secrets_1.JWT_SECRET);
-        res.status(200).send({ user: user, token: token });
+        res.status(200).send({ user: user, contactsCount: contactsCount, token: token });
     }
     else {
         req.body.purchaseCode = exports.getRandomInt(100000, 999999);

@@ -191,7 +191,13 @@ export default class InviteController extends Crud<InviteDocument>{
                     return;
                 }
                 await Invite.findByIdAndDelete(invite._id).exec();
-                res.json({success: true});
+                const contactsCount = await Invite.countDocuments({
+                    userId: req.user._id,
+                    status:'accepted'
+                })
+                
+                .exec();
+                return res.json({success: true, contactsCount: contactsCount});
             }); 
         })
         super.intializeRoutes();

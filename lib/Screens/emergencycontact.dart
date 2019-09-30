@@ -40,6 +40,13 @@ class _EmergencyContactState extends State<EmergencyContact > {
     super.initState();
     user = authBloc.user;
     future = ContactProvider.getInviteContact();
+    future.then((Map<String, dynamic> response){
+      if(response['error'] == null){
+        List list = response['invites1'] as List;
+        authBloc.setContactsCount(list.length);
+      }
+
+    });
   }
 
   @override
@@ -155,7 +162,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                 margin: EdgeInsets.only(top: 10.0),
                                                                 child: RawMaterialButton(
                                                                   onPressed: () {
-                                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact,)));
+                                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)));
                                                                   },
                                                                   child: Container(
                                                                     decoration: BoxDecoration(
@@ -212,7 +219,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                       Container(
                                                         child: RawMaterialButton(
                                                           onPressed: () {
-                                                            Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact,)));
+                                                            Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)));
                                                           },
                                                           child: Container(
                                                             decoration: BoxDecoration(
@@ -347,7 +354,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 GestureDetector(
                                                   onTap: (){
                                                     invite.contact != null ?
-                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact,)))
+                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
                                                         :
                                                     Fluttertoast.showToast(
                                                         msg: "User is not Registered",
@@ -365,7 +372,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                     child: GestureDetector(
                                                       onTap: (){
                                                         invite.contact != null ?
-                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact,)))
+                                                        Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
                                                             :
                                                         Fluttertoast.showToast(
                                                             msg: "User is not Registered",
@@ -539,7 +546,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                     GestureDetector(
                                                         child: Avatar(url: invite.user?.avatar,),
                                                         onTap: (){
-                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.user,)));
+                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.user, invite: invite,)));
                                                         },
                                                     ),
                                                     Expanded(

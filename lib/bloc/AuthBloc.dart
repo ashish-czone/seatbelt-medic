@@ -16,7 +16,13 @@ class AuthBloc{
 
   final StreamController<FutureState> _futureStreamController = StreamController.broadcast();
 
+  final StreamController<int> _contactsStreamController = StreamController.broadcast();
+
+  final StreamController<int> _notificationsStreamController = StreamController.broadcast();
+
   User user;
+
+  int contactsCount = 0;
 
   AuthBloc(){
     initialize();
@@ -24,6 +30,7 @@ class AuthBloc{
 
   initialize() async{
     _streamController.sink.add(await getToken());
+    _notificationsStreamController.sink.add(getNotificationsCount());
   }
 
   Stream<CustomerAccessToken> get stream{
@@ -33,6 +40,40 @@ class AuthBloc{
   Stream<FutureState> get futureStream{
     return _futureStreamController.stream;
   }
+
+  void setContactsCount(int count){
+    contactsCount = count;
+    _contactsStreamController.sink.add(count);
+    _notificationsStreamController.sink.add(getNotificationsCount());
+  }
+
+  Stream<int> getContactsStream(){
+    return _contactsStreamController.stream;
+  }
+
+  int getNotificationsCount(){
+    int count = 0;
+    if(user == null){
+      return 0;
+    }
+    if(user.isImpactDetectionEnabled == null || !user.isImpactDetectionEnabled){
+      count++;
+    }
+    if(contactsCount == 0){
+      count++;
+    }
+    return count;
+  }
+
+  Stream<int> getNotificationsStream(){
+    return _notificationsStreamController.stream;
+  }
+
+  void updateNotificationsCount(){
+    _notificationsStreamController.sink.add(getNotificationsCount());
+  }
+
+
 
   void setToken(CustomerAccessToken token) async{
     SharedPreferences prefs = await SharedPreferences.getInstance();
