@@ -54,7 +54,7 @@ class _SettingsState extends State<Settings > {
     alertTimer = authBloc.user.alertTimer == null ? alertTimer : authBloc.user.alertTimer;
   }
 
-  void changeSetting(key, value) async{
+  void changeSetting(String key, bool value) async{
     //user.settings[key] = value;
     Map response = await UserProvider.updateProfile({
       key: value
@@ -63,15 +63,28 @@ class _SettingsState extends State<Settings > {
       if(response["error"] == null){
         //success
 
-        Fluttertoast.showToast(
-            msg: "Setting saved",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.CENTER,
-            timeInSecForIos: 1,
-            backgroundColor: Colors.green,
-            textColor: Colors.white,
-            fontSize: 16.0
-        );
+        if(key == 'isImpactDetectionEnabled' && value){
+          Fluttertoast.showToast(
+              msg: "Still in development, may not function as intended.",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.CENTER,
+              timeInSecForIos: 1,
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+              fontSize: 16.0
+          );
+        }else{
+          Fluttertoast.showToast(
+              msg: "Setting saved",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.CENTER,
+              timeInSecForIos: 1,
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+              fontSize: 16.0
+          );
+        }
+
         this.setState((){
           _requestState = RequestState.SUCCESS;
         });
