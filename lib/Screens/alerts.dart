@@ -216,7 +216,7 @@ class _AlertsState extends State<Alerts > {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: <Widget>[
-                                                          Text("Activated"+DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                          Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                               Text("Latitude: "+alert.location['lat']+" and Longitude: "+alert.location["long"],
