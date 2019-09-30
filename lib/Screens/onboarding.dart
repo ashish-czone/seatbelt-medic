@@ -14,6 +14,15 @@ class _OnboardingState extends State<Onboarding > {
   int currentPage = 0;
 
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    if(authBloc.onboarded){
+      Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(

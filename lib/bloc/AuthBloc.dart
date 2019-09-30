@@ -20,9 +20,20 @@ class AuthBloc{
 
   final StreamController<int> _notificationsStreamController = StreamController.broadcast();
 
-  User user;
+  User _user;
+
+  set user (User user){
+    _user = user;
+    saveState();
+  }
+
+  User get user{
+    return _user;
+  }
 
   int contactsCount = 0;
+
+  bool onboarded = false;
 
   AuthBloc(){
     initialize();
@@ -32,13 +43,15 @@ class AuthBloc{
     _streamController.sink.add(await getToken());
     await loadState();
     _notificationsStreamController.sink.add(getNotificationsCount());
+
   }
 
   void saveState() async{
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString("auth.state", jsonEncode({
       "user": user.toJson(),
-      "contactsCount": contactsCount
+      "contactsCount": contactsCount,
+      "onboarded": onboarded
     }));
   }
 
@@ -51,6 +64,7 @@ class AuthBloc{
     Map<String, dynamic> decodedState = jsonDecode(state);
     user = User.fromJson(decodedState['user']);
     contactsCount = decodedState['contactsCount'];
+    onboarded = decodedState['onboarded'];
   }
 
   Stream<CustomerAccessToken> get stream{
@@ -62,9 +76,11 @@ class AuthBloc{
   }
 
   void setContactsCount(int count){
+
     contactsCount = count;
     _contactsStreamController.sink.add(count);
     _notificationsStreamController.sink.add(getNotificationsCount());
+    saveState();
   }
 
   Stream<int> getContactsStream(){
@@ -99,6 +115,7 @@ class AuthBloc{
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setString("auth.token", jsonEncode(token));
     _streamController.sink.add(token);
+    saveState();
   }
 
   Future<CustomerAccessToken> getToken() async{
