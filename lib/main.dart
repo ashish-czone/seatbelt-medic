@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:alert_app/Screens/signin.dart';
+import 'Screens/selectcountry.dart';
+import 'Screens/splashscreen.dart';
 import 'config.dart';
 import 'Screens/purchasecode.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
@@ -159,7 +161,18 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.red,
           fontFamily: 'Helvetica'
       ),
-      home: loading? CircularProgressIndicator(): token == null ? SignIn() : PurchaseCode(),
+      home: loading? CircularProgressIndicator(): token == null ? SignIn() : getNextScreen(),
     );
+  }
+
+  Widget getNextScreen() {
+
+    if(authBloc.user.purchaseCodeValidated == null){
+      return PurchaseCode();
+    }else if(authBloc.user.country == null) {
+      return SelectCountry();
+    }else{
+      return SplashScreen();
+    }
   }
 }
