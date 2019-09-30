@@ -63,6 +63,8 @@ class _MyAppState extends State<MyApp> {
 
   CustomerAccessToken token;
 
+  bool loading = true;
+
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
 
   Widget _buildDialog(BuildContext context, Item item) {
@@ -139,7 +141,10 @@ class _MyAppState extends State<MyApp> {
 
   void checkToken() async{
     CustomerAccessToken accessToken = await authBloc.getToken();
-    setState(() {});
+    setState(() {
+      token = accessToken;
+      loading = false;
+    });
   }
 
 
@@ -153,7 +158,7 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.red,
           fontFamily: 'Helvetica'
       ),
-      home: token == null ? SignIn() : PurchaseCode(),
+      home: loading? CircularProgressIndicator(): token == null ? SignIn() : PurchaseCode(),
     );
   }
 }

@@ -30,7 +30,27 @@ class AuthBloc{
 
   initialize() async{
     _streamController.sink.add(await getToken());
+    await loadState();
     _notificationsStreamController.sink.add(getNotificationsCount());
+  }
+
+  void saveState() async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setString("auth.state", jsonEncode({
+      "user": user.toJson(),
+      "contactsCount": contactsCount
+    }));
+  }
+
+  Future loadState() async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String state = prefs.getString("auth.state");
+    if(state == null){
+      return null;
+    }
+    Map<String, dynamic> decodedState = jsonDecode(state);
+    user = User.fromJson(decodedState['user']);
+    contactsCount = decodedState['contactsCount'];
   }
 
   Stream<CustomerAccessToken> get stream{

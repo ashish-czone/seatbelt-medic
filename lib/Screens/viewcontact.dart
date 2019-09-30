@@ -270,7 +270,7 @@ class _ViewContactState extends State<ViewContact > {
                               child: RawMaterialButton(
                                 onPressed: () async {
                                   Map<String, dynamic> response = await ContactProvider.deleteContact(widget.invite.id);
-                                  if(response['error'] == null){
+                                  if(response != null && response['error'] == null){
                                     //success
                                     authBloc.setContactsCount(response['contactsCount']);
                                   }
