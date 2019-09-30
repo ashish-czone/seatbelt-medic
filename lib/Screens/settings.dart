@@ -54,7 +54,7 @@ class _SettingsState extends State<Settings > {
     alertTimer = authBloc.user.alertTimer == null ? alertTimer : authBloc.user.alertTimer;
   }
 
-  void changeSetting(String key, bool value) async{
+  void changeSetting(String key, dynamic value) async{
     //user.settings[key] = value;
     Map response = await UserProvider.updateProfile({
       key: value
