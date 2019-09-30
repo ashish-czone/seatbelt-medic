@@ -698,15 +698,23 @@ exports.viewProfile = (req, res, next) => __awaiter(this, void 0, void 0, functi
     var user = yield User_1.User.findById(req.query.user_id).exec();
     var obj = user.toJSON();
     obj.age = moment_1.default().diff(obj.dob, 'years');
+    const invites = yield Invite_1.Invite.find({
+        userId: req.query.user_id,
+        status: 'accepted'
+    })
+        //.populate('user')
+        .populate('contact')
+        .exec();
     res.render("account/pdf", {
-        user: obj
+        user: obj,
+        invites: invites
     });
 });
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     const browser = yield puppeteer_1.default.launch({ headless: true });
     const page = yield browser.newPage();
     yield page.goto("http://localhost:3000/account/viewProfile?user_id=" + req.user._id, { waitUntil: "networkidle2" });
-    const pdf = yield page.pdf({ path: "hn.pdf", format: "A4" });
+    const pdf = yield page.pdf({ path: "hn.pdf", format: req.user.country == 'North America' ? 'Letter' : "A4" });
     yield browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
     res.send(pdf);

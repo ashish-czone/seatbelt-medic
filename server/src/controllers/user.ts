@@ -13,7 +13,7 @@ import "../config/passport";
 import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
-import puppeteer from "puppeteer";
+import puppeteer, {PDFFormat} from "puppeteer";
 import moment from "moment";
 const _ = require('lodash');
 var serviceAccount = {
@@ -737,8 +737,18 @@ export const viewProfile = async (req: Request, res: Response, next: NextFunctio
     var user = await User.findById(req.query.user_id).exec();
      var obj = user.toJSON();
      obj.age = moment().diff(obj.dob, 'years')
+
+     const invites = await Invite.find({
+        userId: req.query.user_id,
+        status:'accepted'
+    })
+    //.populate('user')
+    .populate('contact')
+    .exec();
+
     res.render("account/pdf", {
-        user: obj
+        user: obj,
+        invites: invites
     });
 };
 
@@ -747,7 +757,7 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     const page = await browser.newPage();
     
     await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user._id, {waitUntil: "networkidle2"});
-    const pdf = await page.pdf({path: "hn.pdf", format: "A4"});
+    const pdf = await page.pdf({path: "hn.pdf", format: req.user.country == 'North America'? 'Letter': "A4"});
 
     await browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });

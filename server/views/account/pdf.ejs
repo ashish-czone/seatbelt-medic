@@ -162,10 +162,12 @@
       <div class="emergency">
         <div class="text">
           <h3>IN CASE OF EMERGENCY</h3>
-          <p>1. Notify: <span class="details">John Doe</span></p>
-          <p>Tel / Mobile: <span class="details">9852145211</span></p>
-          <p>2. Notify: <span class="details">Arya Stark</span></p>
-          <p>Tel / Mobile: <span class="details">6576845211</span></p>
+          <%
+            for(var i =0; i < invites.length; i++){
+          %>
+          <p>1. Notify: <span class="details"><%=invites[i].firstName+" "+invites[i].surName;%></span></p>
+          <p>Tel / Mobile: <span class="details"><%=invites[i].mobileNumber%></span></p>
+          <% } %>
         </div>
         <div class="image">
           <h3>ATTACH PHOTO HERE</h3>

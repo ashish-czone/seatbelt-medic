@@ -22,7 +22,7 @@ const userSchema = new mongoose_1.default.Schema({
     alertTimer: { type: Number, default: 5 },
     isReceivingAlertEnabled: { type: Boolean, default: true },
     isSendingAlertEnabled: { type: Boolean, default: true },
-    isImpactDetectionEnabled: { type: Boolean, default: 5 },
+    isImpactDetectionEnabled: { type: Boolean, default: false },
     isVibrationEnabled: { type: Boolean, default: true }
 }, { timestamps: true, strict: false });
 /**
