@@ -19,7 +19,8 @@ Alert _$AlertFromJson(Map<String, dynamic> json) {
           ?.toList(),
       location: json['location'] as Map<String, dynamic>)
     ..id = json['_id'] as String
-    ..userId = json['userId'] as String;
+    ..userId = json['userId'] as String
+    ..type = json['type'] as String;
 }
 
 Map<String, dynamic> _$AlertToJson(Alert instance) => <String, dynamic>{
@@ -28,5 +29,6 @@ Map<String, dynamic> _$AlertToJson(Alert instance) => <String, dynamic>{
       'userId': instance.userId,
       'user': instance.user?.toJson(),
       'location': instance.location,
-      'contacts': instance.contacts
+      'contacts': instance.contacts,
+      'type': instance.type
     };

@@ -374,7 +374,7 @@ class _AlertsState extends State<Alerts > {
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
                                                                                 ),
                                                                               ),
-                                                                              Text(" cancelled alert",
+                                                                              Text(" ${alert.type == 'cancelled'?'cancelled':'sent an'} alert",
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
                                                                                 ),
                                                                               ),

@@ -20,6 +20,7 @@ class Alert {
   Map<String, dynamic> location;
   List<Map<String, dynamic>> contacts;
 
+  String type;
   Alert({this.user, this.createdAt, this.contacts, this.location});
 
   /// A necessary factory constructor for creating a new User instance
