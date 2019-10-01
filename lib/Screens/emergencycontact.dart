@@ -21,10 +21,9 @@ class EmergencyContact extends StatefulWidget {
 
 class _EmergencyContactState extends State<EmergencyContact > {
 
-  String dropdownValue = '5 Seconds';
   User user;
-
   RequestState _requestState;
+
   Future<Map<String, dynamic>> future;
 
 
