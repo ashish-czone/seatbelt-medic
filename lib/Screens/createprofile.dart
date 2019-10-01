@@ -2229,9 +2229,10 @@ class BasicDateField extends StatelessWidget {
       onShowPicker: (context, currentValue) {
         return showDatePicker(
             context: context,
-            firstDate: DateTime(1900),
+            firstDate: DateTime(1950),
+            lastDate: DateTime(2019),
             initialDate: currentValue ?? DateTime.now(),
-            lastDate: DateTime(2100));
+            );
       },
     ));
   }

@@ -64,6 +64,7 @@ class EventBloc{
 
   void dispose(){
     _streamController.close();
+    _futureStreamController.close();
   }
 }
 

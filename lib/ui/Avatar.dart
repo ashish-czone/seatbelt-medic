@@ -4,8 +4,8 @@ import 'package:alert_app/config.dart';
 class Avatar extends StatelessWidget{
 
   final String url;
-  double width;
-  double height;
+  final double width;
+  final double height;
 
   Avatar({this.url, this.width = 80.0, this.height = 80.0});
 

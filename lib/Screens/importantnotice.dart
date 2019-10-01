@@ -6,6 +6,7 @@ import 'onboarding.dart';
 import 'package:flutter/gestures.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'startpage.dart';
 
 class ImportantNotice extends StatefulWidget {
   @override
@@ -77,7 +78,12 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                 if(authBloc.user.termsAccepted == null){
                   Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditions()));
                 }else{
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
+                  if(authBloc.onboarded){
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
+                  }else{
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
+                  }
+
                 }
 
               },

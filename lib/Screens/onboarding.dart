@@ -9,7 +9,7 @@ class Onboarding extends StatefulWidget {
   _OnboardingState createState() => _OnboardingState();
 }
 
-class _OnboardingState extends State<Onboarding > {
+class _OnboardingState extends State<Onboarding> {
 
   int currentPage = 0;
 
@@ -17,9 +17,9 @@ class _OnboardingState extends State<Onboarding > {
   void initState() {
     // TODO: implement initState
     super.initState();
-    if(authBloc.onboarded){
-      Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
-    }
+
+    authBloc.onboarded = true;
+    authBloc.saveState();
   }
 
   @override
