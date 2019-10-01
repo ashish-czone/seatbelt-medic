@@ -65,6 +65,7 @@ class AuthBloc{
     user = User.fromJson(decodedState['user']);
     contactsCount = decodedState['contactsCount'];
     onboarded = decodedState['onboarded'];
+    updateNotificationsCount();
   }
 
   Stream<CustomerAccessToken> get stream{

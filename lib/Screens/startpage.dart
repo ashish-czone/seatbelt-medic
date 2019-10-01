@@ -81,7 +81,7 @@ class _StartPageState extends State<StartPage > {
                                  top: 7.0,
                                  right: -1.0,
                                  child:
-                                 (snapshot.hasData && snapshot.data > 0)
+                                 (authBloc.getNotificationsCount() > 0)
                                      ? Container(
                                    width: 15.0,
                                    height: 15.0,

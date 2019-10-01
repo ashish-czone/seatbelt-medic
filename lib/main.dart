@@ -35,7 +35,9 @@ class Item {
   Stream<Item> get onChanged => _controller.stream;
 
   String _status;
-  String get status => _status;
+  String get status{
+    return _status;
+  }
   set status(String value) {
     _status = value;
     _controller.add(this);
@@ -143,9 +145,9 @@ class _MyAppState extends State<MyApp> {
   }
 
   void checkToken() async{
-    CustomerAccessToken accessToken = await authBloc.getToken();
+    await authBloc.loadState();
     setState(() {
-      token = accessToken;
+
       loading = false;
     });
   }
@@ -161,15 +163,15 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.red,
           fontFamily: 'Helvetica'
       ),
-      home: loading? CircularProgressIndicator(): token == null ? SignIn() : getNextScreen(),
+      home: loading? CircularProgressIndicator(): authBloc.user == null ? SignIn() : getNextScreen(),
     );
   }
 
   Widget getNextScreen() {
 
-    if(authBloc.user.purchaseCodeValidated == null){
+    if(authBloc.user != null && authBloc.user.purchaseCodeValidated == null){
       return PurchaseCode();
-    }else if(authBloc.user.country == null) {
+    }else if(authBloc.user != null && authBloc.user.country == null) {
       return SelectCountry();
     }else{
       return SplashScreen();

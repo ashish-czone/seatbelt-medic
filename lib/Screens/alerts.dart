@@ -369,7 +369,8 @@ class _AlertsState extends State<Alerts > {
                                                                         children: <Widget>[
                                                                           Row(
                                                                             children: <Widget>[
-                                                                              Text(alert.user.firstName+" "+alert.user.surName,
+                                                                              Text((alert.user == null? "": alert.user.firstName)+" "+
+                                                                                  (alert.user == null ?"": alert.user.surName),
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
                                                                                 ),
                                                                               ),
