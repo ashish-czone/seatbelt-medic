@@ -18,28 +18,14 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>fb2452349644995834</string>
-			</array>
-		</dict>
-	</array>
+	
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FacebookAppID</key>
 	<string>2452349644995834</string>
 	<key>FacebookDisplayName</key>
 	<string>Seatbelt Medic</string>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>fbapi</string>
-		<string>fb-messenger-share-api</string>
-		<string>fbauth2</string>
-		<string>fbshareextension</string>
-	</array>
+	
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIBackgroundModes</key>
@@ -76,6 +62,7 @@
         <key>CFBundleURLSchemes</key>
         <array>
           <string>twitterkit-voJNb0K87cyzwJ419t8roU8D9</string>
+          <string>fb2452349644995834</string>
         </array>
       </dict>
     </array>
@@ -83,6 +70,14 @@
     <array>
         <string>twitter</string>
         <string>twitterauth</string>
+        <string>fbapi</string>
+        <string>fb-messenger-share-api</string>
+        <string>fbauth2</string>
+        <string>fbshareextension</string>
     </array>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>We need your location to send emergency alerts</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>We need your location to send emergency alerts</string>
 </dict>
 </plist>

@@ -49,11 +49,11 @@ class User {
   String religion;
   String hasHealthInsurance;
   String medicalAidName;
-  bool isReceivingAlertEnabled;
-  bool isSendingAlertEnabled;
-  bool isImpactDetectionEnabled;
-  bool isVibrationEnabled;
-  int alertTimer;
+  bool isReceivingAlertEnabled = true;
+  bool isSendingAlertEnabled = true;
+  bool isImpactDetectionEnabled = false;
+  bool isVibrationEnabled = true;
+  int alertTimer = 5;
   String medicalAidNumber;
   String diabetes;
   List<String> allergies = List();
