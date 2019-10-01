@@ -20,6 +20,8 @@ class _OnboardingState extends State<Onboarding > {
     if(authBloc.onboarded){
       Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
     }
+    authBloc.onboarded = true;
+    authBloc.saveState();
   }
 
   @override
