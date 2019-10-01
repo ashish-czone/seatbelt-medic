@@ -1,13 +1,9 @@
-import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'alertcancelled.dart';
-import 'startpage.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:alert_app/models/Alert.dart';
 import 'package:location/location.dart';
-import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/Screens/alertsent.dart';
 
 var location = new Location();

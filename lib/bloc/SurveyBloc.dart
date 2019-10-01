@@ -44,6 +44,7 @@ class SurveyBloc{
 
   void dispose(){
     _streamController.close();
+    _futureStreamController.close();
   }
 }
 

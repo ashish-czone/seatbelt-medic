@@ -11,13 +11,9 @@ class TermsNConditions extends StatefulWidget {
 
 class _TermsNConditionsState extends State<TermsNConditions > {
 
-
   final f = new DateFormat('dd-MM-yyyy');
 
-  bool _value1 = true;
-
   User user;
-
 
   @override
   void initState() {

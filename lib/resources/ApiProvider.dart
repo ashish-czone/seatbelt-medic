@@ -47,7 +47,7 @@ class ApiProvider{
       if(token != null){
         headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
       }
-      var response = await http.post("${Config.apiUrl}${url}", headers: headers,
+      var response = await http.post("$Config.apiUrl$url", headers: headers,
         body: jsonEncode(body)
       );
       if(response.statusCode == 200){
@@ -85,7 +85,7 @@ class ApiProvider{
       if(token != null){
         headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
       }
-      var response = await http.get("${Config.apiUrl}${url}", headers: headers);
+      var response = await http.get("$Config.apiUrl$url", headers: headers);
       if(response.statusCode == 200){
         Map<String, dynamic> jsonData = json.decode(response.body);
         return jsonData;
@@ -111,7 +111,7 @@ class ApiProvider{
       if(token != null){
         headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
       }
-      var response = await http.delete("${Config.apiUrl}${url}", headers: headers);
+      var response = await http.delete("$Config.apiUrl$url", headers: headers);
       if(response.statusCode == 200){
         Map<String, dynamic> jsonData = json.decode(response.body);
         return jsonData;
@@ -135,7 +135,7 @@ class ApiProvider{
     if(token != null){
       headers[HttpHeaders.authorizationHeader] = "Bearer ${token.accessToken}";
     }
-    var completeUrl = "${Config.apiUrl}${url}";
+    var completeUrl = "$Config.apiUrl$url";
 
     //String dir = (await getApplicationDocumentsDirectory()).path;
     //File file = new File('$dir/$filename');

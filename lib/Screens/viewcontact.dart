@@ -8,9 +8,6 @@ import 'package:alert_app/models/Invite.dart';
 import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'signinemail.dart';
-import 'purchasecode.dart';
-import 'selectcountry.dart';
 
 
 enum RequestState{

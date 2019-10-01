@@ -54,7 +54,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
       case FacebookLoginStatus.loggedIn:
         final token = result.accessToken.token;
         final graphResponse = await http.get(
-            'https://graph.facebook.com/v2.12/me?fields=first_name,last_name,email&access_token=${token}');
+            'https://graph.facebook.com/v2.12/me?fields=first_name,last_name,email&access_token=$token');
         final profile = jsonDecode(graphResponse.body);
 
         user.firstName = profile["first_name"];

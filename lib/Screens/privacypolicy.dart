@@ -16,10 +16,7 @@ class PrivacyPolicy extends StatefulWidget {
 class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
   final f = new DateFormat('dd-MM-yyyy');
-  bool _value1 = true;
-
   User user;
-
 
   @override
   void initState() {

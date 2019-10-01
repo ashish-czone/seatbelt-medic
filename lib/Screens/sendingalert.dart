@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'alertsent.dart';
 import 'alertcancelled.dart';
 import 'alertSending.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';

@@ -1,4 +1,3 @@
-import 'package:alert_app/Screens/alertshare.dart';
 import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'home.dart';

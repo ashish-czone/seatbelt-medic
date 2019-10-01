@@ -366,7 +366,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                             ),
                             Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                             RawMaterialButton(
-
+                              onPressed: (){},
                               child: Container(
                                 width: 150.0,
                                 decoration: BoxDecoration(

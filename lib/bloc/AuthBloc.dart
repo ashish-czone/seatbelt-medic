@@ -169,6 +169,9 @@ class AuthBloc{
 
   void dispose(){
     _streamController.close();
+    _futureStreamController.close();
+    _contactsStreamController.close();
+    _notificationsStreamController.close();
   }
 
 
