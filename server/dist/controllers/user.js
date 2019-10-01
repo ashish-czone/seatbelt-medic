@@ -118,7 +118,7 @@ exports.socialSignup = (req, res) => __awaiter(this, void 0, void 0, function* (
     }
     else {
         req.body.purchaseCode = exports.getRandomInt(100000, 999999);
-        const user = new User_1.User(req.body);
+        const user = new User_1.User(Object.assign({}, req.body, { alertTimer: 5, isReceivingAlertEnabled: true, isSendingAlertEnabled: true, isImpactDetectionEnabled: false, isVibrationEnabled: true }));
         yield user.save();
         const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope: req.body.scope }, secrets_1.JWT_SECRET);
         res.status(200).send({ user: user, token: token });
@@ -174,7 +174,7 @@ exports.postSignup = (req, res, next) => {
         return res.json(errors);
     }
     req.body.purchaseCode = exports.getRandomInt(100000, 999999);
-    const user = new User_1.User(req.body);
+    const user = new User_1.User(Object.assign({}, req.body, { alertTimer: 5, isReceivingAlertEnabled: true, isSendingAlertEnabled: true, isImpactDetectionEnabled: false, isVibrationEnabled: true }));
     User_1.User.findOne({ email: req.body.email }, (err, existingUser) => {
         if (err) {
             return next(err);
