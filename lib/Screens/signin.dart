@@ -383,8 +383,8 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                   ),
                 ),
               ),
+            ),
             )
-        ),
       ),
     );
   }
