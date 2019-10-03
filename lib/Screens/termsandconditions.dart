@@ -84,21 +84,8 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
                               ),
                               Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                               Text(
-                                "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                    "case of a emergency. We can not be held laible for any deaths to occur."
-                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                    "case of a emergency. We can not be held laible for any deaths to occur."
-                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                    "case of a emergency. We can not be held laible for any deaths to occur."
-                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                    "case of a emergency. We can not be held laible for any deaths to occur."
-                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                    "case of a emergency. We can not be held laible for any deaths to occur."
-                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                    "case of a emergency. We can not be held laible for any deaths to occur."
-                                    "Prevention Seatbelt Medic is a emergency alert system designed to help alert important contacts in the "
-                                    "case of a emergency. We can not be held laible for any deaths to occur.",
-                                style: TextStyle(fontSize: 18.0, color: Colors.white),
+                                "Prevention Seatbelt Medic is an emergency alert system designed to alert important contacts in the event of an emergency. Seatbelt Medic and/or its affiliates, the manufacturer, distributor and seller shall not be liable for any injury, loss or damage, incidental or consequential, arising out of the use or intended use of this application.",
+                                style: TextStyle(fontSize: 18.0, color: Colors.black),
                               ),
                             ],
                           ),
