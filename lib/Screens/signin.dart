@@ -366,7 +366,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                                   Container(
                                     width: 15.0,
                                     height: 15.0,
-                                    padding: EdgeInsets.only(left: 5.0),
+                                    margin: EdgeInsets.only(left: 5.0),
                                     child: CircularProgressIndicator(
                                       backgroundColor: Colors.red,
                                       strokeWidth: 2.0,
