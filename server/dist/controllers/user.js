@@ -280,7 +280,12 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
             .populate('user')
             .exec();
         alert = alert.toJSON();
-        var cancelledAlert = new Alert_1.Alert(Object.assign({}, alert, { type: 'cancelled' }));
+        var cancelledAlert = new Alert_1.Alert({
+            userId: alert.userId,
+            location: alert.location,
+            contacts: alert.contacts,
+            type: 'cancelled'
+        });
         yield cancelledAlert.save();
         let tokens = [];
         for (var i = 0; i < alert.contacts.length; i++) {
