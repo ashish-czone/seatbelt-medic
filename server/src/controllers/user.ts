@@ -312,7 +312,9 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
         alert = alert.toJSON();
 
         var cancelledAlert = new Alert({
-            ...alert,
+            userId: alert.userId,
+            location: alert.location,
+            contacts: alert.contacts,
             type: 'cancelled'
         })
     
