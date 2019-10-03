@@ -292,10 +292,10 @@ class _CreateprofileState extends State<Createprofile> {
   }
 
 
-  final surName = FocusNode();
-  final email = FocusNode();
-  final phone = FocusNode();
-  final dob = FocusNode();
+//  final surName = FocusNode();
+//  final email = FocusNode();
+//  final phone = FocusNode();
+//  final dob = FocusNode();
 
   _genderField() {
     return FormField<String>(
@@ -499,9 +499,9 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
-                                              onFieldSubmitted: (v){
-                                                FocusScope.of(context).requestFocus(surName);
-                                              },
+//                                              onFieldSubmitted: (v){
+//                                                FocusScope.of(context).requestFocus(surName);
+//                                              },
                                               controller: _firstNameController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -553,10 +553,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
-                                              onFieldSubmitted: (v){
-                                                FocusScope.of(context).requestFocus(email);
-                                              },
-                                              focusNode: surName,
+//                                              onFieldSubmitted: (v){
+//                                                FocusScope.of(context).requestFocus(email);
+//                                              },
+//                                              focusNode: surName,
                                               controller: _surNameController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -608,10 +608,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
-                                              onFieldSubmitted: (v){
-                                                FocusScope.of(context).requestFocus(phone);
-                                              },
-                                              focusNode: email,
+//                                              onFieldSubmitted: (v){
+//                                                FocusScope.of(context).requestFocus(phone);
+//                                              },
+//                                              focusNode: email,
                                               controller: _emailController,
                                               decoration: InputDecoration(
                                                 filled: true,
@@ -662,10 +662,10 @@ class _CreateprofileState extends State<Createprofile> {
                                                 }
                                                 return null;
                                               },
-                                              onFieldSubmitted: (v){
-                                                FocusScope.of(context).requestFocus(dob);
-                                              },
-                                              focusNode: phone,
+//                                              onFieldSubmitted: (v){
+//                                                FocusScope.of(context).requestFocus(dob);
+//                                              },
+//                                              focusNode: phone,
                                               controller:
                                                   _mobileNumberController,
                                               decoration: InputDecoration(
@@ -910,7 +910,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             margin:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: DateTimeField(
-                                              focusNode: dob,
+                                              //focusNode: dob,
                                               initialValue: user.dob,
                                               validator: (date) => date == null
                                                   ? 'Please enter Date of Birth'
