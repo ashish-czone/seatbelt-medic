@@ -1,3 +1,4 @@
+import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:flutter/material.dart';
 import 'importantnotice.dart';
 
@@ -16,8 +17,13 @@ class _SplashScreenState extends State<SplashScreen > {
   }
 
   void startTimer() async{
-    await Future.delayed(Duration(seconds: 2));
-    Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
+
+    if(!authBloc.hasSplashRun){
+      authBloc.hasSplashRun = true;
+      await Future.delayed(Duration(seconds: 2));
+      Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
+    }
+
   }
 
   @override
