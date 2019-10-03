@@ -35,6 +35,8 @@ class AuthBloc{
 
   bool onboarded = false;
 
+  bool hasSplashRun = false;
+
   AuthBloc(){
     initialize();
   }
