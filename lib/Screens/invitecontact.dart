@@ -57,6 +57,9 @@ class _InviteContactState extends State<InviteContact > {
       "Grandson": "Grandson",
       "Granddaughter": "Granddaughter",
       "Friend": "Friend",
+      "Niece" : "Niece",
+      "Nephew" : "Nephew",
+      "Other" : "Other"
     };
   }
 

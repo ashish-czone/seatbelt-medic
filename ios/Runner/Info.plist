@@ -18,19 +18,50 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
-	
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>twitterkit-voJNb0K87cyzwJ419t8roU8D9</string>
+				<string>fb2452349644995834</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FacebookAppID</key>
 	<string>2452349644995834</string>
 	<key>FacebookDisplayName</key>
 	<string>Seatbelt Medic</string>
-	
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>twitter</string>
+		<string>twitterauth</string>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+		<string>fbauth2</string>
+		<string>fbshareextension</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>We need this access in order to send you accurate emergency alerts</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>We need your location to send emergency alerts</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We need your location to send emergency alerts</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Access needed for tracking motion</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
+		<string>location</string>
 		<string>remote-notification</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
@@ -52,32 +83,9 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>NSAppTransportSecurity</key>
-    <dict>
-        <key>NSAllowsArbitraryLoads</key><true/>
-    </dict>
-    <key>CFBundleURLTypes</key>
-    <array>
-      <dict>
-        <key>CFBundleURLSchemes</key>
-        <array>
-          <string>twitterkit-voJNb0K87cyzwJ419t8roU8D9</string>
-          <string>fb2452349644995834</string>
-        </array>
-      </dict>
-    </array>
-    <key>LSApplicationQueriesSchemes</key>
-    <array>
-        <string>twitter</string>
-        <string>twitterauth</string>
-        <string>fbapi</string>
-        <string>fb-messenger-share-api</string>
-        <string>fbauth2</string>
-        <string>fbshareextension</string>
-    </array>
-    <key>NSLocationWhenInUseUsageDescription</key>
-    <string>We need your location to send emergency alerts</string>
-    <key>NSLocationAlwaysUsageDescription</key>
-    <string>We need your location to send emergency alerts</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Select an image from your gallery</string>
+	<key>NSCameraUsageDescription</key>
+    	<string>Use camera to click your profile image</string>
 </dict>
 </plist>

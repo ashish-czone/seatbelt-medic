@@ -215,7 +215,8 @@ class _CreateprofileState extends State<Createprofile> {
 
           "additionalInfo":
           _additionalInfoController
-              .text
+              .text,
+          "profileUpdated": true
 
         };
         if(_image != null){
