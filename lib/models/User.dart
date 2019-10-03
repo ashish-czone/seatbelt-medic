@@ -68,6 +68,7 @@ class User {
   DateTime purchaseCodeValidated;
   DateTime termsAccepted;
   DateTime profileAdded;
+  bool profileUpdated = false;
 
   User({
   this.email,
