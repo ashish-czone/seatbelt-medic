@@ -1,4 +1,3 @@
-import 'package:alert_app/Screens/alertshare.dart';
 import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'home.dart';
@@ -7,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/resources/AlertProvider.dart';
 import 'package:intl/intl.dart';
 import 'package:alert_app/Screens/alertsent.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 
 class Alerts extends StatefulWidget {
@@ -216,7 +216,7 @@ class _AlertsState extends State<Alerts > {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: <Widget>[
-                                                          Text("Activated"+DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                          Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                               Text("Latitude: "+alert.location['lat']+" and Longitude: "+alert.location["long"],
@@ -262,7 +262,7 @@ class _AlertsState extends State<Alerts > {
                           child: Container(
                             child: Column(
                               children: <Widget>[
-                                Container(
+                                authBloc.contactsCount == 0? Container(
                                   child: Row(
                                     children: <Widget>[
                                       Container(
@@ -286,8 +286,8 @@ class _AlertsState extends State<Alerts > {
                                       ),
                                     ],
                                   ),
-                                ),
-                                Container(
+                                ): Container(),
+                                !authBloc.user.isImpactDetectionEnabled? Container(
                                   margin: EdgeInsets.only(top: 20.0),
                                   child: Row(
                                     children: <Widget>[
@@ -312,7 +312,7 @@ class _AlertsState extends State<Alerts > {
                                       ),
                                     ],
                                   ),
-                                ),
+                                ): Container(),
                                 Container(
                                     child:  FutureBuilder<Map<String, dynamic>>(
                                         future: ContactProvider.incomingAlerts(),
@@ -369,11 +369,12 @@ class _AlertsState extends State<Alerts > {
                                                                         children: <Widget>[
                                                                           Row(
                                                                             children: <Widget>[
-                                                                              Text(alert.user.firstName+" "+alert.user.surName,
+                                                                              Text((alert.user == null? "": alert.user.firstName)+" "+
+                                                                                  (alert.user == null ?"": alert.user.surName),
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
                                                                                 ),
                                                                               ),
-                                                                              Text(" cancelled alert",
+                                                                              Text(" ${alert.type == 'cancelled'?'cancelled':'sent an'} alert",
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
                                                                                 ),
                                                                               ),

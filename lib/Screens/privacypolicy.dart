@@ -16,10 +16,7 @@ class PrivacyPolicy extends StatefulWidget {
 class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
   final f = new DateFormat('dd-MM-yyyy');
-  bool _value1 = true;
-
   User user;
-
 
   @override
   void initState() {
@@ -90,7 +87,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       Text("Effective date: July 19, 2019"
                      , style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                      Text("Prevention Seatbelt Medic (\"us\", \"we\", or \"our\") operates the Prevention Seatbelt Medic mobile application (hereinafter referred to as the \"Service\" ).\n\n This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.\n\nWe use your data to provide and improve the Service. By using the Service, you agree to the collection and use of information in accordance with this policy. Unless otherwise defined in this Privacy Policy, the terms used in this Privacy Policy have the same meanings as in our Terms and Conditions.",
+                      Text("Prevention Seatbelt Medic (\"us\", \"we\", or \"our\") operates the Prevention Seatbelt Medic mobile application (hereinafter referred to as the \"Service\" ).\n\nThis page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.\n\nWe use your data to provide and improve the Service. By using the Service, you agree to the collection and use of information in accordance with this policy. Unless otherwise defined in this Privacy Policy, the terms used in this Privacy Policy have the same definitions as per our Terms and Conditions.",
                         style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)), ),
 
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
@@ -111,7 +108,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
 
-                      Text("* Personal Data\n\nPersonal Data means data about a living individual who can be identified from those data (or from those and other information either in our possession or likely to come into our possession)."
+                      Text("* Personal Data\n\nPersonal Data means data about a living individual who can be identified from (data collected and other information either in our possession or likely to come into our possession)."
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
@@ -173,7 +170,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text(" * Email address\n* First name and last name\n* Phone number\n* Address, State, Province, ZIP/Postal code, City\n* Cookies and Usage Data"
+                      Text("* Email address\n* First name and last name\n* Phone number\n* Address, State, Province, ZIP/Postal code, City\n* Cookies and Usage Data"
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
@@ -205,11 +202,11 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("We use cookies and similar tracking technologies to track the activity on our Service and we hold certain information.\n\nCookies are files with a small amount of data which may include an anonymous unique identifier. Cookies are sent to your browser from a website and stored on your device. Other tracking technologies are also used such as beacons, tags and scripts to collect and track information and to improve and analyse our Service.\n\nYou can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our Service."
+                      Text("We use cookies and similar tracking technologies to track the activity on our Service and we hold certain information.\n\nCookies are files with a small amount of data which may include an anonymous unique identifier. Cookies are sent to your browser from a website and stored on your device. Other tracking technologies are also used such as beacons, tags and scripts to collect and track information and to improve and analyse our Service.\n\nYou can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use certain sections of our Service."
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("Examples of Cookies we use:\n\n* Session Cookies. We use Session Cookies to operate our Service.\n* Preference Cookies. We use Preference Cookies to remember your preferencesand various settings.\n* Security Cookies. We use Security Cookies for security purposes."
+                      Text("Examples of Cookies we use:\n\n* Session Cookies. We use Session Cookies to operate our Service.\n\n* Preference Cookies. We use Preference Cookies to remember your preferenced settings.\n\n* Security Cookies. We use Security Cookies for security purposes."
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
@@ -225,7 +222,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("Prevention Seatbelt Medic uses the collected data for various purposes:\n\n * To provide and maintain the Service\n* To notify you about changes to our Service\n * To allow you to participate in interactive features of our Service when you choose to do so\n  * To provide customer care and support\n* To provide analysis or valuable information so that we can improve the Service\n * To monitor the usage of the Service\n  * To detect, prevent and address technical issues"
+                      Text("Prevention Seatbelt Medic uses the collected data for various purposes:\n\n* To provide and maintain the Service\n\n* To notify you about changes to our Service\n\n* To allow you to participate in interactive features of our Service when you choose to do so\n\n* To provide customer care and support\n\n* To provide analysis or valuable information so that we can improve the Service\n\n* To monitor the usage of the Service\n\n* To detect, prevent and address technical issues"
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
@@ -241,7 +238,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("Your information, including Personal Data, may be transferred to - and maintained on - computers located outside of your state, province, country or other governmental jurisdiction where the data protection laws may differ than those from your jurisdiction.\n\nIf you are located outside South Africa and choose to provide information to us, please note that we transfer the data, including Personal Data, to South Africa and process it there.\n\nYour consent to this Privacy Policy followed by your submission of such information represents your agreement to that transfer.\n\nPrevention Seatbelt Medic will take all steps reasonably necessary to ensure that your data is treated securely and in accordance with this Privacy Policy and no transfer of your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of your data and other personal information."
+                      Text("Your information, including Personal Data, may be transferred to - and maintained on - computers located outside of your state, province, country or other governmental jurisdiction where the data protection laws may differ than those from your jurisdiction.\n\nIf you are located outside South Africa and choose to provide information to us, please note that we transfer the data, including Personal Data, to South Africa and process in South Africa..\n\nYour consent to this Privacy Policy followed by your submission of such information represents your agreement to that transfer.\n\nPrevention Seatbelt Medic will take all steps reasonably necessary to ensure that your data is treated securely and in accordance with this Privacy Policy and no transfer of your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of your data and other personal information."
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
@@ -269,7 +266,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("Prevention Seatbelt Medic may disclose your Personal Data in the good faith belief that such action is necessary to:\n\n  * To comply with a legal obligation\n\n * To protect and defend the rights or property of Prevention Seatbelt Medic\n\n * To prevent or investigate possible wrongdoing in connection with the Service\n\n * To protect the personal safety of users of the Service or the public\n\n* To protect against legal liability."
+                      Text("Prevention Seatbelt Medic may disclose your Personal Data in the good faith that such action is necessary :\n\n* To comply with a legal obligation\n\n* To protect and defend the rights or property of Prevention Seatbelt Medic\n\n* To prevent or investigate possible wrongdoing in connection with the Service\n\n* To protect the personal safety of users of the Service or the public\n\n* To protect against legal liability."
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
@@ -277,7 +274,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       RichText(
                         text: TextSpan(
                           children: <TextSpan>[
-                            TextSpan(text: 'As an European citizen, under GDPR, you have certain individual rights. You can learn more about these guides in the',style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                            TextSpan(text: 'As European citizen, under GDPR, you have certain individual rights. You can learn more about these rights in the',style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                             TextSpan(text: ' GDPR Guide' ,
                               style: TextStyle(decoration: TextDecoration.underline,fontSize: 14.0, color: Color(0xb3000000)),
                               recognizer:TapGestureRecognizer()..onTap = (){launchURL('https://termsfeed.com/blog/gdpr/#Individual_Rights_Under_the_GDPR');},
@@ -300,7 +297,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
 
-                      Text("The security of your data is important to us but remember that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security."
+                      Text("The security of your data is important to us but remember that no method of transmission over the Internet or method of electronic storage is 100% secure. Whilst we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security."
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
@@ -412,7 +409,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
 
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("If you have any questions about this Privacy Policy, please contact us:\n\n  * By email: info@seatbeltmedic.com"
+                      Text("If you have any questions about this Privacy Policy, please contact us:\n\n* By email: info@seatbeltmedic.com"
                         ,style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 

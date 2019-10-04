@@ -85,6 +85,15 @@ class _CreateprofileState extends State<Createprofile> {
     super.initState();
 
     this.user = authBloc.user;
+    if(this.user.allergies == null){
+      this.user.allergies = List();
+    }
+    if(this.user.medicalConditions == null){
+      this.user.medicalConditions = List();
+    }
+    if(this.user.medications == null){
+      this.user.medications = List();
+    }
     _firstNameController.text = user.firstName;
     _surNameController.text = user.surName;
     _emailController.text = user.email;
@@ -215,7 +224,8 @@ class _CreateprofileState extends State<Createprofile> {
 
           "additionalInfo":
           _additionalInfoController
-              .text
+              .text,
+          "profileUpdated": true
 
         };
         if(_image != null){
@@ -257,6 +267,7 @@ class _CreateprofileState extends State<Createprofile> {
             });
             authBloc.user = User.fromJson(response["user"]);
             this.user = authBloc.user;
+
           } else {
             Fluttertoast.showToast(
                 msg:
@@ -2094,7 +2105,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    this.entries = widget.entries;
+    this.entries = widget.entries ?? [];
   }
 
   @override
@@ -2161,7 +2172,7 @@ class _MultipleEntriesState extends State<MultipleEntries> {
                       }
                       widget.onAdded(_textEditingController.text);
                       setState(() {
-                        entries.add(_textEditingController.text);
+                        //entries.add(_textEditingController.text);
                         _textEditingController.text = "";
                       });
                     },
@@ -2229,9 +2240,10 @@ class BasicDateField extends StatelessWidget {
       onShowPicker: (context, currentValue) {
         return showDatePicker(
             context: context,
-            firstDate: DateTime(1900),
+            firstDate: DateTime(1950),
+            lastDate: DateTime(2019),
             initialDate: currentValue ?? DateTime.now(),
-            lastDate: DateTime(2100));
+            );
       },
     ));
   }

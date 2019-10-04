@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:alert_app/Screens/signin.dart';
+import 'Screens/selectcountry.dart';
+import 'Screens/splashscreen.dart';
 import 'config.dart';
 import 'Screens/purchasecode.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
@@ -8,6 +10,8 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'Screens/alertshare.dart';
 import 'models/Alert.dart';
 import 'dart:convert';
+import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
+
 
 void main() => runApp(MaterialApp(
   home: MyApp(),
@@ -32,7 +36,9 @@ class Item {
   Stream<Item> get onChanged => _controller.stream;
 
   String _status;
-  String get status => _status;
+  String get status{
+    return _status;
+  }
   set status(String value) {
     _status = value;
     _controller.add(this);
@@ -62,6 +68,8 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
 
   CustomerAccessToken token;
+
+  bool loading = true;
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
 
@@ -135,11 +143,52 @@ class _MyAppState extends State<MyApp> {
     });
     checkToken();
 
+////
+    // 1.  Listen to events (See docs for all 12 available events).
+    //
+
+    // Fired whenever a location is recorded
+    bg.BackgroundGeolocation.onLocation((bg.Location location) {
+      print('[location] - $location');
+    });
+
+    // Fired whenever the plugin changes motion-state (stationary->moving and vice-versa)
+    bg.BackgroundGeolocation.onMotionChange((bg.Location location) {
+      print('[motionchange] - $location');
+    });
+
+    // Fired whenever the state of location-services changes.  Always fired at boot
+    bg.BackgroundGeolocation.onProviderChange((bg.ProviderChangeEvent event) {
+      print('[providerchange] - $event');
+    });
+
+    ////
+    // 2.  Configure the plugin
+    //
+    bg.BackgroundGeolocation.ready(bg.Config(
+        desiredAccuracy: bg.Config.DESIRED_ACCURACY_HIGH,
+        distanceFilter: 10.0,
+        stopOnTerminate: false,
+        startOnBoot: true,
+        debug: true,
+        logLevel: bg.Config.LOG_LEVEL_VERBOSE
+    )).then((bg.State state) {
+      if (!state.enabled) {
+        ////
+        // 3.  Start the plugin.
+        //
+        bg.BackgroundGeolocation.start();
+      }
+    });
+
   }
 
   void checkToken() async{
-    CustomerAccessToken accessToken = await authBloc.getToken();
-    setState(() {});
+    await authBloc.loadState();
+    setState(() {
+
+      loading = false;
+    });
   }
 
 
@@ -153,7 +202,18 @@ class _MyAppState extends State<MyApp> {
         primarySwatch: Colors.red,
           fontFamily: 'Helvetica'
       ),
-      home: token == null ? SignIn() : PurchaseCode(),
+      home: loading? CircularProgressIndicator(): authBloc.user == null ? SignIn() : getNextScreen(),
     );
+  }
+
+  Widget getNextScreen() {
+
+    if(authBloc.user != null && authBloc.user.purchaseCodeValidated == null){
+      return PurchaseCode();
+    }else if(authBloc.user != null && authBloc.user.country == null) {
+      return SelectCountry();
+    }else{
+      return SplashScreen();
+    }
   }
 }

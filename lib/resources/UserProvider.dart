@@ -41,7 +41,7 @@ class UserProvider {
       user = User.fromJson(response["user"]);
       authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
-
+      authBloc.setContactsCount(response["contactsCount"]);
     }
     return response;
   }
@@ -52,7 +52,7 @@ class UserProvider {
       user = User.fromJson(response["user"]);
       authBloc.user = user;
       authBloc.setToken(CustomerAccessToken(accessToken: response["token"], expiresAt: null, userId: user.id));
-
+      authBloc.setContactsCount(response["contactsCount"]);
       FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
       _firebaseMessaging.getToken().then((String token) {
         assert(token != null);

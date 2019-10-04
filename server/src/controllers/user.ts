@@ -13,7 +13,7 @@ import "../config/passport";
 import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
-import puppeteer from "puppeteer";
+import puppeteer, {PDFFormat} from "puppeteer";
 import moment from "moment";
 const _ = require('lodash');
 var serviceAccount = {
@@ -73,12 +73,18 @@ export const postLogin = (req: Request, res: Response, next: NextFunction) => {
             // return res.redirect("/login");
             return res.json({error: info.message});
         }
-        req.logIn(user, (err) => {
+        req.logIn(user, async (err) => {
             if (err) { return next(err); }
             //req.flash("success", { msg: "Success! You are logged in." });
             //res.redirect(req.session.returnTo || "/");
+            const contactsCount = await Invite.countDocuments({
+                userId: user._id,
+                status:'accepted'
+            })
+            
+            .exec();
             const token = jwt.sign({ email: req.body.email, scope : req.body.scope }, JWT_SECRET);
-            res.status(200).send({ user: user, token: token });
+            res.status(200).send({ user: user, contactsCount:contactsCount, token: token });
         });
     })(req, res, next);
 };
@@ -91,11 +97,24 @@ export const socialSignup = async (req: Request, res: Response) => {
     .exec()
     ;
     if(user){
+        const contactsCount = await Invite.countDocuments({
+            userId: user._id,
+            status:'accepted'
+        })
+        
+        .exec();
         const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope : req.body.scope }, JWT_SECRET);
-            res.status(200).send({ user: user, token: token });
+            res.status(200).send({ user: user, contactsCount:contactsCount, token: token });
     }else{
         req.body.purchaseCode = getRandomInt(100000, 999999);
-        const user = new User(req.body);
+        const user = new User({
+            ...req.body,
+            alertTimer: 5,
+            isReceivingAlertEnabled: true,
+            isSendingAlertEnabled: true,
+            isImpactDetectionEnabled: false,
+            isVibrationEnabled: true
+        });
         await user.save();
         const token = jwt.sign({ socialAccountId: req.body.socialAccount.accountId, scope : req.body.scope }, JWT_SECRET);
             res.status(200).send({ user: user, token: token });
@@ -158,7 +177,14 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
         return res.json(errors);        
     }
     req.body.purchaseCode = getRandomInt(100000, 999999);
-    const user = new User(req.body);
+    const user = new User({
+        ...req.body,
+        alertTimer: 5,
+        isReceivingAlertEnabled: true,
+        isSendingAlertEnabled: true,
+        isImpactDetectionEnabled: false,
+        isVibrationEnabled: true
+    });
 
     User.findOne({ email: req.body.email }, (err, existingUser) => {
         if (err) { return next(err); }
@@ -277,12 +303,22 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             status: 'cancelled'
         }).exec();
         
+        
         var alert:any = await Alert.findOne({
             _id: req.body.id
         })
         .populate('user')
         .exec();
         alert = alert.toJSON();
+
+        var cancelledAlert = new Alert({
+            userId: alert.userId,
+            location: alert.location,
+            contacts: alert.contacts,
+            type: 'cancelled'
+        })
+    
+        await cancelledAlert.save();
 
         let tokens:any[] = [];
 
@@ -737,8 +773,18 @@ export const viewProfile = async (req: Request, res: Response, next: NextFunctio
     var user = await User.findById(req.query.user_id).exec();
      var obj = user.toJSON();
      obj.age = moment().diff(obj.dob, 'years')
+
+     const invites = await Invite.find({
+        userId: req.query.user_id,
+        status:'accepted'
+    })
+    //.populate('user')
+    .populate('contact')
+    .exec();
+
     res.render("account/pdf", {
-        user: obj
+        user: obj,
+        invites: invites
     });
 };
 
@@ -747,7 +793,7 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     const page = await browser.newPage();
     
     await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user._id, {waitUntil: "networkidle2"});
-    const pdf = await page.pdf({path: "hn.pdf", format: "A4"});
+    const pdf = await page.pdf({path: "hn.pdf", format: req.user.country == 'North America'? 'Letter': "A4"});
 
     await browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });

@@ -52,24 +52,7 @@ class _AboutSeatbeltMedicState extends State<AboutSeatbeltMedic > {
                       Text("What is Prevention Seatbelt Medic?",
                         style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
-                      Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
-                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
-                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
-                          "reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
-                          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt"
-                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
-                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
-                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
-                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
-                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
-                          "reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
-                          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt"
-                          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt"
-                          " ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation"
-                          " ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in "
-                          "reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
-                          "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt"
-                          " mollit anim id est laborum.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Text("Prevention Seatbelt Medic is a unique Medi-Wallet which acts as an information resource for first responders when they deal with emergencies.\n\nThe Medi-Wallet allows people to save their important medical data in a format that is easily accessible if they are ever in an emergency and unable to communicate with first responders.\n\nPrevention Seatbelt Medic includes 2 medical information cards for you to complete manually in your Medi-Wallet pack or you can export a pdf using this app which will automatically be filled with your medical information. Once exported you can print the pdf and insert it into your Medi-Wallet.\n\nPrevention Seatbelt Medic is not an emergency service and emergency services should always be called first in case of an emergency.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 15.0),),
                       Container(
                         child: RawMaterialButton(

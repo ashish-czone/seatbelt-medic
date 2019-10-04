@@ -54,7 +54,7 @@ class _SettingsState extends State<Settings > {
     alertTimer = authBloc.user.alertTimer == null ? alertTimer : authBloc.user.alertTimer;
   }
 
-  void changeSetting(key, value) async{
+  void changeSetting(String key, dynamic value) async{
     //user.settings[key] = value;
     Map response = await UserProvider.updateProfile({
       key: value
@@ -62,19 +62,36 @@ class _SettingsState extends State<Settings > {
     if(response != null){
       if(response["error"] == null){
         //success
-        Fluttertoast.showToast(
-            msg: "Setting saved",
-            toastLength: Toast.LENGTH_SHORT,
-            gravity: ToastGravity.CENTER,
-            timeInSecForIos: 1,
-            backgroundColor: Colors.green,
-            textColor: Colors.white,
-            fontSize: 16.0
-        );
+
+        if(key == 'isImpactDetectionEnabled' && value){
+          Fluttertoast.showToast(
+              msg: "Still in development, may not function as intended.",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.CENTER,
+              timeInSecForIos: 1,
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+              fontSize: 16.0
+          );
+        }else{
+          Fluttertoast.showToast(
+              msg: "Setting saved",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.CENTER,
+              timeInSecForIos: 1,
+              backgroundColor: Colors.green,
+              textColor: Colors.white,
+              fontSize: 16.0
+          );
+        }
+
         this.setState((){
           _requestState = RequestState.SUCCESS;
         });
         authBloc.user = User.fromJson(response["user"]);
+        if(key == 'isImpactDetectionEnabled'){
+          authBloc.updateNotificationsCount();
+        }
         //authBloc.user = value;
       }else{
         Fluttertoast.showToast(
@@ -157,10 +174,10 @@ class _SettingsState extends State<Settings > {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
-                                      Text("Recieving Alerts",
+                                      Text("Receiving Alerts",
                                         style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                      Text("Recieve push notifcations when an Alert is sent by an emergency contact.",
+                                      Text("Receive push Notifications when an Alert is sent by an emergency contact.",
                                         style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                     ],
                                   ),
@@ -195,7 +212,7 @@ class _SettingsState extends State<Settings > {
                                       Text("Sending Alerts",
                                         style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                      Text("Enable push notifcations when an Alert has been sent or cancelled.",
+                                      Text("Enable push Notifications when an Alert has been sent or cancelled.",
                                         style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                     ],
                                   ),
@@ -243,11 +260,11 @@ class _SettingsState extends State<Settings > {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: <Widget>[
-                                      Text("Impact Detection",
+                                      Text("Impact Detection (Beta)",
                                         style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                       Text("Send out an alert automatically to your emergency contacts"
-                                          " when the app detects an impact while driving",
+                                          " when the app detects an impact whilst driving",
                                         style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                     ],
                                   ),
@@ -276,7 +293,7 @@ class _SettingsState extends State<Settings > {
                             Text("Alert Timer",
                               style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                            Text("How long the timer will be once the Alert has been activated.",
+                            Text("Countdown timer once an alert has been activated.",
                               style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                             Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                             Container(
@@ -344,7 +361,7 @@ class _SettingsState extends State<Settings > {
                                       Text("Vibration",
                                         style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
                                       Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                      Text("Vibrate when an alert has been sent or recieved",
+                                      Text("Vibrate when an alert has been sent or Received",
                                         style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                     ],
                                   ),

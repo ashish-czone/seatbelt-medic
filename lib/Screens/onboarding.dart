@@ -9,9 +9,18 @@ class Onboarding extends StatefulWidget {
   _OnboardingState createState() => _OnboardingState();
 }
 
-class _OnboardingState extends State<Onboarding > {
+class _OnboardingState extends State<Onboarding> {
 
   int currentPage = 0;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    authBloc.onboarded = true;
+    authBloc.saveState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -197,7 +206,7 @@ class _OnboardingState extends State<Onboarding > {
                 margin: EdgeInsets.only(bottom: 40.0),
                 child: RawMaterialButton(
                   onPressed: () {
-                    if(authBloc.user.firstName == null){
+                    if(!authBloc.user.profileUpdated){
                       Navigator.push(context, MaterialPageRoute(builder: (context) => Createprofile(isEditMode: false,)));
                     }else{
                       Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));

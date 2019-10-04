@@ -1,3 +1,5 @@
+import 'package:alert_app/Screens/emergencycontact.dart';
+import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
@@ -6,14 +8,20 @@ import 'package:alert_app/models/Invite.dart';
 import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/models/User.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:intl/intl.dart';
 
+
+enum RequestState{
+  WAITING,
+  SUCCESS,
+  ERROR
+}
 
 class ViewContact extends StatefulWidget {
 
   final User user;
+  final Invite invite;
 
-  ViewContact({this.user});
+  ViewContact({this.user, this.invite});
 
   @override
   _ViewContactState createState() => _ViewContactState();
@@ -24,6 +32,7 @@ class _ViewContactState extends State<ViewContact > {
 
   final key = new GlobalKey<ScaffoldState>();
 
+  RequestState _requestState;
 
   String dropdownValue = '5 Seconds';
 
@@ -104,7 +113,7 @@ class _ViewContactState extends State<ViewContact > {
                       Container(
                         child: Row(
                           children: <Widget>[
-                            Text("Name:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Name: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.firstName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -113,7 +122,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("Surname:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Surname: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.surName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -122,7 +131,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("Age:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Age: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(getAge(widget.user.dob), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -131,7 +140,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("Gender:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Gender: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.gender, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -140,8 +149,8 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("Height:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.height, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text("Height: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text(widget.user.height == null? "": widget.user.height, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -149,8 +158,8 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("Weight:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.weight, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text("Weight: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text(widget.user.weight == null? "": widget.user.weight, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -158,8 +167,8 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("ID No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text("ID No: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text(widget.user.identityNumber == null? "": widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -167,8 +176,8 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("Medical Aid:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.medicalAidName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text("Medical Aid: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text(widget.user.medicalAidName == null ? "": widget.user.medicalAidName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -176,8 +185,8 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Row(
                           children: <Widget>[
-                            Text("Med Aid No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text("Med Aid No: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text(widget.user.identityNumber == null? "": widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -185,7 +194,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Allergies:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Allergies: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.allergies == null ? '' :widget.user.allergies.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -197,7 +206,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medical Condition:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medical Condition: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medicalConditions == null ? '' :widget.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -206,56 +215,146 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medicine: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medications == null ? '' : widget.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.only(top: 20.0),
-                        child: RawMaterialButton(
-                          onPressed: () {
-                            Clipboard.setData(new ClipboardData(text:
-                               "Firstname: ${widget.user.firstName}\n"
-                                "Surname: ${widget.user.surName}\n"
-                                "Age: ${getAge(widget.user.dob)}\n"
-                                "Gender: ${widget.user.gender}\n"
-                                "Height: ${widget.user.height}\n"
-                                "weight: ${widget.user.weight}\n"
-                                "Id No: ${widget.user.identityNumber}\n"
-                                "Medical Aid: ${widget.user.medicalAidName}\n"
-                                "Medical Aid No: ${widget.user.identityNumber}\n"
-                                "Allergies: ${widget.user.allergies}\n"
-                                "Medical Condition: ${widget.user.medicalConditions}\n"
-                                "Medicine: ${widget.user.medications}\n"
+                        child: Row(
+                          children: <Widget>[
+                            Container(
+                              padding: EdgeInsets.only(top: 20.0),
+                              child: RawMaterialButton(
+                                onPressed: () {
+                                  Clipboard.setData(new ClipboardData(text:
+                                  "Firstname: ${widget.user.firstName}\n"
+                                      "Surname: ${widget.user.surName}\n"
+                                      "Age: ${getAge(widget.user.dob)}\n"
+                                      "Gender: ${widget.user.gender}\n"
+                                      "Height: ${widget.user.height}\n"
+                                      "weight: ${widget.user.weight}\n"
+                                      "Id No: ${widget.user.identityNumber}\n"
+                                      "Medical Aid: ${widget.user.medicalAidName}\n"
+                                      "Medical Aid No: ${widget.user.identityNumber}\n"
+                                      "Allergies: ${widget.user.allergies}\n"
+                                      "Medical Condition: ${widget.user.medicalConditions}\n"
+                                      "Medicine: ${widget.user.medications}\n"
 
-                            ));
+                                  ));
 
-                            Fluttertoast.showToast(msg: "Copied to Clipboard");
+                                  Fluttertoast.showToast(msg: "Copied to Clipboard");
 
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4.0),
-                                color: Colors.white,
-                                border: Border.all(color: Color(0xb3000000))
-                            ),
-                            padding: EdgeInsets.symmetric(
-                                vertical: 15.0, horizontal: 15.0),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Icon(Icons.content_copy),
-                                Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
-                                Text(
-                                  "Copy",
-                                  textAlign: TextAlign.center,
-                                  style:
-                                  TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                },
+                                child: Container(
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(4.0),
+                                        color: Colors.white,
+                                        border: Border.all(color: Color(0xb3000000))
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0, horizontal: 15.0),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Icon(Icons.content_copy, color: Color(0xb3373a3c),size: 20.0,),
+                                        Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
+                                        Text(
+                                          "Copy",
+                                          textAlign: TextAlign.center,
+                                          style:
+                                          TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                        ),
+                                      ],
+                                    )
                                 ),
-                              ],
-                            )
-                          ),
+                              ),
+                            ),
+                            Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
+                            Container(
+                              padding: EdgeInsets.only(top: 20.0),
+                              child: RawMaterialButton(
+                                onPressed: _requestState == RequestState.WAITING? null : () async {
+                                    this.setState((){
+                                      _requestState = RequestState.WAITING;
+                                    });
+                                    Map<String, dynamic> response = await ContactProvider.deleteContact(widget.invite.id);
+
+                                    if(response != null){
+                                      if(response["error"] == null){
+                                        //success
+                                        Fluttertoast.showToast(
+                                            msg: "Contact has been deleted",
+                                            toastLength: Toast.LENGTH_SHORT,
+                                            gravity: ToastGravity.CENTER,
+                                            timeInSecForIos: 1,
+                                            backgroundColor: Colors.green,
+                                            textColor: Colors.white,
+                                            fontSize: 16.0
+                                        );
+                                        this.setState((){
+                                          _requestState = RequestState.SUCCESS;
+                                        });
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => EmergencyContact()));
+                                      }else{
+                                        Fluttertoast.showToast(
+                                            msg: response["error"],
+                                            toastLength: Toast.LENGTH_SHORT,
+                                            gravity: ToastGravity.CENTER,
+                                            timeInSecForIos: 1,
+                                            backgroundColor: Colors.red,
+                                            textColor: Colors.white,
+                                            fontSize: 16.0
+                                        );
+                                        this.setState((){
+                                          _requestState = RequestState.ERROR;
+                                        });
+
+                                      }
+                                    }else{
+                                      this.setState((){
+                                        _requestState = RequestState.ERROR;
+                                      });
+                                    }
+
+                                },
+                                child: Container(
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(4.0),
+                                        color: Colors.white,
+                                        border: Border.all(color: Color(0xb3000000))
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 15.0, horizontal: 15.0),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Icon(Icons.delete_outline, color: Color(0xb3373a3c), size: 24.0,),
+                                        Padding(padding: EdgeInsets.symmetric(horizontal: 4.0),),
+                                        Text(
+                                          "Delete",
+                                          textAlign: TextAlign.center,
+                                          style:
+                                          TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                                        ),
+                                        _requestState == RequestState.WAITING ?
+                                        Container(
+                                          width: 15.0,
+                                          height: 15.0,
+                                          margin: EdgeInsets.only(left: 10.0),
+                                          child: CircularProgressIndicator(
+                                            backgroundColor: Colors.red,
+                                            strokeWidth: 2.0,
+                                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                          ),
+                                        ) :
+                                        Container()
+                                      ],
+                                    )
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],

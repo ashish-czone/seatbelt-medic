@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'alertsent.dart';
 import 'alertcancelled.dart';
 import 'alertSending.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
@@ -106,7 +105,7 @@ class _SendingAlertState extends State<SendingAlert> with TickerProviderStateMix
                       padding: EdgeInsets.symmetric(vertical: 12.0),
                     ),
                     Text(
-                      "An alert has been triggered and is about to be sent to 3 contacts.",
+                      "An alert has been triggered and is about to be sent to ${authBloc.contactsCount.toString()} contacts.",
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 16.0, color: Colors.white),
                     ),

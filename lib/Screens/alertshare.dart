@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/models/Alert.dart';
 import 'package:intl/intl.dart';
-import 'package:alert_app/config.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share/share.dart';
 import 'package:fluttertoast/fluttertoast.dart';

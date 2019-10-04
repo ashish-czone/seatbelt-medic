@@ -1,11 +1,9 @@
-import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'alertcancelled.dart';
 import 'startpage.dart';
 import 'package:alert_app/resources/UserProvider.dart';
-import 'package:alert_app/models/Invite.dart';
 import 'package:location/location.dart';
 import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/models/Alert.dart';
@@ -103,48 +101,47 @@ class _AlertSentState extends State<AlertSent > {
                       ),
                     ),
                     Container(
-                      margin: EdgeInsets.only(bottom: 40.0),
+                      margin: EdgeInsets.only(left: 30.0, right: 30.0, bottom: 40.0),
                       child: Column(
-                        children: <Widget>[
-                          Container(
-
-                              child: Column(
-                                children: widget.alert.contacts.map((contact){
-                                  return Container(
-                                    margin: EdgeInsets.only(top: 20.0),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: <Widget>[
-                                        Avatar(url: contact['avatar'],),
-                                        Container(
-                                          width:MediaQuery.of(context).size.width*0.5 ,
-                                          padding: EdgeInsets.only(left: 20.0),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: <Widget>[
-                                              Text(contact['firstName']+' '+contact['surName'],
-                                                style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
-                                              contact['mobileNumber'] != null
-                                                  ? Container(
-                                                padding: EdgeInsets.only(top: 4.0),
-                                                child: Text(contact['mobileNumber'],
-                                                  style: TextStyle(fontSize: 14.0, color: Colors.white),),
-                                              )
-                                                  : Container(),
-                                              Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                              Text(contact['email'],
-                                                style: TextStyle(fontSize: 14.0, color: Colors.white),),
-                                            ],
-                                          ),
+                        children: widget.alert.contacts.map((contact){
+                          return Container(
+                            margin: EdgeInsets.only(top: 20.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                Avatar(url: contact['avatar'],),
+                                Container(
+                                  padding: EdgeInsets.only(left: 20.0),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          maxWidth: 200
                                         ),
-                                      ],
-                                    ),
-                                  );
-                                }).toList(),
-                              )
-                          ),
-                        ],
-                      ),
+                                        child: Text(contact['firstName']+' '+contact['surName'],
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                                      ),
+                                      contact['mobileNumber'] != null
+                                          ? Container(
+                                        padding: EdgeInsets.only(top: 4.0),
+                                        child: Text(contact['mobileNumber'],
+                                          style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                                      )
+                                          : Container(),
+                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                      Text(contact['email'],
+                                        style: TextStyle(fontSize: 14.0, color: Colors.white),),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                      )
                     ),
                     Container(
                       child: Column(

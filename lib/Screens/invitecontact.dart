@@ -23,10 +23,13 @@ class _InviteContactState extends State<InviteContact > {
 
   RequestState _requestState;
 
-  String relationship = 'Select Option';
+  Map<String, String> relationshipOptions;
 
   Invite invite = Invite();
   User user;
+  String relationship = 'Select Option';
+
+
 
   GlobalKey<FormState> _formKey = GlobalKey();
 
@@ -40,6 +43,24 @@ class _InviteContactState extends State<InviteContact > {
   void initState() {
     super.initState();
     user = authBloc.user;
+
+    relationshipOptions = {
+      "Select Option" : "",
+      "Brother": "Brother",
+      "Sister": "Sister",
+      "Mother": "Mother",
+      "Father": "Father",
+      "Daughter": "Daughter",
+      "Son": "Son",
+      "Grandmother": "Grandmother",
+      "Grandfather": "Grandfather",
+      "Grandson": "Grandson",
+      "Granddaughter": "Granddaughter",
+      "Friend": "Friend",
+      "Niece" : "Niece",
+      "Nephew" : "Nephew",
+      "Other" : "Other"
+    };
   }
 
   String validateEmail(String value) {
@@ -59,6 +80,8 @@ class _InviteContactState extends State<InviteContact > {
   final email = FocusNode();
   final phone = FocusNode();
   final mobile = FocusNode();
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -350,7 +373,6 @@ class _InviteContactState extends State<InviteContact > {
                                       ),
                                       child: DropdownButtonHideUnderline(
                                           child: DropdownButton<String>(
-                                            hint: Text('DropdownButton Hint'),
                                             isExpanded: false,
                                             value: relationship,
                                             onChanged: (String newValue) {
@@ -358,8 +380,7 @@ class _InviteContactState extends State<InviteContact > {
                                                 relationship = newValue;
                                               });
                                             },
-                                            items: <String>['Select Option', 'Brother', 'Sister']
-                                                .map<DropdownMenuItem<String>>(
+                                            items: relationshipOptions.keys.map<DropdownMenuItem<String>>(
                                                     (String value) {
                                                   return DropdownMenuItem<String>(
                                                     value: value,

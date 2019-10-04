@@ -10,6 +10,9 @@ import 'package:flutter_facebook_login/flutter_facebook_login.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter_twitter/flutter_twitter.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'selectcountry.dart';
+import 'splashscreen.dart';
 
 enum RequestState{
   WAITING,
@@ -32,6 +35,17 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
   TextEditingController _emailAddressController = TextEditingController();
   TextEditingController _passwordController = TextEditingController();
 
+  Widget getNextScreen() {
+
+    if(authBloc.user.purchaseCodeValidated == null){
+      return PurchaseCode();
+    }else if(authBloc.user.country == null) {
+      return SelectCountry();
+    }else{
+      return SplashScreen();
+    }
+  }
+
   void fbLogin() async{
     final facebookLogin = FacebookLogin();
     final result = await facebookLogin.logInWithReadPermissions(['email']);
@@ -40,7 +54,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
       case FacebookLoginStatus.loggedIn:
         final token = result.accessToken.token;
         final graphResponse = await http.get(
-            'https://graph.facebook.com/v2.12/me?fields=first_name,last_name,email&access_token=${token}');
+            'https://graph.facebook.com/v2.12/me?fields=first_name,last_name,email&access_token=$token');
         final profile = jsonDecode(graphResponse.body);
 
         user.firstName = profile["first_name"];
@@ -50,7 +64,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
         var response = await UserProvider.socialSignUp(user);
         if(response["error"] == null){
           Fluttertoast.showToast(msg: "You have signed in via Facebook");
-          Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+          Navigator.push(context, MaterialPageRoute(builder: (context) => getNextScreen()));
         }else{
           Fluttertoast.showToast(msg: response["error"]);
         }
@@ -82,7 +96,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
         var response = await UserProvider.socialSignUp(user);
         if(response["error"] == null){
           Fluttertoast.showToast(msg: "You have signed in via Twitter");
-          Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+          Navigator.push(context, MaterialPageRoute(builder: (context) => getNextScreen()));
         }else{
           Fluttertoast.showToast(msg: response["error"]);
         }
@@ -311,7 +325,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                                     this.setState((){
                                       _requestState = RequestState.SUCCESS;
                                     });
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode()));
+                                    Navigator.push(context, MaterialPageRoute(builder: (context) => getNextScreen()));
                                   }else{
                                     Fluttertoast.showToast(
                                         msg: response["error"],
@@ -348,11 +362,11 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                                     "Submit",
                                     style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                                   ),
-                                  Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
                                   _requestState == RequestState.WAITING ?
                                   Container(
                                     width: 15.0,
                                     height: 15.0,
+                                    margin: EdgeInsets.only(left: 5.0),
                                     child: CircularProgressIndicator(
                                       backgroundColor: Colors.red,
                                       strokeWidth: 2.0,
@@ -369,8 +383,8 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                   ),
                 ),
               ),
+            ),
             )
-        ),
       ),
     );
   }

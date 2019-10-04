@@ -173,7 +173,7 @@ export default class InviteController extends Crud<InviteDocument>{
             }
         });
 
-        this.router.delete("/invite/:inviteId", async (req: Request, res: Response) => {
+        this.router.delete("/invite/:inviteId", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
 
             Invite.findOne({
                 _id: req.params.inviteId 
@@ -191,7 +191,13 @@ export default class InviteController extends Crud<InviteDocument>{
                     return;
                 }
                 await Invite.findByIdAndDelete(invite._id).exec();
-                res.json({success: true});
+                const contactsCount = await Invite.countDocuments({
+                    userId: req.user._id,
+                    status:'accepted'
+                })
+                
+                .exec();
+                return res.json({success: true, contactsCount: contactsCount});
             }); 
         })
         super.intializeRoutes();

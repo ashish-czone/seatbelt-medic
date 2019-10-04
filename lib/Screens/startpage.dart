@@ -6,6 +6,7 @@ import 'settings.dart';
 import 'emergencycontact.dart';
 import 'home.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
 
 class StartPage extends StatefulWidget {
   @override
@@ -68,26 +69,33 @@ class _StartPageState extends State<StartPage > {
                  child: Column(
                    mainAxisAlignment: MainAxisAlignment.center,
                    children: <Widget>[
-                     Stack(
-                       children: <Widget>[
-                         Container(
-                           child: SvgPicture.asset("assets/alert_icon.svg", fit: BoxFit.contain,),
-                         ),
-                         Positioned(
-                           top: 7.0,
-                           right: -1.0,
-                           child: Container(
-                             width: 15.0,
-                             height: 15.0,
-                             decoration: BoxDecoration(
-                               shape: BoxShape.circle,
-                               color: Colors.red,
-                               border: Border.all(color: Colors.white, width: 1.5)
-                             ),
-                           ),
-                         ),
-                       ],
-                     ),
+                     StreamBuilder(
+                         stream: authBloc.getNotificationsStream(),
+                         builder: (context, snapshot){
+                           return Stack(
+                             children: <Widget>[
+                               Container(
+                                 child: SvgPicture.asset("assets/alert_icon.svg", fit: BoxFit.contain,),
+                               ),
+                               Positioned(
+                                 top: 7.0,
+                                 right: -1.0,
+                                 child:
+                                 (authBloc.getNotificationsCount() > 0)
+                                     ? Container(
+                                   width: 15.0,
+                                   height: 15.0,
+                                   decoration: BoxDecoration(
+                                       shape: BoxShape.circle,
+                                       color: Colors.red,
+                                       border: Border.all(color: Colors.white, width: 1.5)
+                                   ),
+                                 )
+                                     : Container(),
+                               )
+                             ],
+                           );
+                         }),
                      Text("ALERTS", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
                    ],
                  ),
