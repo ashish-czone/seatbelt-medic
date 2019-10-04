@@ -486,7 +486,7 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                           ],
                         ),
                       ),
-                      Text(f.format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                      Text(f.format(user.termsAccepted.toLocal()), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
                     ],
                   ),
                 ),

@@ -434,7 +434,7 @@ class _PrivacyPolicyState extends State<PrivacyPolicy > {
                         ),
                       ),
                       Text(
-                          f.format(user.termsAccepted), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
+                          f.format(user.termsAccepted.toLocal()), style: TextStyle(fontSize: 12.0, color: Color(0x40000000)),)
                     ],
                   ),
                 ),
