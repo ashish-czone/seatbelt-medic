@@ -11,7 +11,8 @@ import 'Screens/alertshare.dart';
 import 'models/Alert.dart';
 import 'dart:convert';
 import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
-
+import 'dart:math' show cos, sqrt, asin;
+import 'package:fluttertoast/fluttertoast.dart';
 
 void main() => runApp(MaterialApp(
   home: MyApp(),
@@ -24,6 +25,14 @@ Item _itemForMessage(Map<String, dynamic> message) {
   final Item item = _items.putIfAbsent(itemId, () => Item(itemId: itemId, message: data['message'], alert: data['alert']))
     ..status = data['status'];
   return item;
+}
+
+class LocationLog{
+  DateTime date;
+  bg.Location location;
+  double speed;
+
+  LocationLog({this.date, this.location, this.speed});
 }
 
 class Item {
@@ -72,6 +81,8 @@ class _MyAppState extends State<MyApp> {
   bool loading = true;
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
+
+  List<LocationLog> locations = List();
 
   Widget _buildDialog(BuildContext context, Item item) {
     return AlertDialog(
@@ -150,11 +161,23 @@ class _MyAppState extends State<MyApp> {
     // Fired whenever a location is recorded
     bg.BackgroundGeolocation.onLocation((bg.Location location) {
       print('[location] - $location');
+      double distance = calculateDistance(
+          location.coords.latitude,
+          location.coords.longitude,
+          locations.last.location.coords.latitude,
+          locations.last.location.coords.longitude
+      );
+      Duration time = DateTime.now().difference(locations.last.date);
+      double speed = distance/(time.inMinutes/60);
+      locations.add(LocationLog(date: DateTime.now(), location: location, speed: speed));
+      Fluttertoast.showToast(msg: "speed ${speed.toString()} time ${time.toString()} location ${location.coords.toString()}");
+
     });
 
     // Fired whenever the plugin changes motion-state (stationary->moving and vice-versa)
     bg.BackgroundGeolocation.onMotionChange((bg.Location location) {
       print('[motionchange] - $location');
+
     });
 
     // Fired whenever the state of location-services changes.  Always fired at boot
@@ -215,5 +238,14 @@ class _MyAppState extends State<MyApp> {
     }else{
       return SplashScreen();
     }
+  }
+
+  double calculateDistance(lat1, lon1, lat2, lon2){
+    var p = 0.017453292519943295;
+    var c = cos;
+    var a = 0.5 - c((lat2 - lat1) * p)/2 +
+        c(lat1 * p) * c(lat2 * p) *
+            (1 - c((lon2 - lon1) * p))/2;
+    return 12742 * asin(sqrt(a));
   }
 }
