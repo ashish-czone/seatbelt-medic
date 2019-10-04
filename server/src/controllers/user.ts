@@ -297,19 +297,24 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
        tokens: tokens,
     }
 
-    admin.messaging().sendMulticast(message)
-    .then((response:any) => {
-        
-        console.log('Successfully sent message:', response);
-        res.json({
-            alert: alert
-        })
-    }).catch((error:any) => {
-        console.log('Error sending message:', error);
-        res.json({
-            error: error
-        })
-    });
+    if(tokens.length > 0){
+        admin.messaging().sendMulticast(message)
+        .then((response:any) => {
+            
+            console.log('Successfully sent message:', response);
+            res.json({
+                alert: alert
+            })
+        }).catch((error:any) => {
+            console.log('Error sending message:', error);
+            res.json({
+                error: error
+            })
+        });
+    }else{
+        return res.json({success: true});
+    }
+    
 
     //res.json({success: true});
 }
