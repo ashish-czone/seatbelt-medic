@@ -299,8 +299,7 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
 
     if(tokens.length > 0){
         admin.messaging().sendMulticast(message)
-        .then((response:any) => {
-            
+        .then((response:any) => {            
             console.log('Successfully sent message:', response);
             res.json({
                 alert: alert
@@ -312,11 +311,10 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
             })
         });
     }else{
-        return res.json({success: true});
+        return res.json({
+            alert: alert
+        });
     }
-    
-
-    //res.json({success: true});
 }
 
 //cancel notification
