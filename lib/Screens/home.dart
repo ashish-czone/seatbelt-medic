@@ -112,8 +112,7 @@ class _HomeState extends State<Home> {
                             this.setState(() {
                               _requestState = RequestState.ERROR;
                             });
-                          }
-                          else {
+                          } else {
                             this.setState(() {
                               _requestState = RequestState.ERROR;
                             });
