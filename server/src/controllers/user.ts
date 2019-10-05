@@ -3,6 +3,7 @@ import crypto from "crypto";
 import nodemailer from "nodemailer";
 import passport from "passport";
 import { User, UserDocument, AuthToken } from "../models/User";
+import { PurchaseCode, PurchaseCodeDocument } from "../models/PurchaseCode";
 import { Invite, InviteDocument } from "../models/Invite";
 import { Alert, AlertDocument } from "../models/Alert";
 import { Request, Response, NextFunction, json } from "express";
@@ -176,7 +177,7 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
     if (!errors.isEmpty()) {
         return res.json(errors);        
     }
-    req.body.purchaseCode = getRandomInt(100000, 999999);
+    // req.body.purchaseCode = getRandomInt(100000, 999999);
     const user = new User({
         ...req.body,
         alertTimer: 5,
@@ -185,6 +186,15 @@ export const postSignup = (req: Request, res: Response, next: NextFunction) => {
         isImpactDetectionEnabled: false,
         isVibrationEnabled: true
     });
+
+    // const purchaseCode = new PurchaseCode({
+    //     purchaseCode: getRandomInt(100000, 999999)  
+    // });
+
+    // purchaseCode.save((err) => {
+    //     if (err) { return next(err); }
+    //     res.status(200).send({ success: true });           
+    // });
 
     User.findOne({ email: req.body.email }, (err, existingUser) => {
         if (err) { return next(err); }
@@ -216,9 +226,10 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
 
     let tokens:any[] = [];
 
-    let contacts: any[] = [];
+    let contacts: any[] = [];                      
+    
 
-    invites.map((invite) => {
+    await Promise.all(invites.map(async (invite) => {
         var invite = invite.toJSON()
         contacts.push({
             email: invite.email,
@@ -228,14 +239,20 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
             mobileNumber: invite.contact.mobileNumber,
             userId: invite.contact._id
         })
-        if(invite.contact && invite.contact.devices){
-            for(var i = 0; i < invite.contact.devices.length;i++){
-                tokens.push(invite.contact.devices[i].fcm_token);
+        var user = await User.findOne({
+            _id: invite.contact._id,
+            isReceivingAlertEnabled: true
+        }).exec();
+        if(user != null){
+            if(invite.contact && invite.contact.devices){
+                for(var i = 0; i < invite.contact.devices.length;i++){
+                    tokens.push(invite.contact.devices[i].fcm_token);
+                }
             }
-            
         }
-    })
-
+        
+    }));                              
+    
     // return res.json(tokens)
     // Create a list containing up to 100 registration tokens.
     // These registration tokens come from the client FCM SDKs.
@@ -264,33 +281,40 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
       notification: {
         title: 'PREVENTION SEATBELT MEDIC',
         body: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert '+'\n'+
-         ' on '+alertData.user.createdAt + ' from Location lat: '+ '\n' +alertData.location.lat+" and long: "+alertData.location.long,
-
+         //' on '+alertData.user.createdAt
+          + ' from Location lat: '+ '\n' +alertData.location.lat+" and long: "+alertData.location.long,
       },
       data: {
         type: 'alert',  
         id: alertData.id,     
         alert: JSON.stringify(alertData.toJSON()),
         message: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert '+'\n'+
-        ' on '+alertData.user.createdAt + ' from Location lat: '+ '\n' +alertData.location.lat+" and long: "+alertData.location.long,
-        click_action: 'FLUTTER_NOTIFICATION_CLICK' 
+        // ' on '+alertData.user.createdAt 
+        + ' from Location lat: '+ '\n' +alertData.location.lat+" and long: "+alertData.location.long,
+        click_action: 'FLUTTER_NOTIFICATION_CLICK' ,
+        // sound: "default"
       },
        tokens: tokens,
     }
 
-    admin.messaging().sendMulticast(message)
-    .then((response:any) => {
-        
-        console.log('Successfully sent message:', response);
-        res.json({
-            alert: alert
-        })
-    }).catch((error:any) => {
-        console.log('Error sending message:', error);
-        res.json({
-            error: error
-        })
-    });
+    if(tokens.length > 0){
+        admin.messaging().sendMulticast(message)
+        .then((response:any) => {
+            
+            console.log('Successfully sent message:', response);
+            res.json({
+                alert: alert
+            })
+        }).catch((error:any) => {
+            console.log('Error sending message:', error);
+            res.json({
+                error: error
+            })
+        });
+    }else{
+        return res.json({success: true});
+    }
+    
 
     //res.json({success: true});
 }
@@ -338,16 +362,19 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
         const message = {
             notification: {
               title: 'PREVENTION SEATBELT MEDIC',
-              body: "An alert sent to you at "+alert.createdAt+" by "+
+              body: "An alert sent to you at by "+
+            //   alert.createdAt
+            //   +" by "+
               alert.user.firstName+" "+alert.user.surName+" from Location lat:"+
               alert.location.lat+
-              " was sent by mistake. Please ignore it."
+              " was sent by mistake. Please ignore it.",
             },
             data: {
               type: 'Cancel alert',     
               id: alert.id+"_cancelled",                         
               alert: JSON.stringify(alert),
-              message: "An alert sent to you at "+alert.createdAt+" by "+
+              message: "An alert sent to you at by "+
+            //   +alert.createdAt+" by "+
               alert.user.firstName+" "+alert.user.surName+" from Location lat:"+
               alert.location.lat+
               " was sent by mistake. Please ignore it.",
@@ -561,27 +588,31 @@ export const validateToken = (req: Request, res: Response, next: NextFunction) =
  * GET /validateCode/:code
  * Process the reset password request.
  */
-export const validateCode = (req: Request, res: Response, next: NextFunction) => {
-    User.findOne({
-            purchaseCode: parseInt(req.params.code),
-            _id: req.user._id 
+export const validateCode = async(req: Request, res: Response, next: NextFunction) => {
+    PurchaseCode.findOne({
+            purchaseCode: req.params.code,
+            is_claimed: false
         })
         //.where("passwordResetExpires").gt(Date.now())
-        .exec((err, user) => {
+        .exec( async(err, code) => {
             if (err) { 
                 res.json({
                     error: "An error ocurred"
                 });
                 return;
             }
-            if (!user) {
+            if (!code) {
                 res.json({ error: "Purchase code is invalid." });
                 return;
             }
+            await PurchaseCode.findByIdAndUpdate(code._id, {
+                is_claimed: true
+            })
             var dt = new Date().toISOString();
-            User.findByIdAndUpdate(user._id, {
-                purchaseCodeValidated: dt
-            }).exec();
+            let user = await User.findByIdAndUpdate(req.user._id, {
+                purchaseCodeValidated: dt,
+                purchaseCode: code.purchaseCode
+            }, {new: true}).exec();
             res.json({success: true, user: user});
         });
 };

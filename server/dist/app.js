@@ -33,6 +33,8 @@ const apiController = __importStar(require("./controllers/api"));
 const invite_1 = __importDefault(require("./controllers/invite"));
 //Alert
 const alert_1 = __importDefault(require("./controllers/alert"));
+//purchase code
+const purchaseCode_1 = __importDefault(require("./controllers/purchaseCode"));
 // API keys and Passport configuration
 const passportConfig = __importStar(require("./config/passport"));
 const multer = require("multer");
@@ -128,6 +130,7 @@ app.post("/account/password", passport_1.default.authenticate("jwt", { session: 
 app.get("/account/downloadPDF", passport_1.default.authenticate("jwt", { session: false }), userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
+// app.post("/purchasecode", userController.termAndCondition);
 app.post("/socialsignup", userController.socialSignup);
 app.post('/addDevice', passport_1.default.authenticate("jwt", { session: false }), userController.addDevice);
 app.post("/sendnotification", passport_1.default.authenticate("jwt", { session: false }), userController.sendNotification);
@@ -161,9 +164,12 @@ app.post("/upload", function (req, res) {
 //invite
 const inviteController = new invite_1.default(app);
 app.use(inviteController.router);
-//invite
+//alert
 const alertController = new alert_1.default(app);
 app.use(alertController.router);
+//purchase code
+const purchaseCodeController = new purchaseCode_1.default(app);
+app.use(purchaseCodeController.router);
 //Notification
 const notificationsController = new notification_1.default(app);
 app.use(notificationsController.router);

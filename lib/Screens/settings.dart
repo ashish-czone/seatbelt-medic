@@ -48,7 +48,7 @@ class _SettingsState extends State<Settings > {
     super.initState();
     //this.user = authBloc.user;
     receivingAlerts = authBloc.user.isReceivingAlertEnabled == null ? receivingAlerts : authBloc.user.isReceivingAlertEnabled;
-    sendingAlerts = authBloc.user.isSendingAlertEnabled == null ? sendingAlerts : authBloc.user.isSendingAlertEnabled;
+//    sendingAlerts = authBloc.user.isSendingAlertEnabled == null ? sendingAlerts : authBloc.user.isSendingAlertEnabled;
     vibration = authBloc.user.isVibrationEnabled == null ? vibration : authBloc.user.isVibrationEnabled;
     impactDetection = authBloc.user.isImpactDetectionEnabled == null ? impactDetection : authBloc.user.isImpactDetectionEnabled;
     alertTimer = authBloc.user.alertTimer == null ? alertTimer : authBloc.user.alertTimer;
@@ -198,41 +198,41 @@ class _SettingsState extends State<Settings > {
                           ],
                         ),
                       ),
-                      Container(
-                        padding: EdgeInsets.all(25.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Expanded(
-                                child: Container(
-                                  padding: EdgeInsets.only(right: 20.0),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: <Widget>[
-                                      Text("Sending Alerts",
-                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
-                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                      Text("Enable push Notifications when an Alert has been sent or cancelled.",
-                                        style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
-                                    ],
-                                  ),
-                                )
-                            ),
-                            Container(
-                              child: CupertinoSwitch(
-                                activeColor: Color(0xffD80000),
-                                value: sendingAlerts,
-                                onChanged: _requestState == RequestState.WAITING ? null : (value) async {
-                                  this.setState((){
-                                    sendingAlerts = value;
-                                  });
-                                  changeSetting('isSendingAlertEnabled', value);
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+//                      Container(
+//                        padding: EdgeInsets.all(25.0),
+//                        child: Row(
+//                          crossAxisAlignment: CrossAxisAlignment.start,
+//                          children: <Widget>[
+//                            Expanded(
+//                                child: Container(
+//                                  padding: EdgeInsets.only(right: 20.0),
+//                                  child: Column(
+//                                    crossAxisAlignment: CrossAxisAlignment.start,
+//                                    children: <Widget>[
+//                                      Text("Sending Alerts",
+//                                        style: TextStyle(fontSize: 16.0, color: Color(0xff949494), fontWeight: FontWeight.bold),),
+//                                      Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+//                                      Text("Enable push Notifications when an Alert has been sent or cancelled.",
+//                                        style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
+//                                    ],
+//                                  ),
+//                                )
+//                            ),
+//                            Container(
+//                              child: CupertinoSwitch(
+//                                activeColor: Color(0xffD80000),
+//                                value: sendingAlerts,
+//                                onChanged: _requestState == RequestState.WAITING ? null : (value) async {
+//                                  this.setState((){
+//                                    sendingAlerts = value;
+//                                  });
+//                                  changeSetting('isSendingAlertEnabled', value);
+//                                },
+//                              ),
+//                            ),
+//                          ],
+//                        ),
+//                      ),
                     ],
                   ),
                 ),
