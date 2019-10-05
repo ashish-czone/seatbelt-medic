@@ -34,6 +34,9 @@ import InviteController from "./controllers/invite";
 //Alert
 import AlertController from "./controllers/alert";
 
+//purchase code
+import PurchaseCodeController from "./controllers/purchaseCode";
+
 // API keys and Passport configuration
 import * as passportConfig from "./config/passport";
 import { Invite } from "./models/Invite";
@@ -145,6 +148,8 @@ app.get("/account/downloadPDF", passport.authenticate("jwt", { session: false })
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
 
+// app.post("/purchasecode", userController.termAndCondition);
+
 app.post("/socialsignup", userController.socialSignup);
 
 app.post('/addDevice', passport.authenticate("jwt", { session: false }), userController.addDevice);
@@ -187,10 +192,13 @@ app.post("/upload",function(req,res){
 const inviteController =new InviteController(app);
 app.use(inviteController.router);
 
-//invite
+//alert
 const alertController =new AlertController(app);
 app.use(alertController.router);
 
+//purchase code
+const purchaseCodeController =new PurchaseCodeController(app);
+app.use(purchaseCodeController.router);
 
 
 //Notification
