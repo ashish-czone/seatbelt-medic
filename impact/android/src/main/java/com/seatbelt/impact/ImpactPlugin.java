@@ -42,6 +42,7 @@ public class ImpactPlugin implements MethodCallHandler, PluginRegistry.ViewDestr
   public void onMethodCall(MethodCall call, Result result) {
     String method = call.method;
     Object arguments = call.arguments;
+    result.error("ImpactPlugin", method, null);
     try {
       if (method.equals("ImpactService.start")) {
         // This message is sent when the Dart side of this plugin is told to initialize.
