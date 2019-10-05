@@ -125,12 +125,16 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
+  void initialize() async{
+    var initialized = await Impact.initialize();
+    print('impact ${initialized}');
+  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    Impact.initialize();
+    initialize();
     _firebaseMessaging.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");

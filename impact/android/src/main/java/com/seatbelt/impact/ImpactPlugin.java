@@ -18,14 +18,14 @@ import io.flutter.view.FlutterNativeView;
 public class ImpactPlugin implements MethodCallHandler, PluginRegistry.ViewDestroyListener {
   /** Plugin registration. */
   public static void registerWith(Registrar registrar) {
-    final MethodChannel channel = new MethodChannel(registrar.messenger(), "plugins.seatbelt.com/impact", JSONMethodCodec.INSTANCE);
+    final MethodChannel channel = new MethodChannel(registrar.messenger(), "seatbelt.com/impact", JSONMethodCodec.INSTANCE);
     ImpactPlugin plugin = new ImpactPlugin(registrar.context());
     channel.setMethodCallHandler(plugin);
 
     final MethodChannel backgroundCallbackChannel =
             new MethodChannel(
                     registrar.messenger(),
-                    "plugins.seatbelt.com/impact",
+                    "seatbelt.com/impact",
                     JSONMethodCodec.INSTANCE);
     backgroundCallbackChannel.setMethodCallHandler(plugin);
     registrar.addViewDestroyListener(plugin);
@@ -42,7 +42,6 @@ public class ImpactPlugin implements MethodCallHandler, PluginRegistry.ViewDestr
   public void onMethodCall(MethodCall call, Result result) {
     String method = call.method;
     Object arguments = call.arguments;
-    result.error("ImpactPlugin", method, null);
     try {
       if (method.equals("ImpactService.start")) {
         // This message is sent when the Dart side of this plugin is told to initialize.

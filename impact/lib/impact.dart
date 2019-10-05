@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 const String _backgroundName =
-    'plugins.flutter.io/impact';
+    'seatbelt.com/impact';
 
 // This is the entrypoint for the background isolate. Since we can only enter
 // an isolate once, we setup a MethodChannel to listen for method invokations
@@ -49,7 +49,7 @@ void _alarmManagerCallbackDispatcher() {
 }
 
 class Impact {
-  static const String _channelName = 'plugins.flutter.io/impact';
+  static const String _channelName = 'seatbelt.com/impact';
   static const MethodChannel _channel =
   MethodChannel(_channelName, JSONMethodCodec());
 
