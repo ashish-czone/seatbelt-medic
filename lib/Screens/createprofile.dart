@@ -1718,15 +1718,12 @@ class _CreateprofileState extends State<Createprofile> {
                                               color: Colors.white,
                                               fontSize: 20.0),
                                         ),
-                                        Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 5.0),
-                                        ),
                                         _requestState ==
                                             RequestState.WAITING
                                             ? Container(
                                           width: 15.0,
                                           height: 15.0,
+                                          padding: EdgeInsets.symmetric(horizontal: 5.0),
                                           child:
                                           CircularProgressIndicator(
                                             backgroundColor:
@@ -1889,8 +1886,18 @@ class _CreateprofileState extends State<Createprofile> {
                                                       color: Colors.white,
                                                       fontSize: 20.0),
                                                 ),
-                                                Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
-                                                CircularProgressIndicator()
+                                                _requestState == RequestState.WAITING ?
+                                                Container(
+                                                  width: 15.0,
+                                                  height: 15.0,
+                                                  margin: EdgeInsets.only(left: 5.0),
+                                                  child: CircularProgressIndicator(
+                                                    backgroundColor: Colors.red,
+                                                    strokeWidth: 2.0,
+                                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                                  ),
+                                                ) :
+                                                Container()
                                               ],
                                           )
                                         ),
