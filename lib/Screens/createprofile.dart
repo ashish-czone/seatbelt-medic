@@ -94,6 +94,7 @@ class _CreateprofileState extends State<Createprofile> {
     if(this.user.medications == null){
       this.user.medications = List();
     }
+    profileDob = user.dob;
     _firstNameController.text = user.firstName;
     _surNameController.text = user.surName;
     _emailController.text = user.email;
@@ -921,7 +922,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: DateTimeField(
                                               focusNode: dob,
-                                              initialValue: user.dob,
+                                              initialValue: profileDob,
                                               validator: (date) => date == null
                                                   ? 'Please enter Date of Birth'
                                                   : null,
