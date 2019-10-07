@@ -1891,7 +1891,7 @@ class _CreateprofileState extends State<Createprofile> {
                                     Container(
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 25.0),
-                                      child: MediaQuery.of(context).size.width < 370
+                                      child: MediaQuery.of(context).size.width < 376
                                       ? Column(
                                         mainAxisSize: MainAxisSize.min,
                                           children: <Widget>[
