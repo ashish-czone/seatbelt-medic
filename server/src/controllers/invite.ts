@@ -173,7 +173,7 @@ export default class InviteController extends Crud<InviteDocument>{
             }
         });
 
-        this.router.delete("/invite/:inviteId", async (req: Request, res: Response) => {
+        this.router.delete("/invite/:inviteId", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
 
             Invite.findOne({
                 _id: req.params.inviteId 

@@ -166,7 +166,7 @@ class InviteController extends crud_1.Crud {
                 res.json({ error: err });
             }
         }));
-        this.router.delete("/invite/:inviteId", (req, res) => __awaiter(this, void 0, void 0, function* () {
+        this.router.delete("/invite/:inviteId", passport_1.default.authenticate("jwt", { session: false }), (req, res) => __awaiter(this, void 0, void 0, function* () {
             Invite_1.Invite.findOne({
                 _id: req.params.inviteId
             })

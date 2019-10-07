@@ -118,7 +118,7 @@ class _AlertsState extends State<Alerts > {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: <Widget>[
-                                                              Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                              Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt.toLocal()),
                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xffd82b2b), fontWeight: FontWeight.bold),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
 
@@ -216,7 +216,7 @@ class _AlertsState extends State<Alerts > {
                                                           child: Column(
                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: <Widget>[
-                                                          Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                          Text("Activated "+DateFormat.yMEd().add_jms().format(alert.createdAt.toLocal()),
                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold),),
                                                               Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                               Text("Latitude: "+alert.location['lat']+" and Longitude: "+alert.location["long"],
@@ -371,6 +371,8 @@ class _AlertsState extends State<Alerts > {
                                                                             children: <Widget>[
                                                                               Text((alert.user == null? "": alert.user.firstName)+" "+
                                                                                   (alert.user == null ?"": alert.user.surName),
+                                                                                maxLines: 1,
+                                                                                overflow: TextOverflow.ellipsis,
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
                                                                                 ),
                                                                               ),
@@ -380,7 +382,7 @@ class _AlertsState extends State<Alerts > {
                                                                               ),
                                                                             ],
                                                                           ),
-                                                                          Text(DateFormat.yMEd().add_jms().format(alert.createdAt),
+                                                                          Text(DateFormat.yMEd().add_jms().format(alert.createdAt.toLocal()),
                                                                             style: TextStyle(fontSize: 18.0, color: Color(0xff848484),
                                                                             ),
                                                                           ),

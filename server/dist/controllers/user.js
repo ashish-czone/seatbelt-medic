@@ -22,6 +22,7 @@ const async_1 = __importDefault(require("async"));
 const nodemailer_1 = __importDefault(require("nodemailer"));
 const passport_1 = __importDefault(require("passport"));
 const User_1 = require("../models/User");
+const PurchaseCode_1 = require("../models/PurchaseCode");
 const Invite_1 = require("../models/Invite");
 const Alert_1 = require("../models/Alert");
 const express_validator_1 = require("express-validator");
@@ -173,8 +174,15 @@ exports.postSignup = (req, res, next) => {
     if (!errors.isEmpty()) {
         return res.json(errors);
     }
-    req.body.purchaseCode = exports.getRandomInt(100000, 999999);
+    // req.body.purchaseCode = getRandomInt(100000, 999999);
     const user = new User_1.User(Object.assign({}, req.body, { alertTimer: 5, isReceivingAlertEnabled: true, isSendingAlertEnabled: true, isImpactDetectionEnabled: false, isVibrationEnabled: true }));
+    // const purchaseCode = new PurchaseCode({
+    //     purchaseCode: getRandomInt(100000, 999999)  
+    // });
+    // purchaseCode.save((err) => {
+    //     if (err) { return next(err); }
+    //     res.status(200).send({ success: true });           
+    // });
     User_1.User.findOne({ email: req.body.email }, (err, existingUser) => {
         if (err) {
             return next(err);
@@ -204,8 +212,8 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         .exec();
     let tokens = [];
     let contacts = [];
-    invites.map((invite) => {
-        var invite = invite.toJSON();
+    yield Promise.all(invites.map((invite) => { var invite; return __awaiter(this, void 0, void 0, function* () {
+        invite = invite.toJSON();
         contacts.push({
             email: invite.email,
             firstName: invite.firstName,
@@ -214,12 +222,18 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
             mobileNumber: invite.contact.mobileNumber,
             userId: invite.contact._id
         });
-        if (invite.contact && invite.contact.devices) {
-            for (var i = 0; i < invite.contact.devices.length; i++) {
-                tokens.push(invite.contact.devices[i].fcm_token);
+        var user = yield User_1.User.findOne({
+            _id: invite.contact._id,
+            isReceivingAlertEnabled: true
+        }).exec();
+        if (user != null) {
+            if (invite.contact && invite.contact.devices) {
+                for (var i = 0; i < invite.contact.devices.length; i++) {
+                    tokens.push(invite.contact.devices[i].fcm_token);
+                }
             }
         }
-    });
+    }); }));
     // return res.json(tokens)
     // Create a list containing up to 100 registration tokens.
     // These registration tokens come from the client FCM SDKs.
@@ -242,31 +256,39 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         notification: {
             title: 'PREVENTION SEATBELT MEDIC',
             body: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert ' + '\n' +
-                ' on ' + alertData.user.createdAt + ' from Location lat: ' + '\n' + alertData.location.lat + " and long: " + alertData.location.long,
+                //' on '+alertData.user.createdAt
+                +' from Location lat: ' + '\n' + alertData.location.lat + " and long: " + alertData.location.long,
         },
         data: {
             type: 'alert',
             id: alertData.id,
             alert: JSON.stringify(alertData.toJSON()),
             message: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert ' + '\n' +
-                ' on ' + alertData.user.createdAt + ' from Location lat: ' + '\n' + alertData.location.lat + " and long: " + alertData.location.long,
-            click_action: 'FLUTTER_NOTIFICATION_CLICK'
+                // ' on '+alertData.user.createdAt 
+                +' from Location lat: ' + '\n' + alertData.location.lat + " and long: " + alertData.location.long,
+            click_action: 'FLUTTER_NOTIFICATION_CLICK',
         },
         tokens: tokens,
     };
-    admin.messaging().sendMulticast(message)
-        .then((response) => {
-        console.log('Successfully sent message:', response);
-        res.json({
+    if (tokens.length > 0) {
+        admin.messaging().sendMulticast(message)
+            .then((response) => {
+            console.log('Successfully sent message:', response);
+            res.json({
+                alert: alert
+            });
+        }).catch((error) => {
+            console.log('Error sending message:', error);
+            res.json({
+                error: error
+            });
+        });
+    }
+    else {
+        return res.json({
             alert: alert
         });
-    }).catch((error) => {
-        console.log('Error sending message:', error);
-        res.json({
-            error: error
-        });
-    });
-    //res.json({success: true});
+    }
 });
 //cancel notification
 exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
@@ -302,16 +324,19 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
         const message = {
             notification: {
                 title: 'PREVENTION SEATBELT MEDIC',
-                body: "An alert sent to you at " + alert.createdAt + " by " +
+                body: "An alert sent to you at by " +
+                    //   alert.createdAt
+                    //   +" by "+
                     alert.user.firstName + " " + alert.user.surName + " from Location lat:" +
                     alert.location.lat +
-                    " was sent by mistake. Please ignore it."
+                    " was sent by mistake. Please ignore it.",
             },
             data: {
                 type: 'Cancel alert',
                 id: alert.id + "_cancelled",
                 alert: JSON.stringify(alert),
-                message: "An alert sent to you at " + alert.createdAt + " by " +
+                message: "An alert sent to you at by " +
+                    //   +alert.createdAt+" by "+
                     alert.user.firstName + " " + alert.user.surName + " from Location lat:" +
                     alert.location.lat +
                     " was sent by mistake. Please ignore it.",
@@ -507,30 +532,34 @@ exports.validateToken = (req, res, next) => {
  * GET /validateCode/:code
  * Process the reset password request.
  */
-exports.validateCode = (req, res, next) => {
-    User_1.User.findOne({
-        purchaseCode: parseInt(req.params.code),
-        _id: req.user._id
+exports.validateCode = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
+    PurchaseCode_1.PurchaseCode.findOne({
+        purchaseCode: req.params.code,
+        is_claimed: false
     })
         //.where("passwordResetExpires").gt(Date.now())
-        .exec((err, user) => {
+        .exec((err, code) => __awaiter(this, void 0, void 0, function* () {
         if (err) {
             res.json({
                 error: "An error ocurred"
             });
             return;
         }
-        if (!user) {
+        if (!code) {
             res.json({ error: "Purchase code is invalid." });
             return;
         }
+        yield PurchaseCode_1.PurchaseCode.findByIdAndUpdate(code._id, {
+            is_claimed: true
+        });
         var dt = new Date().toISOString();
-        User_1.User.findByIdAndUpdate(user._id, {
-            purchaseCodeValidated: dt
-        }).exec();
+        let user = yield User_1.User.findByIdAndUpdate(req.user._id, {
+            purchaseCodeValidated: dt,
+            purchaseCode: code.purchaseCode
+        }, { new: true }).exec();
         res.json({ success: true, user: user });
-    });
-};
+    }));
+});
 exports.addDevice = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     // const user = User.load({criteria: {_id:req.user.id}, select: 'first_name last_name _id devices'});
     const user = yield User_1.User.findOne({ _id: req.user._id })
