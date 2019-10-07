@@ -26,7 +26,7 @@ import io.flutter.view.FlutterRunArguments;
 public class ImpactService extends JobIntentService {
 
     // TODO(mattcarroll): tags should be private. Make private if no public usage.
-    public static final String TAG = "AlarmService";
+    public static final String TAG = "ImpactService";
     private static final String CALLBACK_HANDLE_KEY = "callback_handle";
     private static final String PERSISTENT_ALARMS_SET_KEY = "persistent_alarm_ids";
     private static final String SHARED_PREFERENCES_KEY = "com.seatbelt.impact";

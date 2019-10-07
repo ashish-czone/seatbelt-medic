@@ -111,6 +111,8 @@ PODS:
     - GoogleUtilities/Logger
   - image_picker (0.0.1):
     - Flutter
+  - impact (0.0.1):
+    - Flutter
   - location (0.0.1):
     - Flutter
   - nanopb (0.3.901):
@@ -147,6 +149,7 @@ DEPENDENCIES:
   - flutter_twitter (from `.symlinks/plugins/flutter_twitter/ios`)
   - fluttertoast (from `.symlinks/plugins/fluttertoast/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
+  - impact (from `.symlinks/plugins/impact/ios`)
   - location (from `.symlinks/plugins/location/ios`)
   - path_provider (from `.symlinks/plugins/path_provider/ios`)
   - permission_handler (from `.symlinks/plugins/permission_handler/ios`)
@@ -200,6 +203,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/fluttertoast/ios"
   image_picker:
     :path: ".symlinks/plugins/image_picker/ios"
+  impact:
+    :path: ".symlinks/plugins/impact/ios"
   location:
     :path: ".symlinks/plugins/location/ios"
   path_provider:
@@ -243,6 +248,7 @@ SPEC CHECKSUMS:
   GoogleDataTransportCCTSupport: 9f352523e8785a71f6754f51eeff09f49ec19268
   GoogleUtilities: 9c2c544202301110b29f7974a82e77fdcf12bf51
   image_picker: 16e5fec1fbc87fd3b297c53e4048521eaf17cd06
+  impact: 90add362b5e9546b9233dc268061cacac0dc3de7
   location: 3a2eed4dd2fab25e7b7baf2a9efefe82b512d740
   nanopb: 2901f78ea1b7b4015c860c2fdd1ea2fee1a18d48
   path_provider: f96fff6166a8867510d2c25fdcc346327cc4b259

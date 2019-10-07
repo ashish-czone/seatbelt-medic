@@ -18,14 +18,14 @@ import io.flutter.view.FlutterNativeView;
 public class ImpactPlugin implements MethodCallHandler, PluginRegistry.ViewDestroyListener {
   /** Plugin registration. */
   public static void registerWith(Registrar registrar) {
-    final MethodChannel channel = new MethodChannel(registrar.messenger(), "plugins.seatbelt.com/impact", JSONMethodCodec.INSTANCE);
+    final MethodChannel channel = new MethodChannel(registrar.messenger(), "seatbelt.com/impact", JSONMethodCodec.INSTANCE);
     ImpactPlugin plugin = new ImpactPlugin(registrar.context());
     channel.setMethodCallHandler(plugin);
 
     final MethodChannel backgroundCallbackChannel =
             new MethodChannel(
                     registrar.messenger(),
-                    "plugins.seatbelt.com/impact",
+                    "seatbelt.com/impact",
                     JSONMethodCodec.INSTANCE);
     backgroundCallbackChannel.setMethodCallHandler(plugin);
     registrar.addViewDestroyListener(plugin);

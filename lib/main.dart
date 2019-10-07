@@ -13,6 +13,7 @@ import 'dart:convert';
 import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
 import 'dart:math' show cos, sqrt, asin;
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:impact/impact.dart';
 
 void main() => runApp(MaterialApp(
   home: MyApp(),
@@ -124,11 +125,16 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
+  void initialize() async{
+    var initialized = await Impact.initialize();
+    print('impact ${initialized}');
+  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    initialize();
     _firebaseMessaging.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");
