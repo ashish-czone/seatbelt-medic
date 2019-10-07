@@ -4,7 +4,7 @@ class Config{
 
 //  static final String apiUrl = "http://ec2-3-15-213-182.us-east-2.compute.amazonaws.com:3000/";
 
-  static final String apiUrl = "http://172.16.0.3:3000/";
+  static final String apiUrl = "http://172.16.0.10:3000/";
 
    //static final String apiUrl = "http://18.189.239.45:3000/";
 
