@@ -1878,13 +1878,20 @@ class _CreateprofileState extends State<Createprofile> {
                                           ),
                                           padding: EdgeInsets.symmetric(
                                               vertical: 15.0, horizontal: 30.0),
-                                          child: Text(
-                                            "Save Changes",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 20.0),
-                                          ),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                              children: <Widget>[
+                                                Text(
+                                                  "Save Changes",
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 20.0),
+                                                ),
+                                                Padding(padding: EdgeInsets.symmetric(horizontal: 5.0)),
+                                                CircularProgressIndicator()
+                                              ],
+                                          )
                                         ),
                                       ),
                                     ),
