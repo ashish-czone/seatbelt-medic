@@ -270,19 +270,25 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         },
         tokens: tokens,
     };
-    admin.messaging().sendMulticast(message)
-        .then((response) => {
-        console.log('Successfully sent message:', response);
-        res.json({
+    if (tokens.length > 0) {
+        admin.messaging().sendMulticast(message)
+            .then((response) => {
+            console.log('Successfully sent message:', response);
+            res.json({
+                alert: alert
+            });
+        }).catch((error) => {
+            console.log('Error sending message:', error);
+            res.json({
+                error: error
+            });
+        });
+    }
+    else {
+        return res.json({
             alert: alert
         });
-    }).catch((error) => {
-        console.log('Error sending message:', error);
-        res.json({
-            error: error
-        });
-    });
-    //res.json({success: true});
+    }
 });
 //cancel notification
 exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
