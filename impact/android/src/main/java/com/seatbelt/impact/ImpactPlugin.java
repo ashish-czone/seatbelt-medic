@@ -25,7 +25,7 @@ public class ImpactPlugin implements MethodCallHandler, PluginRegistry.ViewDestr
     final MethodChannel backgroundCallbackChannel =
             new MethodChannel(
                     registrar.messenger(),
-                    "seatbelt.com/impact",
+                    "seatbelt.com/impact_background",
                     JSONMethodCodec.INSTANCE);
     backgroundCallbackChannel.setMethodCallHandler(plugin);
     registrar.addViewDestroyListener(plugin);

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 const String _backgroundName =
-    'seatbelt.com/impact';
+    'seatbelt.com/impact_background';
 
 // This is the entrypoint for the background isolate. Since we can only enter
 // an isolate once, we setup a MethodChannel to listen for method invokations
@@ -64,8 +64,7 @@ class Impact {
     if (handle == null) {
       return false;
     }
-    final bool r = await _channel.invokeMethod<bool>(
-        'ImpactService.start', <dynamic>[handle.toRawHandle()]);
+    final bool r = await _channel.invokeMethod<bool>('ImpactService.start', <dynamic>[handle.toRawHandle()]);
     return r ?? false;
   }
 }
