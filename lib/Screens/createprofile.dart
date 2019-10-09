@@ -2232,3 +2232,21 @@ class _MultipleEntriesState extends State<MultipleEntries> {
 }
 
 
+class BasicDateField extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final format = DateFormat("yyyy-MM-dd");
+    return Container(
+        child: DateTimeField(
+          format: format,
+          onShowPicker: (context, currentValue) {
+            return showDatePicker(
+              context: context,
+              firstDate: DateTime(1950),
+              lastDate: DateTime(2019),
+              initialDate: currentValue ?? DateTime.now(),
+            );
+          },
+        ));
+  }
+}

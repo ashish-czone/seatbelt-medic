@@ -8,6 +8,7 @@ import 'package:location/location.dart';
 import 'package:alert_app/ui/Avatar.dart';
 import 'package:alert_app/models/Alert.dart';
 
+
 var location = new Location();
 
 enum RequestState{
@@ -109,7 +110,7 @@ class _AlertSentState extends State<AlertSent > {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: <Widget>[
-                                Avatar(url: contact['avatar'],),
+                                Avatar(url:contact['avatar'],),
                                 Container(
                                   padding: EdgeInsets.only(left: 20.0),
                                   child: Column(
