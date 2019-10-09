@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:flutter/material.dart';
 import 'package:alert_app/Screens/signin.dart';
 import 'Screens/selectcountry.dart';
@@ -10,14 +12,26 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'Screens/alertshare.dart';
 import 'models/Alert.dart';
 import 'dart:convert';
-import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
 import 'dart:math' show cos, sqrt, asin;
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:impact/impact.dart';
+import 'package:android_alarm_manager/android_alarm_manager.dart';
 
-void main() => runApp(MaterialApp(
-  home: MyApp(),
-),);
+
+void printHello() {
+  final DateTime now = DateTime.now();
+  final int isolateId = Isolate.current.hashCode;
+  print("[$now] Hello, world! isolate=${isolateId} function='$printHello'");
+}
+
+main() async {
+  final int helloAlarmID = 0;
+  await AndroidAlarmManager.initialize();
+  runApp(MaterialApp(
+    home: MyApp(),
+  ),);
+  var isolateSetup = await AndroidAlarmManager.periodic(const Duration(minutes: 1), helloAlarmID, printHello);
+  print(isolateSetup);
+}
 
 final Map<String, Item> _items = <String, Item>{};
 Item _itemForMessage(Map<String, dynamic> message) {
@@ -28,13 +42,13 @@ Item _itemForMessage(Map<String, dynamic> message) {
   return item;
 }
 
-class LocationLog{
-  DateTime date;
-  bg.Location location;
-  double speed;
-
-  LocationLog({this.date, this.location, this.speed});
-}
+//class LocationLog{
+//  DateTime date;
+//  bg.Location location;
+//  double speed;
+//
+//  LocationLog({this.date, this.location, this.speed});
+//}
 
 class Item {
   Item({this.itemId, this.message, this.alert});
@@ -83,7 +97,7 @@ class _MyAppState extends State<MyApp> {
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
 
-  List<LocationLog> locations = List();
+  //List<LocationLog> locations = List();
 
   Widget _buildDialog(BuildContext context, Item item) {
     return AlertDialog(
@@ -125,16 +139,11 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
-  void initialize() async{
-    var initialized = await Impact.initialize();
-    print('impact ${initialized}');
-  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    initialize();
     _firebaseMessaging.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");
@@ -165,50 +174,50 @@ class _MyAppState extends State<MyApp> {
     //
 
     // Fired whenever a location is recorded
-    bg.BackgroundGeolocation.onLocation((bg.Location location) {
-      print('[location] - $location');
-      double distance = calculateDistance(
-          location.coords.latitude,
-          location.coords.longitude,
-          locations.last.location.coords.latitude,
-          locations.last.location.coords.longitude
-      );
-      Duration time = DateTime.now().difference(locations.last.date);
-      double speed = distance/(time.inMinutes/60);
-      locations.add(LocationLog(date: DateTime.now(), location: location, speed: speed));
-      Fluttertoast.showToast(msg: "speed ${speed.toString()} time ${time.toString()} location ${location.coords.toString()}");
-
-    });
+//    bg.BackgroundGeolocation.onLocation((bg.Location location) {
+//      print('[location] - $location');
+//      double distance = calculateDistance(
+//          location.coords.latitude,
+//          location.coords.longitude,
+//          locations.last.location.coords.latitude,
+//          locations.last.location.coords.longitude
+//      );
+//      Duration time = DateTime.now().difference(locations.last.date);
+//      double speed = distance/(time.inMinutes/60);
+//      locations.add(LocationLog(date: DateTime.now(), location: location, speed: speed));
+//      Fluttertoast.showToast(msg: "speed ${speed.toString()} time ${time.toString()} location ${location.coords.toString()}");
+//
+//    });
 
     // Fired whenever the plugin changes motion-state (stationary->moving and vice-versa)
-    bg.BackgroundGeolocation.onMotionChange((bg.Location location) {
-      print('[motionchange] - $location');
-
-    });
+//    bg.BackgroundGeolocation.onMotionChange((bg.Location location) {
+//      print('[motionchange] - $location');
+//
+//    });
 
     // Fired whenever the state of location-services changes.  Always fired at boot
-    bg.BackgroundGeolocation.onProviderChange((bg.ProviderChangeEvent event) {
-      print('[providerchange] - $event');
-    });
+//    bg.BackgroundGeolocation.onProviderChange((bg.ProviderChangeEvent event) {
+//      print('[providerchange] - $event');
+//    });
 
     ////
     // 2.  Configure the plugin
     //
-    bg.BackgroundGeolocation.ready(bg.Config(
-        desiredAccuracy: bg.Config.DESIRED_ACCURACY_HIGH,
-        distanceFilter: 10.0,
-        stopOnTerminate: false,
-        startOnBoot: true,
-        debug: true,
-        logLevel: bg.Config.LOG_LEVEL_VERBOSE
-    )).then((bg.State state) {
-      if (!state.enabled) {
-        ////
-        // 3.  Start the plugin.
-        //
-        bg.BackgroundGeolocation.start();
-      }
-    });
+//    bg.BackgroundGeolocation.ready(bg.Config(
+//        desiredAccuracy: bg.Config.DESIRED_ACCURACY_HIGH,
+//        distanceFilter: 10.0,
+//        stopOnTerminate: false,
+//        startOnBoot: true,
+//        debug: true,
+//        logLevel: bg.Config.LOG_LEVEL_VERBOSE
+//    )).then((bg.State state) {
+//      if (!state.enabled) {
+//        ////
+//        // 3.  Start the plugin.
+//        //
+//        bg.BackgroundGeolocation.start();
+//      }
+//    });
 
   }
 
