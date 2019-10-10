@@ -6,6 +6,7 @@ import 'package:alert_app/models/Alert.dart';
 import 'package:location/location.dart';
 import 'package:alert_app/Screens/alertsent.dart';
 
+
 var location = new Location();
 
 enum RequestState{

@@ -323,7 +323,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
                                         fontSize: 16.0
                                     );
                                     this.setState((){
-                                      _requestState = RequestState.SUCCESS;
+                                      _requestState  = RequestState.SUCCESS;
                                     });
                                     Navigator.push(context, MaterialPageRoute(builder: (context) => getNextScreen()));
                                   }else{

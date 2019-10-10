@@ -691,6 +691,7 @@ export const postReset = (req: Request, res: Response, next: NextFunction) => {
                     pass: process.env.SENDGRID_PASSWORD
                 }
             });
+           
             const mailOptions = {
                 // to: user.email,
                 from: "express-ts@starter.com",

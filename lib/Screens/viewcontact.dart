@@ -90,7 +90,11 @@ class _ViewContactState extends State<ViewContact > {
                   margin: EdgeInsets.only(top: 30.0),
                   child: Column(
                     children: <Widget>[
-                      Avatar(url: widget.user.avatar, width: 120.0, height: 120.0,),
+                      Avatar(
+                        url: widget.user != null ? widget.user.avatar: null,
+                        width: 120.0,
+                        height: 120.0,
+                      ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                       Text(widget.user.firstName, style: TextStyle(fontSize: 30.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),)
                     ],
@@ -240,7 +244,6 @@ class _ViewContactState extends State<ViewContact > {
                                       "Allergies: ${widget.user.allergies}\n"
                                       "Medical Condition: ${widget.user.medicalConditions}\n"
                                       "Medicine: ${widget.user.medications}\n"
-
                                   ));
 
                                   Fluttertoast.showToast(msg: "Copied to Clipboard");

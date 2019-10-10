@@ -51,7 +51,7 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Expanded(
                           child: Container(
                             padding: EdgeInsets.all(10.0),
-                            child: Text("Terms and Conditions", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                            child: Text("Welcome to Prevention Seatbelt Medic!", style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
                           )
                       ),
                     ],
@@ -63,248 +63,22 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
 
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Terms and Conditions (\"Terms\")", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                          Text("==============", style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
-
-                      Text("Last updated: July 19, 2019\n\nPlease read these Terms and Conditions (\"Terms\", \"Terms and Conditions\") carefully before using the http://seatbeltmedic.com website (the \"Service\") operated by Prevention Seatbelt Medic (\"us\", \"we\", or \"our\").\n\nYour access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the App or Service.\n\nBy accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Text("Thanks for using our services (“Services”). The Services are provided by Meridian Plastics (Pty) Ltd (“Meridian”), located at Unit 1 Redfort Business Park, 8 Kobalt Street, Alrode South, Alberton, 1457, South Africa.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Accounts", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("---------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Text("When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.\n\nYou are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.\n\nYou agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Text("By using our Services, you are agreeing to these terms. Please read them carefully.\n\nOur Services are very diverse, so sometimes additional terms or product requirements (including age requirements) may apply. Additional terms will be available with the relevant Services, and those additional terms become part of your agreement with us if you use those Services.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Links To Other Web Sites", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("EULA", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
 
-                          Text("--------------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("End-User License Agreement (\"Agreement\")", style: TextStyle(fontSize: 14.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+                          Text("====================================", style: TextStyle(fontSize: 14.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
 
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Text("Our Service may contain links to third-party web sites or services that are not owned or controlled by Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Prevention Seatbelt Medic shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise you to read the terms and conditions and privacy policies of any third-party web sites or services that you visit.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("----------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Text("We may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.\n\nWe may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nUpon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Governing Law", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("----------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Text("These Terms shall be governed and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.\n\nOur failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Changes", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Text("We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.\n\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Contact Us: info@seatbeltmedic.com", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Text("If you have any questions about these Terms, please contact us.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("EULA", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("End-User License Agreement (\"Agreement\")", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("===============", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Text("Last updated: July 19, 2019\n\nPlease read this End-User License Agreement (\"Agreement\") carefully before clicking the \"I Agree\" button, downloading or using Prevention Seatbelt Medic (\"Application\")\n\nBy clicking the \"I Agree\" button, downloading or using the Application, you are agreeing to be bound by the terms and conditions of this Agreement.\n\nThis Agreement is a legal agreement between you (either an individual or a single entity) and Prevention Seatbelt Medic and it governs your use of the Application made available to you by Prevention Seatbelt Medic.\n\nIf you do not agree to the terms of this Agreement, do not click on the \"I Agree\" button and do not download or use the Application.\n\nThe Application is licensed, not sold, to you by Prevention Seatbelt Medic for use strictly in accordance with the terms of this Agreement.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("License", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Text("Prevention Seatbelt Medic grants you a revocable, non-exclusive, non-transferable, limited license to download, install and use the Application solely for your personal, non-commercial purposes strictly in accordance with the terms of this Agreement.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Third-Party Services", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Text("The Application may display, include or make available third-party content (including data, information, applications and other products services) or provide links to third-party websites or services (\"Third-Party Services\").\n\nYou acknowledge and agree that Prevention Seatbelt Medic shall not be responsible for any Third-Party Services, including their accuracy, completeness, timeliness, validity, copyright compliance, legality, decency, quality or any other aspect thereof. Prevention Seatbelt Medic does not assume and shall not have any liability or responsibility to you or any other person or entity for any Third-Party Services.\n\nThird-Party Services and links thereto are provided solely as a convenience to you and you access and use them entirely at your own risk and subject to such third parties' terms and conditions.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Term and Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("------------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Text("This Agreement shall remain in effect until terminated by you or Prevention SeatbeltMedic.\n\nPrevention Seatbelt Medic may, in its sole discretion, at any time and for any or no reason, suspend or terminate this Agreement with or without prior notice.\n\nThis Agreement will terminate immediately, without prior notice from Prevention Seatbelt Medic, in the event that you fail to comply with any provision of this Agreement. You may also terminate this Agreement by deleting the Application and all copies thereof from your mobile device or from your computer.\n\nUpon termination of this Agreement, you shall cease all use of the Application and delete all copies of the Application from your mobile device or from your computer.\n\nTermination of this Agreement will not limit any of Prevention Seatbelt Medic's rights or remedies at law or in equity in case of breach by you (during the term of this Agreement) of any of your obligations under the present Agreement. ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Amendments to this Agreement", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("------------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Text("Prevention Seatbelt Medic reserves the right, at its sole discretion, to modify or replace this Agreement at any time. If a revision is material we will provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Application after any revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, you are no longer authorized to use the Application.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Governing Law", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("----------", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Text("The laws of South Africa, excluding its conflicts of law rules, shall govern this Agreement and your use of the Application. Your use of the Application may also be subject to other local, state, national, or international laws.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Contact Information ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("----------\n\nIf you have any questions about this Agreement, please contact us.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Entire Agreement", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("----------\n\nThe Agreement constitutes the entire agreement between you and Prevention Seatbelt Medic regarding your use of the Application and supersedes all prior and contemporaneous written or oral agreements between you and Prevention Seatbelt Medic.\n\nYou may be subject to additional terms and conditions that apply when you use or purchase other Prevention Seatbelt Medic's services, which Prevention Seatbelt Medic will provide to you at the time of such use or purchase.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Terms of Service", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("Terms of Service (\"Terms\")", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("===============\n\nLast updated: July 19, 2019\n\nPlease read these Terms of Service (\"Terms\", \"Terms of Service\") carefully before using the https://seatbeltmedic.com website or the Application, (the \"Service\") developed by Prevention Seatbelt Medic (\"us\", \"we\", or \"our\").\n\nYour access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.\n\nBy accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("Last updated: July 19, 2019\n\nPlease read this End-User License Agreement (\"Agreement\") carefully before clicking the \"I Agree\" button, downloading or using Prevention Seatbelt Medic (\"Application\").\n\nBy clicking the \"I Agree\" button, downloading or using the Application, you are agreeing to be bound by the terms and conditions of this Agreement.\n\nThis Agreement is a legal agreement between you (either an individual or a single entity) and Prevention Seatbelt Medic and it governs your use of the Application made available to you by Prevention Seatbelt Medic.\n\nIf you do not agree to the terms of this Agreement, do not click on the \"I Agree\" button and do not download or use the Application.\n\nThe Application is licensed, not sold, to you by Prevention Seatbelt Medic for use strictly in accordance with the terms of this Agreement.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -313,9 +87,21 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Accounts", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("Using our Services\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
 
-                          Text("When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.\n\nYou are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.\n\nYou agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("You must follow any policies made available to you within the Services.\n\nDon’t misuse our Services. For example, don’t interfere with our Services or try to access them using a method other than the interface and the instructions that we provide. You may use our Services only as permitted by law, including applicable export and re-export control laws and regulations. We may suspend or stop providing our Services to you if you do not comply with our terms or policies or if we are investigating suspected misconduct.\n\nUsing our Services does not give you ownership of any intellectual property rights in our Services or the content you access. You may not use content from our Services unless you obtain permission from its owner or are otherwise permitted by law. These terms do not grant you the right to use any branding or logos used in our Services. Don’t remove, obscure, or alter any legal notices displayed in or along with our Services.\n\nOur Services display some content that is not Meridian’s. This content is the sole responsibility of the entity that makes it available. We may review content to determine whether it is illegal or violates our policies, and we may remove or refuse to display content that we reasonably believe violates our policies or the law.\n\nIn connection with your use of the Services, we may send you service announcements, administrative messages, and other information.\n\nOur Services are available on mobile devices. Do not use such Services in a way that distracts you and prevents you from obeying traffic or safety laws.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+
+                          Text("Your Prevention Seatbelt Medic\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("You will need a Prevention Seatbelt Medic Account in order to use ourServices.\n\nTo protect your Prevention Seatbelt Medic Account, keep your password confidential. You are responsible for the activity that happens on or through your Prevention Seatbelt Medic Account. Try not to reuse your Prevention Seatbelt Medic Account password on third-party applications. If you learn of any unauthorized use of your password or Prevention Seatbelt Medic Account, please notify us immediately.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
 
                         ],
                       ),
@@ -325,44 +111,10 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Links To Other Web Sites", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
-                          Text("------------------\n\nOur Service may contain links to third-party web sites or services that are not owned or controlled by Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Prevention Seatbelt Medic shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise you to read the terms and conditions and privacy policies of any third-party web sites or services that you visit.",style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("Privacy Policy\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
 
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("------------\n\nWe may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\n All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.\n\nWe may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nUpon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Governing Law", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("------------\n\nThese Terms shall be governed and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.\n\nOur failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Changes", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------\n\nWe reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service. ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("Meridian’s privacy policies explain how we treat your personal data and protect your privacy when you use our Services. By using our Services, you agree that Meridian can use such data in accordance with our privacy policies.\n\nWe respond to alleged infringement and terminate accounts of repeat infringers according to the process set out in the U.S. Digital Millennium Copyright Act.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
 
                         ],
                       ),
@@ -372,106 +124,85 @@ class _TermsNConditionsState extends State<TermsNConditions > {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Contact Us", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------\n\nIf you have any questions about these Terms, please contact us.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
+                          Text("When Meridian shares your information", style: TextStyle(fontSize: 15.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
                         ],
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
 
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Terms of Use", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("Terms of Use (\"Terms\")  ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("====================", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
+                      Text("We do not share your personal information with companies, organizations, or individuals outside of Meridian except in the following cases:", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
-                      Text("Last updated: July 19, 2019\n\nPlease read these Terms of Use (\"Terms\", \"Terms of Use\") carefully before using the https://seatbeltmedic.com website or the Application (the \"Service\") developed by Prevention Seatbelt Medic (\"us\", \"we\", or \"our\").\n\nYour access to and use of the Service is conditioned on your acceptance of and compliance with these Terms. These Terms apply to all visitors, users and others who access or use the Service.\n\nBy accessing or using the Service you agree to be bound by these Terms. If you disagree with any part of the terms then you may not access the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
 
 
 
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Accounts", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------\n\nWhen you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of the Terms, which may result in immediate termination of your account on our Service.\n\nYou are responsible for safeguarding the password that you use to access the Service and for any activities or actions under your password, whether your password is with our Service or a third-party service.\n\nYou agree not to disclose your password to any third party. You must notify us immediately upon becoming aware of any breach of security or unauthorized use of your account.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
+                          Text("For external processing", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
                         ],
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
 
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Links To Other Web Sites ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("-------------\n\nOur Service may contain links to third-party web sites or services that are not owned or controlled by Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic has no control over, and assumes no responsibility for, the content, privacy policies, or practices of any third party web sites or services. You further acknowledge and agree that Prevention Seatbelt Medic shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with use of or reliance on any such content, goods or services available on or through any such web sites or services.\n\nWe strongly advise you to read the terms and conditions and privacy policiesof any third-party web sites or services that you visit.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Termination", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------\n\nWe may terminate or suspend access to our Service immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.\n\nUpon termination, your right to use the Service will immediately cease. If youwish to terminate your account, you may simply discontinue using the Service.\n\nAll provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Governing Law ", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------\n\nThese Terms shall be governed and construed in accordance with the laws of South Africa, without regard to its conflict of law provisions.\n\nOur failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect. These Terms constitute the entire agreement between us regarding our Service, and supersede and replace any prior agreements we might have between us regarding the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
-                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-
-
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text("Changes", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------\n\nWe reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material we will try to provide at least 30 days notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.\n\nBy continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                        ],
-                      ),
+                      Text("We provide personal information to our affiliates and other trusted businesses or persons to process it for us, based on our instructions and in compliance with our Privacy Policy and any other appropriate confidentiality and security measures. For example, we use service providers to help us with customer support.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text("Contact Us", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
-
-                          Text("--------\n\nIf you have any questions about these Terms, please contact us.",style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("For legal reasons", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
 
                         ],
                       ),
                       Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
 
+                      Text("We will share personal information outside of Meridian if we have a good-faith belief that access, use, preservation, or disclosure of the information is reasonably necessary to:", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+
+
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text("• Meet any applicable law, regulation, legal process, or enforceable governmental request.\n\n• Enforce applicable Terms of Service, including investigation of potential violations\n\n• Detect, prevent, or otherwise address fraud, security, or technical issues.\n\n• Protect against harm to the rights, property or safety of Meridian, our users, or the public as required or permitted by law.\n\nWe may share non-personally identifiable information publicly and with our partners — like publishers, advertisers, developers, or rights holders. For example, we share information publicly to show trends about the general use of our services. We also allow specific partners to collect information from your browser or device for advertising and measurement purposes using their own cookies or similar technologies.\n\nWhen we receive formal written complaints, we respond by contacting the person who made the complaint. We work with the appropriate regulatory authorities, including local data protection authorities, to resolve any complaints regarding the transfer of your data that we cannot resolve with you directly.\n\nIf Meridian is involved in a merger, acquisition, or sale of assets, we’ll continue to ensure the confidentiality of your personal information and give affected users notice before personal information is transferred or becomes subject to a different privacy policy.\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                          Text("Changes to this policy\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("We change this Privacy Policy from time to time. We will not reduce your rights under this Privacy Policy without your explicit consent. We always indicate the date the last changes were published, and we offer access to archived versions for your review. If changes are significant, we’ll provide a more prominent notice (including, for certain services, email notification of Privacy Policy changes).\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("We build security into our services to protect your information\n", style: TextStyle(fontSize: 16.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("We work hard to protect your account from unauthorized access, alteration, disclosure, or destruction of information we hold, including:\n\n• We use encryption to keep your data private while in transit\n\n• We review our information collection, storage, and processing practices, including physical security measures, to prevent unauthorized access to our systems\n\n• We restrict access to personal information to Meridian employees, contractors, and agents who need that information in order to process it. Anyone with this access is subject to strict contractual confidentiality obligations and may be disciplined or terminated if they fail to meet these obligations.\n\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("Your Content in our Services\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+                          Text("Some of our Services allow you to upload, submit, store, send or receive content. You retain ownership of any intellectual property rights that you hold in that content. In short, what belongs to you stays yours.\n\nWhen you upload, submit, store, send or receive content to or through our Services, you give Meridian (and those we work with) a worldwide license to use, host, store, reproduce, modify, create derivative works (such as those resulting from translations, adaptations or other changes we make so that your content works better with our Services), communicate, publish, publicly perform, publicly display and distribute such content. The rights you grant in this license are for the limited purpose of operating, promoting, and improving our Services, and to develop new ones. This license continues even if you stop using our Services.\n\nOur automated systems analyze your content. This analysis occurs as the content is sent, received, and when it is stored.\n\nYou can find more information about how Meridian uses and stores content in the privacy policy or additional terms for particular Services. If you submit feedback or suggestions about our Services, we may use your feedback or suggestions without obligation to you.\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("About Software in our Services\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("When a Service requires or includes downloadable software, this software may update automatically on your device once a new version or feature is available. Some Services may let you adjust your automatic update settings.\n\nMeridian gives you a personal, worldwide, non-assignable and non-exclusive license to use the software provided to you by meridian as part of the Services. This license is for the sole purpose of enabling you to use and enjoy the benefit of the Services as provided by Meridian, in the manner permitted by these terms. You may not copy, modify, distribute, sell, or lease any part of our Services or included software, nor may you reverse engineer or attempt to extract the source code of that software, unless laws prohibit those restrictions or you have our written permission.\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("Modifying and Terminating our Services\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("We are constantly changing and improving our Services. We may add or remove functionalities or features, and we may suspend or stop a Service altogether.\n\nYou can stop using our Services at any time, although we’ll be sorry to see you go. Meridian may also stop providing Services to you, add or create new limits to our Services at any time.\n\nWe believe that you own your data and preserving your access to such data is important. If we discontinue a Service, where reasonably possible, we will give you reasonable advance notice and a chance to get information out of that Service.\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("Our Warranties and Disclaimers\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("We provide our Services using a commercially reasonable level of skill and care and we hope that you will enjoy using them. But there are certain things that we don’t promise about our Services.\n\nOther than as expressly set out in these terms or additional terms, neither Meridian nor its suppliers or distributors make any specific promises about the Services. For example, we don’t make any commitments about the content within the Services, the specific functions of the Services, or their reliability, availability, or ability to meet your needs. We provide the Services “as is”.\n\nSome jurisdictions provide for certain warranties, like the implied warranty of merchantability, fitness for a particular purpose and non-infringement. To the extent permitted by law, we exclude all warranties.\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("Liability for our Services\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+                          Text("When permitted by law, Meridian, and Meridian’s suppliers and distributors, will not be responsible for lost data, financial losses or indirect, special, consequential, exemplary, or punitive damages.\n\nIn all cases, Meridian, and its suppliers and distributors, will not be liable for any loss or damage that is not reasonably foreseeable.\n\nWe recognize that in some countries, you might have legal rights as a consumer. If you are using the Services for a personal purpose, then nothing in these terms or any additional terms limits any consumer legal rights which may not be waived by contract.\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("Business uses of our Services\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("If you are using our Services on behalf of a business, that business accepts these terms. It will hold harmless and indemnify meridian and its affiliates, officers, agents, and employees from any claim, suit or action arising from or related to the use of the Services or violation of these terms, including any liability or expense arising from claims, losses, damages, suits, judgments, litigation costs and attorneys’ fees.\n", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+
+                          Text("About these Terms\n", style: TextStyle(fontSize: 17.0,fontWeight: FontWeight.bold, color: Color(0xb3000000)),),
+
+                          Text("We may modify these terms or any additional terms that apply to a Service to, for example, reflect changes to the law or changes to our Services. You should look at the terms regularly. We’ll post notice of modifications to these terms on this page. We’ll post notice of modified additional terms in the applicable Service. Changes will not apply retroactively and will become effective no sooner than fourteen days after they are posted. However, changes addressing new functions for a Service or changes made for legal reasons will be effective immediately. If you do not agree to the modified terms for a Service, you should discontinue your use of that Service.\n\nIf there is a conflict between these terms and the additional terms, the additional terms will control for that conflict.\n\nThese terms control the relationship between Meridian and you. They do not create any third-party beneficiary rights.\n\nIf you do not comply with these terms, and we don’t take action right away, this doesn’t mean that we are giving up any rights that we may have (such as taking action in the future).\n\nIf it turns out that a particular term is not enforceable, this will not affect any other terms.\n\nFor information please email us: info@seatbeltmedic.com\n", style: TextStyle(fontSize: 14.0,color: Color(0xb3000000)),),
+                        ],
+                      ),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+                      
                       Container(
                         child: Row(
                           children: <Widget>[

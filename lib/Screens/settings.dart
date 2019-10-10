@@ -393,30 +393,30 @@ class _SettingsState extends State<Settings > {
                   margin: EdgeInsets.symmetric(horizontal: 25.0, vertical: 30.0),
                   child: Column(
                     children: <Widget>[
-                      Container(
-                        margin: EdgeInsets.only(top: 20.0),
-                        child: RawMaterialButton(
-                          onPressed: () {
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy()));
-                          },
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4.0),
-                                color: Colors.white,
-                                border: Border.all(color: Color(0xb3000000))
-                            ),
-                            padding: EdgeInsets.symmetric(
-                                vertical: 15.0),
-                            child: Text(
-                              "Privacy Policy",
-                              textAlign: TextAlign.center,
-                              style:
-                              TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
-                            ),
-                          ),
-                        ),
-                      ),
+//                      Container(
+//                        margin: EdgeInsets.only(top: 20.0),
+//                        child: RawMaterialButton(
+//                          onPressed: () {
+//                            Navigator.push(context, MaterialPageRoute(builder: (context) => PrivacyPolicy()));
+//                          },
+//                          child: Container(
+//                            width: double.infinity,
+//                            decoration: BoxDecoration(
+//                                borderRadius: BorderRadius.circular(4.0),
+//                                color: Colors.white,
+//                                border: Border.all(color: Color(0xb3000000))
+//                            ),
+//                            padding: EdgeInsets.symmetric(
+//                                vertical: 15.0),
+//                            child: Text(
+//                              "Privacy Policy",
+//                              textAlign: TextAlign.center,
+//                              style:
+//                              TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+//                            ),
+//                          ),
+//                        ),
+//                      ),
                       Container(
                         margin: EdgeInsets.only(top: 20.0),
                         child: RawMaterialButton(
@@ -455,7 +455,7 @@ class _SettingsState extends State<Settings > {
                                 border: Border.all(color: Color(0xb3000000))
                             ),
                             padding: EdgeInsets.symmetric(
-                                vertical: 15.0),
+                                vertical: 15.0,horizontal: 20.0),
                             child: Text(
                               "About Prevention Seatbelt Medic",
                               textAlign: TextAlign.center,
