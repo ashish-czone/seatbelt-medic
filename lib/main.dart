@@ -30,6 +30,7 @@ main() async {
     home: MyApp(),
   ),);
   var isolateSetup = await AndroidAlarmManager.periodic(const Duration(minutes: 1), helloAlarmID, printHello);
+  //var isolateSetup = await AndroidAlarmManager.locationRequest(helloAlarmID, printHello);
   print(isolateSetup);
 }
 
