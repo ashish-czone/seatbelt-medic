@@ -5,12 +5,17 @@
 package io.flutter.plugins.androidalarmmanager;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.location.Location;
 import android.location.LocationManager;
 import android.os.Build;
@@ -23,6 +28,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.AlarmManagerCompat;
 import androidx.core.app.JobIntentService;
+import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
@@ -356,8 +362,55 @@ public class AlarmService extends JobIntentService{
     PendingIntent pendingIntent =
             PendingIntent.getBroadcast(context, request.requestCode, alarm, PendingIntent.FLAG_UPDATE_CURRENT);
 
-    mFusedLocationClient.requestLocationUpdates(mLocationRequest, pendingIntent);
+    mFusedLocationClient = LocationServices.getFusedLocationProviderClient(context);
+    mLocationRequest = new LocationRequest();
+    mLocationRequest.setInterval(2000);
+    mLocationRequest.setFastestInterval(1000);
+    mLocationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
 
+    mLocationCallback = new LocationCallback() {
+      @Override
+      public void onLocationResult(LocationResult locationResult) {
+        super.onLocationResult(locationResult);
+        onNewLocation(locationResult.getLastLocation());
+      }
+    };
+
+    try{
+      mFusedLocationClient.requestLocationUpdates(mLocationRequest, pendingIntent);
+    }
+    catch (SecurityException e){
+      Log.e("LocationRequest", e.getMessage());
+    }
+
+
+  }
+
+  private void notificationDialog() {
+    NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+    String NOTIFICATION_CHANNEL_ID = "tutorialspoint_01";
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      @SuppressLint("WrongConstant") NotificationChannel notificationChannel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, "My Notifications", NotificationManager.IMPORTANCE_MAX);
+      // Configure the notification channel.
+      notificationChannel.setDescription("Sample Channel description");
+      notificationChannel.enableLights(true);
+      notificationChannel.setLightColor(Color.RED);
+      notificationChannel.setVibrationPattern(new long[]{0, 1000, 500, 1000});
+      notificationChannel.enableVibration(true);
+      notificationManager.createNotificationChannel(notificationChannel);
+    }
+
+    NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID);
+    notificationBuilder.setAutoCancel(true)
+            .setDefaults(Notification.DEFAULT_ALL)
+            .setWhen(System.currentTimeMillis())
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setTicker("Tutorialspoint")
+            .setPriority(Notification.PRIORITY_MAX)
+            .setContentTitle("location update")
+            .setContentText("This is sample location update")
+            .setContentInfo("Information");
+    notificationManager.notify(1, notificationBuilder.build());
   }
 
   public static void setOneShot(Context context, AndroidAlarmManagerPlugin.OneShotRequest request) {
@@ -539,21 +592,7 @@ public class AlarmService extends JobIntentService{
     Context context = getApplicationContext();
     FlutterMain.ensureInitializationComplete(context, null);
 
-    mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-    mLocationRequest = new LocationRequest();
-    mLocationRequest.setInterval(2000);
-    mLocationRequest.setFastestInterval(1000);
-    mLocationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
 
-    mLocationCallback = new LocationCallback() {
-      @Override
-      public void onLocationResult(LocationResult locationResult) {
-        super.onLocationResult(locationResult);
-        onNewLocation(locationResult.getLastLocation());
-      }
-    };
-
-    getLastLocation();
 
     if (!sIsIsolateRunning.get()) {
       SharedPreferences p = context.getSharedPreferences(SHARED_PREFERENCES_KEY, 0);
@@ -562,7 +601,7 @@ public class AlarmService extends JobIntentService{
     }
   }
 
-  private void getLastLocation() {
+  private static void getLastLocation() {
     try {
       mFusedLocationClient.getLastLocation()
               .addOnCompleteListener(new OnCompleteListener<Location>() {
@@ -580,7 +619,7 @@ public class AlarmService extends JobIntentService{
     }
   }
 
-  private void onNewLocation(Location location) {
+  private static void onNewLocation(Location location) {
     Log.i(TAG, "New location: " + location);
 
     mLocation = location;
@@ -609,6 +648,15 @@ public class AlarmService extends JobIntentService{
   protected void onHandleWork(final Intent intent) {
     // If we're in the middle of processing queued alarms, add the incoming
     // intent to the queue and return.
+    final String action = intent.getAction();
+    if (action != null) {
+      LocationResult result = LocationResult.extractResult(intent);
+      if (result != null) {
+        List<Location> locations = result.getLocations();
+
+        Log.i(TAG, locations.toString());
+      }
+    }
     synchronized (sAlarmQueue) {
       if (!sIsIsolateRunning.get()) {
         Log.i(TAG, "AlarmService has not yet started.");
@@ -616,6 +664,8 @@ public class AlarmService extends JobIntentService{
         return;
       }
     }
+
+    notificationDialog();
 
     // There were no pre-existing callback requests. Execute the callback
     // specified by the incoming intent.

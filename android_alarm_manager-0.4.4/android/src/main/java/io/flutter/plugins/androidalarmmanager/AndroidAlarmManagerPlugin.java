@@ -170,10 +170,10 @@ public class AndroidAlarmManagerPlugin implements MethodCallHandler, ViewDestroy
   static final class LocationRequest {
     static LocationRequest fromJson(JSONArray json) throws JSONException {
       int requestCode = json.getInt(0);
-      boolean allowWhileIdle = json.getBoolean(2);
-      boolean wakeup = json.getBoolean(4);
-      boolean rescheduleOnReboot = json.getBoolean(6);
-      long callbackHandle = json.getLong(7);
+      boolean allowWhileIdle = json.getBoolean(1);
+      boolean wakeup = json.getBoolean(2);
+      boolean rescheduleOnReboot = json.getBoolean(3);
+      long callbackHandle = json.getLong(4);
 
       return new LocationRequest(
               requestCode,
