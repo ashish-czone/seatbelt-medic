@@ -76,6 +76,14 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED"></action>
             </intent-filter>
         </receiver>
+        <receiver android:name="com.lyokone.backgroundlocation.BackgroundLocationBroadcastReceiver"
+            android:enabled="true" android:exported="true">
+            <intent-filter>
+                <action android:name="com.lyokone.backgroundlocation.BackgroundLocationBroadcastReceiver.ACTION_PROCESS_UPDATES" />
+                <action android:name="com.lyokone.backgroundlocation.BackgroundLocationBroadcastReceiver.ACTION_PROCESS_SENSOR_UPDATES" />
+            </intent-filter>
+        </receiver>
+        <service android:name="com.lyokone.backgroundlocation.SensorService"></service>
 
     </application>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
