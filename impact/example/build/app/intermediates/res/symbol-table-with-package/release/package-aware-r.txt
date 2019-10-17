@@ -1,4 +1,0 @@
-com.seatbelt.impact_example
-drawable launch_background
-mipmap ic_launcher
-style LaunchTheme
