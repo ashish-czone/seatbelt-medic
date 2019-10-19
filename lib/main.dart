@@ -228,6 +228,7 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    _registerListener();
     _firebaseMessaging.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");
@@ -252,7 +253,7 @@ class _MyAppState extends State<MyApp> {
       print("Settings registered: $settings");
     });
     checkToken();
-    _registerListener();
+
 
 ////
     // 1.  Listen to events (See docs for all 12 available events).
