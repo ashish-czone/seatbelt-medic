@@ -13,7 +13,7 @@ public class Application extends FlutterApplication implements PluginRegistrantC
     public void onCreate() {
         super.onCreate();
         BackgroundLocationPlugin.setPluginRegistrant(this);
-        AlarmService.setPluginRegistrant(this);
+        //AlarmService.setPluginRegistrant(this);
     }
 
     @Override
