@@ -7,7 +7,7 @@
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.seatbelt.medic</string>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -15,7 +15,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>$(FLUTTER_BUILD_NAME)</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLTypes</key>
@@ -29,7 +29,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
 	<string>2452349644995834</string>
 	<key>FacebookDisplayName</key>
@@ -50,14 +50,28 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>App needs access to your music library</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>App needs access to calendar</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Use camera to click your profile image</string>
+	<key>NSContactsUsageDescription</key>
+	<string>App needs contacts permission</string>
 	<key>NSFileProviderDomainUsageDescription</key>
 	<string>We need this access in order to send you accurate emergency alerts</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>This app needs your location to detect an impact</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>We need your location to send emergency alerts</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>We need your location to send emergency alerts</string>
+	<string>This app needs your location to detect an impact</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Access needed for tracking motion</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Select an image from your gallery</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>App needs access to speech recognition</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -83,9 +97,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Select an image from your gallery</string>
-	<key>NSCameraUsageDescription</key>
-    	<string>Use camera to click your profile image</string>
 </dict>
 </plist>

@@ -53,7 +53,7 @@ static BOOL initialized = NO;
     _headlessRunner = [[FlutterEngine alloc] initWithName:@"FlutterLocationIsolate" project:nil allowHeadlessExecution:YES];
     _registrar = registrar;
 
-    channel = [FlutterMethodChannel methodChannelWithName:@"lyokone/location" binaryMessenger:registrar.messenger];
+    channel = [FlutterMethodChannel methodChannelWithName:@"lyokone/backgroundlocation" binaryMessenger:registrar.messenger];
     [registrar addMethodCallDelegate:self channel:channel];
 
     stream = [FlutterEventChannel eventChannelWithName:@"lyokone/locationstream" binaryMessenger:registrar.messenger];  

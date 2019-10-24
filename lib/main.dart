@@ -14,7 +14,7 @@ import 'models/Alert.dart';
 import 'dart:convert';
 import 'dart:math' show cos, sqrt, asin;
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:android_alarm_manager/android_alarm_manager.dart';
+//import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:backgroundlocation/backgroundlocation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
@@ -26,13 +26,13 @@ void printHello() {
 
 main() async {
   final int helloAlarmID = 0;
-  await AndroidAlarmManager.initialize();
+  //await AndroidAlarmManager.initialize();
   runApp(MaterialApp(
     home: MyApp(),
   ),);
-  var isolateSetup = await AndroidAlarmManager.periodic(const Duration(minutes: 1), helloAlarmID, printHello);
-  var isolateSetup1 = await AndroidAlarmManager.locationRequest(helloAlarmID, printHello);
-  print(isolateSetup);
+  //var isolateSetup = await AndroidAlarmManager.periodic(const Duration(minutes: 1), helloAlarmID, printHello);
+  //var isolateSetup1 = await AndroidAlarmManager.locationRequest(helloAlarmID, printHello);
+  //print(isolateSetup);
 }
 
 final Map<String, Item> _items = <String, Item>{};
