@@ -8,13 +8,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.36.4"
-  android_alarm_manager:
-    dependency: "direct main"
-    description:
-      name: android_alarm_manager
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "0.4.4"
   archive:
     dependency: transitive
     description:
@@ -36,6 +29,13 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "2.2.0"
+  backgroundlocation:
+    dependency: "direct main"
+    description:
+      path: background_location
+      relative: true
+    source: path
+    version: "2.3.5"
   boolean_selector:
     dependency: transitive
     description:
@@ -230,6 +230,13 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.7.3"
+  flutter_local_notifications:
+    dependency: "direct main"
+    description:
+      name: flutter_local_notifications
+      url: "https://pub.dartlang.org"
+    source: hosted
+    version: "0.6.1"
   flutter_svg:
     dependency: "direct main"
     description:

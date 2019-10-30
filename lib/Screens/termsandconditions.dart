@@ -28,19 +28,24 @@ class _TermsAndConditionsState extends State<TermsAndConditions > {
     });
 
     var response = await UserProvider.postTermAndCondittion();
-    if (response["error"] == null) {
-      this.setState(() {
-        _requestState = RequestState.SUCCESS;
-      });
-      Navigator.push(context, MaterialPageRoute(
-          builder: (context) => Onboarding()));
+    if(response != null){
+      if (response["error"] == null) {
+        this.setState(() {
+          _requestState = RequestState.SUCCESS;
+        });
+        Navigator.push(context, MaterialPageRoute(
+            builder: (context) => Onboarding()));
+      }
+      else {
+        this.setState(() {
+          _requestState = RequestState.ERROR;
+        });
+        Fluttertoast.showToast(msg: response["error"]);
+      }
+    }else{
+      Fluttertoast.showToast(msg: "An error occurred");
     }
-    else {
-      this.setState(() {
-        _requestState = RequestState.ERROR;
-      });
-      Fluttertoast.showToast(msg: response["error"]);
-    }
+
   }
 
 
