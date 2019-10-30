@@ -31,7 +31,7 @@ class _CreateprofileState extends State<Createprofile> {
   final format = DateFormat("yyyy-MM-dd");
   DateTime profileDob = DateTime.now();
   File _image;
-
+  final f = new DateFormat('dd-MM-yyyy');
   RequestState _requestState;
 
   Future getImage() async {
@@ -1902,25 +1902,27 @@ class _CreateprofileState extends State<Createprofile> {
                                                 onPressed: () {
                                                   Share.share(
 
-                                                           "Firstname: ${authBloc.user.firstName}\n"
-                                                          "Surname: ${authBloc.user.surName}\n"
-                                                          "Email: ${authBloc.user.email}\n"
-                                                          "Mobile Number: ${authBloc.user.mobileNumber}\n"
-                                                          "Date of Birth: ${authBloc.user.dob}\n"
-                                                          "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
-                                                          "Gender: ${authBloc.user.gender}\n"
-                                                          "Height: ${authBloc.user.height}\n"
-                                                          "Weight: ${authBloc.user.weight}\n"
-                                                          "Blood Type: ${authBloc.user.bloodType}\n"
-                                                          "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
-                                                          "Religion: ${authBloc.user.religion}\n"
-                                                          "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
-                                                          "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
-                                                          "Diabetes: ${authBloc.user.diabetes}\n"
-                                                          "Allergies: ${authBloc.user.allergies}\n"
-                                                          "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
-                                                          "Your Medication: ${authBloc.user.medications}\n"
-                                                          "Additional Information: ${authBloc.user.additionalInfo}\n"
+                                                          "First Name: ${authBloc.user.firstName}\n"+
+                                                          "Sur Name: ${authBloc.user.surName}\n"+
+                                                          "Email: ${authBloc.user.email}\n"+
+                                                          "Mobile Number: ${authBloc.user.mobileNumber}\n"+
+                                                          "Image: ${Config.apiUrl + user.avatar}\n"+
+                                                          "Date of Birth: ${f.format(user.dob.toLocal())}\n"+
+                                                          "Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
+                                                          "Gender: ${authBloc.user.gender}\n"+
+                                                          "Height: ${authBloc.user.height}\n"+
+                                                          "Weight: ${authBloc.user.weight}\n"+
+                                                          "Blood Type: ${authBloc.user.bloodType}\n"+
+                                                          "Are You Organ Donar:${authBloc.user.isOrganDonor}\n"+
+                                                          "Religion: ${authBloc.user.religion}\n"+
+                                                          "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"+
+                                                              (authBloc.user.hasHealthInsurance == "Yes"?"Health Insurance Name : ${authBloc.user.medicalAidName}\n": "")+
+                                                              (authBloc.user.hasHealthInsurance == "Yes"?"Health Insurance Number : ${authBloc.user.medicalAidNumber}\n": "")+
+                                                          "Diabetes: ${authBloc.user.diabetes}\n"+
+                                                              "Allergies: ${authBloc.user.allergies.join(", ")}\n"+
+                                                              "Medical Condition/s: ${authBloc.user.medicalConditions.join(", ")}\n"+
+                                                              "Your Medication: ${authBloc.user.medications.join(", ")}\n"+
+                                                              "Additional Information: ${authBloc.user.additionalInfo}\n"
                                                   );
 
 
@@ -1983,25 +1985,27 @@ class _CreateprofileState extends State<Createprofile> {
                                             child: RawMaterialButton(
                                               onPressed: () {
                                                 Share.share(
-                                                    "First Name: ${authBloc.user.firstName}\n"
-                                                        "Sur Name: ${authBloc.user.surName}\n"
-                                                        "Email: ${authBloc.user.email}\n"
-                                                        "Mobile Number: ${authBloc.user.mobileNumber}\n"
-                                                        "Image: ${Config.apiUrl + user.avatar}\n"
-                                                        "Date of Birth: ${authBloc.user.dob}\n"
-                                                        "Social Security/Passport No: ${authBloc.user.identityNumber}\n"
-                                                        "Gender: ${authBloc.user.gender}\n"
-                                                        "Height: ${authBloc.user.height}\n"
-                                                        "Weight: ${authBloc.user.weight}\n"
-                                                        "Blood Type: ${authBloc.user.bloodType}\n"
-                                                        "Are You Organ Donar?:${authBloc.user.isOrganDonor}\n"
-                                                        "Religion: ${authBloc.user.religion}\n"
-                                                        "Do you have Health Insurance?: ${authBloc.user.hasHealthInsurance}\n"
-                                                        "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"
-                                                        "Diabetes: ${authBloc.user.diabetes}\n"
-                                                        "Allergies: ${authBloc.user.allergies}\n"
-                                                        "Medical Condition/s: ${authBloc.user.medicalConditions}\n"
-                                                        "Your Medication: ${authBloc.user.medications}\n"
+
+                                                    "First Name: ${authBloc.user.firstName}\n"+
+                                                        "Sur Name: ${authBloc.user.surName}\n"+
+                                                        "Email: ${authBloc.user.email}\n"+
+                                                        "Mobile Number: ${authBloc.user.mobileNumber}\n"+
+                                                        "Image: ${Config.apiUrl + user.avatar}\n"+
+                                                        "Date of Birth: ${f.format(user.dob.toLocal())}\n"+
+                                                        "Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
+                                                        "Gender: ${authBloc.user.gender}\n"+
+                                                        "Height: ${authBloc.user.height}\n"+
+                                                        "Weight: ${authBloc.user.weight}\n"+
+                                                        "Blood Type: ${authBloc.user.bloodType}\n"+
+                                                        "Are You Organ Donar:${authBloc.user.isOrganDonor}\n"+
+                                                        "Religion: ${authBloc.user.religion}\n"+
+                                                        "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"+
+                                                        (authBloc.user.hasHealthInsurance == "Yes"?"Health Insurance Name : ${authBloc.user.medicalAidName}\n": "")+
+                                                        (authBloc.user.hasHealthInsurance == "Yes"?"Health Insurance Number : ${authBloc.user.medicalAidNumber}\n": "")+
+                                                        "Diabetes: ${authBloc.user.diabetes}\n"+
+                                                        "Allergies: ${authBloc.user.allergies.join(", ")}\n"+
+                                                        "Medical Condition/s: ${authBloc.user.medicalConditions.join(", ")}\n"+
+                                                        "Your Medication: ${authBloc.user.medications.join(", ")}\n"+
                                                         "Additional Information: ${authBloc.user.additionalInfo}\n"
                                                 );
 

@@ -33,15 +33,18 @@ class InviteController extends crud_1.Crud {
     sendEmail(req, res) {
         return __awaiter(this, void 0, void 0, function* () {
             const transporter = nodemailer_1.default.createTransport({
-                service: "SendGrid",
+                host: 'smtp.seatbeltmedic.com',
+                port: 587,
                 auth: {
-                    user: process.env.SENDGRID_USER,
-                    pass: process.env.SENDGRID_PASSWORD
-                }
+                    user: 'prevention@seatbeltmedic.com',
+                    pass: 'PrevSBM2019'
+                },
+                ignoreTLS: true,
+                secure: false
             });
             const email = new email_templates_1.default({
                 message: {
-                    from: 'niftylettuce@gmail.com'
+                    from: 'prevention@seatbeltmedic.com'
                 },
                 // uncomment below to send emails in development/test env:
                 // send: true
@@ -58,7 +61,7 @@ class InviteController extends crud_1.Crud {
             });
             const mailOptions = {
                 to: req.body.email,
-                from: "express-ts@starter.com",
+                from: "prevention@seatbeltmedic.com",
                 subject: "Invited For Emergency Contact",
                 html: emailStr
                 // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`

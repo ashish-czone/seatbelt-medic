@@ -685,15 +685,26 @@ export const postReset = (req: Request, res: Response, next: NextFunction) => {
         },
         function sendResetPasswordEmail(user: UserDocument, done: Function) {
             const transporter = nodemailer.createTransport({
-                service: "SendGrid",
+                host: 'smtp.seatbeltmedic.com',
+                port: 587,
                 auth: {
-                    user: process.env.SENDGRID_USER,
-                    pass: process.env.SENDGRID_PASSWORD
-                }
+                   user: 'prevention@seatbeltmedic.com',
+                   pass: 'PrevSBM2019'
+                },
+                ignoreTLS: true,
+                secure: false
             });
+         
+            // const transporter = nodemailer.createTransport({
+            //     service: "SendGrid",
+            //     auth: {
+            //         user: process.env.SENDGRID_USER,
+            //         pass: process.env.SENDGRID_PASSWORD
+            //     }
+            // });
             const mailOptions = {
                 // to: user.email,
-                from: "express-ts@starter.com",
+                from: "prevention@seatbeltmedic.com",
                 subject: "Your password has been changed",
                 // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
             };
@@ -769,15 +780,27 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
         },
         function sendForgotPasswordEmail(token: AuthToken, user: UserDocument, done: Function) {
             const transporter = nodemailer.createTransport({
-                service: "SendGrid",
+                host: 'smtp.seatbeltmedic.com',
+                port: 587,
                 auth: {
-                    user: process.env.SENDGRID_USER,
-                    pass: process.env.SENDGRID_PASSWORD
-                }
+                   user: 'prevention@seatbeltmedic.com',
+                   pass: 'PrevSBM2019'
+                },
+                ignoreTLS: true,
+                secure: false
             });
+            
+            
+            // const transporter = nodemailer.createTransport({
+            //     service: "SendGrid",
+            //     auth: {
+            //         user: process.env.SENDGRID_USER,
+            //         pass: process.env.SENDGRID_PASSWORD
+            //     }
+            // });
             const mailOptions = {
                 to: user.email,
-                from: "hackathon@starter.com",
+                from: "prevention@seatbeltmedic.com",
                 subject: "Reset your password on Hackathon Starter",
                 text: `You are receiving this email because you (or someone else) have requested the reset of the password for your account.\n\n
           Please click on the following link, or paste this into your browser to complete the process:\n\n
