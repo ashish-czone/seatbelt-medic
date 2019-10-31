@@ -954,7 +954,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                             currentValue ??
                                                                 DateTime.now(),
                                                         lastDate:
-                                                            DateTime(2100));
+                                                            DateTime.now());
                                                 this.setState(() {
                                                   profileDob =
                                                       genderAndBirthDob;
@@ -2246,8 +2246,8 @@ class BasicDateField extends StatelessWidget {
           onShowPicker: (context, currentValue) {
             return showDatePicker(
               context: context,
-              firstDate: DateTime(1950),
-              lastDate: DateTime(2019),
+              firstDate: DateTime(1900),
+              lastDate: DateTime.now(),
               initialDate: currentValue ?? DateTime.now(),
             );
           },
