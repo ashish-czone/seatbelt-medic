@@ -83,7 +83,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                     Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
                   }
 
-                }
+            }
 
               },
               child: Container(
