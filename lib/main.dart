@@ -315,19 +315,27 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  Future<bool> _willPopCallback() async {
+    // await showDialog or Show add banners or whatever
+    // then
+    return false; // return true if the route to be popped
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: Config.navigatorKey,
-      debugShowCheckedModeBanner: false,
-      title: 'Alert App',
-      theme: ThemeData(
-        primarySwatch: Colors.red,
-          fontFamily: 'Helvetica'
+    return WillPopScope(
+        onWillPop: _willPopCallback,
+        child: MaterialApp(
+        navigatorKey: Config.navigatorKey,
+        debugShowCheckedModeBanner: false,
+        title: 'Alert App',
+        theme: ThemeData(
+            primarySwatch: Colors.red,
+            fontFamily: 'Helvetica'
+        ),
+        home: loading? CircularProgressIndicator(): authBloc.user == null ? SignIn() : getNextScreen(),
       ),
-      home: loading? CircularProgressIndicator(): authBloc.user == null ? SignIn() : getNextScreen(),
-    );
+        );
   }
 
   Widget getNextScreen() {

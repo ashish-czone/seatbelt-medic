@@ -1879,12 +1879,27 @@ class _CreateprofileState extends State<Createprofile> {
                                           ),
                                           padding: EdgeInsets.symmetric(
                                               vertical: 15.0, horizontal: 30.0),
-                                          child: Text(
-                                            "Save Changes",
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 20.0),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: <Widget>[
+                                              Text(
+                                                "Save Changes",
+                                                style: TextStyle(color: Colors.white, fontSize: 20.0),
+                                              ),
+                                              _requestState == RequestState.WAITING ?
+                                              Container(
+                                                width: 15.0,
+                                                height: 15.0,
+                                                margin: EdgeInsets.only(left: 5.0),
+                                                child: CircularProgressIndicator(
+                                                  backgroundColor: Colors.white,
+                                                  strokeWidth: 2.0,
+                                                  valueColor: AlwaysStoppedAnimation<Color>(Colors.red),
+                                                ),
+                                              ) :
+                                              Container()
+                                            ],
                                           ),
                                         ),
                                       ),
