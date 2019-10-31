@@ -122,7 +122,7 @@ class _SplashScreenState extends State<SplashScreen > {
                       child: Container(
                         child: Column(
                           children: <Widget>[
-                           // Image.asset("assets/briefcase.png", fit: BoxFit.contain,),
+                       //     Image.asset("assets/briefcase.png", fit: BoxFit.contain,),
                             Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                             Text("From the Experts in Health and Welllness",
                             textAlign: TextAlign.center,
