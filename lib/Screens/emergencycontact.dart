@@ -354,36 +354,36 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 children: <Widget>[
                                                   GestureDetector(
                                                     onTap: (){
-                                                      invite.contact != null ?
-                                                      Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
-                                                          :
-                                                      Fluttertoast.showToast(
-                                                          msg: "User is not Registered",
-                                                          toastLength: Toast.LENGTH_SHORT,
-                                                          gravity: ToastGravity.CENTER,
-                                                          timeInSecForIos: 1,
-                                                          backgroundColor: Colors.red,
-                                                          textColor: Colors.white,
-                                                          fontSize: 16.0
-                                                      );
+//                                                      invite.contact != null ?
+//                                                      Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
+//                                                          :
+//                                                      Fluttertoast.showToast(
+//                                                          msg: "User is not Registered",
+//                                                          toastLength: Toast.LENGTH_SHORT,
+//                                                          gravity: ToastGravity.CENTER,
+//                                                          timeInSecForIos: 1,
+//                                                          backgroundColor: Colors.red,
+//                                                          textColor: Colors.white,
+//                                                          fontSize: 16.0
+//                                                      );
                                                     },
                                                     child: Avatar(url: invite.contact?.avatar,),
                                                   ),
                                                   Expanded(
                                                       child: GestureDetector(
                                                         onTap: (){
-                                                          invite.contact != null ?
-                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
-                                                              :
-                                                          Fluttertoast.showToast(
-                                                              msg: "User is not Registered",
-                                                              toastLength: Toast.LENGTH_SHORT,
-                                                              gravity: ToastGravity.CENTER,
-                                                              timeInSecForIos: 1,
-                                                              backgroundColor: Colors.red,
-                                                              textColor: Colors.white,
-                                                              fontSize: 16.0
-                                                          );
+//                                                          invite.contact != null ?
+//                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
+//                                                              :
+//                                                          Fluttertoast.showToast(
+//                                                              msg: "User is not Registered",
+//                                                              toastLength: Toast.LENGTH_SHORT,
+//                                                              gravity: ToastGravity.CENTER,
+//                                                              timeInSecForIos: 1,
+//                                                              backgroundColor: Colors.red,
+//                                                              textColor: Colors.white,
+//                                                              fontSize: 16.0
+//                                                          );
                                                         },
                                                         child: Container(
                                                           padding: EdgeInsets
