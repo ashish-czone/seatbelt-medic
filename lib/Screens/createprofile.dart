@@ -31,7 +31,7 @@ class _CreateprofileState extends State<Createprofile> {
   final format = DateFormat("yyyy-MM-dd");
   DateTime profileDob = DateTime.now();
   File _image;
-  final f = new DateFormat('dd-MM-yyyy');
+  final f = new DateFormat('yyyy-MM-dd');
   RequestState _requestState;
 
   Future getImage() async {
@@ -1921,14 +1921,14 @@ class _CreateprofileState extends State<Createprofile> {
                                                           "Sur Name: ${authBloc.user.surName}\n"+
                                                           "Email: ${authBloc.user.email}\n"+
                                                           "Mobile Number: ${authBloc.user.mobileNumber}\n"+
-                                                          "Image: ${Config.apiUrl + user.avatar}\n"+
+                                                       //   "Image: ${Config.apiUrl + user.avatar}\n"+
                                                           "Date of Birth: ${f.format(user.dob.toLocal())}\n"+
                                                           "Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
                                                           "Gender: ${authBloc.user.gender}\n"+
                                                           "Height: ${authBloc.user.height}\n"+
                                                           "Weight: ${authBloc.user.weight}\n"+
                                                           "Blood Type: ${authBloc.user.bloodType}\n"+
-                                                          "Are You Organ Donar:${authBloc.user.isOrganDonor}\n"+
+                                                          "Are You Organ Donor:${authBloc.user.isOrganDonor}\n"+
                                                           "Religion: ${authBloc.user.religion}\n"+
                                                           "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"+
                                                               (authBloc.user.hasHealthInsurance == "Yes"?"Health Insurance Name : ${authBloc.user.medicalAidName}\n": "")+
@@ -2005,14 +2005,14 @@ class _CreateprofileState extends State<Createprofile> {
                                                         "Sur Name: ${authBloc.user.surName}\n"+
                                                         "Email: ${authBloc.user.email}\n"+
                                                         "Mobile Number: ${authBloc.user.mobileNumber}\n"+
-                                                        "Image: ${Config.apiUrl + user.avatar}\n"+
+                                                    //    "Image: ${Config.apiUrl + user.avatar}\n"+
                                                         "Date of Birth: ${f.format(user.dob.toLocal())}\n"+
                                                         "Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
                                                         "Gender: ${authBloc.user.gender}\n"+
                                                         "Height: ${authBloc.user.height}\n"+
                                                         "Weight: ${authBloc.user.weight}\n"+
                                                         "Blood Type: ${authBloc.user.bloodType}\n"+
-                                                        "Are You Organ Donar:${authBloc.user.isOrganDonor}\n"+
+                                                        "Are You Organ Donor:${authBloc.user.isOrganDonor}\n"+
                                                         "Religion: ${authBloc.user.religion}\n"+
                                                         "Health Insurance: ${authBloc.user.hasHealthInsurance}\n"+
                                                         (authBloc.user.hasHealthInsurance == "Yes"?"Health Insurance Name : ${authBloc.user.medicalAidName}\n": "")+
