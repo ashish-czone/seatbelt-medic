@@ -15,8 +15,9 @@ import 'dart:convert';
 import 'dart:math' show cos, sqrt, asin;
 import 'package:fluttertoast/fluttertoast.dart';
 //import 'package:android_alarm_manager/android_alarm_manager.dart';
-import 'package:backgroundlocation/backgroundlocation.dart';
+//import 'package:backgroundlocation/backgroundlocation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 
 void printHello() {
   final DateTime now = DateTime.now();
@@ -25,6 +26,7 @@ void printHello() {
 }
 
 main() async {
+  await FlutterDownloader.initialize();
   final int helloAlarmID = 0;
   //await AndroidAlarmManager.initialize();
   runApp(MaterialApp(
@@ -93,7 +95,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
 
-  Location _locationService  = new Location();
+  //Location _locationService  = new Location();
 
   CustomerAccessToken token;
 
@@ -103,84 +105,84 @@ class _MyAppState extends State<MyApp> {
 
   //List<LocationLog> locations = List();
 
-  static void backgroundCallback(List<LocationData> locations) async {
-    print('Sample app received data location: $locations');
-
-    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
-    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
-    var initializationSettingsIOS = IOSInitializationSettings();
-    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings);
-
-    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
-        'location_update', 'Location Updates', 'You will receive location updates here',
-        importance: Importance.Max, priority: Priority.High);
-    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
-    var platformChannelSpecifics = new NotificationDetails(
-        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
-    await flutterLocalNotificationsPlugin.show(
-        0, 'New Location Received !', "${locations[0].latitude}, ${locations[0].longitude}, ${locations[0].speed}", platformChannelSpecifics);
-
-  }
-
-  static void backgroundCallback1(List<dynamic> sensors) async {
-    print('Sample app received data sensor'+ sensors[0]["x"].toString()+":"+sensors[0]["y"].toString()+":"+sensors[0]["z"].toString()
-        +":speed "+sensors[0]["speed"].toString());
-
-    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
-    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
-    var initializationSettingsIOS = IOSInitializationSettings();
-    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings);
-
-    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
-        'location_update', 'Location Updates', 'You will receive location updates here',
-        importance: Importance.Max, priority: Priority.High);
-    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
-    var platformChannelSpecifics = new NotificationDetails(
-        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
-    double x = sensors[0]["x"] as double;
-    double y = sensors[0]["y"] as double;
-    double z = sensors[0]["z"] as double;
-    double s = sensors[0]["speed"] as double;
-
-    if(
-    //(x.abs() > 15 || y.abs() > 15 || z.abs() > 15) &&
-    s > 5){
-      await flutterLocalNotificationsPlugin.show(
-          0, 'Speed greater than 5km/hr !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
-          +z.toStringAsFixed(3)
-          +":speed "+s.toString(),
-          platformChannelSpecifics);
-    }
-
-    if(
-    (x.abs() > 25 || y.abs() > 25 || z.abs() > 25) &&
-        s > 25){
-      await flutterLocalNotificationsPlugin.show(
-          0, 'Accident Detected !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
-          +z.toStringAsFixed(3)
-          +":speed "+s.toString(),
-          platformChannelSpecifics);
-    }
-
-  }
+//  static void backgroundCallback(List<LocationData> locations) async {
+//    print('Sample app received data location: $locations');
+//
+//    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
+//    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
+//    var initializationSettingsIOS = IOSInitializationSettings();
+//    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
+//    flutterLocalNotificationsPlugin.initialize(initializationSettings);
+//
+//    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
+//        'location_update', 'Location Updates', 'You will receive location updates here',
+//        importance: Importance.Max, priority: Priority.High);
+//    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
+//    var platformChannelSpecifics = new NotificationDetails(
+//        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
+//    await flutterLocalNotificationsPlugin.show(
+//        0, 'New Location Received !', "${locations[0].latitude}, ${locations[0].longitude}, ${locations[0].speed}", platformChannelSpecifics);
+//
+//  }
+//
+//  static void backgroundCallback1(List<dynamic> sensors) async {
+//    print('Sample app received data sensor'+ sensors[0]["x"].toString()+":"+sensors[0]["y"].toString()+":"+sensors[0]["z"].toString()
+//        +":speed "+sensors[0]["speed"].toString());
+//
+//    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
+//    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
+//    var initializationSettingsIOS = IOSInitializationSettings();
+//    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
+//    flutterLocalNotificationsPlugin.initialize(initializationSettings);
+//
+//    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
+//        'location_update', 'Location Updates', 'You will receive location updates here',
+//        importance: Importance.Max, priority: Priority.High);
+//    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
+//    var platformChannelSpecifics = new NotificationDetails(
+//        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
+//    double x = sensors[0]["x"] as double;
+//    double y = sensors[0]["y"] as double;
+//    double z = sensors[0]["z"] as double;
+//    double s = sensors[0]["speed"] as double;
+//
+//    if(
+//    //(x.abs() > 15 || y.abs() > 15 || z.abs() > 15) &&
+//    s > 5){
+//      await flutterLocalNotificationsPlugin.show(
+//          0, 'Speed greater than 5km/hr !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
+//          +z.toStringAsFixed(3)
+//          +":speed "+s.toString(),
+//          platformChannelSpecifics);
+//    }
+//
+//    if(
+//    (x.abs() > 25 || y.abs() > 25 || z.abs() > 25) &&
+//        s > 25){
+//      await flutterLocalNotificationsPlugin.show(
+//          0, 'Accident Detected !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
+//          +z.toStringAsFixed(3)
+//          +":speed "+s.toString(),
+//          platformChannelSpecifics);
+//    }
+//
+//  }
 
   void _registerListener() async {
-    bool _permission = await _locationService.requestPermission();
-    print("Permission: $_permission");
-    if (_permission) {
-      bool statusBackgroundLocation = await _locationService.registerBackgroundLocation(backgroundCallback);
-      bool statusBackgroundLocation1 = await _locationService.registerBackgroundSensor(backgroundCallback1);
-      print("statusBackgroundLocation: $statusBackgroundLocation : $statusBackgroundLocation1");
-    } else {
-      print("Permission denied");
-    }
+//    bool _permission = await _locationService.requestPermission();
+//    print("Permission: $_permission");
+//    if (_permission) {
+//      bool statusBackgroundLocation = await _locationService.registerBackgroundLocation(backgroundCallback);
+//      bool statusBackgroundLocation1 = await _locationService.registerBackgroundSensor(backgroundCallback1);
+//      print("statusBackgroundLocation: $statusBackgroundLocation : $statusBackgroundLocation1");
+//    } else {
+//      print("Permission denied");
+//    }
 
   }
 
   void _removeListener() async {
-    await _locationService.removeBackgroundLocation();
+    //await _locationService.removeBackgroundLocation();
   }
 
   Widget _buildDialog(BuildContext context, Item item) {
@@ -315,19 +317,27 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
+  Future<bool> _willPopCallback() async {
+    // await showDialog or Show add banners or whatever
+    // then
+    return false; // return true if the route to be popped
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: Config.navigatorKey,
-      debugShowCheckedModeBanner: false,
-      title: 'Alert App',
-      theme: ThemeData(
-        primarySwatch: Colors.red,
-          fontFamily: 'Helvetica'
+    return WillPopScope(
+        onWillPop: _willPopCallback,
+        child: MaterialApp(
+        navigatorKey: Config.navigatorKey,
+        debugShowCheckedModeBanner: false,
+        title: 'Alert App',
+        theme: ThemeData(
+            primarySwatch: Colors.red,
+            fontFamily: 'Helvetica'
+        ),
+        home: loading? CircularProgressIndicator(): authBloc.user == null ? SignIn() : getNextScreen(),
       ),
-      home: loading? CircularProgressIndicator(): authBloc.user == null ? SignIn() : getNextScreen(),
-    );
+        );
   }
 
   Widget getNextScreen() {

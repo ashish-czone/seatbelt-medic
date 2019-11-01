@@ -74,14 +74,14 @@ class _ImportantNoticeState extends State<ImportantNotice > {
             ),
             RawMaterialButton(
               onPressed: () {
-                if(authBloc.user.termsAccepted == null){
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditions()));
-                }else{
+//                if(authBloc.user.termsAccepted == null){
+//                  Navigator.push(context, MaterialPageRoute(builder: (context) => TermsAndConditions()));
+//                }else{
                   if(authBloc.onboarded){
                     Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
                   }else{
                     Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
-                  }
+                  //}
 
                 }
 

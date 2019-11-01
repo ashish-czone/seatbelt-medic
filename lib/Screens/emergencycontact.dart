@@ -40,7 +40,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
     user = authBloc.user;
     future = ContactProvider.getInviteContact();
     future.then((Map<String, dynamic> response){
-      if(response['error'] == null){
+      if(response != null && response['error'] == null){
         List list = response['invites1'] as List;
         authBloc.setContactsCount(list.length);
       }
@@ -354,36 +354,36 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                 children: <Widget>[
                                                   GestureDetector(
                                                     onTap: (){
-                                                      invite.contact != null ?
-                                                      Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
-                                                          :
-                                                      Fluttertoast.showToast(
-                                                          msg: "User is not Registered",
-                                                          toastLength: Toast.LENGTH_SHORT,
-                                                          gravity: ToastGravity.CENTER,
-                                                          timeInSecForIos: 1,
-                                                          backgroundColor: Colors.red,
-                                                          textColor: Colors.white,
-                                                          fontSize: 16.0
-                                                      );
+//                                                      invite.contact != null ?
+//                                                      Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
+//                                                          :
+//                                                      Fluttertoast.showToast(
+//                                                          msg: "User is not Registered",
+//                                                          toastLength: Toast.LENGTH_SHORT,
+//                                                          gravity: ToastGravity.CENTER,
+//                                                          timeInSecForIos: 1,
+//                                                          backgroundColor: Colors.red,
+//                                                          textColor: Colors.white,
+//                                                          fontSize: 16.0
+//                                                      );
                                                     },
                                                     child: Avatar(url: invite.contact?.avatar,),
                                                   ),
                                                   Expanded(
                                                       child: GestureDetector(
                                                         onTap: (){
-                                                          invite.contact != null ?
-                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
-                                                              :
-                                                          Fluttertoast.showToast(
-                                                              msg: "User is not Registered",
-                                                              toastLength: Toast.LENGTH_SHORT,
-                                                              gravity: ToastGravity.CENTER,
-                                                              timeInSecForIos: 1,
-                                                              backgroundColor: Colors.red,
-                                                              textColor: Colors.white,
-                                                              fontSize: 16.0
-                                                          );
+//                                                          invite.contact != null ?
+//                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.contact, invite: invite,)))
+//                                                              :
+//                                                          Fluttertoast.showToast(
+//                                                              msg: "User is not Registered",
+//                                                              toastLength: Toast.LENGTH_SHORT,
+//                                                              gravity: ToastGravity.CENTER,
+//                                                              timeInSecForIos: 1,
+//                                                              backgroundColor: Colors.red,
+//                                                              textColor: Colors.white,
+//                                                              fontSize: 16.0
+//                                                          );
                                                         },
                                                         child: Container(
                                                           padding: EdgeInsets
@@ -543,144 +543,146 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                       }).toList();
                                           return Column(
                                             children: invitesReceived.map((Invite invite) {
-                                                return Row(
-                                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                                  children: <Widget>[
-                                                    GestureDetector(
-                                                        child: Avatar(url: invite.user?.avatar,),
-                                                        onTap: (){
-                                                          Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.user, invite: invite,)));
-                                                        },
-                                                    ),
-                                                    Expanded(
-                                                          child: Container(
-                                                            padding: EdgeInsets.symmetric(horizontal: 20.0),
-                                                            child: Column(
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                              children: <Widget>[
-                                                                Text(invite.user.firstName+' '+invite.user.surName,
-                                                                  style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
-                                                                Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text(invite.user.mobileNumber,
-                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
-                                                                Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text(invite.user.email,
-                                                                  style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
-                                                              ],
-                                                            ),
-                                                          )
-                                                      ),
+                                                return GestureDetector(
+                                                  onTap: (){
+
+                                                    Navigator.push(context, MaterialPageRoute(builder: (context) => ViewContact(user: invite.user, invite: invite,)));
+                                                  },
+                                                  child: Row(
+                                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                                    children: <Widget>[
+
+                                                      Avatar(url: invite.user?.avatar,),
+                                                      Expanded(
+                                                            child: Container(
+                                                              padding: EdgeInsets.symmetric(horizontal: 20.0),
+                                                              child: Column(
+                                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                                children: <Widget>[
+                                                                  Text(invite.user.firstName+' '+invite.user.surName,
+                                                                    style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
+                                                                  Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                                  Text(invite.user.mobileNumber,
+                                                                    style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
+                                                                  Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
+                                                                  Text(invite.user.email,
+                                                                    style: TextStyle(fontSize: 14.0, color: Color(0xffd80000), fontWeight: FontWeight.bold),),
+                                                                ],
+                                                              ),
+                                                            )
+                                                        ),
 
 
-                                                    invite3Buttons.indexOf(invite.id) == -1?
-                                                    Container(
-                                                      child: Row(
-                                                        children: <Widget>[
-                                                          IconButton(
-                                                            onPressed:  _requestState == RequestState.WAITING? null: () async {
-                                                              this.setState((){
-                                                                _requestState = RequestState.WAITING;
-                                                              });
-                                                              Map response = await ContactProvider.rejectInviteContact(invite.id);
-
-                                                              if(response != null){
-                                                                if(response["error"] == null){
-                                                                  //success
-                                                                  Fluttertoast.showToast(
-                                                                      msg: "invite cancelled",
-                                                                      toastLength: Toast.LENGTH_SHORT,
-                                                                      gravity: ToastGravity.CENTER,
-                                                                      timeInSecForIos: 1,
-                                                                      backgroundColor: Colors.green,
-                                                                      textColor: Colors.white,
-                                                                      fontSize: 16.0
-                                                                  );
-                                                                  this.setState((){
-                                                                    _requestState = RequestState.SUCCESS;
-                                                                  });
-                                                                  this.setState((){
-                                                                    this.invite3Buttons.add(invite.id);
-                                                                  });
-                                                                }else{
-                                                                  Fluttertoast.showToast(
-                                                                      msg: response["error"],
-                                                                      toastLength: Toast.LENGTH_SHORT,
-                                                                      gravity: ToastGravity.CENTER,
-                                                                      timeInSecForIos: 1,
-                                                                      backgroundColor: Colors.red,
-                                                                      textColor: Colors.white,
-                                                                      fontSize: 16.0
-                                                                  );
-                                                                  this.setState((){
-                                                                    _requestState = RequestState.ERROR;
-                                                                  });
-                                                                }
-                                                              }else{
+                                                      invite3Buttons.indexOf(invite.id) == -1?
+                                                      Container(
+                                                        child: Row(
+                                                          children: <Widget>[
+                                                            IconButton(
+                                                              onPressed:  _requestState == RequestState.WAITING? null: () async {
                                                                 this.setState((){
-                                                                  _requestState = RequestState.ERROR;
+                                                                  _requestState = RequestState.WAITING;
                                                                 });
-                                                              }
+                                                                Map response = await ContactProvider.rejectInviteContact(invite.id);
 
-                                                            },
-
-                                                            icon: Icon(Icons.clear),
-                                                            color: Color(0xffD80303),
-                                                            iconSize: 40.0,)
-                                                              ,
-                                                          IconButton(
-                                                                onPressed: _requestState == RequestState.WAITING? null: () async {
-                                                                  this.setState((){
-                                                                    _requestState = RequestState.WAITING;
-                                                                  });
-                                                                  Map response = await ContactProvider.acceptInviteContact(invite.id);
-
-                                                                  if(response != null){
-                                                                    if(response["error"] == null){
-                                                                      //success
-                                                                      Fluttertoast.showToast(
-                                                                          msg: "Successfully saved",
-                                                                          toastLength: Toast.LENGTH_SHORT,
-                                                                          gravity: ToastGravity.CENTER,
-                                                                          timeInSecForIos: 1,
-                                                                          backgroundColor: Colors.green,
-                                                                          textColor: Colors.white,
-                                                                          fontSize: 16.0
-                                                                      );
-                                                                      this.setState((){
-                                                                        _requestState = RequestState.SUCCESS;
-                                                                      });
-                                                                      this.setState((){
-                                                                        this.invite3Buttons.add(invite.id);
-                                                                      });
-                                                                    }else{
-                                                                      Fluttertoast.showToast(
-                                                                          msg: response["error"],
-                                                                          toastLength: Toast.LENGTH_SHORT,
-                                                                          gravity: ToastGravity.CENTER,
-                                                                          timeInSecForIos: 1,
-                                                                          backgroundColor: Colors.red,
-                                                                          textColor: Colors.white,
-                                                                          fontSize: 16.0
-                                                                      );
-                                                                      this.setState((){
-                                                                        _requestState = RequestState.ERROR;
-                                                                      });
-                                                                    }
+                                                                if(response != null){
+                                                                  if(response["error"] == null){
+                                                                    //success
+                                                                    Fluttertoast.showToast(
+                                                                        msg: "invite cancelled",
+                                                                        toastLength: Toast.LENGTH_SHORT,
+                                                                        gravity: ToastGravity.CENTER,
+                                                                        timeInSecForIos: 1,
+                                                                        backgroundColor: Colors.green,
+                                                                        textColor: Colors.white,
+                                                                        fontSize: 16.0
+                                                                    );
+                                                                    this.setState((){
+                                                                      _requestState = RequestState.SUCCESS;
+                                                                    });
+                                                                    this.setState((){
+                                                                      this.invite3Buttons.add(invite.id);
+                                                                    });
                                                                   }else{
+                                                                    Fluttertoast.showToast(
+                                                                        msg: response["error"],
+                                                                        toastLength: Toast.LENGTH_SHORT,
+                                                                        gravity: ToastGravity.CENTER,
+                                                                        timeInSecForIos: 1,
+                                                                        backgroundColor: Colors.red,
+                                                                        textColor: Colors.white,
+                                                                        fontSize: 16.0
+                                                                    );
                                                                     this.setState((){
                                                                       _requestState = RequestState.ERROR;
                                                                     });
                                                                   }
+                                                                }else{
+                                                                  this.setState((){
+                                                                    _requestState = RequestState.ERROR;
+                                                                  });
+                                                                }
 
-                                                                },
-                                                                icon: Icon(Icons.check),
-                                                                color: Color(0xff6DD400),
-                                                                iconSize: 40.0,)
-                                                              ,
-                                                        ],
-                                                      ),
-                                                    ): Container(),
-                                                  ],
+                                                              },
+
+                                                              icon: Icon(Icons.clear),
+                                                              color: Color(0xffD80303),
+                                                              iconSize: 40.0,)
+                                                                ,
+                                                            IconButton(
+                                                                  onPressed: _requestState == RequestState.WAITING? null: () async {
+                                                                    this.setState((){
+                                                                      _requestState = RequestState.WAITING;
+                                                                    });
+                                                                    Map response = await ContactProvider.acceptInviteContact(invite.id);
+
+                                                                    if(response != null){
+                                                                      if(response["error"] == null){
+                                                                        //success
+                                                                        Fluttertoast.showToast(
+                                                                            msg: "Successfully saved",
+                                                                            toastLength: Toast.LENGTH_SHORT,
+                                                                            gravity: ToastGravity.CENTER,
+                                                                            timeInSecForIos: 1,
+                                                                            backgroundColor: Colors.green,
+                                                                            textColor: Colors.white,
+                                                                            fontSize: 16.0
+                                                                        );
+                                                                        this.setState((){
+                                                                          _requestState = RequestState.SUCCESS;
+                                                                        });
+                                                                        this.setState((){
+                                                                          this.invite3Buttons.add(invite.id);
+                                                                        });
+                                                                      }else{
+                                                                        Fluttertoast.showToast(
+                                                                            msg: response["error"],
+                                                                            toastLength: Toast.LENGTH_SHORT,
+                                                                            gravity: ToastGravity.CENTER,
+                                                                            timeInSecForIos: 1,
+                                                                            backgroundColor: Colors.red,
+                                                                            textColor: Colors.white,
+                                                                            fontSize: 16.0
+                                                                        );
+                                                                        this.setState((){
+                                                                          _requestState = RequestState.ERROR;
+                                                                        });
+                                                                      }
+                                                                    }else{
+                                                                      this.setState((){
+                                                                        _requestState = RequestState.ERROR;
+                                                                      });
+                                                                    }
+
+                                                                  },
+                                                                  icon: Icon(Icons.check),
+                                                                  color: Color(0xff6DD400),
+                                                                  iconSize: 40.0,)
+                                                                ,
+                                                          ],
+                                                        ),
+                                                      ): Container(),
+                                                    ],
+                                                  ),
                                                 );
                                             }).toList(),);
                                         }
