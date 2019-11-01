@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:path_provider/path_provider.dart';
@@ -6,6 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'dart:io';
 import 'package:alert_app/config.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
+import 'dart:ui';
 
 class Downloader extends StatefulWidget {
   final TargetPlatform platform;
@@ -31,36 +34,13 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   bool _isLoading;
   bool _permissionReady;
   String _localPath;
+  ReceivePort _port = ReceivePort();
 
   @override
   void initState() {
     super.initState();
-
-    FlutterDownloader.registerCallback((id, status, progress) {
-      print(
-          'Download task ($id) is in status ($status) and process ($progress)');
-      final task = _tasks.firstWhere((task) => task.taskId == id);
-      setState(() {
-        task?.status = status;
-        task?.progress = progress;
-      });
-      if(task.status == DownloadTaskStatus.complete){
-        _openDownloadedFile(task)
-            .then((success) {
-          if (!success) {
-            Scaffold.of(context).showSnackBar(
-                SnackBar(
-                    content: Text(
-                        'Cannot open this file')));
-          }
-        });
-      }else if(task.status == DownloadTaskStatus.failed){
-        Scaffold.of(context).showSnackBar(
-            SnackBar(
-                content: Text(
-                    'Download failed, please try again!')));
-      }
-    });
+    _bindBackgroundIsolate();
+    FlutterDownloader.registerCallback(downloadCallback);
 
     _isLoading = true;
     _permissionReady = false;
@@ -68,9 +48,68 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     _prepare();
   }
 
+  static void downloadCallback(
+      String id, DownloadTaskStatus status, int progress) {
+    print(
+        'Download task ($id) is in status ($status) and process ($progress)');
+    final SendPort send =
+    IsolateNameServer.lookupPortByName('downloader_send_port');
+    send.send([id, status, progress]);
+
+//    final task = _tasks.firstWhere((task) => task.taskId == id);
+//    setState(() {
+//      task?.status = status;
+//      task?.progress = progress;
+//    });
+//    if(task.status == DownloadTaskStatus.complete){
+//      _openDownloadedFile(task)
+//          .then((success) {
+//        if (!success) {
+//          Scaffold.of(context).showSnackBar(
+//              SnackBar(
+//                  content: Text(
+//                      'Cannot open this file')));
+//        }
+//      });
+//    }else if(task.status == DownloadTaskStatus.failed){
+//      Scaffold.of(context).showSnackBar(
+//          SnackBar(
+//              content: Text(
+//                  'Download failed, please try again!')));
+//    }
+  }
+
+  void _bindBackgroundIsolate() {
+    bool isSuccess = IsolateNameServer.registerPortWithName(
+        _port.sendPort, 'downloader_send_port');
+    if (!isSuccess) {
+      _unbindBackgroundIsolate();
+      _bindBackgroundIsolate();
+      return;
+    }
+    _port.listen((dynamic data) {
+      print('UI Isolate Callback: $data');
+      String id = data[0];
+      DownloadTaskStatus status = data[1];
+      int progress = data[2];
+
+      final task = _tasks?.firstWhere((task) => task.taskId == id);
+      if (task != null) {
+        setState(() {
+          task.status = status;
+          task.progress = progress;
+        });
+      }
+    });
+  }
+
+  void _unbindBackgroundIsolate() {
+    IsolateNameServer.removePortNameMapping('downloader_send_port');
+  }
+
   @override
-  void dispose() {
-    FlutterDownloader.registerCallback(null);
+  void dispose(){
+    _unbindBackgroundIsolate();
     super.dispose();
   }
 
