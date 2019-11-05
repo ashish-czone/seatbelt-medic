@@ -40,7 +40,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
     user = authBloc.user;
     future = ContactProvider.getInviteContact();
     future.then((Map<String, dynamic> response){
-      if(response['error'] == null){
+      if(response != null && response['error'] == null){
         List list = response['invites1'] as List;
         authBloc.setContactsCount(list.length);
       }
