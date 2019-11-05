@@ -41,7 +41,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
               padding: EdgeInsets.symmetric(horizontal: 50.0),
               margin: EdgeInsets.only(bottom: 25.0),
               child: Text(
-                "IMPORTANT NOTICE",
+                "TERMS AND CONDITIONS",
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
               ),
@@ -93,7 +93,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                 ),
                 padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
                 child: Text(
-                  "I Understand",
+                  "Accept",
                   style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
                 ),
               ),
