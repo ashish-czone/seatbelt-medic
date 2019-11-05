@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class AboutSeatbeltMedic extends StatefulWidget {
   @override
@@ -7,6 +9,15 @@ class AboutSeatbeltMedic extends StatefulWidget {
 }
 
 class _AboutSeatbeltMedicState extends State<AboutSeatbeltMedic > {
+
+  launchURL(String url) async {
+    const url = 'https://www.facebook.com/SeatbeltMedic/';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      Fluttertoast.showToast(msg: 'Could not launch $url');
+    }
+  }
 
 
   @override
@@ -56,7 +67,9 @@ class _AboutSeatbeltMedicState extends State<AboutSeatbeltMedic > {
                       Padding(padding: EdgeInsets.symmetric(vertical: 15.0),),
                       Container(
                         child: RawMaterialButton(
-                          onPressed: () { },
+                          onPressed: () {
+                            launchURL('https://www.facebook.com/SeatbeltMedic/');
+                          },
                           child: Container(
                             width: double.infinity,
                             decoration: BoxDecoration(
