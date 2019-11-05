@@ -77,8 +77,10 @@ class UserProvider {
     return response;
   }
 
-  static Future<Map> postAccountPassword(String password, String text) async {
+  static Future<Map> postAccountPassword(String password, String email, String otp) async {
     Map response = await ApiProvider.post("account/password", {
+      "email": email,
+      "token": otp,
       "password": password
     });
     return response;

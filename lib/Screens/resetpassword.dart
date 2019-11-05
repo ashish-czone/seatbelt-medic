@@ -3,7 +3,6 @@ import 'signinemail.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import '../resources/UserProvider.dart';
 
-
 enum RequestState{
   WAITING,
   SUCCESS,
@@ -11,6 +10,12 @@ enum RequestState{
 }
 
 class ResetPassword extends StatefulWidget {
+
+  String email;
+  String otp;
+
+  ResetPassword({this.email, this.otp});
+
   @override
   _ResetPasswordState createState() => _ResetPasswordState();
 }
@@ -23,6 +28,7 @@ class _ResetPasswordState extends State<ResetPassword> {
 
   RequestState _requestState;
   GlobalKey<FormState> _formKey = GlobalKey();
+
 
 
   @override
@@ -129,7 +135,9 @@ class _ResetPasswordState extends State<ResetPassword> {
 
                                     var response = await UserProvider.postAccountPassword(
                                         _passwordController.text,
-                                        _confirmPasswordController.text
+                                        widget.email,
+                                      widget.otp
+
                                     );
                                     if (response["error"] == null) {
                                       this.setState(() {

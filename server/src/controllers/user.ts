@@ -485,7 +485,7 @@ export const postTermAndCondittion = async(req: Request, res: Response, next: Ne
  * POST /account/password
  * Update current password.
  */
-export const postUpdatePassword = (req: Request, res: Response, next: NextFunction) => {
+export const postUpdatePassword = async(req: Request, res: Response, next: NextFunction) => {
     check("password", "Password must be at least 4 characters long").isLength({ min: 4 });
     check("confirmPassword", "Passwords do not match").equals(req.body.password);
 
@@ -495,16 +495,30 @@ export const postUpdatePassword = (req: Request, res: Response, next: NextFuncti
         res.json({"error": errors});
     }
 
-    User.findById(req.user._id, (err, user: UserDocument) => {
-        if (err) { return next(err); }
+    
+    // await User.find({email: req.body.email, token: req.body.token}, async(err, user: UserDocument) => {
+    //     if (err) { return next(err); }
+    //     user.password = req.body.password;
+    //     await user.save((err: WriteError) => {
+    //         if (err) { 
+    //             res.json({error: err});
+    //         }
+    //         res.json({ success: "Password has been changed." });
+    //     });
+    // }).exec();
+
+    const user = await User.findOne({email: req.body.email, passwordResetToken: req.body.token}).exec();
+    if(user){
         user.password = req.body.password;
-        user.save((err: WriteError) => {
+        await user.save((err: WriteError) => {
             if (err) { 
                 res.json({error: err});
             }
             res.json({ success: "Password has been changed." });
         });
-    });
+    } else {
+        return res.send({error: 'error'})
+    }
 };
 
 /**

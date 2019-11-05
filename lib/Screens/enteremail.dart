@@ -99,7 +99,7 @@ class _EnterEmailState extends State<EnterEmail> {
                               this.setState((){
                                 _requestState = RequestState.SUCCESS;
                               });
-                              Navigator.push(context, MaterialPageRoute(builder: (context) => EnterOTP()));
+                              Navigator.push(context, MaterialPageRoute(builder: (context) => EnterOTP(email: _emailAddressController.text)));
                             }else{
                               this.setState((){
                                 _requestState = RequestState.ERROR;

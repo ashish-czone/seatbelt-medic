@@ -12,13 +12,16 @@ enum RequestState{
 
 
 class EnterOTP extends StatefulWidget {
+
+  String email;
+
+  EnterOTP({this.email});
+
   @override
   _EnterOTPState createState() => _EnterOTPState();
 }
 
 class _EnterOTPState extends State<EnterOTP> {
-
-
 
 
   FocusNode focusNode1;
@@ -303,7 +306,15 @@ class _EnterOTPState extends State<EnterOTP> {
                                   _requestState = RequestState.SUCCESS;
                                 });
                                 Navigator.push(context, MaterialPageRoute(
-                                    builder: (context) => ResetPassword()));
+                                    builder: (context) => ResetPassword(
+                                      email: widget.email,
+                                      otp: _textEditingController1.text
+                                          + _textEditingController2.text
+                                          + _textEditingController3.text
+                                          + _textEditingController4.text
+                                          + _textEditingController5.text
+                                          + _textEditingController6.text
+                                    )));
                               }
                               else {
                                 this.setState(() {

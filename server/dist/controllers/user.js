@@ -429,26 +429,37 @@ exports.postTermAndCondittion = (req, res, next) => __awaiter(this, void 0, void
  * POST /account/password
  * Update current password.
  */
-exports.postUpdatePassword = (req, res, next) => {
+exports.postUpdatePassword = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     express_validator_1.check("password", "Password must be at least 4 characters long").isLength({ min: 4 });
     express_validator_1.check("confirmPassword", "Passwords do not match").equals(req.body.password);
     const errors = express_validator_1.validationResult(req);
     if (!errors.isEmpty()) {
         res.json({ "error": errors });
     }
-    User_1.User.findById(req.user._id, (err, user) => {
-        if (err) {
-            return next(err);
-        }
+    // await User.find({email: req.body.email, token: req.body.token}, async(err, user: UserDocument) => {
+    //     if (err) { return next(err); }
+    //     user.password = req.body.password;
+    //     await user.save((err: WriteError) => {
+    //         if (err) { 
+    //             res.json({error: err});
+    //         }
+    //         res.json({ success: "Password has been changed." });
+    //     });
+    // }).exec();
+    const user = yield User_1.User.findOne({ email: req.body.email, passwordResetToken: req.body.token }).exec();
+    if (user) {
         user.password = req.body.password;
-        user.save((err) => {
+        yield user.save((err) => {
             if (err) {
                 res.json({ error: err });
             }
             res.json({ success: "Password has been changed." });
         });
-    });
-};
+    }
+    else {
+        return res.send({ error: 'error' });
+    }
+});
 /**
  * POST /account/delete
  * Delete user account.
