@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'alertcancelled.dart';
+import 'home.dart';
 import 'startpage.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:location/location.dart';
@@ -21,8 +22,9 @@ class AlertSent extends StatefulWidget {
 
   final Alert alert;
   final alertId;
+  final viaScreen;
 
-  AlertSent({this.alert, this.alertId });
+  AlertSent({this.alert, this.alertId, this.viaScreen });
 
   @override
   _AlertSentState createState() => _AlertSentState();
@@ -204,7 +206,7 @@ class _AlertSentState extends State<AlertSent > {
                             margin: EdgeInsets.only(top: 20.0),
                             child: RawMaterialButton(
                               onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => widget.viaScreen == "alerts"? Home(): StartPage()));
 
                               },
                               child: Container(
