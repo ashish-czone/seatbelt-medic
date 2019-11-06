@@ -114,6 +114,9 @@ app.use(express_1.default.static(path_1.default.join(__dirname, "public"), { max
 // app.post("/account/password", passportConfig.isAuthenticated, userController.postUpdatePassword);
 // app.post("/account/delete", passportConfig.isAuthenticated, userController.postDeleteAccount);
 // app.get("/account/unlink/:provider", passportConfig.isAuthenticated, userController.getOauthUnlink);
+app.get("/test", (req, res) => {
+    return res.json({ "success": true });
+});
 /**
  * api routes
  */
@@ -126,7 +129,7 @@ app.get("/validateToken/:token", userController.validateToken);
 app.get("/validateCode/:code", passport_1.default.authenticate("jwt", { session: false }), userController.validateCode);
 app.post("/updateprofile", passport_1.default.authenticate("jwt", { session: false }), userController.postUpdateProfile);
 app.post("/termAndCondittion", passport_1.default.authenticate("jwt", { session: false }), userController.postTermAndCondittion);
-app.post("/account/password", passport_1.default.authenticate("jwt", { session: false }), userController.postUpdatePassword);
+app.post("/account/password", userController.postUpdatePassword);
 app.get("/account/downloadPDF", passport_1.default.authenticate("jwt", { session: false }), userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);

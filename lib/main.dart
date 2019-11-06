@@ -2,6 +2,7 @@ import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 import 'package:alert_app/Screens/signin.dart';
+import 'package:flutter/services.dart';
 import 'Screens/selectcountry.dart';
 import 'Screens/splashscreen.dart';
 import 'config.dart';
@@ -318,9 +319,8 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<bool> _willPopCallback() async {
-    // await showDialog or Show add banners or whatever
-    // then
-    return false; // return true if the route to be popped
+    SystemChannels.platform.invokeMethod('SystemNavigator.pop');
+    return true;
   }
 
   @override

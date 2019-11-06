@@ -1996,12 +1996,12 @@ class _CreateprofileState extends State<Createprofile> {
                                         mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                         children: <Widget>[
-                                          Container(
+                                          Container(  
                                             child: RawMaterialButton(
                                               onPressed: () {
                                                 Share.share(
 
-                                                    "First Name: ${authBloc.user.firstName}\n"+
+                                                       "First Name: ${authBloc.user.firstName}\n"+
                                                         "Sur Name: ${authBloc.user.surName}\n"+
                                                         "Email: ${authBloc.user.email}\n"+
                                                         "Mobile Number: ${authBloc.user.mobileNumber}\n"+

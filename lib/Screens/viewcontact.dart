@@ -117,7 +117,7 @@ class _ViewContactState extends State<ViewContact > {
                       Container(
                         child: Row(
                           children: <Widget>[
-                            Text("Name: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("First Name: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.firstName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -232,18 +232,20 @@ class _ViewContactState extends State<ViewContact > {
                               child: RawMaterialButton(
                                 onPressed: () {
                                   Clipboard.setData(new ClipboardData(text:
-                                  "First Name: ${widget.user.firstName}\n"
-                                      "Surname: ${widget.user.surName}\n"
-                                      "Age: ${getAge(widget.user.dob)}\n"
-                                      "Gender: ${widget.user.gender}\n"
-                                      "Height: ${widget.user.height}\n"
-                                      "weight: ${widget.user.weight}\n"
-                                      "Id No: ${widget.user.identityNumber}\n"
-                                      "Medical Aid: ${widget.user.medicalAidName}\n"
-                                      "Medical Aid No: ${widget.user.identityNumber}\n"
-                                      "Allergies: ${widget.user.allergies}\n"
-                                      "Medical Condition: ${widget.user.medicalConditions}\n"
-                                      "Medicine: ${widget.user.medications}\n"
+                                  "First Name: ${widget.user.firstName}\n"+
+                                      "Surname: ${widget.user.surName}\n"+
+                                      "Age: ${getAge(widget.user.dob)}\n"+
+                                      "Gender: ${widget.user.gender}\n"+
+                                      "Height: ${widget.user.height}\n"+
+                                      "weight: ${widget.user.weight}\n"+
+                                      "Id No: ${widget.user.identityNumber}\n"+
+                                    (widget.user.hasHealthInsurance == "Yes"?"Health Insurance Name : ${widget.user.medicalAidName}\n": "")+
+                                      (widget.user.hasHealthInsurance == "Yes"?"Health Insurance Number : ${widget.user.medicalAidNumber}\n": "")+
+//                                      "Medical Aid: ${widget.user.medicalAidName}\n"
+//                                      "Medical Aid No: ${widget.user.identityNumber}\n"
+                                      "Allergies: ${widget.user.allergies.join(", ")}\n"+
+                                      "Medical Condition: ${widget.user.medicalConditions.join(", ")}\n"+
+                                      "Medicine: ${widget.user.medications.join(", ")}\n"
                                   ));
 
                                   Fluttertoast.showToast(msg: "Copied to Clipboard");

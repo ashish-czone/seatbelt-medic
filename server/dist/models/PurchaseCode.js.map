@@ -1,0 +1,1 @@
+{"version":3,"file":"PurchaseCode.js","sourceRoot":"","sources":["../../src/models/PurchaseCode.ts"],"names":[],"mappings":";;;;;AAAA,wDAAgC;AAOhC,MAAM,kBAAkB,GAAG,IAAI,kBAAQ,CAAC,MAAM,CAAC;IAC3C,YAAY,EAAE,MAAM;IACpB,UAAU,EAAE,OAAO;CACtB,EAAE,EAAE,UAAU,EAAE,IAAI,EAAE,MAAM,EAAE,KAAK,EAAC,CAAC,CAAC;AAG1B,QAAA,YAAY,GAAG,kBAAQ,CAAC,KAAK,CAAuB,cAAc,EAAE,kBAAkB,CAAC,CAAC"}

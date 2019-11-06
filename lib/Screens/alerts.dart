@@ -1,5 +1,6 @@
 import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:flutter/material.dart';
+import '../config.dart';
 import 'home.dart';
 import 'package:alert_app/models/Alert.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -95,7 +96,8 @@ class _AlertsState extends State<Alerts > {
                                           children: alertsReceived.map((Alert alert) {
                                             return GestureDetector(
                                               onTap: (){
-                                                Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                //Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts")));
                                               },
                                               child: Container(
                                                 margin: EdgeInsets.only(bottom: 20.0),
@@ -345,7 +347,8 @@ class _AlertsState extends State<Alerts > {
                                                       children: alertsReceived.map((Alert alert) {
                                                         return GestureDetector(
                                                           onTap: (){
-                                                            Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                            Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                            //Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts",)));
                                                           },
                                                           child: Container(
                                                               margin: EdgeInsets.only(bottom: 20.0),
@@ -367,12 +370,10 @@ class _AlertsState extends State<Alerts > {
                                                                       child: Column(
                                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                                         children: <Widget>[
-                                                                          Row(
+                                                                          Wrap(
                                                                             children: <Widget>[
                                                                               Text((alert.user == null? "": alert.user.firstName)+" "+
                                                                                   (alert.user == null ?"": alert.user.surName),
-                                                                                maxLines: 1,
-                                                                                overflow: TextOverflow.ellipsis,
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
                                                                                 ),
                                                                               ),
