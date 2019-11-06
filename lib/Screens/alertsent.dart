@@ -138,6 +138,7 @@ class _AlertSentState extends State<AlertSent > {
                                             style: TextStyle(fontSize: 14.0, color: Colors.white),),
                                         ],
                                       ),
+
                                     ),
                                 ),
                               ],
