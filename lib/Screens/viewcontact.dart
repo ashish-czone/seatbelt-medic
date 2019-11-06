@@ -117,7 +117,7 @@ class _ViewContactState extends State<ViewContact > {
                       Container(
                         child: Row(
                           children: <Widget>[
-                            Text("Name: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("First Name: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.firstName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
