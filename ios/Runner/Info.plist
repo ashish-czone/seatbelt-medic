@@ -50,6 +50,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+    <key>FDMaximumConcurrentTasks</key>
+    <integer>5</integer>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>App needs access to your music library</string>
 	<key>NSCalendarsUsageDescription</key>
