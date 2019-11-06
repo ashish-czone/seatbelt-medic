@@ -666,7 +666,7 @@ export const addDevice = async(req: Request, res: Response, next: NextFunction) 
  */
 export const postReset = (req: Request, res: Response, next: NextFunction) => {
     check("password", "Password must be at least 4 characters long.").isLength({ min: 4 });
-    check("confirm", "Passwords must match.").equals(req.body.password);
+    check("confirm", "Passwords do not match.").equals(req.body.password);
 
     const errors = validationResult(req);
 
