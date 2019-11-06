@@ -131,6 +131,9 @@ app.use(
 // app.post("/account/delete", passportConfig.isAuthenticated, userController.postDeleteAccount);
 // app.get("/account/unlink/:provider", passportConfig.isAuthenticated, userController.getOauthUnlink);
 
+app.get("/test", (req, res) => {
+    return res.json({"success": true})
+})
 /**
  * api routes
  */
