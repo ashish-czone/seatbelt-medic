@@ -1,3 +1,5 @@
+import 'package:alert_app/models/User.dart';
+import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
 import 'termsandconditions.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -15,6 +17,8 @@ class ImportantNotice extends StatefulWidget {
 
 class _ImportantNoticeState extends State<ImportantNotice > {
 
+  RequestState _requestState;
+
   launchURL(String url) async {
     const url = 'https://seatbeltmedic.com/index.php/terms/';
     if (await canLaunch(url)) {
@@ -24,6 +28,34 @@ class _ImportantNoticeState extends State<ImportantNotice > {
     }
   }
 
+  Future termAndCondittion() async {
+
+    this.setState((){
+      _requestState = RequestState.WAITING;
+    });
+
+    var response = await UserProvider.postTermAndCondittion();
+    if(response != null){
+      if (response["error"] == null) {
+        authBloc.user = User.fromJson(response["user"]);
+        this.setState(() {
+          _requestState = RequestState.SUCCESS;
+        });
+
+        Navigator.push(context, MaterialPageRoute(
+            builder: (context) => Onboarding()));
+      }
+      else {
+        this.setState(() {
+          _requestState = RequestState.ERROR;
+        });
+        Fluttertoast.showToast(msg: response["error"]);
+      }
+    }else{
+      Fluttertoast.showToast(msg: "An error occurred");
+    }
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +113,6 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                     Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
                   }else{
                     Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
-                  //}
 
                 }
 
@@ -92,9 +123,40 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                   color: Colors.white,
                 ),
                 padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
-                child: Text(
-                  "Accept",
-                  style: TextStyle(color: Color(0xffEB3939), fontSize: 20.0),
+                child: RawMaterialButton(
+                  onPressed:  _requestState == RequestState.WAITING? null : () async{
+                    this.termAndCondittion();
+                  },
+
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4.0),
+                      color: Colors.white,
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          "Accept",
+                          style: TextStyle(color: Color(0xff55B2BF), fontSize: 20.0),
+                        ),
+                        Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                        _requestState == RequestState.WAITING ?
+                        Container(
+                          width: 15.0,
+                          height: 15.0,
+                          child: CircularProgressIndicator(
+                            backgroundColor: Color(0xff55B2BF),
+                            strokeWidth: 2.0,
+                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          ),
+                        ) :
+                        Container()
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

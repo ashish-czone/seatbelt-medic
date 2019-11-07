@@ -107,6 +107,12 @@ class _ResetPasswordState extends State<ResetPassword> {
                                 borderRadius: BorderRadius.circular(4.0),
                               ),
                               child: TextFormField(
+                                validator: (value){
+                                  if(value != _passwordController.text){
+                                    return "Passwords do not match";
+                                  }
+                                  return null;
+                                },
                                 controller: _confirmPasswordController,
                                 obscureText: true,
                                 decoration: InputDecoration(

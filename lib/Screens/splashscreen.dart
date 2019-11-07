@@ -1,6 +1,9 @@
+import 'package:alert_app/Screens/startpage.dart';
+import 'package:alert_app/Screens/termsandconditions.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:flutter/material.dart';
 import 'importantnotice.dart';
+import 'onboarding.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -21,7 +24,15 @@ class _SplashScreenState extends State<SplashScreen > {
     if(!authBloc.hasSplashRun){
       authBloc.hasSplashRun = true;
       await Future.delayed(Duration(seconds: 2));
-      Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
+      if(authBloc.user.termsAccepted == null){
+        Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
+      }else if(authBloc.onboarded){
+        Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
+      }else{
+        Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
+
+      }
+      //Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
     }
 
   }

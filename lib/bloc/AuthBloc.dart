@@ -34,6 +34,7 @@ class AuthBloc{
   int contactsCount = 0;
 
   bool onboarded = false;
+  bool termsAccepted = false;
 
   bool hasSplashRun = false;
 

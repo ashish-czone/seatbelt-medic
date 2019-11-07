@@ -341,7 +341,8 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Age:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text("20", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+//                        widget.alert.user.dob.toIso8601String()
+                            Text(age, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -434,16 +435,18 @@ class _AlertShareState extends State<AlertShare> {
                         child: RawMaterialButton(
                           onPressed: () {
                             Share.share(
-                                    "First Name: ${widget.alert.user.firstName}\n"
-                                    "Sur Name: ${widget.alert.user.surName}\n"
-                                    "Gender: ${widget.alert.user.gender}\n"
-                                    "Height: ${widget.alert.user.height}\n"
-                                    "Weight: ${widget.alert.user.weight}\n"
-                                    "Social Security/Passport No: ${widget.alert.user.identityNumber}\n"
-                                    "Medical Aid Name: ${widget.alert.user.medicalAidName}\n"
-                                    "Allergies: ${widget.alert.user.allergies}\n"
-                                    "Medical Condition/s: ${widget.alert.user.medicalConditions}\n"
-                                    "Your Medication: ${widget.alert.user.medications}\n"
+                                    "First Name: ${widget.alert.user.firstName}\n"+
+                                    "Surname: ${widget.alert.user.surName}\n"+
+                                    "Age: ${age}\n"+
+                                    "Gender: ${widget.alert.user.gender}\n"+
+                                    "Height: ${widget.alert.user.height}\n"+
+                                    "Weight: ${widget.alert.user.weight}\n"+
+                                    "Social Security/Passport No: ${widget.alert.user.identityNumber}\n"+
+                                      (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Name : ${widget.alert.user.medicalAidName}\n": "")+
+                                      (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Number : ${widget.alert.user.medicalAidNumber}\n": "")+
+                                    "Allergies: ${widget.alert.user.allergies.join(", ")}\n"+
+                                    "Medical Condition/s: ${widget.alert.user.medicalConditions.join(", ")}\n"+
+                                    "Your Medication: ${widget.alert.user.medications.join(", ")}\n"
                             );
                           },
                           child: Container(
