@@ -22,7 +22,7 @@ class AlertShare extends StatefulWidget {
 class _AlertShareState extends State<AlertShare> {
 
   bool isShowMoreEnabled = false;
-  final f = new DateFormat('yyyy-MM-dd');
+
   String age;
 
   void getAge(DateTime userDob){
