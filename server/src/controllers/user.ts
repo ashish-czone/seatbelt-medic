@@ -14,6 +14,7 @@ import "../config/passport";
 import * as jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../util/secrets";
 import fs from "fs";
+import Email from 'email-templates';
 import puppeteer, {PDFFormat} from "puppeteer";
 import moment from "moment";
 const _ = require('lodash');
@@ -35,6 +36,10 @@ var serviceAccount = {
       credential: admin.credential.cert(serviceAccount),
       databaseURL: "https://seatbeltmedic-bfb99.firebaseio.com",
     });
+
+
+    
+    
 
 /**
  * GET /login
@@ -664,6 +669,8 @@ export const addDevice = async(req: Request, res: Response, next: NextFunction) 
  * POST /reset/:token
  * Process the reset password request.
  */
+
+
 export const postReset = (req: Request, res: Response, next: NextFunction) => {
     check("password", "Password must be at least 4 characters long.").isLength({ min: 4 });
     check("confirm", "Passwords do not match.").equals(req.body.password);
@@ -730,7 +737,8 @@ export const postReset = (req: Request, res: Response, next: NextFunction) => {
     ], (err) => {
         if (err) { return next(err); }
         res.redirect("/");
-    });
+    }
+);
 };
 
 /**
@@ -792,7 +800,51 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
                 });
             });
         },
-        function sendForgotPasswordEmail(token: AuthToken, user: UserDocument, done: Function) {
+
+        // async function sendEmail(req: Request, res: Response){
+        //     const transporter = nodemailer.createTransport({
+        //         host: 'smtp.seatbeltmedic.com',
+        //         port: 587,
+        //         auth: {
+        //            user: 'prevention@seatbeltmedic.com',
+        //            pass: 'PrevSBM2019'
+        //         },
+        //         ignoreTLS: true,
+        //         secure: false
+        //     });
+            
+        //     const email = new Email({
+        //         message: {
+        //           from: 'prevention@seatbeltmedic.com'
+        //         },
+        //         // uncomment below to send emails in development/test env:
+        //         // send: true
+        //         transport: transporter,
+        //         views: {
+        //             options: {
+        //               extension: 'ejs' // <---- HERE
+        //             }
+        //           }
+        //       });
+        //       let emailStr = await email.render('resetPassword/reset_password', {
+        //           user: req.user
+        //       });
+        //       const mailOptions = {
+        //         to: req.body.email,
+        //         from: "prevention@seatbeltmedic.com",
+        //         subject: "Reset Password",
+        //         html: emailStr
+        //         // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
+        //     };
+        //     transporter.sendMail(mailOptions, (err) => {
+        //         console.log(err)
+        //         console.log('sent')
+        //     });
+              
+              
+        // }
+      
+     async function sendForgotPasswordEmail(token: AuthToken, user: UserDocument, done: Function) {
             const transporter = nodemailer.createTransport({
                 host: 'smtp.seatbeltmedic.com',
                 port: 587,
@@ -804,6 +856,22 @@ export const postForgot = (req: Request, res: Response, next: NextFunction) => {
                 secure: false
             });
             
+            const email = new Email({
+                message: {
+                  from: 'prevention@seatbeltmedic.com'
+                },
+                // uncomment below to send emails in development/test env:
+                // send: true
+                transport: transporter,
+                views: {
+                    options: {
+                      extension: 'ejs' // <---- HERE
+                    }
+                  }
+              });
+              let emailStr = await email.render('resetPassword/reset_password', {
+                  user: req.user
+              });
             
             // const transporter = nodemailer.createTransport({
             //     service: "SendGrid",
