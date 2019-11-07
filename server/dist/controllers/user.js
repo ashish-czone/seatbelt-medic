@@ -30,6 +30,7 @@ require("../config/passport");
 const jwt = __importStar(require("jsonwebtoken"));
 const secrets_1 = require("../util/secrets");
 const fs_1 = __importDefault(require("fs"));
+const email_templates_1 = __importDefault(require("email-templates"));
 const puppeteer_1 = __importDefault(require("puppeteer"));
 const moment_1 = __importDefault(require("moment"));
 const _ = require('lodash');
@@ -607,7 +608,7 @@ exports.addDevice = (req, res, next) => __awaiter(this, void 0, void 0, function
  */
 exports.postReset = (req, res, next) => {
     express_validator_1.check("password", "Password must be at least 4 characters long.").isLength({ min: 4 });
-    express_validator_1.check("confirm", "Passwords must match.").equals(req.body.password);
+    express_validator_1.check("confirm", "Passwords do not match.").equals(req.body.password);
     const errors = express_validator_1.validationResult(req);
     if (!errors.isEmpty()) {
         req.flash("errors", errors.array());
@@ -731,36 +732,94 @@ exports.postForgot = (req, res, next) => {
                 });
             });
         },
+        // async function sendEmail(req: Request, res: Response){
+        //     const transporter = nodemailer.createTransport({
+        //         host: 'smtp.seatbeltmedic.com',
+        //         port: 587,
+        //         auth: {
+        //            user: 'prevention@seatbeltmedic.com',
+        //            pass: 'PrevSBM2019'
+        //         },
+        //         ignoreTLS: true,
+        //         secure: false
+        //     });
+        //     const email = new Email({
+        //         message: {
+        //           from: 'prevention@seatbeltmedic.com'
+        //         },
+        //         // uncomment below to send emails in development/test env:
+        //         // send: true
+        //         transport: transporter,
+        //         views: {
+        //             options: {
+        //               extension: 'ejs' // <---- HERE
+        //             }
+        //           }
+        //       });
+        //       let emailStr = await email.render('resetPassword/reset_password', {
+        //           user: req.user
+        //       });
+        //       const mailOptions = {
+        //         to: req.body.email,
+        //         from: "prevention@seatbeltmedic.com",
+        //         subject: "Reset Password",
+        //         html: emailStr
+        //         // text: `Hello,\n\nThis is a confirmation that the password for your account ${user.email} has just been changed.\n`
+        //     };
+        //     transporter.sendMail(mailOptions, (err) => {
+        //         console.log(err)
+        //         console.log('sent')
+        //     });
+        // }
         function sendForgotPasswordEmail(token, user, done) {
-            const transporter = nodemailer_1.default.createTransport({
-                host: 'smtp.seatbeltmedic.com',
-                port: 587,
-                auth: {
-                    user: 'prevention@seatbeltmedic.com',
-                    pass: 'PrevSBM2019'
-                },
-                ignoreTLS: true,
-                secure: false
-            });
-            // const transporter = nodemailer.createTransport({
-            //     service: "SendGrid",
-            //     auth: {
-            //         user: process.env.SENDGRID_USER,
-            //         pass: process.env.SENDGRID_PASSWORD
-            //     }
-            // });
-            const mailOptions = {
-                to: user.email,
-                from: "prevention@seatbeltmedic.com",
-                subject: "Reset your password ",
-                text: `You are receiving this email because you (or someone else) have requested the reset of the password for your account.\n\n
-          Please click on the following link, or paste this into your browser to complete the process:\n\n
-          http://${req.headers.host}/reset/${token}\n\n
-          If you did not request this, please ignore this email and your password will remain unchanged.\n`
-            };
-            transporter.sendMail(mailOptions, (err) => {
-                // req.flash("info", { msg: `An e-mail has been sent to ${user.email} with further instructions.` });
-                done(err);
+            return __awaiter(this, void 0, void 0, function* () {
+                const transporter = nodemailer_1.default.createTransport({
+                    host: 'smtp.seatbeltmedic.com',
+                    port: 587,
+                    auth: {
+                        user: 'prevention@seatbeltmedic.com',
+                        pass: 'PrevSBM2019'
+                    },
+                    ignoreTLS: true,
+                    secure: false
+                });
+                const email = new email_templates_1.default({
+                    message: {
+                        from: 'prevention@seatbeltmedic.com'
+                    },
+                    // uncomment below to send emails in development/test env:
+                    // send: true
+                    transport: transporter,
+                    views: {
+                        options: {
+                            extension: 'ejs' // <---- HERE
+                        }
+                    }
+                });
+                let emailStr = yield email.render('resetPassword/reset_password', {
+                    user: user
+                });
+                // const transporter = nodemailer.createTransport({
+                //     service: "SendGrid",
+                //     auth: {
+                //         user: process.env.SENDGRID_USER,
+                //         pass: process.env.SENDGRID_PASSWORD
+                //     }
+                // });
+                const mailOptions = {
+                    to: user.email,
+                    from: "prevention@seatbeltmedic.com",
+                    subject: "Reset your password ",
+                    //         text: `You are receiving this email because you (or someone else) have requested the reset of the password for your account.\n\n
+                    //   Please click on the following link, or paste this into your browser to complete the process:\n\n
+                    //   http://${req.headers.host}/reset/${token}\n\n
+                    //   If you did not request this, please ignore this email and your password will remain unchanged.\n`
+                    html: emailStr
+                };
+                transporter.sendMail(mailOptions, (err) => {
+                    // req.flash("info", { msg: `An e-mail has been sent to ${user.email} with further instructions.` });
+                    done(err);
+                });
             });
         }
     ], (err) => {

@@ -114,6 +114,9 @@ app.use(express_1.default.static(path_1.default.join(__dirname, "public"), { max
 // app.post("/account/password", passportConfig.isAuthenticated, userController.postUpdatePassword);
 // app.post("/account/delete", passportConfig.isAuthenticated, userController.postDeleteAccount);
 // app.get("/account/unlink/:provider", passportConfig.isAuthenticated, userController.getOauthUnlink);
+app.get("/test", (req, res) => {
+    return res.json({ "success": true });
+});
 /**
  * api routes
  */
