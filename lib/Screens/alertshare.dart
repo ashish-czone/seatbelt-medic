@@ -416,7 +416,7 @@ class _AlertShareState extends State<AlertShare> {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medical Condition:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medical Conditions:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.alert.user.medicalConditions == null ? '' :widget.alert.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -425,7 +425,7 @@ class _AlertShareState extends State<AlertShare> {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medication:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.alert.user.medications == null ? '' : widget.alert.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -445,8 +445,8 @@ class _AlertShareState extends State<AlertShare> {
                                       (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Name : ${widget.alert.user.medicalAidName}\n": "")+
                                       (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Number : ${widget.alert.user.medicalAidNumber}\n": "")+
                                     "Allergies: ${widget.alert.user.allergies.join(", ")}\n"+
-                                    "Medical Condition/s: ${widget.alert.user.medicalConditions.join(", ")}\n"+
-                                    "Your Medication: ${widget.alert.user.medications.join(", ")}\n"
+                                    "Medical Conditions: ${widget.alert.user.medicalConditions.join(", ")}\n"+
+                                    "Medication: ${widget.alert.user.medications.join(", ")}\n"
                             );
                           },
                           child: Container(
