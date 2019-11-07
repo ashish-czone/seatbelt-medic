@@ -417,7 +417,7 @@ exports.postTermAndCondittion = (req, res, next) => __awaiter(this, void 0, void
     }
     User_1.User.findByIdAndUpdate(req.user._id, {
         termsAccepted: new Date().toISOString()
-    }, (err, user) => {
+    }, { new: true }, (err, user) => {
         if (err) {
             res.json({ error: err });
         }

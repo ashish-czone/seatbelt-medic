@@ -1,3 +1,4 @@
+import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
 import 'termsandconditions.dart';
@@ -36,6 +37,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
     var response = await UserProvider.postTermAndCondittion();
     if(response != null){
       if (response["error"] == null) {
+        authBloc.user = User.fromJson(response["user"]);
         this.setState(() {
           _requestState = RequestState.SUCCESS;
         });
