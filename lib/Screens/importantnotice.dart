@@ -122,7 +122,6 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                   borderRadius: BorderRadius.circular(4.0),
                   color: Colors.white,
                 ),
-                padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
                 child: RawMaterialButton(
                   onPressed:  _requestState == RequestState.WAITING? null : () async{
                     this.termAndCondittion();
@@ -133,22 +132,23 @@ class _ImportantNoticeState extends State<ImportantNotice > {
                       borderRadius: BorderRadius.circular(4.0),
                       color: Colors.white,
                     ),
-                    padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 30.0),
+                    padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 20.0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
                         Text(
                           "Accept",
-                          style: TextStyle(color: Color(0xff55B2BF), fontSize: 20.0),
+                          style: TextStyle(color: Color(0xffD82B2B), fontSize: 20.0),
                         ),
-                        Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+
                         _requestState == RequestState.WAITING ?
                         Container(
                           width: 15.0,
                           height: 15.0,
+                          padding: EdgeInsets.symmetric(horizontal: 5.0),
                           child: CircularProgressIndicator(
-                            backgroundColor: Color(0xff55B2BF),
+                            backgroundColor: Color(0xffD82B2B),
                             strokeWidth: 2.0,
                             valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                           ),
