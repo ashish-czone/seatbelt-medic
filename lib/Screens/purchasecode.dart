@@ -367,7 +367,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                             Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                             RawMaterialButton(
                               onPressed: (){
-                                  launchURL('https://seatbeltmedic.com/#wheretobuy');
+                                  //launchURL('https://seatbeltmedic.com/#wheretobuy');
                               },
                               child: Container(
                                 width: 150.0,
