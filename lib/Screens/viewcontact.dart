@@ -237,14 +237,14 @@ class _ViewContactState extends State<ViewContact > {
                                       "Age: ${getAge(widget.user.dob)}\n"+
                                       "Gender: ${widget.user.gender}\n"+
                                       "Height: ${widget.user.height}\n"+
-                                      "weight: ${widget.user.weight}\n"+
+                                      "Weight: ${widget.user.weight}\n"+
                                       "Id No: ${widget.user.identityNumber}\n"+
                                     (widget.user.hasHealthInsurance == "Yes"?"Health Insurance Name : ${widget.user.medicalAidName}\n": "")+
                                       (widget.user.hasHealthInsurance == "Yes"?"Health Insurance Number : ${widget.user.medicalAidNumber}\n": "")+
 //                                      "Medical Aid: ${widget.user.medicalAidName}\n"
 //                                      "Medical Aid No: ${widget.user.identityNumber}\n"
                                       "Allergies: ${widget.user.allergies.join(", ")}\n"+
-                                      "Medical Condition: ${widget.user.medicalConditions.join(", ")}\n"+
+                                      "Medical Condition/s: ${widget.user.medicalConditions.join(", ")}\n"+
                                       "Medicine: ${widget.user.medications.join(", ")}\n"
                                   ));
 
