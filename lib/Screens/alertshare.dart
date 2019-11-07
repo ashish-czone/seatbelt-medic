@@ -423,7 +423,7 @@ class _AlertShareState extends State<AlertShare> {
                       ),
                       Container(
                         margin: EdgeInsets.only(top: 5.0),
-                        child: Row(
+                        child: Wrap(
                           children: <Widget>[
                             Text("Medicine:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.alert.user.medications == null ? '' : widget.alert.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
