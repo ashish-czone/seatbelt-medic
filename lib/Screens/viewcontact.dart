@@ -210,7 +210,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medical Condition: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medical Conditions: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medicalConditions == null ? '' :widget.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -219,7 +219,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medicine: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medication: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medications == null ? '' : widget.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -244,8 +244,8 @@ class _ViewContactState extends State<ViewContact > {
 //                                      "Medical Aid: ${widget.user.medicalAidName}\n"
 //                                      "Medical Aid No: ${widget.user.identityNumber}\n"
                                       "Allergies: ${widget.user.allergies.join(", ")}\n"+
-                                      "Medical Condition/s: ${widget.user.medicalConditions.join(", ")}\n"+
-                                      "Medicine: ${widget.user.medications.join(", ")}\n"
+                                      "Medical Conditions: ${widget.user.medicalConditions.join(", ")}\n"+
+                                      "Medication: ${widget.user.medications.join(", ")}\n"
                                   ));
 
                                   Fluttertoast.showToast(msg: "Copied to Clipboard");
