@@ -88,7 +88,7 @@ class _AlertSentState extends State<AlertSent > {
                       child: Column(
                         children: <Widget>[
                           Text(
-                            "Alert Sent!",
+                            widget.viaScreen == "alerts"? "Alert Received": "Alert Sent!",
                             textAlign: TextAlign.center,
                             style: TextStyle(fontSize: 40.0, color: Colors.white, fontWeight: FontWeight.bold),
                           ),
@@ -96,7 +96,7 @@ class _AlertSentState extends State<AlertSent > {
                             padding: EdgeInsets.symmetric(vertical: 5.0),
                           ),
                           Text(
-                            "Your alert has been sent to:",
+                            widget.viaScreen == "alerts"? "Alert has been received from:": "Your alert has been sent to:",
                             textAlign: TextAlign.center,
                             style: TextStyle(fontSize: 16.0, color: Colors.white),
                           ),
