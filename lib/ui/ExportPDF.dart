@@ -36,9 +36,12 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   String _localPath;
   ReceivePort _port = ReceivePort();
 
+  static _DownloaderState instance;
+
   @override
   void initState() {
     super.initState();
+    instance = this;
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback);
 
@@ -56,32 +59,43 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     IsolateNameServer.lookupPortByName('downloader_send_port');
     send.send([id, status, progress]);
 
-//    final task = _tasks.firstWhere((task) => task.taskId == id);
-//    setState(() {
-//      task?.status = status;
-//      task?.progress = progress;
-//    });
-//    if(task.status == DownloadTaskStatus.complete){
-//      _openDownloadedFile(task)
-//          .then((success) {
-//        if (!success) {
-//          Scaffold.of(context).showSnackBar(
-//              SnackBar(
-//                  content: Text(
-//                      'Cannot open this file')));
-//        }
-//      });
-//    }else if(task.status == DownloadTaskStatus.failed){
-//      Scaffold.of(context).showSnackBar(
-//          SnackBar(
-//              content: Text(
-//                  'Download failed, please try again!')));
-//    }
+    instance.onDownloadCompletion(id, status, progress);
+  }
+
+  void onDownloadCompletion(id, status, progress){
+    final task = _tasks.firstWhere((task) => task.taskId == id);
+    setState(() {
+      task?.status = status;
+      task?.progress = progress;
+    });
+    if(task.status == DownloadTaskStatus.complete){
+      _openDownloadedFile(task) .then((success) {
+        if (!success) {
+          Scaffold.of(context).showSnackBar(
+              SnackBar(
+                  content: Text(
+                      'Cannot open this file')));
+        }
+      });
+    }else if(task.status == DownloadTaskStatus.failed){
+      Scaffold.of(context).showSnackBar(
+          SnackBar(
+              content: Text(
+                  'Download failed, please try again!')));
+    }
   }
 
   void _bindBackgroundIsolate() {
-    bool isSuccess = IsolateNameServer.registerPortWithName(
-        _port.sendPort, 'downloader_send_port');
+    bool isSuccess;
+    try{
+      isSuccess = IsolateNameServer.registerPortWithName(
+          _port.sendPort, 'downloader_send_port'
+      );
+    }
+    catch(e){
+      print(e);
+    }
+    print("IsolateNameServer::registerPortWithName "+isSuccess.toString());
     if (!isSuccess) {
       _unbindBackgroundIsolate();
       _bindBackgroundIsolate();
@@ -99,6 +113,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
           task.status = status;
           task.progress = progress;
         });
+        onDownloadCompletion(id, status, progress);
       }
     });
   }

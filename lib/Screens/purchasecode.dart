@@ -2,6 +2,7 @@ import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'selectcountry.dart';
 
 enum RequestState{
@@ -366,7 +367,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                             ),
                             Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
                             RawMaterialButton(
-                              onPressed: (){},
+                              onPressed: () => launch('https://seatbeltmedic.com/#wheretobuy'),
                               child: Container(
                                 width: 150.0,
                                 decoration: BoxDecoration(

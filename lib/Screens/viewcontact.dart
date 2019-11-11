@@ -210,7 +210,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medical Condition: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medical Conditions: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medicalConditions == null ? '' :widget.user.medicalConditions.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -219,7 +219,7 @@ class _ViewContactState extends State<ViewContact > {
                         margin: EdgeInsets.only(top: 5.0),
                         child: Wrap(
                           children: <Widget>[
-                            Text("Medicine: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
+                            Text("Medication: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
                             Text(widget.user.medications == null ? '' : widget.user.medications.join(", "), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
@@ -237,15 +237,15 @@ class _ViewContactState extends State<ViewContact > {
                                       "Age: ${getAge(widget.user.dob)}\n"+
                                       "Gender: ${widget.user.gender}\n"+
                                       "Height: ${widget.user.height}\n"+
-                                      "weight: ${widget.user.weight}\n"+
+                                      "Weight: ${widget.user.weight}\n"+
                                       "Id No: ${widget.user.identityNumber}\n"+
                                     (widget.user.hasHealthInsurance == "Yes"?"Health Insurance Name : ${widget.user.medicalAidName}\n": "")+
                                       (widget.user.hasHealthInsurance == "Yes"?"Health Insurance Number : ${widget.user.medicalAidNumber}\n": "")+
 //                                      "Medical Aid: ${widget.user.medicalAidName}\n"
 //                                      "Medical Aid No: ${widget.user.identityNumber}\n"
                                       "Allergies: ${widget.user.allergies.join(", ")}\n"+
-                                      "Medical Condition: ${widget.user.medicalConditions.join(", ")}\n"+
-                                      "Medicine: ${widget.user.medications.join(", ")}\n"
+                                      "Medical Conditions: ${widget.user.medicalConditions.join(", ")}\n"+
+                                      "Medication: ${widget.user.medications.join(", ")}\n"
                                   ));
 
                                   Fluttertoast.showToast(msg: "Copied to Clipboard");

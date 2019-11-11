@@ -30,6 +30,8 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FDMaximumConcurrentTasks</key>
+	<integer>5</integer>
 	<key>FacebookAppID</key>
 	<string>2452349644995834</string>
 	<key>FacebookDisplayName</key>
@@ -50,28 +52,26 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
-    <key>FDMaximumConcurrentTasks</key>
-    <integer>5</integer>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>App needs access to your music library</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>App needs access to calendar</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Use camera to click your profile image</string>
+	<string>Seatbelt Medic requires access to camera for taking profile picture</string>
 	<key>NSContactsUsageDescription</key>
 	<string>App needs contacts permission</string>
 	<key>NSFileProviderDomainUsageDescription</key>
 	<string>We need this access in order to send you accurate emergency alerts</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>This app needs your location to detect an impact</string>
+	<string>Seatbelt Medic uses your location to notify your contacts in the event of an emergency</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>We need your location to send emergency alerts</string>
+	<string>Seatbelt Medic uses your location to notify your contacts in the event of an emergency</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs your location to detect an impact</string>
+	<string>Seatbelt Medic uses your location to notify your contacts in the event of an emergency</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Access needed for tracking motion</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Select an image from your gallery</string>
+	<string>Seatbelt Medic requires access to your photo library for uploading profile picture</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>App needs access to speech recognition</string>
 	<key>UIBackgroundModes</key>
