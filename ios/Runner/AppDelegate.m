@@ -6,7 +6,8 @@
 @implementation AppDelegate
 
 void registerPlugins(NSObject<FlutterPluginRegistry>* registry) {
-  [GeneratedPluginRegistrant registerWithRegistry:registry];
+    [FlutterDownloaderPlugin registerWithRegistrar:[registry registrarForPlugin:@"vn.hunghd.flutter_downloader"]];
+  //[GeneratedPluginRegistrant registerWithRegistry:registry];
 }
 
 - (BOOL)application:(UIApplication *)application

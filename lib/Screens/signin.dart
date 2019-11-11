@@ -48,6 +48,7 @@ class _SignInState extends State<SignIn> with TickerProviderStateMixin {
 
   void fbLogin() async{
     final facebookLogin = FacebookLogin();
+    facebookLogin.loginBehavior = FacebookLoginBehavior.webViewOnly;
     final result = await facebookLogin.logInWithReadPermissions(['email']);
 
     switch (result.status) {
