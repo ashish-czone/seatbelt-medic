@@ -8,6 +8,7 @@ import { Application } from "express-serve-static-core";
 import { check, sanitize, validationResult } from "express-validator";
 import nodemailer from "nodemailer";
 import Email from 'email-templates';
+import { User } from "../models/User";
 //Status-> user1 sends invitation to user2
 //userId (senderID), status (pending)
 
@@ -94,6 +95,8 @@ export default class InviteController extends Crud<InviteDocument>{
         if(!invite){
             try{
                 const Invite = new this._model(req.body);
+                
+
                 const inviteResponse = await Invite.save();
                 this.sendEmail(req, res);
                 res.json({invite: inviteResponse});
@@ -105,7 +108,7 @@ export default class InviteController extends Crud<InviteDocument>{
         }
         });
 
-        this.router.get("/inviteaccept/:inviteId", (req: Request, res: Response) => {
+        this.router.get("/inviteaccept/:inviteId", passport.authenticate("jwt", { session: false }), (req: Request, res: Response) => {
 
             Invite.findOne({
                 _id: req.params.inviteId 
@@ -124,6 +127,19 @@ export default class InviteController extends Crud<InviteDocument>{
                 await Invite.findByIdAndUpdate(invite._id, {
                     status: 'accepted'
                 }).exec();
+
+                const inviteUser = await User.findById(invite.userId).exec();
+
+                const user = new this._model({
+                    userId: req.user._id,
+                    email: inviteUser.email,
+                    status: "accepted",
+                    surName:inviteUser.surName,
+                    mobileNumber: inviteUser.mobileNumber,
+                    firstName: inviteUser.firstName,
+                    
+                })
+                await user.save();
                 res.json({success: true, invite: invite});
             });
 
@@ -140,6 +156,8 @@ export default class InviteController extends Crud<InviteDocument>{
                 res.json({error: err});
             }
         });
+
+        //5dc932d3a1de1031a9288f8c
 
         this.router.get("/invite", passport.authenticate("jwt", { session: false }), async (req: Request, res: Response) => {
             try{
@@ -195,6 +213,17 @@ export default class InviteController extends Crud<InviteDocument>{
                     return;
                 }
                 await Invite.findByIdAndDelete(invite._id).exec();
+
+                const user2 = await User.findOne({email: invite.email}).exec()
+                if(user2 != null){
+                    const invite2 = await Invite.findOne({
+                        userId: user2._id,
+                        email: req.user.email
+                    }).exec()
+                    await Invite.findByIdAndDelete(invite2._id).exec()
+                }
+                
+
                 const contactsCount = await Invite.countDocuments({
                     userId: req.user._id,
                     status:'accepted'
