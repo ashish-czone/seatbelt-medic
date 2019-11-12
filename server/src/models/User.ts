@@ -7,6 +7,7 @@ export type UserDocument = mongoose.Document & {
     surName:String;
     email: string;
     password: string;
+    mobileNumber: string;
     passwordResetToken: string;
     passwordResetExpires: Date;
     id: string;
@@ -49,6 +50,7 @@ const userSchema = new mongoose.Schema({
     password: String,
     firstName: String,
     surName:String,
+    mobileNumber:String,
     id:String,
     devices: [
         {

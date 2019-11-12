@@ -96,7 +96,7 @@ class _AlertsState extends State<Alerts > {
                                           children: alertsReceived.map((Alert alert) {
                                             return GestureDetector(
                                               onTap: (){
-                                                Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts")));
                                                 //Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts")));
                                               },
                                               child: Container(
@@ -347,7 +347,7 @@ class _AlertsState extends State<Alerts > {
                                                       children: alertsReceived.map((Alert alert) {
                                                         return GestureDetector(
                                                           onTap: (){
-                                                            Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert,)));
+                                                            Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts")));
                                                             //Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts",)));
                                                           },
                                                           child: Container(
