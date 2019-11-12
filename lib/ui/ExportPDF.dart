@@ -59,15 +59,11 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     IsolateNameServer.lookupPortByName('downloader_send_port');
     send.send([id, status, progress]);
 
-    instance.onDownloadCompletion(id, status, progress);
   }
 
-  void onDownloadCompletion(id, status, progress){
-    final task = _tasks.firstWhere((task) => task.taskId == id);
-    setState(() {
-      task?.status = status;
-      task?.progress = progress;
-    });
+  void onDownloadCompletion(_TaskInfo task){
+
+
     if(task.status == DownloadTaskStatus.complete){
       _openDownloadedFile(task) .then((success) {
         if (!success) {
@@ -113,7 +109,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
           task.status = status;
           task.progress = progress;
         });
-        onDownloadCompletion(id, status, progress);
+        onDownloadCompletion(task);
       }
     });
   }
