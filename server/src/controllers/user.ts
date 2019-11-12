@@ -285,18 +285,13 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
     const message = {
       notification: {
         title: 'PREVENTION SEATBELT MEDIC',
-        body: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert '+'\n'+
-         //' on '+alertData.user.createdAt
-          + ' from Location lat: '+ '\n' +alertData.location.lat+" and long: "+alertData.location.long,
-      },
+        body: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert'},
       data: {
         type: 'alert',  
         id: alertData.id,     
         alert: JSON.stringify(alertData.toJSON()),
-        message: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert '+'\n'+
-        // ' on '+alertData.user.createdAt 
-        + ' from Location lat: '+ '\n' +alertData.location.lat+" and long: "+alertData.location.long,
-        click_action: 'FLUTTER_NOTIFICATION_CLICK' ,
+        message: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert'
+        ,
         // sound: "default"
       },
        tokens: tokens,
@@ -366,21 +361,14 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             notification: {
               title: 'PREVENTION SEATBELT MEDIC',
               body: "An alert sent to you at by "+
-            //   alert.createdAt
-            //   +" by "+
-              alert.user.firstName+" "+alert.user.surName+" from Location lat:"+
-              alert.location.lat+
-              " was sent by mistake. Please ignore it.",
+              alert.user.firstName+" "+alert.user.surName+" was sent by mistake. Please ignore it.",
             },
             data: {
               type: 'Cancel alert',     
               id: alert.id+"_cancelled",                         
               alert: JSON.stringify(alert),
               message: "An alert sent to you at by "+
-            //   +alert.createdAt+" by "+
-              alert.user.firstName+" "+alert.user.surName+" from Location lat:"+
-              alert.location.lat+
-              " was sent by mistake. Please ignore it.",
+              alert.user.firstName+" "+alert.user.surName+" was sent by mistake. Please ignore it.",
               click_action: 'FLUTTER_NOTIFICATION_CLICK' 
             },
               tokens: tokens,

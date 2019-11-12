@@ -18,6 +18,7 @@ const crud_1 = require("./crud");
 const express_validator_1 = require("express-validator");
 const nodemailer_1 = __importDefault(require("nodemailer"));
 const email_templates_1 = __importDefault(require("email-templates"));
+const User_1 = require("../models/User");
 //Status-> user1 sends invitation to user2
 //userId (senderID), status (pending)
 //user2 accepts the invitation
@@ -104,7 +105,7 @@ class InviteController extends crud_1.Crud {
                 return res.json({ success: true });
             }
         }));
-        this.router.get("/inviteaccept/:inviteId", (req, res) => {
+        this.router.get("/inviteaccept/:inviteId", passport_1.default.authenticate("jwt", { session: false }), (req, res) => {
             Invite_1.Invite.findOne({
                 _id: req.params.inviteId
             })
@@ -122,6 +123,16 @@ class InviteController extends crud_1.Crud {
                 yield Invite_1.Invite.findByIdAndUpdate(invite._id, {
                     status: 'accepted'
                 }).exec();
+                const inviteUser = yield User_1.User.findById(invite.userId).exec();
+                const user = new this._model({
+                    userId: req.user._id,
+                    email: inviteUser.email,
+                    status: "accepted",
+                    surName: inviteUser.surName,
+                    mobileNumber: inviteUser.mobileNumber,
+                    firstName: inviteUser.firstName,
+                });
+                yield user.save();
                 res.json({ success: true, invite: invite });
             }));
         });
@@ -137,6 +148,7 @@ class InviteController extends crud_1.Crud {
                 res.json({ error: err });
             }
         }));
+        //5dc932d3a1de1031a9288f8c
         this.router.get("/invite", passport_1.default.authenticate("jwt", { session: false }), (req, res) => __awaiter(this, void 0, void 0, function* () {
             try {
                 const invites1 = yield this._model.find({
@@ -186,6 +198,14 @@ class InviteController extends crud_1.Crud {
                     return;
                 }
                 yield Invite_1.Invite.findByIdAndDelete(invite._id).exec();
+                const user2 = yield User_1.User.findOne({ email: invite.email }).exec();
+                if (user2 != null) {
+                    const invite2 = yield Invite_1.Invite.findOne({
+                        userId: user2._id,
+                        email: req.user.email
+                    }).exec();
+                    yield Invite_1.Invite.findByIdAndDelete(invite2._id).exec();
+                }
                 const contactsCount = yield Invite_1.Invite.countDocuments({
                     userId: req.user._id,
                     status: 'accepted'
