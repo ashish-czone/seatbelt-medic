@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:alert_app/config.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'dart:ui';
+import 'package:open_file/open_file.dart';
 
 class Downloader extends StatefulWidget {
   final TargetPlatform platform;
@@ -59,15 +60,11 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     IsolateNameServer.lookupPortByName('downloader_send_port');
     send.send([id, status, progress]);
 
-    instance.onDownloadCompletion(id, status, progress);
   }
 
-  void onDownloadCompletion(id, status, progress){
-    final task = _tasks.firstWhere((task) => task.taskId == id);
-    setState(() {
-      task?.status = status;
-      task?.progress = progress;
-    });
+  void onDownloadCompletion(_TaskInfo task){
+
+
     if(task.status == DownloadTaskStatus.complete){
       _openDownloadedFile(task) .then((success) {
         if (!success) {
@@ -113,7 +110,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
           task.status = status;
           task.progress = progress;
         });
-        onDownloadCompletion(id, status, progress);
+        onDownloadCompletion(task);
       }
     });
   }
@@ -128,16 +125,85 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  void downloadFile() async{
+    var _this = this;
+    var _localPath = (await _findLocalPath()) + '/Download/Profile.pdf';
+    HttpClient client = new HttpClient();
+
+    client.getUrl(Uri.parse(Config.apiUrl + "account/downloadPDF?user_id="+authBloc.user.id))
+        .then((HttpClientRequest request) {
+      return request.close();
+    })
+        .then((HttpClientResponse response) {
+      _this.setState((){
+        _isLoading = false;
+      });
+      response.pipe(new File(_localPath).openWrite());
+      OpenFile.open(_localPath, type: ".pdf", uti: "com.adobe.pdf");
+      print(_localPath);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    var item = _items[0];
-    return Builder(
+    if(widget.platform == TargetPlatform.iOS){
+      return RawMaterialButton(
+        onPressed: () {
+          if(_isLoading){
+            return null;
+          }
+          downloadFile();
+          this.setState((){
+            _isLoading = true;
+          });
+        },
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+              borderRadius:
+              BorderRadius.circular(4.0),
+              color: Colors.white,
+              border: Border.all(
+                  color: Color(0xb3000000))),
+          padding: EdgeInsets.symmetric(
+              vertical: 15.0, horizontal: 30.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Container(
+                padding: EdgeInsets.only(right: 10.0),
+                child: Text(
+                  "Export PDF",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: Color(0xb3373a3c),
+                      fontSize: 20.0),
+                ),
+              ),
+              SizedBox(
+                  width: 20.0,
+                  height: 20.0,
+                  child: _isLoading ? CircularProgressIndicator(
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    backgroundColor: Colors.red,
+                    strokeWidth: 2.0,
+                  ): Icon(Icons.file_download,)
+              )
+            ],
+          ),
+        ),
+      );
+    }else{
+      var item = _items[0];
+      return Builder(
         builder: (context) => _isLoading
             ? CircularProgressIndicator()
             : Container(
-                child: _buildActionForTask(item.task),
+          child: _buildActionForTask(item.task),
         ),
-    );
+      );
+    }
+
   }
 
   Widget _buildActionForTask(_TaskInfo task) {
@@ -275,7 +341,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
   void _requestDownload(_TaskInfo task) async {
     CustomerAccessToken token = await authBloc.getToken();
     task.taskId = await FlutterDownloader.enqueue(
-        url: task.link,
+        url: task.link+"?user_id="+authBloc.user.id,
         headers: {
           //"auth": "test_for_sql_encoding",
           HttpHeaders.authorizationHeader: "Bearer ${token.accessToken}"
