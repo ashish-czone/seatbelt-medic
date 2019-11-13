@@ -130,6 +130,7 @@ class _DownloaderState extends State<Downloader> with WidgetsBindingObserver {
     var _localPath = (await _findLocalPath()) + '/Download/Profile.pdf';
     HttpClient client = new HttpClient();
 
+    print(Config.apiUrl + "account/downloadPDF?user_id="+authBloc.user.id);
     client.getUrl(Uri.parse(Config.apiUrl + "account/downloadPDF?user_id="+authBloc.user.id))
         .then((HttpClientRequest request) {
       return request.close();
