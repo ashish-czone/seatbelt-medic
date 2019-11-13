@@ -294,6 +294,23 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
         ,
         // sound: "default"
       },
+      // Apple specific settings
+    apns: {
+        headers: {
+            'apns-priority': '10',
+        },
+        payload: {
+            aps: {
+                sound: 'default',
+            }
+        },
+    },
+    android: {
+      priority: 'high',
+      notification: {
+          sound: 'default',
+      }
+    },
        tokens: tokens,
     }
 

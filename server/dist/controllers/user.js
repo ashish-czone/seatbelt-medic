@@ -264,6 +264,23 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
             alert: JSON.stringify(alertData.toJSON()),
             message: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert',
         },
+        // Apple specific settings
+        apns: {
+            headers: {
+                'apns-priority': '10',
+            },
+            payload: {
+                aps: {
+                    sound: 'default',
+                }
+            },
+        },
+        android: {
+            priority: 'high',
+            notification: {
+                sound: 'default',
+            }
+        },
         tokens: tokens,
     };
     if (tokens.length > 0) {
