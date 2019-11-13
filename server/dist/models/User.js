@@ -11,6 +11,7 @@ const userSchema = new mongoose_1.default.Schema({
     password: String,
     firstName: String,
     surName: String,
+    country: String,
     mobileNumber: String,
     id: String,
     devices: [

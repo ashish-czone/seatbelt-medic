@@ -11,6 +11,7 @@ export type UserDocument = mongoose.Document & {
     passwordResetToken: string;
     passwordResetExpires: Date;
     id: string;
+    country: String;
     devices: [
         {
             fcm_token: {type: String}
@@ -50,6 +51,7 @@ const userSchema = new mongoose.Schema({
     password: String,
     firstName: String,
     surName:String,
+    country: String,
     mobileNumber:String,
     id:String,
     devices: [
