@@ -144,7 +144,7 @@ class _AlertShareState extends State<AlertShare> {
                               '%7Clabel:S%7C'
                               '${widget.alert.location["lat"]},'
                               '${widget.alert.location["long"]}'
-                              '&key=AIzaSyAQSwstt7bLrTd_-L-YPyaELQhR2X2qYN0',
+                              '&key=AIzaSyCSNI9q8fE51ghFDmtyvaW7Qe21LgU2qs8',
                           fit: BoxFit.cover,
                         ),
                       ),
