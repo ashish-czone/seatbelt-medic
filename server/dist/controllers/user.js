@@ -837,8 +837,9 @@ exports.viewProfile = (req, res, next) => __awaiter(this, void 0, void 0, functi
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     const browser = yield puppeteer_1.default.launch({ headless: true });
     const page = yield browser.newPage();
-    yield page.goto("http://localhost:3000/account/viewProfile?user_id=" + req.user._id, { waitUntil: "networkidle2" });
-    const pdf = yield page.pdf({ path: "hn.pdf", format: req.user.country == 'North America' ? 'Letter' : "A4" });
+    yield page.goto("http://localhost:3000/account/viewProfile?user_id=" + req.query.user_id, { waitUntil: "networkidle2" });
+    var user = yield User_1.User.findById(req.query.user_id).exec();
+    const pdf = yield page.pdf({ path: "hn.pdf", format: user.country == 'North America' ? 'Letter' : "A4" });
     yield browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
     res.send(pdf);

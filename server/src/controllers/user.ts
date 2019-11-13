@@ -916,7 +916,9 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     const page = await browser.newPage();
     
     await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.query.user_id, {waitUntil: "networkidle2"});
-    const pdf = await page.pdf({path: "hn.pdf", format: req.user.country == 'North America'? 'Letter': "A4"});
+    
+    var user = await User.findById(req.query.user_id).exec();
+    const pdf = await page.pdf({path: "hn.pdf", format: user.country == 'North America'? 'Letter': "A4"});
 
     await browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
