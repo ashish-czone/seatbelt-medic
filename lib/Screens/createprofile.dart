@@ -15,6 +15,8 @@ import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 import 'dart:convert';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:alert_app/config.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:open_file/open_file.dart';
 
 enum RequestState { WAITING, SUCCESS, ERROR }
 
@@ -78,6 +80,25 @@ class _CreateprofileState extends State<Createprofile> {
   TextEditingController _medicalAidNameController = TextEditingController();
   TextEditingController _medicalAidNumberController = TextEditingController();
   TextEditingController _additionalInfoController = TextEditingController();
+
+  Future<String> _findLocalPath() async {
+    final directory = await getApplicationDocumentsDirectory();
+    return directory.path;
+  }
+
+  void downloadFile() async{
+    var _localPath = (await _findLocalPath()) + '/Download/Profile.pdf';
+    HttpClient client = new HttpClient();
+    client.getUrl(Uri.parse("https://fluttermaster.com/wp-content/uploads/2018/08/fluttermaster.com-logo-web-header.png"))
+        .then((HttpClientRequest request) {
+      return request.close();
+    })
+        .then((HttpClientResponse response) {
+      response.pipe(new File(_localPath).openWrite());
+      OpenFile.open(_localPath);
+      print(_localPath);
+    });
+  }
 
   @override
   void initState() {
@@ -1839,6 +1860,11 @@ class _CreateprofileState extends State<Createprofile> {
                                   platform: Theme.of(context).platform,
                                 ),
                               ),
+                              GestureDetector(
+                                  child: Text("Ios Down"),
+                                  onTap : () async{
+                                    await downloadFile();
+                                  }),
                               buttonClick == ''
                                   ? Container(
                                 child: Text(
@@ -1989,7 +2015,12 @@ class _CreateprofileState extends State<Createprofile> {
                                                 platform:
                                                 Theme.of(context).platform,
                                               ),
-                                            )
+                                            ),
+                                            GestureDetector(
+                                                child: Text("Ios Down"),
+                                                onTap: () async{
+                                                  await downloadFile();
+                                                }),
                                           ],
                                       )
                                       : Row(
@@ -2073,7 +2104,13 @@ class _CreateprofileState extends State<Createprofile> {
                                               platform:
                                               Theme.of(context).platform,
                                             ),
-                                          )
+                                          ),
+                                          GestureDetector(
+                                              child: Text("Ios Down"),
+                                              onTap: () async{
+                                                await downloadFile();
+                                              }),
+
                                         ],
                                       ),
                                     ),
