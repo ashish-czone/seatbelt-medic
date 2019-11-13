@@ -915,7 +915,7 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     const browser = await puppeteer.launch({ headless: true });
     const page = await browser.newPage();
     
-    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user._id, {waitUntil: "networkidle2"});
+    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.query.user_id, {waitUntil: "networkidle2"});
     const pdf = await page.pdf({path: "hn.pdf", format: req.user.country == 'North America'? 'Letter': "A4"});
 
     await browser.close();
