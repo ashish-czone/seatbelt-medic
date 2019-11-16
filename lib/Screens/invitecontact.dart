@@ -76,10 +76,10 @@ class _InviteContactState extends State<InviteContact > {
       return null;
   }
 
-  final surName = FocusNode();
+  //final surName = FocusNode();
   final email = FocusNode();
-  final phone = FocusNode();
-  final mobile = FocusNode();
+  //final phone = FocusNode();
+  //final mobile = FocusNode();
 
 
 
@@ -154,7 +154,7 @@ class _InviteContactState extends State<InviteContact > {
                                     Container(
                                       padding: EdgeInsets.only(bottom: 10.0),
                                       child: Text(
-                                        "First Name",
+                                        "Name",
                                         style: TextStyle(
                                             color: Color(0xb3373a3c),
                                             fontSize: 16.0),
@@ -168,12 +168,12 @@ class _InviteContactState extends State<InviteContact > {
                                         textInputAction: TextInputAction.next,
                                         maxLength: 35,
                                         onFieldSubmitted: (v){
-                                          FocusScope.of(context).requestFocus(surName);
+                                          //FocusScope.of(context).requestFocus(surName);
                                         },
                                         controller: _firstNameController,
                                         validator: (value) {
                                           if (value == "") {
-                                            return "Please enter First Name";
+                                            return "Please enter Name";
                                           }
                                           return null;
                                         },
@@ -181,7 +181,7 @@ class _InviteContactState extends State<InviteContact > {
                                           filled: true,
                                           fillColor: Color(0xfff6f6f6),
                                           contentPadding: EdgeInsets.all(15.0),
-                                          hintText: 'Enter Firstname',
+                                          hintText: 'Enter Name',
                                           hintStyle: TextStyle(
                                             color: Color(0xff999999),
                                           ),
@@ -196,57 +196,57 @@ class _InviteContactState extends State<InviteContact > {
                                   ],
                                 ),
                               ),
-                              Container(
-                                child: Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Container(
-                                      padding: EdgeInsets.only(bottom: 10.0),
-                                      child: Text(
-                                        "Surname",
-                                        style: TextStyle(
-                                            color: Color(0xb3373a3c),
-                                            fontSize: 16.0),
-                                      ),
-                                    ),
-                                    Container(
-                                      margin: EdgeInsets.only(bottom: 10.0),
-                                      child: TextFormField(
-                                        textCapitalization: TextCapitalization.words,
-                                        textInputAction: TextInputAction.next,
-                                        maxLength: 35,
-                                        onFieldSubmitted: (v){
-                                          FocusScope.of(context).requestFocus(email);
-                                        },
-                                        focusNode: surName,
-                                        controller: _surNameController,
-                                        validator: (value) {
-                                          if (value == "") {
-                                            return "Please enter SurName";
-                                          }
-                                          return null;
-                                        },
-                                        decoration: InputDecoration(
-                                          filled: true,
-                                          fillColor: Color(0xfff6f6f6),
-                                          contentPadding:
-                                          EdgeInsets.all(15.0),
-                                          hintText: 'Enter Surname',
-                                          hintStyle: TextStyle(
-                                            color: Color(0xff999999),
-                                          ),
-                                          border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.all(Radius.circular(4.0),
-                                            ),
-                                          ),
-                                          counterText: ""
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
+//                              Container(
+//                                child: Column(
+//                                  crossAxisAlignment:
+//                                  CrossAxisAlignment.start,
+//                                  children: <Widget>[
+//                                    Container(
+//                                      padding: EdgeInsets.only(bottom: 10.0),
+//                                      child: Text(
+//                                        "Surname",
+//                                        style: TextStyle(
+//                                            color: Color(0xb3373a3c),
+//                                            fontSize: 16.0),
+//                                      ),
+//                                    ),
+//                                    Container(
+//                                      margin: EdgeInsets.only(bottom: 10.0),
+//                                      child: TextFormField(
+//                                        textCapitalization: TextCapitalization.words,
+//                                        textInputAction: TextInputAction.next,
+//                                        maxLength: 35,
+//                                        onFieldSubmitted: (v){
+//                                          FocusScope.of(context).requestFocus(email);
+//                                        },
+//                                        focusNode: surName,
+//                                        controller: _surNameController,
+//                                        validator: (value) {
+//                                          if (value == "") {
+//                                            return "Please enter SurName";
+//                                          }
+//                                          return null;
+//                                        },
+//                                        decoration: InputDecoration(
+//                                          filled: true,
+//                                          fillColor: Color(0xfff6f6f6),
+//                                          contentPadding:
+//                                          EdgeInsets.all(15.0),
+//                                          hintText: 'Enter Surname',
+//                                          hintStyle: TextStyle(
+//                                            color: Color(0xff999999),
+//                                          ),
+//                                          border: OutlineInputBorder(
+//                                            borderRadius: BorderRadius.all(Radius.circular(4.0),
+//                                            ),
+//                                          ),
+//                                          counterText: ""
+//                                        ),
+//                                      ),
+//                                    ),
+//                                  ],
+//                                ),
+//                              ),
                               Container(
                                 child: Column(
                                   crossAxisAlignment:
@@ -266,7 +266,7 @@ class _InviteContactState extends State<InviteContact > {
                                       child: TextFormField(
                                         textInputAction: TextInputAction.next,
                                         onFieldSubmitted: (v){
-                                          FocusScope.of(context).requestFocus(phone);
+                                          //FocusScope.of(context).requestFocus(phone);
                                         },
                                         focusNode: email,
                                         keyboardType: TextInputType.emailAddress,
@@ -291,111 +291,111 @@ class _InviteContactState extends State<InviteContact > {
                                   ],
                                 ),
                               ),
-                              Container(
-                                child: Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Container(
-                                      padding: EdgeInsets.only(bottom: 10.0),
-                                      child: Text(
-                                        "Mobile Number",
-                                        style: TextStyle(
-                                            color: Color(0xb3373a3c),
-                                            fontSize: 16.0),
-                                      ),
-                                    ),
-                                    Container(
-                                      margin: EdgeInsets.only(bottom: 10.0),
-                                      child: TextFormField(
-                                        maxLength: 10,
-                                        textInputAction: TextInputAction.next,
-                                        focusNode: phone,
-                                        keyboardType: TextInputType.phone,
-                                        controller: _mobileNumberController,
-                                        decoration: InputDecoration(
-                                          filled: true,
-                                          fillColor: Color(0xfff6f6f6),
-                                          contentPadding:
-                                          EdgeInsets.all(15.0),
-                                          hintText: 'Enter Mobile Number',
-                                          hintStyle: TextStyle(
-                                            color: Color(0xff999999),
-                                          ),
-                                          border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.all(Radius.circular(4.0),
-                                            ),
-                                          ),
-                                          counterText: ""
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                child: Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Container(
-                                      padding: EdgeInsets.only(bottom: 10.0),
-                                      child: Text(
-                                        "Relationship",
-                                        style: TextStyle(
-                                            color: Color(0xb3373a3c),
-                                            fontSize: 16.0),
-                                      ),
-                                    ),
-                                    Container(
-                                      width: double.infinity,
-                                      margin: EdgeInsets.only(bottom: 10.0),
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 15.0),
-                                      decoration: BoxDecoration(
-                                        borderRadius:
-                                        BorderRadius.circular(4.0),
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          stops: [0.0, 1.0],
-                                          colors: [
-                                            Color(0xffffffff),
-                                            Color(0xffc9c9c9),
-                                          ],
-                                        ),
-                                      ),
-                                      child: DropdownButtonHideUnderline(
-                                          child: DropdownButton<String>(
-                                            isExpanded: false,
-                                            value: relationship,
-                                            onChanged: (String newValue) {
-                                              setState(() {
-                                                relationship = newValue;
-                                              });
-                                            },
-                                            items: relationshipOptions.keys.map<DropdownMenuItem<String>>(
-                                                    (String value) {
-                                                  return DropdownMenuItem<String>(
-                                                    value: value,
-                                                    child: Text(value),
-                                                  );
-                                                }).toList(),
-                                          )),
-                                    ),
-                                  ],
-                                ),
-                              ),
+//                              Container(
+//                                child: Column(
+//                                  crossAxisAlignment:
+//                                  CrossAxisAlignment.start,
+//                                  children: <Widget>[
+//                                    Container(
+//                                      padding: EdgeInsets.only(bottom: 10.0),
+//                                      child: Text(
+//                                        "Mobile Number",
+//                                        style: TextStyle(
+//                                            color: Color(0xb3373a3c),
+//                                            fontSize: 16.0),
+//                                      ),
+//                                    ),
+//                                    Container(
+//                                      margin: EdgeInsets.only(bottom: 10.0),
+//                                      child: TextFormField(
+//                                        maxLength: 10,
+//                                        textInputAction: TextInputAction.next,
+//                                        focusNode: phone,
+//                                        keyboardType: TextInputType.phone,
+//                                        controller: _mobileNumberController,
+//                                        decoration: InputDecoration(
+//                                          filled: true,
+//                                          fillColor: Color(0xfff6f6f6),
+//                                          contentPadding:
+//                                          EdgeInsets.all(15.0),
+//                                          hintText: 'Enter Mobile Number',
+//                                          hintStyle: TextStyle(
+//                                            color: Color(0xff999999),
+//                                          ),
+//                                          border: OutlineInputBorder(
+//                                            borderRadius: BorderRadius.all(Radius.circular(4.0),
+//                                            ),
+//                                          ),
+//                                          counterText: ""
+//                                        ),
+//                                      ),
+//                                    ),
+//                                  ],
+//                                ),
+//                              ),
+//                              Container(
+//                                child: Column(
+//                                  crossAxisAlignment:
+//                                  CrossAxisAlignment.start,
+//                                  children: <Widget>[
+//                                    Container(
+//                                      padding: EdgeInsets.only(bottom: 10.0),
+//                                      child: Text(
+//                                        "Relationship",
+//                                        style: TextStyle(
+//                                            color: Color(0xb3373a3c),
+//                                            fontSize: 16.0),
+//                                      ),
+//                                    ),
+//                                    Container(
+//                                      width: double.infinity,
+//                                      margin: EdgeInsets.only(bottom: 10.0),
+//                                      padding: EdgeInsets.symmetric(
+//                                          horizontal: 15.0),
+//                                      decoration: BoxDecoration(
+//                                        borderRadius:
+//                                        BorderRadius.circular(4.0),
+//                                        gradient: LinearGradient(
+//                                          begin: Alignment.topCenter,
+//                                          end: Alignment.bottomCenter,
+//                                          stops: [0.0, 1.0],
+//                                          colors: [
+//                                            Color(0xffffffff),
+//                                            Color(0xffc9c9c9),
+//                                          ],
+//                                        ),
+//                                      ),
+//                                      child: DropdownButtonHideUnderline(
+//                                          child: DropdownButton<String>(
+//                                            isExpanded: false,
+//                                            value: relationship,
+//                                            onChanged: (String newValue) {
+//                                              setState(() {
+//                                                relationship = newValue;
+//                                              });
+//                                            },
+//                                            items: relationshipOptions.keys.map<DropdownMenuItem<String>>(
+//                                                    (String value) {
+//                                                  return DropdownMenuItem<String>(
+//                                                    value: value,
+//                                                    child: Text(value),
+//                                                  );
+//                                                }).toList(),
+//                                          )),
+//                                    ),
+//                                  ],
+//                                ),
+//                              ),
                               Container(
                                 padding: EdgeInsets.only(top: 20.0),
                                 child: RawMaterialButton(
                                   onPressed: _requestState == RequestState.WAITING? null: () async {
                                     if(_formKey.currentState.validate()){
                                       invite.firstName = _firstNameController.text;
-                                      invite.surName = _surNameController.text;
+                                      //invite.surName = _surNameController.text;
                                       invite.email = _emailController.text;
-                                      invite.mobileNumber = _mobileNumberController.text;
-                                      invite.relationShip = relationship;
+                                      //invite.mobileNumber = _mobileNumberController.text;
+                                      //invite.relationShip = relationship;
                                       invite.userId = user.id;
                                       this.setState((){
                                         _requestState = RequestState.WAITING;
