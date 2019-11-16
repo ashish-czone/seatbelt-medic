@@ -316,7 +316,18 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
 
     if(tokens.length > 0){
         admin.messaging().sendMulticast(message)
-        .then((response:any) => {            
+        .then((response:any) => {      
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp:any, idx:any) => {
+                    const failedTokens:any[] = [];
+                  if (!resp.success) {
+                    console.log(resp.error)
+                    failedTokens.push(tokens[idx]);
+                  }
+                  console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+                
+              }      
             console.log('Successfully sent message:', response);
             res.json({
                 alert: alert
@@ -393,7 +404,17 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
       
           admin.messaging().sendMulticast(message)
           .then((response:any) => {
-              
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp:any, idx:any) => {
+                    const failedTokens:any[] = [];
+                  if (!resp.success) {
+                    console.log(resp.error)
+                    failedTokens.push(tokens[idx]);
+                  }
+                  console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+                
+              }
               console.log('Successfully sent message:', response);
           }).catch((error:any) => {
               console.log('Error sending message:', error);
@@ -409,7 +430,7 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
 /**
  * POST /account/profile
  * Update profile information.
- */
+ */ 
 export const postUpdateProfile = async(req: Request, res: Response, next: NextFunction) => {
     //check("email", "Please enter a valid email address.").isEmail();
     // eslint-disable-next-line @typescript-eslint/camelcase
