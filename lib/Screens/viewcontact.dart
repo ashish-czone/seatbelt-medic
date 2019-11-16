@@ -127,7 +127,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Surname: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.surName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text((widget.user.surName ?? ""), style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
