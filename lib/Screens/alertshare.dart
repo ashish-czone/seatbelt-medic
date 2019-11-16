@@ -112,8 +112,8 @@ class _AlertShareState extends State<AlertShare> {
                         TextSpan(
                             text:
                             widget.alert.type == 'cancelled'?
-                            ' has activated an emergency alert and requires assistance!'
-                            : ' has cancelled the alert!',
+                            ' has cancelled the alert!'
+                            :' has activated an emergency alert and requires assistance!',
                             style: TextStyle(
                                 color: Color(0xffF50E0E),
                                 fontFamily: 'Helvetica',
