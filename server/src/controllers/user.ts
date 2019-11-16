@@ -380,8 +380,8 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
                 email: contact.email
             }).exec();
             if(user && user.devices){
-                for(var i = 0; i < user.devices.length;i++){
-                    tokens.push(user.devices[i].fcm_token);
+                for(var j = 0; j < user.devices.length;j++){
+                    tokens.push(user.devices[j].fcm_token);
                 }
                 
             }
