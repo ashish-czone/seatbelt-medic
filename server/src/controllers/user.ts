@@ -314,6 +314,8 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
        tokens: tokens,
     }
 
+    console.log(tokens.join(","))
+    
     if(tokens.length > 0){
         admin.messaging().sendMulticast(message)
         .then((response:any) => {      
@@ -401,6 +403,8 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             },
               tokens: tokens,
           }
+
+          console.log(tokens.join(","))
       
           admin.messaging().sendMulticast(message)
           .then((response:any) => {
