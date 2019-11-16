@@ -190,7 +190,7 @@ class _ViewContactState extends State<ViewContact > {
                         child: Row(
                           children: <Widget>[
                             Text("Med Aid No: ", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.user.identityNumber == null? "": widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.user.identityNumber == null ? "": widget.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
