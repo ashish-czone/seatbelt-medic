@@ -361,6 +361,7 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
         })
         .populate('user')
         .exec();
+        alert.type = 'cancelled'
         alert = alert.toJSON();
 
         var cancelledAlert = new Alert({
