@@ -283,9 +283,20 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
         },
         tokens: tokens,
     };
+    console.log(tokens.join(","));
     if (tokens.length > 0) {
         admin.messaging().sendMulticast(message)
             .then((response) => {
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp, idx) => {
+                    const failedTokens = [];
+                    if (!resp.success) {
+                        console.log(resp.error);
+                        failedTokens.push(tokens[idx]);
+                    }
+                    console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+            }
             console.log('Successfully sent message:', response);
             res.json({
                 alert: alert
@@ -350,8 +361,19 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
             },
             tokens: tokens,
         };
+        console.log(tokens.join(","));
         admin.messaging().sendMulticast(message)
             .then((response) => {
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp, idx) => {
+                    const failedTokens = [];
+                    if (!resp.success) {
+                        console.log(resp.error);
+                        failedTokens.push(tokens[idx]);
+                    }
+                    console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+            }
             console.log('Successfully sent message:', response);
         }).catch((error) => {
             console.log('Error sending message:', error);

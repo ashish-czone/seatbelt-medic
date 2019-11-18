@@ -146,10 +146,10 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                 child: Column(
                                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                                   children: <Widget>[
-                                                                    Text(invite.firstName+' '+invite.surName,
+                                                                    Text(invite.firstName+' '+(invite.surName??""),
                                                                       style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                     Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                    Text(invite.mobileNumber,
+                                                                    Text((invite.mobileNumber??""),
                                                                       style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                     Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                     Text(invite.email,
@@ -203,10 +203,10 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                             child: Column(
                                                               crossAxisAlignment: CrossAxisAlignment.start,
                                                               children: <Widget>[
-                                                                Text(invite.firstName+' '+invite.surName,
+                                                                Text(invite.firstName+' '+(invite.surName??""),
                                                                   style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                Text(invite.mobileNumber,
+                                                                Text((invite.mobileNumber??""),
                                                                   style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                 Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                 Text(invite.email,
@@ -394,21 +394,21 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                                 .start,
                                                             children: <Widget>[
                                                               Text(
-                                                                invite.firstName +' '+invite.surName,
+                                                                invite.firstName,
                                                                 style: TextStyle(
                                                                     fontSize: 18.0,
                                                                     fontWeight: FontWeight.bold,
                                                                     color: Color(
                                                                         0xb3000000)),),
-                                                              Padding(
-                                                                padding: EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical: 2.0),),
-                                                              Text(invite.mobileNumber,
-                                                                style: TextStyle(
-                                                                    fontSize: 14.0,
-                                                                    color: Color(
-                                                                        0xff9c9c9c)),),
+//                                                              Padding(
+//                                                                padding: EdgeInsets
+//                                                                    .symmetric(
+//                                                                    vertical: 2.0),),
+//                                                              Text(invite.mobileNumber,
+//                                                                style: TextStyle(
+//                                                                    fontSize: 14.0,
+//                                                                    color: Color(
+//                                                                        0xff9c9c9c)),),
                                                               Padding(
                                                                 padding: EdgeInsets
                                                                     .symmetric(
@@ -559,10 +559,10 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                                               child: Column(
                                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                                 children: <Widget>[
-                                                                  Text(invite.user.firstName+' '+invite.user.surName,
+                                                                  Text(invite.user.firstName+' '+(invite.user.surName??""),
                                                                     style: TextStyle(fontSize: 18.0, color: Color(0xb3000000), fontWeight: FontWeight.bold),),
                                                                   Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
-                                                                  Text(invite.user.mobileNumber,
+                                                                  Text((invite.user.mobileNumber??""),
                                                                     style: TextStyle(fontSize: 14.0, color: Color(0xff9c9c9c)),),
                                                                   Padding(padding: EdgeInsets.symmetric(vertical: 2.0),),
                                                                   Text(invite.user.email,

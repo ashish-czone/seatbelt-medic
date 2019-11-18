@@ -78,7 +78,10 @@ class Item {
   static final Map<String, Route<void>> routes = <String, Route<void>>{};
   Route<void> get route {
     final String routeName = '/alert/$itemId';
+
     Map<String, dynamic> alertMap = jsonDecode(alert);
+    var alertObj = Alert.fromJson(alertMap);
+    print(alertObj);
     return routes.putIfAbsent(
       routeName,
           () => MaterialPageRoute<void>(

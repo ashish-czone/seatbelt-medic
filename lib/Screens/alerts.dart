@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/resources/AlertProvider.dart';
 import 'package:intl/intl.dart';
 import 'package:alert_app/Screens/alertsent.dart';
+import 'alertshare.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 
 
@@ -96,7 +97,7 @@ class _AlertsState extends State<Alerts > {
                                           children: alertsReceived.map((Alert alert) {
                                             return GestureDetector(
                                               onTap: (){
-                                                Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts")));
+                                                Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert)));
                                                 //Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts")));
                                               },
                                               child: Container(
@@ -347,7 +348,7 @@ class _AlertsState extends State<Alerts > {
                                                       children: alertsReceived.map((Alert alert) {
                                                         return GestureDetector(
                                                           onTap: (){
-                                                            Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts")));
+                                                            Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => AlertShare(alert: alert)));
                                                             //Navigator.push(context, MaterialPageRoute(builder: (context) => AlertSent(alert: alert, viaScreen: "alerts",)));
                                                           },
                                                           child: Container(
@@ -373,7 +374,7 @@ class _AlertsState extends State<Alerts > {
                                                                           Wrap(
                                                                             children: <Widget>[
                                                                               Text((alert.user == null? "": alert.user.firstName)+" "+
-                                                                                  (alert.user == null ?"": alert.user.surName),
+                                                                                  (alert.user == null ?"": (alert.user.surName??"")),
                                                                                 style: TextStyle(fontSize: 18.0, color: Color(0xff848484), fontWeight: FontWeight.bold,
                                                                                 ),
                                                                               ),

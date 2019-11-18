@@ -122,7 +122,7 @@ class _AlertSentState extends State<AlertSent > {
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: <Widget>[
-                                          Text(contact['firstName']+' '+contact['surName'],
+                                          Text(contact['firstName']+' '+(contact['surName']??""),
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(fontSize: 17.0, color: Colors.white, fontWeight: FontWeight.bold),),
