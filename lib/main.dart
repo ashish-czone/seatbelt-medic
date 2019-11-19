@@ -32,6 +32,7 @@ main() async {
   final int helloAlarmID = 0;
   //await AndroidAlarmManager.initialize();
   runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
     home: MyApp(),
   ),);
   //var isolateSetup = await AndroidAlarmManager.periodic(const Duration(minutes: 1), helloAlarmID, printHello);

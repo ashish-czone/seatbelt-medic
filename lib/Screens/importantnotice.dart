@@ -1,6 +1,7 @@
 import 'package:alert_app/models/User.dart';
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'termsandconditions.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
@@ -70,7 +71,7 @@ class _ImportantNoticeState extends State<ImportantNotice > {
               child: SvgPicture.asset("assets/badge_icon.svg", fit: BoxFit.cover,)
             ),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 50.0),
+              padding: EdgeInsets.symmetric(horizontal: 20.0),
               margin: EdgeInsets.only(bottom: 25.0),
               child: Text(
                 "TERMS AND CONDITIONS",

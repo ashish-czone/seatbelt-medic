@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'viewcontact.dart';
@@ -287,18 +288,24 @@ class _EmergencyContactState extends State<EmergencyContact > {
                                 border: Border.all(color: Color(0xb3000000))
                             ),
                             padding: EdgeInsets.symmetric(
-                                vertical: 15.0),
+                                vertical: 15.0, horizontal: 5.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: <Widget>[
                                 Icon(Icons.add, color: Colors.black, size: 25.0,),
-                                Padding(padding: EdgeInsets.symmetric(horizontal: 10.0),),
-                                Text(
-                                  "Invite Emergency Contact",
-                                  textAlign: TextAlign.center,
-                                  style:
-                                  TextStyle(color: Colors.black, fontSize: 20.0),
-                                ),
+                                Container(
+                                  padding: EdgeInsets.only(left: 10.0),
+                                  child: ConstrainedBox(
+                                    constraints: BoxConstraints(maxWidth: 250.0),
+                                    child: Text(
+                                      "Invite Emergency Contact",
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+                                      style:
+                                      TextStyle(color: Colors.black, fontSize: 20.0),
+                                    ),)
+                                )
                               ],
                             )
                           ),
