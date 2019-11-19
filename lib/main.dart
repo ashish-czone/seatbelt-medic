@@ -17,8 +17,9 @@ import 'dart:math' show cos, sqrt, asin;
 import 'package:fluttertoast/fluttertoast.dart';
 //import 'package:android_alarm_manager/android_alarm_manager.dart';
 import 'package:backgroundlocation/backgroundlocation.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+//import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
+import 'dart:io' show Platform;
 
 void printHello() {
   final DateTime now = DateTime.now();
@@ -31,6 +32,7 @@ main() async {
   final int helloAlarmID = 0;
   //await AndroidAlarmManager.initialize();
   runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
     home: MyApp(),
   ),);
   //var isolateSetup = await AndroidAlarmManager.periodic(const Duration(minutes: 1), helloAlarmID, printHello);
@@ -76,7 +78,10 @@ class Item {
   static final Map<String, Route<void>> routes = <String, Route<void>>{};
   Route<void> get route {
     final String routeName = '/alert/$itemId';
+
     Map<String, dynamic> alertMap = jsonDecode(alert);
+    var alertObj = Alert.fromJson(alertMap);
+    print(alertObj);
     return routes.putIfAbsent(
       routeName,
           () => MaterialPageRoute<void>(
@@ -109,20 +114,20 @@ class _MyAppState extends State<MyApp> {
   static void backgroundCallback(List<LocationData> locations) async {
     print('Sample app received data location: $locations');
 
-    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
-    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
-    var initializationSettingsIOS = IOSInitializationSettings();
-    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings);
-
-    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
-        'location_update', 'Location Updates', 'You will receive location updates here',
-        importance: Importance.Max, priority: Priority.High);
-    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
-    var platformChannelSpecifics = new NotificationDetails(
-        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
-    await flutterLocalNotificationsPlugin.show(
-        0, 'New Location Received !', "${locations[0].latitude}, ${locations[0].longitude}, ${locations[0].speed}", platformChannelSpecifics);
+//    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
+//    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
+//    var initializationSettingsIOS = IOSInitializationSettings();
+//    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
+//    flutterLocalNotificationsPlugin.initialize(initializationSettings);
+//
+//    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
+//        'location_update', 'Location Updates', 'You will receive location updates here',
+//        importance: Importance.Max, priority: Priority.High);
+//    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
+//    var platformChannelSpecifics = new NotificationDetails(
+//        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
+//    await flutterLocalNotificationsPlugin.show(
+//        0, 'New Location Received !', "${locations[0].latitude}, ${locations[0].longitude}, ${locations[0].speed}", platformChannelSpecifics);
 
   }
 
@@ -130,42 +135,42 @@ class _MyAppState extends State<MyApp> {
     print('Sample app received data sensor'+ sensors[0]["x"].toString()+":"+sensors[0]["y"].toString()+":"+sensors[0]["z"].toString()
         +":speed "+sensors[0]["speed"].toString());
 
-    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
-    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
-    var initializationSettingsIOS = IOSInitializationSettings();
-    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings);
-
-    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
-        'location_update', 'Location Updates', 'You will receive location updates here',
-        importance: Importance.Max, priority: Priority.High);
-    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
-    var platformChannelSpecifics = new NotificationDetails(
-        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
-    double x = sensors[0]["x"] as double;
-    double y = sensors[0]["y"] as double;
-    double z = sensors[0]["z"] as double;
-    double s = sensors[0]["speed"] as double;
-
-    if(
-    //(x.abs() > 15 || y.abs() > 15 || z.abs() > 15) &&
-    s > 5){
-      await flutterLocalNotificationsPlugin.show(
-          0, 'Speed greater than 5km/hr !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
-          +z.toStringAsFixed(3)
-          +":speed "+s.toString(),
-          platformChannelSpecifics);
-    }
-
-    if(
-    (x.abs() > 25 || y.abs() > 25 || z.abs() > 25) &&
-        s > 25){
-      await flutterLocalNotificationsPlugin.show(
-          0, 'Accident Detected !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
-          +z.toStringAsFixed(3)
-          +":speed "+s.toString(),
-          platformChannelSpecifics);
-    }
+//    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = new FlutterLocalNotificationsPlugin();
+//    var initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
+//    var initializationSettingsIOS = IOSInitializationSettings();
+//    var initializationSettings = InitializationSettings(initializationSettingsAndroid, initializationSettingsIOS);
+//    flutterLocalNotificationsPlugin.initialize(initializationSettings);
+//
+//    var androidPlatformChannelSpecifics = new AndroidNotificationDetails(
+//        'location_update', 'Location Updates', 'You will receive location updates here',
+//        importance: Importance.Max, priority: Priority.High);
+//    var iOSPlatformChannelSpecifics = new IOSNotificationDetails();
+//    var platformChannelSpecifics = new NotificationDetails(
+//        androidPlatformChannelSpecifics, iOSPlatformChannelSpecifics);
+//    double x = sensors[0]["x"] as double;
+//    double y = sensors[0]["y"] as double;
+//    double z = sensors[0]["z"] as double;
+//    double s = sensors[0]["speed"] as double;
+//
+//    if(
+//    //(x.abs() > 15 || y.abs() > 15 || z.abs() > 15) &&
+//    s > 5){
+//      await flutterLocalNotificationsPlugin.show(
+//          0, 'Speed greater than 5km/hr !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
+//          +z.toStringAsFixed(3)
+//          +":speed "+s.toString(),
+//          platformChannelSpecifics);
+//    }
+//
+//    if(
+//    (x.abs() > 25 || y.abs() > 25 || z.abs() > 25) &&
+//        s > 25){
+//      await flutterLocalNotificationsPlugin.show(
+//          0, 'Accident Detected !', x.toStringAsFixed(3)+":"+y.toStringAsFixed(3)+":"
+//          +z.toStringAsFixed(3)
+//          +":speed "+s.toString(),
+//          platformChannelSpecifics);
+//    }
 
   }
 
@@ -231,7 +236,13 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    _registerListener();
+    if (Platform.isAndroid) {
+      // Android-specific code
+      _registerListener();
+    } else if (Platform.isIOS) {
+      // iOS-specific code
+    }
+
     _firebaseMessaging.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");

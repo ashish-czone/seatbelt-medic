@@ -264,11 +264,39 @@ exports.sendNotification = (req, res, next) => __awaiter(this, void 0, void 0, f
             alert: JSON.stringify(alertData.toJSON()),
             message: alertData.user.firstName + ' ' + alertData.user.surName + ' sent an alert',
         },
+        // Apple specific settings
+        apns: {
+            headers: {
+                'apns-priority': '10',
+            },
+            payload: {
+                aps: {
+                    sound: 'default',
+                }
+            },
+        },
+        android: {
+            priority: 'high',
+            notification: {
+                sound: 'default',
+            }
+        },
         tokens: tokens,
     };
+    console.log(tokens.join(","));
     if (tokens.length > 0) {
         admin.messaging().sendMulticast(message)
             .then((response) => {
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp, idx) => {
+                    const failedTokens = [];
+                    if (!resp.success) {
+                        console.log(resp.error);
+                        failedTokens.push(tokens[idx]);
+                    }
+                    console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+            }
             console.log('Successfully sent message:', response);
             res.json({
                 alert: alert
@@ -333,8 +361,19 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
             },
             tokens: tokens,
         };
+        console.log(tokens.join(","));
         admin.messaging().sendMulticast(message)
             .then((response) => {
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp, idx) => {
+                    const failedTokens = [];
+                    if (!resp.success) {
+                        console.log(resp.error);
+                        failedTokens.push(tokens[idx]);
+                    }
+                    console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+            }
             console.log('Successfully sent message:', response);
         }).catch((error) => {
             console.log('Error sending message:', error);
@@ -837,8 +876,9 @@ exports.viewProfile = (req, res, next) => __awaiter(this, void 0, void 0, functi
 exports.downloadPDF = (req, res, next) => __awaiter(this, void 0, void 0, function* () {
     const browser = yield puppeteer_1.default.launch({ headless: true });
     const page = yield browser.newPage();
-    yield page.goto("http://localhost:3000/account/viewProfile?user_id=" + req.user._id, { waitUntil: "networkidle2" });
-    const pdf = yield page.pdf({ path: "hn.pdf", format: req.user.country == 'North America' ? 'Letter' : "A4" });
+    yield page.goto("http://localhost:3000/account/viewProfile?user_id=" + req.query.user_id, { waitUntil: "networkidle2" });
+    var user = yield User_1.User.findById(req.query.user_id).exec();
+    const pdf = yield page.pdf({ path: "hn.pdf", format: user.country == 'North America' ? 'Letter' : "A4" });
     yield browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });
     res.send(pdf);

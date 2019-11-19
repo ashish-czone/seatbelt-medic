@@ -147,7 +147,7 @@ app.get("/validateCode/:code", passport.authenticate("jwt", { session: false }),
 app.post("/updateprofile", passport.authenticate("jwt", { session: false }), userController.postUpdateProfile);
 app.post("/termAndCondittion", passport.authenticate("jwt", { session: false }), userController.postTermAndCondittion);
 app.post("/account/password", userController.postUpdatePassword);
-app.get("/account/downloadPDF", passport.authenticate("jwt", { session: false }), userController.downloadPDF);
+app.get("/account/downloadPDF", userController.downloadPDF);
 app.get("/account/viewProfile", userController.viewProfile);
 app.post("/account/termAndConditionValue", userController.termAndCondition);
 

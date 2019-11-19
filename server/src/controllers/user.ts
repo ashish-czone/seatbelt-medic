@@ -294,12 +294,42 @@ export const sendNotification = async(req: Request, res: Response, next: NextFun
         ,
         // sound: "default"
       },
+      // Apple specific settings
+    apns: {
+        headers: {
+            'apns-priority': '10',
+        },
+        payload: {
+            aps: {
+                sound: 'default',
+            }
+        },
+    },
+    android: {
+      priority: 'high',
+      notification: {
+          sound: 'default',
+      }
+    },
        tokens: tokens,
     }
 
+    console.log(tokens.join(","))
+    
     if(tokens.length > 0){
         admin.messaging().sendMulticast(message)
-        .then((response:any) => {            
+        .then((response:any) => {      
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp:any, idx:any) => {
+                    const failedTokens:any[] = [];
+                  if (!resp.success) {
+                    console.log(resp.error)
+                    failedTokens.push(tokens[idx]);
+                  }
+                  console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+                
+              }      
             console.log('Successfully sent message:', response);
             res.json({
                 alert: alert
@@ -331,7 +361,9 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
         })
         .populate('user')
         .exec();
+        
         alert = alert.toJSON();
+        alert.type = 'cancelled'
 
         var cancelledAlert = new Alert({
             userId: alert.userId,
@@ -350,8 +382,8 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
                 email: contact.email
             }).exec();
             if(user && user.devices){
-                for(var i = 0; i < user.devices.length;i++){
-                    tokens.push(user.devices[i].fcm_token);
+                for(var j = 0; j < user.devices.length;j++){
+                    tokens.push(user.devices[j].fcm_token);
                 }
                 
             }
@@ -373,10 +405,22 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
             },
               tokens: tokens,
           }
+
+          console.log(tokens.join(","))
       
           admin.messaging().sendMulticast(message)
           .then((response:any) => {
-              
+            if (response.failureCount > 0) {
+                response.responses.forEach((resp:any, idx:any) => {
+                    const failedTokens:any[] = [];
+                  if (!resp.success) {
+                    console.log(resp.error)
+                    failedTokens.push(tokens[idx]);
+                  }
+                  console.log('List of tokens that caused failures: ' + failedTokens);
+                });
+                
+              }
               console.log('Successfully sent message:', response);
           }).catch((error:any) => {
               console.log('Error sending message:', error);
@@ -392,7 +436,7 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
 /**
  * POST /account/profile
  * Update profile information.
- */
+ */ 
 export const postUpdateProfile = async(req: Request, res: Response, next: NextFunction) => {
     //check("email", "Please enter a valid email address.").isEmail();
     // eslint-disable-next-line @typescript-eslint/camelcase
@@ -915,8 +959,10 @@ export const downloadPDF = async(req: Request, res: Response, next: NextFunction
     const browser = await puppeteer.launch({ headless: true });
     const page = await browser.newPage();
     
-    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.user._id, {waitUntil: "networkidle2"});
-    const pdf = await page.pdf({path: "hn.pdf", format: req.user.country == 'North America'? 'Letter': "A4"});
+    await page.goto("http://localhost:3000/account/viewProfile?user_id="+req.query.user_id, {waitUntil: "networkidle2"});
+    
+    var user = await User.findById(req.query.user_id).exec();
+    const pdf = await page.pdf({path: "hn.pdf", format: user.country == 'North America'? 'Letter': "A4"});
 
     await browser.close();
     res.set({ "Content-Type": "application/pdf", "Content-Length": pdf.length });

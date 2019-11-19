@@ -111,7 +111,9 @@ class _AlertShareState extends State<AlertShare> {
                         ),
                         TextSpan(
                             text:
-                                ' has activated an emergency alert and requires assistance!',
+                            widget.alert.type == 'cancelled'?
+                            ' has cancelled the alert!'
+                            :' has activated an emergency alert and requires assistance!',
                             style: TextStyle(
                                 color: Color(0xffF50E0E),
                                 fontFamily: 'Helvetica',
@@ -236,7 +238,7 @@ class _AlertShareState extends State<AlertShare> {
                       Container(
                         margin: EdgeInsets.only(top: 18.0, bottom: 5.0),
                         child: Text(
-                          "${widget.alert.user.firstName} ${widget.alert.user.surName}",
+                          "${widget.alert.user.firstName} ${(widget.alert.user.surName ?? "")}",
                           style: TextStyle(fontSize: 29.0, color: Colors.black54, fontWeight: FontWeight.bold),
                         ),
                       ),
@@ -323,7 +325,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Name:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.firstName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.firstName ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -332,7 +334,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Surname:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.surName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.surName ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -342,7 +344,7 @@ class _AlertShareState extends State<AlertShare> {
                           children: <Widget>[
                             Text("Age:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
 //                        widget.alert.user.dob.toIso8601String()
-                            Text(age, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(age ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -351,7 +353,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Gender:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.gender, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.gender ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -360,7 +362,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Height:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.height, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.height ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -369,7 +371,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Weight:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.weight, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.weight ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -378,7 +380,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("ID No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.identityNumber ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -387,7 +389,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Medical Aid:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.medicalAidName, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.medicalAidName ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -396,7 +398,7 @@ class _AlertShareState extends State<AlertShare> {
                         child: Row(
                           children: <Widget>[
                             Text("Med Aid No:", style: TextStyle(fontSize: 16.0, color: Color(0xb3000000)),),
-                            Text(widget.alert.user.identityNumber, style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
+                            Text(widget.alert.user.identityNumber ?? "", style: TextStyle(fontSize: 16.0, color: Colors.black, fontWeight: FontWeight.bold),)
                           ],
                         ),
                       ),
@@ -439,8 +441,8 @@ class _AlertShareState extends State<AlertShare> {
                                     "Surname: ${widget.alert.user.surName}\n"+
                                     "Age: ${age}\n"+
                                     "Gender: ${widget.alert.user.gender}\n"+
-                                    "Height: ${widget.alert.user.height}\n"+
-                                    "Weight: ${widget.alert.user.weight}\n"+
+                                    "Height: ${(widget.alert.user.height ?? "")}\n"+
+                                    "Weight: ${(widget.alert.user.weight ?? "")}\n"+
                                     "Social Security/Passport No: ${widget.alert.user.identityNumber}\n"+
                                       (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Name : ${widget.alert.user.medicalAidName}\n": "")+
                                       (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Number : ${widget.alert.user.medicalAidNumber}\n": "")+

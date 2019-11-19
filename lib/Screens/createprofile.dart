@@ -15,6 +15,8 @@ import 'package:datetime_picker_formfield/datetime_picker_formfield.dart';
 import 'dart:convert';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:alert_app/config.dart';
+import 'package:path_provider/path_provider.dart';
+
 
 enum RequestState { WAITING, SUCCESS, ERROR }
 
@@ -78,6 +80,8 @@ class _CreateprofileState extends State<Createprofile> {
   TextEditingController _medicalAidNameController = TextEditingController();
   TextEditingController _medicalAidNumberController = TextEditingController();
   TextEditingController _additionalInfoController = TextEditingController();
+
+
 
   @override
   void initState() {
@@ -1839,6 +1843,7 @@ class _CreateprofileState extends State<Createprofile> {
                                   platform: Theme.of(context).platform,
                                 ),
                               ),
+
                               buttonClick == ''
                                   ? Container(
                                 child: Text(
@@ -1989,7 +1994,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                 platform:
                                                 Theme.of(context).platform,
                                               ),
-                                            )
+                                            ),
+
                                           ],
                                       )
                                       : Row(
@@ -2073,7 +2079,9 @@ class _CreateprofileState extends State<Createprofile> {
                                               platform:
                                               Theme.of(context).platform,
                                             ),
-                                          )
+                                          ),
+
+
                                         ],
                                       ),
                                     ),
