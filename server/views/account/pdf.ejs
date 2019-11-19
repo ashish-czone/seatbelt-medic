@@ -49,7 +49,8 @@
       color: #666;
     }
     .block{
-      width: 500px;
+      width: 321.25984252px;
+      height: 182px;
       margin: auto;
       border: 3px dashed black;
       /*border-image: url(border.png) 30% round;*/
@@ -136,10 +137,10 @@
     }
 
   </style>
-  <script>
-  
-    </script>
+ <script>
 
+
+</script>
 
 </head>
 <body>
@@ -150,10 +151,7 @@
       <p>Name: <span class="details"><%=user.firstName%></span></p>
       <p>Medical <%=user.country=='North America'?'Insurance':'Aid'%>: <span class="details"><%=user.medicalAidName%></span></p>
       <p>Medical <%=user.country=='North America'?'Ins.':'Aid'%> Mem. No: <span class="details"><%=user.medicalAidNumber%></span></p>
-      <div class="blood_diabetes">
-        <p>Blood Type: <span class="details"><%=user.bloodType%></span></p>
-        <p>Diabetes: Yes <span class="chkbox <%=user.diabetes=='Yes'?'checked':'unchecked'%>"></span></span> No <span class="chkbox <%=user.diabetes!='Yes'?'checked':'unchecked'%>"></span></p>
-      </div>
+      <p>Blood Type: <span class="details"><%=user.bloodType%></span>&nbsp Diabetes: <span class="details"><%=user.diabetes%></span></p>
       <p>Allergies: <span class="details"><%=user.allergies%></span></p>
       <p>Medical Conditions: <span class="details"><%=user.medicalConditions%></span></p>
     </section>
@@ -163,10 +161,17 @@
         <div class="text">
           <h3>IN CASE OF EMERGENCY</h3>
           <%
-            for(var i =0; i < invites.length; i++){
+            
+            if (invites.length >= 2){
+            for(var i =0; i < 2 ; i++){
           %>
-          <p>1. Notify: <span class="details"><%=invites[i].firstName+" "+invites[i].surName;%></span></p>
+          <p><%=(i+1)%>. Notify: <span class="details"><%=invites[i].firstName+" "+invites[i].surName;%></span></p>
           <p>Tel / Mobile: <span class="details"><%=invites[i].mobileNumber%></span></p>
+          <% } } else if (invites.length == 1){ %>
+          <p>1. Notify: <span class="details"><%=invites[0].firstName+" "+invites[0].surName;%></span></p>
+          <p>Tel / Mobile: <span class="details"><%=invites[0].mobileNumber%></span></p>
+          <% } else { %>
+          <p>You have no emergency contacts.</p>
           <% } %>
         </div>
         <div class="image">
