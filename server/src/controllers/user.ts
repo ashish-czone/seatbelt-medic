@@ -403,10 +403,27 @@ export const cancelNotification = async(req: Request, res: Response, next: NextF
               alert.user.firstName+" "+alert.user.surName+" was sent by mistake. Please ignore it.",
               click_action: 'FLUTTER_NOTIFICATION_CLICK' 
             },
-              tokens: tokens,
-          }
-
-          console.log(tokens.join(","))
+            
+            apns: {
+                headers: {
+                    'apns-priority': '10',
+                },
+                payload: {
+                    aps: {
+                        sound: 'default',
+                    }
+                },
+            },
+            android: {
+              priority: 'high',
+              notification: {
+                  sound: 'default',
+              }
+            },
+               tokens: tokens,
+            }
+        
+            console.log(tokens.join(","))
       
           admin.messaging().sendMulticast(message)
           .then((response:any) => {
