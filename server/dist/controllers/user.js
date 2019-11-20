@@ -326,6 +326,7 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
             .populate('user')
             .exec();
         alert = alert.toJSON();
+        alert.type = 'cancelled';
         var cancelledAlert = new Alert_1.Alert({
             userId: alert.userId,
             location: alert.location,
@@ -358,6 +359,22 @@ exports.cancelNotification = (req, res, next) => __awaiter(this, void 0, void 0,
                 message: "An alert sent to you at by " +
                     alert.user.firstName + " " + alert.user.surName + " was sent by mistake. Please ignore it.",
                 click_action: 'FLUTTER_NOTIFICATION_CLICK'
+            },
+            apns: {
+                headers: {
+                    'apns-priority': '10',
+                },
+                payload: {
+                    aps: {
+                        sound: 'default',
+                    }
+                },
+            },
+            android: {
+                priority: 'high',
+                notification: {
+                    sound: 'default',
+                }
             },
             tokens: tokens,
         };
