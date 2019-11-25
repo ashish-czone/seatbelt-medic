@@ -60,10 +60,15 @@ class _AboutSeatbeltMedicState extends State<AboutSeatbeltMedic > {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
+                      Text("What is Prevention Impact Alert App?",
+                        style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
+                      Text("• Create your profile and add your emergency contacts\n• The app detects impact using the accelerometer on your smartphone, and sends out push notifications on impact, notifying your emergency contacts and pinpoints your location\n\nThe automatic impact detection feature will send out push notifications, including your GPS location to your selected emergency contacts.\n\nPrevention Seatbelt Medic App works in conjunction with the Prevention Seatbelt Medic (Medi-Wallet) which attaches to your motor vehicle seatbelt.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Padding(padding: EdgeInsets.symmetric(vertical: 15.0),),
                       Text("What is Prevention Seatbelt Medic?",
                         style: TextStyle(fontSize: 20.0, color: Color(0xffd30000), fontWeight: FontWeight.bold),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 5.0),),
-                      Text("Prevention Seatbelt Medic is a unique Medi-Wallet which acts as an information resource for first responders when they deal with emergencies.\n\nThe Medi-Wallet allows people to save their important medical data in a format that is easily accessible if they are ever in an emergency and unable to communicate with first responders.\n\nPrevention Seatbelt Medic includes 2 medical information cards for you to complete manually in your Medi-Wallet pack or you can export a pdf using this app which will automatically be filled with your medical information. Once exported you can print the pdf and insert it into your Medi-Wallet.\n\nPrevention Seatbelt Medic is not an emergency service and emergency services should always be called first in case of an emergency.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
+                      Text("Prevention Seatbelt Medic is a unique Medi-Wallet that attaches to your motor vehicle seatbelt.\n\nThe Medi-Wallet includes 2 medical information cards. The user adds their information to the card manually.\n\nYour important medical data stored within the app can easily be exported into PDF format, which can be printed and inserted into your Prevention Seatbelt Medic.\n\nPrevention Seatbelt Medic is not an emergency service. Emergency services should always be contacted first in the event of an emergency.\n\nDid you know, medical treatment received within one hour, commonly known as the 'Golden Hour' is known to reduce serious injuries and fatalities? This unique Medi-Wallet acts as an immediate information resource to first responders at the scene of emergency by providing important medical data—even if the injured is unable to communicate with medical personnel.\n\nPrevention Magazine is the dominant leader in health and wellness, delivering expert advice and healthy-living tips, for over 65 years.", style: TextStyle(fontSize: 14.0, color: Color(0xb3000000)),),
                       Padding(padding: EdgeInsets.symmetric(vertical: 15.0),),
                       Container(
                         child: RawMaterialButton(
@@ -99,4 +104,3 @@ class _AboutSeatbeltMedicState extends State<AboutSeatbeltMedic > {
     );
   }
 }
-
