@@ -72,7 +72,8 @@ User _$UserFromJson(Map<String, dynamic> json) {
       isSendingAlertEnabled: json['isSendingAlertEnabled'] as bool,
       isVibrationEnabled: json['isVibrationEnabled'] as bool,
       isImpactDetectionEnabled: json['isImpactDetectionEnabled'] as bool,
-      alertTimer: json['alertTimer'] as int)
+      alertTimer: json['alertTimer'] as int,
+      limitedAccess: json['limitedAccess'] as bool ?? false)
     ..id = json['_id'] as String
     ..profileUpdated = json['profileUpdated'] as bool;
 }
@@ -113,5 +114,6 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
           instance.purchaseCodeValidated?.toIso8601String(),
       'termsAccepted': instance.termsAccepted?.toIso8601String(),
       'profileAdded': instance.profileAdded?.toIso8601String(),
-      'profileUpdated': instance.profileUpdated
+      'profileUpdated': instance.profileUpdated,
+      'limitedAccess': instance.limitedAccess
     };

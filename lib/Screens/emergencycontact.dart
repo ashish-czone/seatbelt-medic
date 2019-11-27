@@ -274,7 +274,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                         color: Color(0xffdadada),
                         height: 1.0,
                       ),
-                      Container(
+                      authBloc.user.limitedAccess ? Container() : Container(
                         margin: EdgeInsets.symmetric(horizontal: 25.0, vertical: 20.0),
                         child: RawMaterialButton(
                           onPressed: () {
@@ -314,7 +314,7 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     ],
                   ),
                 ),
-                Container(
+                authBloc.user.limitedAccess ? Container() : Container(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[

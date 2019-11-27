@@ -677,7 +677,8 @@ export const validateCode = async(req: Request, res: Response, next: NextFunctio
             var dt = new Date().toISOString();
             let user = await User.findByIdAndUpdate(req.user._id, {
                 purchaseCodeValidated: dt,
-                purchaseCode: code.purchaseCode
+                purchaseCode: code.purchaseCode,
+                limitedAccess: false
             }, {new: true}).exec();
             res.json({success: true, user: user});
         });

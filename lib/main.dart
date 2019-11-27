@@ -353,7 +353,7 @@ class _MyAppState extends State<MyApp> {
 
   Widget getNextScreen() {
 
-    if(authBloc.user != null && authBloc.user.purchaseCodeValidated == null){
+    if(authBloc.user != null && (authBloc.user.purchaseCodeValidated == null && authBloc.user.limitedAccess == false)){
       return PurchaseCode();
     }else if(authBloc.user != null && authBloc.user.country == null) {
       return SelectCountry();

@@ -5,6 +5,8 @@ import 'sendingalert.dart';
 import 'package:alert_app/config.dart';
 import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:location/location.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'alerts.dart';
 
 var location = new Location();
 
@@ -28,7 +30,10 @@ class _HomeState extends State<Home> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    checkPermission();
+    if(!authBloc.user.limitedAccess){
+      checkPermission();
+    }
+
   }
 
   void checkPermission() async{
@@ -39,7 +44,7 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return authBloc.user.limitedAccess? Alerts(): Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Container(

@@ -649,7 +649,7 @@ class _CreateprofileState extends State<Createprofile> {
                                         ],
                                       ),
                                     ),
-                                    Container(
+                                    authBloc.user.limitedAccess? Container() : Container(
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -878,7 +878,7 @@ class _CreateprofileState extends State<Createprofile> {
                       ],
                     ),
                   ),
-                  Container(
+                  authBloc.user.limitedAccess ? Container() : Container(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -1329,7 +1329,7 @@ class _CreateprofileState extends State<Createprofile> {
                       ],
                     ),
                   ),
-                  Container(
+                  authBloc.user.limitedAccess ? Container() : Container(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
@@ -1831,7 +1831,7 @@ class _CreateprofileState extends State<Createprofile> {
                             ],
                           ),
                         ),
-                        Container(
+                        authBloc.user.limitedAccess? Container() : Container(
                           child: Column(
                             children: <Widget>[
                               Container(

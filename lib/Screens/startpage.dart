@@ -22,6 +22,15 @@ class _StartPageState extends State<StartPage > {
   final _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    if(authBloc.user.limitedAccess){
+      selectedIndex = 1;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.teal,
@@ -81,7 +90,7 @@ class _StartPageState extends State<StartPage > {
                                  top: 7.0,
                                  right: -1.0,
                                  child:
-                                 (authBloc.getNotificationsCount() > 0)
+                                 (authBloc.user.limitedAccess == false && authBloc.getNotificationsCount() > 0)
                                      ? Container(
                                    width: 15.0,
                                    height: 15.0,
@@ -103,26 +112,33 @@ class _StartPageState extends State<StartPage > {
               ),
               GestureDetector(
                 onTap: (){
+                  if(authBloc.user.limitedAccess){
+                    return null;
+                  }
                   this.setState((){
                     selectedIndex = 2;
                   });
                   _navigatorKey.currentState.maybePop();
                 },
-                child: Container(
-                  width: MediaQuery.of(context).size.width*0.23,
-                  decoration: BoxDecoration(
-                    color: selectedIndex == 2? Colors.white: Colors.transparent,
-                      border: Border(
-                          left: BorderSide(color: Colors.white, width: 2.0),
-                          right: BorderSide(color: Colors.white, width: 2.0))),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        child: SvgPicture.asset("assets/profile_icon.svg", fit: BoxFit.contain,),
-                      ),
-                      Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
-                    ],
+                child: Opacity(
+                  opacity: authBloc.user.limitedAccess? 0.3 : 1.0,
+                  child: Container(
+                    width: MediaQuery.of(context).size.width*0.23,
+                    decoration: BoxDecoration(
+
+                      color: selectedIndex == 2? Colors.white: Colors.transparent,
+                        border: Border(
+                            left: BorderSide(color: Colors.white, width: 2.0),
+                            right: BorderSide(color: Colors.white, width: 2.0))),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: <Widget>[
+                        Container(
+                          child: SvgPicture.asset("assets/profile_icon.svg", fit: BoxFit.contain,),
+                        ),
+                        Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
+                      ],
+                    ),
                   ),
                 ),
               ),

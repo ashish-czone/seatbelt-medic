@@ -70,6 +70,9 @@ class User {
   DateTime profileAdded;
   bool profileUpdated = false;
 
+  @JsonKey(defaultValue: false)
+  bool limitedAccess = false;
+
   User({
   this.email,
   this.password,
@@ -103,7 +106,8 @@ class User {
   this.isSendingAlertEnabled,
   this.isVibrationEnabled,
   this.isImpactDetectionEnabled,
-  this.alertTimer
+  this.alertTimer,
+  this.limitedAccess
   });
 
   /// A necessary factory constructor for creating a new User instance

@@ -32,7 +32,7 @@ class _AlertsState extends State<Alerts > {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: <Widget>[
-                      GestureDetector(
+                      authBloc.user.limitedAccess? Container(): GestureDetector(
                         onTap: (){
                           Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
                         },
@@ -290,7 +290,7 @@ class _AlertsState extends State<Alerts > {
                                     ],
                                   ),
                                 ): Container(),
-                                !authBloc.user.isImpactDetectionEnabled? Container(
+                                (!authBloc.user.isImpactDetectionEnabled && authBloc.user.limitedAccess == false)? Container(
                                   margin: EdgeInsets.only(top: 20.0),
                                   child: Row(
                                     children: <Widget>[

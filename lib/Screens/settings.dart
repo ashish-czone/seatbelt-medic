@@ -9,7 +9,7 @@ import 'package:alert_app/resources/UserProvider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:alert_app/models/User.dart';
-
+import 'purchasecode.dart';
 
 enum RequestState{
   WAITING,
@@ -236,7 +236,7 @@ class _SettingsState extends State<Settings > {
                     ],
                   ),
                 ),
-                Container(
+                authBloc.user.limitedAccess ? Container() : Container(
                   margin: EdgeInsets.only(bottom: 30.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -340,7 +340,7 @@ class _SettingsState extends State<Settings > {
                     ],
                   ),
                 ),
-                Container(
+                authBloc.user.limitedAccess ? Container() : Container(
                   child: Column(
                     children: <Widget>[
                       Divider(
@@ -458,6 +458,54 @@ class _SettingsState extends State<Settings > {
                                 vertical: 15.0,horizontal: 20.0),
                             child: Text(
                               "About Prevention Seatbelt Medic",
+                              textAlign: TextAlign.center,
+                              style:
+                              TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(top: 20.0),
+                        child: RawMaterialButton(
+                          onPressed: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => PurchaseCode(mode: 1,)));
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4.0),
+                                color: Colors.white,
+                                border: Border.all(color: Color(0xb3000000))
+                            ),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 15.0,horizontal: 20.0),
+                            child: Text(
+                              "Upgrade to Full Version",
+                              textAlign: TextAlign.center,
+                              style:
+                              TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: EdgeInsets.only(top: 20.0),
+                        child: RawMaterialButton(
+                          onPressed: () {
+
+                          },
+                          child: Container(
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4.0),
+                                color: Colors.white,
+                                border: Border.all(color: Color(0xb3000000))
+                            ),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 15.0,horizontal: 20.0),
+                            child: Text(
+                              "Logout",
                               textAlign: TextAlign.center,
                               style:
                               TextStyle(color: Color(0xb3373a3c), fontSize: 20.0),

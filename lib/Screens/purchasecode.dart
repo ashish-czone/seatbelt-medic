@@ -1,9 +1,12 @@
 import 'package:alert_app/resources/UserProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'selectcountry.dart';
+import 'package:alert_app/bloc/AuthBloc.dart';
+import 'home.dart';
 
 enum RequestState{
   WAITING,
@@ -11,9 +14,14 @@ enum RequestState{
   ERROR
 }
 
-
+const int MODE_ACTIVATION = 1;
 
 class PurchaseCode extends StatefulWidget {
+
+  final int mode;
+
+  PurchaseCode({this.mode});
+
   @override
   _PurchaseCodeState createState() => _PurchaseCodeState();
 }
@@ -35,6 +43,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
   TextEditingController _textEditingController5 = TextEditingController();
   TextEditingController _textEditingController6 = TextEditingController();
   RequestState _requestState;
+  RequestState _requestState1;
   GlobalKey<FormState> _formKey = GlobalKey();
 
 
@@ -67,7 +76,8 @@ class _PurchaseCodeState extends State<PurchaseCode> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
+        resizeToAvoidBottomPadding: false,
+      body: SafeArea(
         child: SingleChildScrollView(
           child: Container(
             child: Center(
@@ -77,6 +87,37 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
+                      (widget.mode != MODE_ACTIVATION)? Container(): Container(
+                        height: 100.0,
+                        color: Colors.red,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: <Widget>[
+                            GestureDetector(
+                              onTap: (){
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                              },
+                              child: Container(
+                                  width: 75.0,
+                                  color: Color(0xff55B2BF),
+                                  child: Center(
+                                    child: SvgPicture.asset("assets/back_icon.svg"),
+                                  )
+                              ),
+                            ),
+                            Expanded(
+                                child: Container(
+                                  padding: EdgeInsets.all(10.0),
+                                  child: Text("ACTIVATE",
+                                    style: TextStyle(fontSize: 22.0, color: Colors.white, fontWeight: FontWeight.bold),),
+                                )
+                            ),
+                          ],
+                        ),
+                      ),
+                      (widget.mode != MODE_ACTIVATION)? Container(): Padding(
+                        padding: EdgeInsets.symmetric(vertical: 15.0),
+                      ),
                       Container(
                         margin: EdgeInsets.only(bottom: 40.0),
                         child: Column(
@@ -365,8 +406,74 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                 ),
                               ),
                             ),
-                            Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
-                            RawMaterialButton(
+
+                            (widget.mode == MODE_ACTIVATION)? Container(): Container(
+                              padding: EdgeInsets.symmetric(horizontal: 20.0),
+                              margin: EdgeInsets.symmetric(vertical: 30.0),
+                              child: Text(
+                                "-- OR --",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 18.0, color: Color(0x70000000)),
+                              ),
+                            ),
+                            (widget.mode == MODE_ACTIVATION)? Container(): RawMaterialButton(
+                              onPressed: () async{
+                                this.setState(() {
+                                  _requestState1 = RequestState.WAITING;
+                                });
+                                Map<String, dynamic> formData = {
+                                  "limitedAccess": true
+                                };
+                                var response = await UserProvider.updateProfile(formData);
+
+                                if (response["error"] == null) {
+                                  this.setState(() {
+                                    _requestState1 = RequestState.SUCCESS;
+                                  });
+                                  authBloc.user.limitedAccess = true;
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
+                                }
+                                else {
+                                  this.setState(() {
+                                    _requestState1 = RequestState.ERROR;
+                                  });
+                                  Fluttertoast.showToast(msg: response["error"]);
+                                }
+
+                              },
+                              child: Container(
+                                //width: 250.0,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(4.0),
+                                  color: Color(0xffEB3939),
+                                ),
+                                padding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 15.0),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: <Widget>[
+                                    Text(
+                                      "Sign in as Contact Only",
+                                      style: TextStyle(color: Colors.white, fontSize: 20.0),
+                                    ),
+                                    Padding(padding: EdgeInsets.symmetric(horizontal: 5.0),),
+                                    _requestState1 == RequestState.WAITING ?
+                                    Container(
+                                      width: 15.0,
+                                      height: 15.0,
+                                      child: CircularProgressIndicator(
+                                        backgroundColor: Colors.red,
+                                        strokeWidth: 2.0,
+                                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                      ),
+                                    ) :
+                                    Container()
+                                  ],
+                                ),
+                              ),
+                            ),
+                            (widget.mode == MODE_ACTIVATION)? Container(): Padding(padding: EdgeInsets.symmetric(vertical: 10.0),),
+                            (widget.mode == MODE_ACTIVATION)? Container(): RawMaterialButton(
                               onPressed: () => launch('https://seatbeltmedic.com/#wheretobuy'),
                               child: Container(
                                 width: 150.0,
