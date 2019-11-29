@@ -55,7 +55,7 @@ class _AlertsState extends State<Alerts > {
                     ],
                   ),
                 ),
-                Container(
+                authBloc.user.limitedAccess? Container(): Container(
                   margin: EdgeInsets.only(bottom: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +153,7 @@ class _AlertsState extends State<Alerts > {
                     ],
                   ),
                 ),
-                Container(
+                authBloc.user.limitedAccess? Container(): Container(
                   margin: EdgeInsets.only(bottom: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,12 +253,12 @@ class _AlertsState extends State<Alerts > {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Container(
+                      authBloc.user.limitedAccess? Container(): Container(
                         padding: EdgeInsets.only(left: 25.0, right: 25.0, bottom: 20.0),
                         child: Text("Notifications",
                           style: TextStyle(color: Color(0xffD70D0D), fontSize: 20.0, fontWeight: FontWeight.bold),),
                       ),
-                      Divider(
+                      authBloc.user.limitedAccess? Container(): Divider(
                         color: Color(0xffdadada),
                         height: 1.0,
                       ),

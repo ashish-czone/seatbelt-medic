@@ -179,7 +179,7 @@ class _CreateprofileState extends State<Createprofile> {
         : () async {
       FocusScope.of(context)
           .unfocus();
-      buttonClick = "save";
+
       if (_formKey.currentState
           .validate()) {
         this.setState(() {
@@ -272,6 +272,14 @@ class _CreateprofileState extends State<Createprofile> {
             });
             authBloc.user = User.fromJson(response["user"]);
             this.user = authBloc.user;
+
+            if(buttonClick == "continue"){
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          StartPage()));
+            }
 
           } else {
             Fluttertoast.showToast(
@@ -1698,7 +1706,10 @@ class _CreateprofileState extends State<Createprofile> {
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 25.0),
                                 child: RawMaterialButton(
-                                  onPressed: onSubmitPressed(),
+                                  onPressed: (){
+                                    buttonClick = 'save';
+                                    onSubmitPressed();
+                                  },
                                   child: Container(
                                     width: double.infinity,
                                     decoration: BoxDecoration(
@@ -1724,8 +1735,8 @@ class _CreateprofileState extends State<Createprofile> {
                                           padding: EdgeInsets.symmetric(
                                               horizontal: 5.0),
                                         ),
-                                        _requestState ==
-                                            RequestState.WAITING
+                                    (buttonClick == "save" && _requestState ==
+                                            RequestState.WAITING)
                                             ? Container(
                                           width: 15.0,
                                           height: 15.0,
@@ -1780,21 +1791,8 @@ class _CreateprofileState extends State<Createprofile> {
                                 child: RawMaterialButton(
                                   onPressed: () {
                                     buttonClick = "continue";
-                                    if (_formKey.currentState
-                                        .validate()) {
-                                      this.setState(() {
-                                        isFormValid = true;
-                                      });
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  StartPage()));
-                                    } else {
-                                      this.setState(() {
-                                        isFormValid = false;
-                                      });
-                                    }
+                                    onSubmitPressed();
+
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -1805,12 +1803,40 @@ class _CreateprofileState extends State<Createprofile> {
                                     ),
                                     padding: EdgeInsets.symmetric(
                                         vertical: 15.0, horizontal: 30.0),
-                                    child: Text(
-                                      "Continue",
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 20.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.center,
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        Text(
+                                          "Continue",
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 20.0),
+                                        ),
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 5.0),
+                                        ),
+                                    (buttonClick == "continue" && _requestState ==
+                                            RequestState.WAITING)
+                                            ? Container(
+                                          width: 15.0,
+                                          height: 15.0,
+                                          child:
+                                          CircularProgressIndicator(
+                                            backgroundColor:
+                                            Colors.red,
+                                            strokeWidth: 2.0,
+                                            valueColor:
+                                            AlwaysStoppedAnimation<
+                                                Color>(
+                                                Colors.white),
+                                          ),
+                                        )
+                                            : Container()
+                                      ],
                                     ),
                                   ),
                                 ),
