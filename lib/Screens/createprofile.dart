@@ -177,11 +177,9 @@ class _CreateprofileState extends State<Createprofile> {
         RequestState.WAITING
         ? null
         : () async {
-      FocusScope.of(context)
-          .unfocus();
+      FocusScope.of(context).unfocus();
 
-      if (_formKey.currentState
-          .validate()) {
+      if (_formKey.currentState.validate()) {
         this.setState(() {
           isFormValid = true;
         });
@@ -1708,7 +1706,7 @@ class _CreateprofileState extends State<Createprofile> {
                                 child: RawMaterialButton(
                                   onPressed: (){
                                     buttonClick = 'save';
-                                    onSubmitPressed();
+                                    onSubmitPressed()();
                                   },
                                   child: Container(
                                     width: double.infinity,
@@ -1791,7 +1789,7 @@ class _CreateprofileState extends State<Createprofile> {
                                 child: RawMaterialButton(
                                   onPressed: () {
                                     buttonClick = "continue";
-                                    onSubmitPressed();
+                                    onSubmitPressed()();
 
                                   },
                                   child: Container(
