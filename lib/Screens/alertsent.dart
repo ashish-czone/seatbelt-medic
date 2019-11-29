@@ -1,3 +1,4 @@
+import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -207,7 +208,7 @@ class _AlertSentState extends State<AlertSent > {
                             margin: EdgeInsets.only(top: 20.0),
                             child: RawMaterialButton(
                               onPressed: () {
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => widget.viaScreen == "alerts"? Home(): StartPage()));
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => (widget.viaScreen == "alerts" && authBloc.user.limitedAccess == false)? Home(): StartPage()));
 
                               },
                               child: Container(

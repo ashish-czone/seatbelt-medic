@@ -1,3 +1,4 @@
+import 'package:alert_app/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
@@ -65,7 +66,8 @@ class _EmergencyContactState extends State<EmergencyContact > {
                     children: <Widget>[
                       GestureDetector(
                         onTap: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                          //Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                          Utils.gotoHome(context);
                         },
                         child: Container(
                             width: 75.0,

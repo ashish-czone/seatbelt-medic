@@ -46,7 +46,7 @@ class _SignInEmailState extends State<SignInEmail> {
 
   Widget getNextScreen() {
 
-    if(authBloc.user.purchaseCodeValidated == null){
+    if(authBloc.user.purchaseCodeValidated == null && authBloc.user.limitedAccess == false){
       return PurchaseCode();
     }else if(authBloc.user.country == null) {
       return SelectCountry();

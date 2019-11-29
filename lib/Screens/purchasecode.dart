@@ -1,9 +1,15 @@
+import 'package:alert_app/Screens/settings.dart';
+import 'package:alert_app/Screens/startpage.dart';
 import 'package:alert_app/resources/UserProvider.dart';
+import 'package:alert_app/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../config.dart';
+import '../models/User.dart';
+import 'alerts.dart';
 import 'selectcountry.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'home.dart';
@@ -95,7 +101,9 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                           children: <Widget>[
                             GestureDetector(
                               onTap: (){
-                                Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                                //Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                                //Utils.gotoHome(context);
+                                Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => Settings()));
                               },
                               child: Container(
                                   width: 75.0,
@@ -361,18 +369,31 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                                           + _textEditingController5.text
                                           + _textEditingController6.text);
 
-                                  if (response["error"] == null) {
-                                    this.setState(() {
-                                      _requestState = RequestState.SUCCESS;
-                                    });
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
+                                  if(response != null){
+                                    if (response["error"] == null) {
+                                      this.setState(() {
+                                        _requestState = RequestState.SUCCESS;
+                                      });
+                                      if(widget.mode == MODE_ACTIVATION){
+                                        authBloc.user = User.fromJson(response["user"]);
+                                        authBloc.accessStreamController.sink.add(authBloc.user.limitedAccess);
+                                        Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => StartPage()));
+                                      }else{
+                                        Navigator.push(context, MaterialPageRoute(builder: (context) => SelectCountry()));
+                                      }
+
+
+                                    }
+                                    else {
+                                      this.setState(() {
+                                        _requestState = RequestState.ERROR;
+                                      });
+                                      Fluttertoast.showToast(msg: response["error"]);
+                                    }
+                                  }else{
+                                    Fluttertoast.showToast(msg: "Unknown error occurred");
                                   }
-                                  else {
-                                    this.setState(() {
-                                      _requestState = RequestState.ERROR;
-                                    });
-                                    Fluttertoast.showToast(msg: response["error"]);
-                                  }
+
                                 }
                               },
                               child: Container(

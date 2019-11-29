@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:alert_app/Screens/alertsent.dart';
 import 'alertshare.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
+import 'package:alert_app/utils/utils.dart';
 
 
 class Alerts extends StatefulWidget {
@@ -34,7 +35,8 @@ class _AlertsState extends State<Alerts > {
                     children: <Widget>[
                       authBloc.user.limitedAccess? Container(): GestureDetector(
                         onTap: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                          //Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                          Utils.gotoHome(context);
                         },
                         child: Container(
                             width: 75.0,
@@ -265,7 +267,7 @@ class _AlertsState extends State<Alerts > {
                           child: Container(
                             child: Column(
                               children: <Widget>[
-                                authBloc.contactsCount == 0? Container(
+                                (authBloc.contactsCount == 0 && authBloc.user.limitedAccess == false) ? Container(
                                   child: Row(
                                     children: <Widget>[
                                       Container(

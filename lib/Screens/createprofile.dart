@@ -16,7 +16,7 @@ import 'dart:convert';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'package:alert_app/config.dart';
 import 'package:path_provider/path_provider.dart';
-
+import 'package:alert_app/utils/utils.dart';
 
 enum RequestState { WAITING, SUCCESS, ERROR }
 
@@ -430,10 +430,8 @@ class _CreateprofileState extends State<Createprofile> {
                             children: <Widget>[
                               GestureDetector(
                                 onTap: () {
-                                  Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => Home()));
+                                  //Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                                  Utils.gotoHome(context);
                                 },
                                 child: Container(
                                     width: 75.0,

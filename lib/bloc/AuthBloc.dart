@@ -20,6 +20,8 @@ class AuthBloc{
 
   final StreamController<int> _notificationsStreamController = StreamController.broadcast();
 
+  final StreamController<bool> accessStreamController = StreamController.broadcast();
+
   User _user;
 
   set user (User user){
@@ -56,6 +58,11 @@ class AuthBloc{
       "contactsCount": contactsCount,
       "onboarded": onboarded
     }));
+  }
+
+  void removeState() async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove("auth.state");
   }
 
   Future loadState() async{
@@ -114,6 +121,10 @@ class AuthBloc{
   }
 
 
+  void removeToken() async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove("auth.token");
+  }
 
   void setToken(CustomerAccessToken token) async{
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -154,8 +165,10 @@ class AuthBloc{
   }
 
   Future<void> logout() async{
+    authBloc.hasSplashRun = false;
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.remove("auth.token");
+    prefs.remove("auth.state");
   }
 
   Future<Map<String, dynamic>> register(User user) async{

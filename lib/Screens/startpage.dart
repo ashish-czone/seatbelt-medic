@@ -16,7 +16,6 @@ class StartPage extends StatefulWidget {
 class _StartPageState extends State<StartPage > {
 
   int selectedIndex = 0;
-
   final screens =[Home(), Alerts(), Createprofile(), Settings(), EmergencyContact()];
 
   final _navigatorKey = GlobalKey<NavigatorState>();
@@ -110,37 +109,42 @@ class _StartPageState extends State<StartPage > {
                  ),
                 ),
               ),
-              GestureDetector(
-                onTap: (){
-                  if(authBloc.user.limitedAccess){
-                    return null;
-                  }
-                  this.setState((){
-                    selectedIndex = 2;
-                  });
-                  _navigatorKey.currentState.maybePop();
-                },
-                child: Opacity(
-                  opacity: authBloc.user.limitedAccess? 0.3 : 1.0,
-                  child: Container(
-                    width: MediaQuery.of(context).size.width*0.23,
-                    decoration: BoxDecoration(
+              StreamBuilder<bool>(
+                stream: authBloc.accessStreamController.stream,
+                builder: (context, snapshot) {
+                  return GestureDetector(
+                    onTap: (){
+                      if(authBloc.user.limitedAccess){
+                        return null;
+                      }
+                      this.setState((){
+                        selectedIndex = 2;
+                      });
+                      _navigatorKey.currentState.maybePop();
+                    },
+                    child: Opacity(
+                      opacity: authBloc.user.limitedAccess? 0.3 : 1.0,
+                      child: Container(
+                        width: MediaQuery.of(context).size.width*0.23,
+                        decoration: BoxDecoration(
 
-                      color: selectedIndex == 2? Colors.white: Colors.transparent,
-                        border: Border(
-                            left: BorderSide(color: Colors.white, width: 2.0),
-                            right: BorderSide(color: Colors.white, width: 2.0))),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: <Widget>[
-                        Container(
-                          child: SvgPicture.asset("assets/profile_icon.svg", fit: BoxFit.contain,),
+                          color: selectedIndex == 2? Colors.white: Colors.transparent,
+                            border: Border(
+                                left: BorderSide(color: Colors.white, width: 2.0),
+                                right: BorderSide(color: Colors.white, width: 2.0))),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Container(
+                              child: SvgPicture.asset("assets/profile_icon.svg", fit: BoxFit.contain,),
+                            ),
+                            Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
+                          ],
                         ),
-                        Text("PROFILE", style: TextStyle(color: Colors.black, fontSize: 11.0, fontWeight: FontWeight.w700),)
-                      ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                }
               ),
               GestureDetector(
                 onTap: (){

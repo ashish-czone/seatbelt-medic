@@ -27,7 +27,7 @@ class _SplashScreenState extends State<SplashScreen > {
       if(authBloc.user.termsAccepted == null){
         Navigator.push(context, MaterialPageRoute(builder: (context) => ImportantNotice()));
       }else if(authBloc.onboarded){
-        Navigator.push(context, MaterialPageRoute(builder: (context) => StartPage()));
+        Navigator.push(context, MaterialPageRoute(builder: (thcontext) => StartPage()));
       }else{
         Navigator.push(context, MaterialPageRoute(builder: (context) => Onboarding()));
 

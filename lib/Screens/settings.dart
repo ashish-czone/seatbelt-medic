@@ -1,7 +1,10 @@
+import 'package:alert_app/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../config.dart';
 import 'privacypolicy.dart';
+import 'signin.dart';
 import 'termsnconditions.dart';
 import 'aboutseatbeltmedic.dart';
 import 'home.dart';
@@ -131,7 +134,8 @@ class _SettingsState extends State<Settings > {
                     children: <Widget>[
                       GestureDetector(
                         onTap: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                          //Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
+                          Utils.gotoHome(context);
                         },
                         child: Container(
                             width: 75.0,
@@ -465,7 +469,7 @@ class _SettingsState extends State<Settings > {
                           ),
                         ),
                       ),
-                      Container(
+                      authBloc.user.limitedAccess == true? Container(
                         margin: EdgeInsets.only(top: 20.0),
                         child: RawMaterialButton(
                           onPressed: () {
@@ -488,12 +492,13 @@ class _SettingsState extends State<Settings > {
                             ),
                           ),
                         ),
-                      ),
+                      ): Container(),
                       Container(
                         margin: EdgeInsets.only(top: 20.0),
                         child: RawMaterialButton(
-                          onPressed: () {
-
+                          onPressed: () async{
+                              await authBloc.logout();
+                              Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => SignIn()));
                           },
                           child: Container(
                             width: double.infinity,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'sendingalert.dart';
@@ -7,6 +8,8 @@ import 'package:alert_app/resources/ContactProvider.dart';
 import 'package:location/location.dart';
 import 'package:alert_app/bloc/AuthBloc.dart';
 import 'alerts.dart';
+import 'startpage.dart';
+import 'package:alert_app/config.dart';
 
 var location = new Location();
 
@@ -33,6 +36,12 @@ class _HomeState extends State<Home> {
     if(!authBloc.user.limitedAccess){
       checkPermission();
     }
+    if(authBloc.user.limitedAccess){
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => StartPage()));
+      });
+
+    }
 
   }
 
@@ -44,7 +53,7 @@ class _HomeState extends State<Home> {
 
   @override
   Widget build(BuildContext context) {
-    return authBloc.user.limitedAccess? Alerts(): Scaffold(
+    return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Container(
