@@ -103,7 +103,7 @@ class _PurchaseCodeState extends State<PurchaseCode> {
                               onTap: (){
                                 //Navigator.push(context, MaterialPageRoute(builder: (context) => Home()));
                                 //Utils.gotoHome(context);
-                                Config.navigatorKey.currentState.push(MaterialPageRoute(builder: (context) => Settings()));
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => Settings()));
                               },
                               child: Container(
                                   width: 75.0,
