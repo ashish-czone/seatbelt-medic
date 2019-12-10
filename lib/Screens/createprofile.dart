@@ -974,59 +974,59 @@ class _CreateprofileState extends State<Createprofile> {
                                         ],
                                       ),
                                     ),
-                                    Container(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: <Widget>[
-                                          Container(
-                                            padding:
-                                                EdgeInsets.only(bottom: 10.0),
-                                            child: Text(
-                                              "Social Security/Passport Number *",
-                                              style: TextStyle(
-                                                  color: Color(0xb3373a3c),
-                                                  fontSize: 16.0),
-                                            ),
-                                          ),
-                                          Container(
-                                            margin:
-                                                EdgeInsets.only(bottom: 10.0),
-                                            child: TextFormField(
-                                              maxLength: 13,
-                                              keyboardType:
-                                                  TextInputType.number,
-                                              validator: (value) {
-                                                if (value == "") {
-                                                  return "Please enter Identity Number";
-                                                }
-                                                return null;
-                                              },
-                                              controller:
-                                                  _identityNumberController,
-                                              decoration: InputDecoration(
-                                                filled: true,
-                                                fillColor: Color(0xfff6f6f6),
-                                                contentPadding:
-                                                    EdgeInsets.all(15.0),
-                                                hintText:
-                                                    'Enter Identity Number',
-                                                hintStyle: TextStyle(
-                                                  color: Color(0xff999999),
-                                                ),
-                                                border: OutlineInputBorder(
-                                                  borderRadius:
-                                                      BorderRadius.all(
-                                                    Radius.circular(4.0),
-                                                  ),
-                                                ),
-                                                  counterText: ""
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+//                                    Container(
+//                                      child: Column(
+//                                        crossAxisAlignment:
+//                                            CrossAxisAlignment.start,
+//                                        children: <Widget>[
+//                                          Container(
+//                                            padding:
+//                                                EdgeInsets.only(bottom: 10.0),
+//                                            child: Text(
+//                                              "Social Security/Passport Number *",
+//                                              style: TextStyle(
+//                                                  color: Color(0xb3373a3c),
+//                                                  fontSize: 16.0),
+//                                            ),
+//                                          ),
+//                                          Container(
+//                                            margin:
+//                                                EdgeInsets.only(bottom: 10.0),
+//                                            child: TextFormField(
+//                                              maxLength: 13,
+//                                              keyboardType:
+//                                                  TextInputType.number,
+//                                              validator: (value) {
+//                                                if (value == "") {
+//                                                  return "Please enter Identity Number";
+//                                                }
+//                                                return null;
+//                                              },
+//                                              controller:
+//                                                  _identityNumberController,
+//                                              decoration: InputDecoration(
+//                                                filled: true,
+//                                                fillColor: Color(0xfff6f6f6),
+//                                                contentPadding:
+//                                                    EdgeInsets.all(15.0),
+//                                                hintText:
+//                                                    'Enter Identity Number',
+//                                                hintStyle: TextStyle(
+//                                                  color: Color(0xff999999),
+//                                                ),
+//                                                border: OutlineInputBorder(
+//                                                  borderRadius:
+//                                                      BorderRadius.all(
+//                                                    Radius.circular(4.0),
+//                                                  ),
+//                                                ),
+//                                                  counterText: ""
+//                                              ),
+//                                            ),
+//                                          ),
+//                                        ],
+//                                      ),
+//                                    ),
                                     Container(
                                       child: Column(
                                         crossAxisAlignment:
@@ -1377,7 +1377,8 @@ class _CreateprofileState extends State<Createprofile> {
                                                           EdgeInsets.symmetric(
                                                               horizontal: 5.0)),
                                                   Text(
-                                                    "Do you have health insurance?",
+                                                    authBloc.user.country == "North America"?
+                                                    "Do you have health insurance?" : "Do you have medical aid?",
                                                     style: TextStyle(
                                                         color:
                                                             Color(0xb3373a3c),
@@ -1435,7 +1436,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             padding:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: Text(
-                                              "Health Insurance Name",
+                                              authBloc.user.country == "North America"? "Health Insurance Name": "Medical Aid Name",
                                               style: TextStyle(
                                                   color: Color(0xb3373a3c),
                                                   fontSize: 16.0),
@@ -1454,7 +1455,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                 contentPadding:
                                                     EdgeInsets.all(15.0),
                                                 hintText:
-                                                    'Enter Medical Aid Name',
+                                                authBloc.user.country == "North America"? "Enter Health Insurance Name": 'Enter Medical Aid Name',
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
@@ -1479,7 +1480,7 @@ class _CreateprofileState extends State<Createprofile> {
                                             padding:
                                                 EdgeInsets.only(bottom: 10.0),
                                             child: Text(
-                                              "Health Insurance Number",
+                                              authBloc.user.country == "North America"? "Health Insurance Number": "Medical Aid Number",
                                               style: TextStyle(
                                                   color: Color(0xb3373a3c),
                                                   fontSize: 16.0),
@@ -1498,7 +1499,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                 fillColor: Color(0xfff6f6f6),
                                                 contentPadding:
                                                     EdgeInsets.all(15.0),
-                                                hintText: 'Enter Medical Aid',
+                                                hintText: authBloc.user.country == "North America"? "Enter Health Insurance Number": 'Enter Medical Aid Number',
                                                 hintStyle: TextStyle(
                                                   color: Color(0xff999999),
                                                 ),
@@ -1950,7 +1951,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                           "Mobile Number: ${authBloc.user.mobileNumber}\n"+
                                                        //   "Image: ${Config.apiUrl + user.avatar}\n"+
                                                           "Date of Birth: ${f.format(user.dob.toLocal())}\n"+
-                                                          "Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
+                                                          //"Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
                                                           "Gender: ${authBloc.user.gender}\n"+
                                                           "Height: ${authBloc.user.height}\n"+
                                                           "Weight: ${authBloc.user.weight}\n"+
@@ -2035,7 +2036,7 @@ class _CreateprofileState extends State<Createprofile> {
                                                         "Mobile Number: ${authBloc.user.mobileNumber}\n"+
                                                     //    "Image: ${Config.apiUrl + user.avatar}\n"+
                                                         "Date of Birth: ${f.format(user.dob.toLocal())}\n"+
-                                                        "Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
+                                                        //"Social Security/Passport No: ${authBloc.user.identityNumber}\n"+
                                                         "Gender: ${authBloc.user.gender}\n"+
                                                         "Height: ${authBloc.user.height}\n"+
                                                         "Weight: ${authBloc.user.weight}\n"+

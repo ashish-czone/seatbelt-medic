@@ -103,6 +103,32 @@ class _HomeState extends State<Home> {
                   ),
                 ],
               ),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(vertical: 10.0),
+                decoration: BoxDecoration(
+                    border: Border(bottom: BorderSide(color: Color(0xff55B2BF), width: 10.0))
+                ),
+                child: Column(
+                  children: <Widget>[
+                    Text("SEATBELT MEDIC",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 30.0,
+                          fontWeight: FontWeight.bold
+                      ),),
+                    Padding(padding: EdgeInsets.symmetric(vertical: 5.0)),
+                    Text("LIFE-SAVING MEDICAL INFO",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: Color(0xff231f20),
+                          fontSize: 15.0
+                      ),
+                    )
+                  ],
+                ),
+              ),
               Expanded(
                 child: Center(
                   child: Column(

@@ -443,7 +443,7 @@ class _AlertShareState extends State<AlertShare> {
                                     "Gender: ${widget.alert.user.gender}\n"+
                                     "Height: ${(widget.alert.user.height ?? "")}\n"+
                                     "Weight: ${(widget.alert.user.weight ?? "")}\n"+
-                                    "Social Security/Passport No: ${widget.alert.user.identityNumber}\n"+
+                                    //"Social Security/Passport No: ${widget.alert.user.identityNumber}\n"+
                                       (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Name : ${widget.alert.user.medicalAidName}\n": "")+
                                       (widget.alert.user.hasHealthInsurance == "Yes"?"Medical Aid Number : ${widget.alert.user.medicalAidNumber}\n": "")+
                                     "Allergies: ${widget.alert.user.allergies.join(", ")}\n"+
